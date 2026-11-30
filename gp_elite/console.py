@@ -1116,7 +1116,10 @@ def _interactive_menu():
         print("FORECAST RESULT")
         print("=" * 70)
         print(f"  Model     : {r7.expression}")
-        print(f"  R² (val)  : {r7.r2_validation:.4f}   taille : {r7.size}")
+        # [after M5] Under 30 rows a fit keeps no hold-out, and has no R² of
+        # validation: formatting None stopped the option here, after the fit.
+        _r2v7 = "n/a" if r7.r2_validation is None else f"{r7.r2_validation:.4f}"
+        print(f"  R² (val)  : {_r2v7}   taille : {r7.size}")
         if r7.pareto:
             print("\n  Pareto front (complexity ↔ accuracy):")
             for _e7 in r7.pareto:
