@@ -150,20 +150,62 @@ def _combine(node, dl, dr):
     return _mul(dl, dr)
 
 
-def check_dimensions(node, feature_dims, target_dim=None):
+def _feature_index(key, feature_names=None):
+    """[1.5.1] The column a key of feature_dims names, as units= reads it:
+    an index, 'X[i]', a name of feature_names, or 'Xi'. A key that names no
+    feature raises ValueError; it used to make the feature dimensionless
+    without a word (audit of 1.5, point 5)."""
+    import numbers
+    if isinstance(key, numbers.Integral) and not isinstance(key, bool):
+        if key < 0:
+            raise ValueError(f"check_dimensions: feature {key!r} is not an index")
+        return int(key)
+    ks = str(key).strip()
+    if ks.startswith("X[") and ks.endswith("]") and ks[2:-1].isdigit():
+        return int(ks[2:-1])
+    if feature_names is not None and ks in [str(n) for n in feature_names]:
+        return [str(n) for n in feature_names].index(ks)
+    if ks.startswith("X") and ks[1:].isdigit():
+        return int(ks[1:])
+    if ks.isdigit():
+        return int(ks)
+    raise ValueError(
+        f"check_dimensions: {key!r} names no feature; give its index, "
+        f"'X[i]', 'Xi', or its name with feature_names=")
+
+
+def _as_dimension(v):
+    """[1.5.1] A dimension given as a dict, or as a unit text ('m/s')."""
+    if v is None:
+        return {}
+    if isinstance(v, dict):
+        return v
+    from .dim_search import parse_unit_string
+    return parse_unit_string(v)
+
+
+def check_dimensions(node, feature_dims, target_dim=None, feature_names=None):
     """Check one expression tree for dimensional consistency.
 
-    feature_dims : dict mapping feature index or 'X[i]' -> dimension dict
-    target_dim   : optional dimension of the target; if given, the formula's
-                   output dimension must match it.
+    feature_dims  : dict mapping a feature to its dimension. The feature is
+                    given by its index, 'X[i]', 'Xi', or its name when
+                    feature_names is given; the dimension by a dict or a
+                    unit text ('m/s').
+    target_dim    : optional dimension of the target, a dict or a unit
+                    text; if given, the formula's output dimension must
+                    match it.
+    feature_names : optional names of the features, in the order of the
+                    columns.
 
-    Returns (ok: bool, message: str).
+    Returns (ok: bool, message: str). A key that names no feature raises
+    ValueError.
     """
     # normalize keys to 'X[i]'
     fd = {}
     for k, v in feature_dims.items():
-        key = k if str(k).startswith("X[") else f"X[{k}]"
-        fd[key] = v
+        fd[f"X[{_feature_index(k, feature_names)}]"] = _as_dimension(v)
+    if target_dim is not None:
+        target_dim = _as_dimension(target_dim)
     try:
         out = _infer(node, fd)
     except _DimError as e:
@@ -181,16 +223,18 @@ def audit_pareto(result, feature_dims, target_dim=None, verbose=True):
     if verbose. Entries flagged not-ok are empirical-only (still possibly
     useful, but not candidate physical laws).
     """
+    # [1.5.1] the features may be named as in the result
+    names = getattr(result, "feature_names", None)
     entries = result.pareto if getattr(result, "pareto", None) else None
     if not entries:
         # fall back to the single champion
-        ok, msg = check_dimensions(result.node, feature_dims, target_dim)
+        ok, msg = check_dimensions(result.node, feature_dims, target_dim, names)
         rows = [dict(size=result.size, expression=result.expression,
                      ok=ok, message=msg)]
     else:
         rows = []
         for e in entries:
-            ok, msg = check_dimensions(e.node, feature_dims, target_dim)
+            ok, msg = check_dimensions(e.node, feature_dims, target_dim, names)
             rows.append(dict(size=e.size, expression=e.expression,
                              ok=ok, message=msg))
 
