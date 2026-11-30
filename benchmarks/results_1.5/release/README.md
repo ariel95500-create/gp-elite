@@ -150,9 +150,30 @@ only documents and have none. In the run of 9245f6a, the jobs pass the 279
 tests (under Python 3.11, with pytest 9.2.0). From the push of Split 1 to
 the commit before eb2eac5 it failed, as `../split/README.md` tells.
 
-## Gate 14
+## Gate 14 (24 to 30 November 2026)
 
-To come: the author decides the publication, its name and its date.
+The author received:
+- the measurements of the two candidates, and why there are two;
+- the two reviews of M5, what each found and what was done
+  (`M5_review1.md`, `M5_review2.md`);
+- the changes that can be seen, which the plan said there would be none of:
+  for every user, a pickle made by 1.5 does not load in 1.4.0, the import
+  takes about 8 ms more, and `core.py` no longer runs as a plain script; the
+  others only for code that reaches inside `gp_elite.core` (the CHANGELOG).
+
+Before deciding, he asked for an audit of the code read as if for the first
+time (`audit/`, 27 November): ten findings hold, all in 1.4.0 already, none
+from the split. He decided on 30 November 2026:
+- 1.5.0 is published as measured, the second candidate;
+- the findings of the audit that change no model go to a 1.5.1, each
+  corrected with a test, its models checked identical to those of 1.5.0;
+  those that change results go to the plan of 1.6;
+- its name he left to me: "Mosaic", the engine in pieces fitted together.
+
+`CITATION.cff` is dated 30 November 2026, the day the author can publish;
+the paper does not change. The files to publish are built again from the
+commit of this decision, since the description of the PyPI page is the
+README (`publish/`).
 
 ## Files
 
@@ -165,3 +186,6 @@ To come: the author decides the publication, its name and its date.
   second review run again on the corrected code.
 - `machine.txt`: the machine and the Python of each environment.
 - `ci_runs.txt`: the runs of the Tests workflow on the branch.
+- `audit/`: the audit asked for before gate 14, its checks and their
+  outputs.
+- `publish/`: the files to publish, built from the commit of gate 14.

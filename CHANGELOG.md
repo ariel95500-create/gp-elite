@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.0
+## 1.5.0 — "Mosaic"
 
 The engine in modules. Until 1.4.0 it was one file, `gp_elite/core.py`, of
 12,999 lines; it is now 17 modules, one per role, and the module of the

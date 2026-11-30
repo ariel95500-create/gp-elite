@@ -59,7 +59,7 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 
 ## Nouveautés
 
-**1.5** — le moteur en modules : `gp_elite/core.py`, un seul fichier de 12 999
+**1.5 « Mosaic »** — le moteur en modules : `gp_elite/core.py`, un seul fichier de 12 999
 lignes, devient 17 modules, un par rôle, et le module de l'état partagé
 ([comment le moteur est organisé](architecture.md)). À graine égale et travail
 égal, il rend les modèles de la 1.4, au bit près, à la même vitesse, et

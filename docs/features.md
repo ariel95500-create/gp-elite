@@ -57,7 +57,7 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 
 ## What's new
 
-**1.5** — the engine in modules: `gp_elite/core.py`, one file of 12,999 lines,
+**1.5 "Mosaic"** — the engine in modules: `gp_elite/core.py`, one file of 12,999 lines,
 becomes 17 modules by role and the module of the shared state
 ([how the engine is organised](architecture.md)). At equal seed and equal work
 it returns the models of 1.4, bit for bit, at the same speed, and
