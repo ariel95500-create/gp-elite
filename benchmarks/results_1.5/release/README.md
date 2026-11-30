@@ -190,10 +190,19 @@ README (`publish/`).
   of the second candidate that M1 and M4 measured.
 - **The release page.** The release `1.5.0 "Mosaic"` on GitHub was published
   at 08:50 UTC with the two files, whose SHA-256 are those of `publish/files.txt`.
-  Its tag is on the merge commit 1771664, and is spelled `V1.5.0`, with a
+  Its tag is on the merge commit 1771664, and was spelled `V1.5.0`, with a
   capital V, where the earlier tags are `v0.9.0` to `v1.4.0`. The **Tests**
   workflow is green on the tag, and so is the **Draft PDF** workflow of the
   paper (`ci_runs.txt`).
+- **The tag renamed.** At the author's request, the release was moved to a
+  tag `v1.5.0` on the same commit, which the author created from the page
+  of the release at 09:02 UTC; **Tests** and **Draft PDF** are green on it
+  (runs 46386903922 and 46386903846). GitHub's pages and its API list the
+  tags without regard to case, so they show `v1.5.0` alone; git shows that
+  `V1.5.0` is still there, on the same commit. The author approved its
+  removal; the push that would have removed it was refused from this
+  session (HTTP 403), and it is left as it is, harmless to the release, to
+  PyPI and to `pip install`.
 
 ## Files
 
