@@ -950,6 +950,19 @@ def symbolic_regression(
     if val_xs is None or tr_xs is None or tr_ys is None or len(tr_ys) == 0:
         tr_xs, tr_ys = X_full, y_full
     mse_tr = core._pure_mse(best, tr_xs, tr_ys)
+    # [1.5.1] For a constant model, _pure_mse adds a penalty of 1,000, which
+    # serves the BIC of the search; mse_train reports its plain mean squared
+    # error instead (audit of 1.5, point 1). Other models are unchanged.
+    try:
+        _p_tr = np.asarray(core.evaluate_vector(best, np.asarray(tr_xs, dtype=float)),
+                           dtype=float)
+        if float(np.std(_p_tr)) < 1e-6:
+            with np.errstate(all="ignore"):
+                _m_tr = float(np.mean((_p_tr - np.asarray(tr_ys, dtype=float)) ** 2))
+            if math.isfinite(_m_tr):
+                mse_tr = _m_tr
+    except Exception:
+        pass
     r2_val = mse_val = None
     if val_xs is not None and val_ys is not None and len(val_ys) > 1:
         preds = core.evaluate_vector(best, val_xs)
