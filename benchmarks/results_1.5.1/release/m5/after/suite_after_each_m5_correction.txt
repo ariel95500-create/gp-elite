@@ -1,0 +1,67 @@
+=== a0a7960 1.5.1 after M5, correction 2: the generators restored in the body of the fit   (run from 13:02:13Z)
+    gp_elite imported from: /tmp/suite_m5_a0a7960/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[True]
+    FAILED tests/test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[False]
+    FAILED tests/test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[k2]
+    FAILED tests/test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[1.9]
+    FAILED tests/test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[0.5]
+    FAILED tests/test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[1.0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(/)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(^)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[m/(/)]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_0]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_1]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X[2]]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[5]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_refuses_a_key_past_the_last_column
+    FAILED tests/test_corrections_1_5_1.py::test_5_the_message_of_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_runs_to_its_end_on_a_small_table
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_4_an_operator_raised_to_a_power_stays_refused
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_units_given_as_pairs_or_as_a_mapping_are_read_as_before
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_a_key_in_digits_is_a_column_index
+    23 failed, 308 passed in 194.04s (0:03:14)
+=== 9e903ee 1.5.1 after M5, correction 4: an operator where a unit is expected is refused   (run from 13:05:33Z)
+=== d787b85 1.5.1 after M5, correction 3: a bool or a float is not the index of a column   (run from 13:05:33Z)
+    gp_elite imported from: /tmp/suite_m5_d787b85/gp_elite/__init__.py
+    gp_elite imported from: /tmp/suite_m5_9e903ee/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_0]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_1]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X[2]]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[5]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_refuses_a_key_past_the_last_column
+    FAILED tests/test_corrections_1_5_1.py::test_5_the_message_of_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_runs_to_its_end_on_a_small_table
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_units_given_as_pairs_or_as_a_mapping_are_read_as_before
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_a_key_in_digits_is_a_column_index
+    11 failed, 320 passed in 203.47s (0:03:23)
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(/)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(^)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[m/(/)]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_0]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_1]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X[2]]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[5]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_refuses_a_key_past_the_last_column
+    FAILED tests/test_corrections_1_5_1.py::test_5_the_message_of_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_runs_to_its_end_on_a_small_table
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_4_an_operator_raised_to_a_power_stays_refused
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_units_given_as_pairs_or_as_a_mapping_are_read_as_before
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_a_key_in_digits_is_a_column_index
+    17 failed, 314 passed in 203.78s (0:03:23)
+=== 4606ce4 1.5.1 after M5, correction 5: a key past the last column, and what 1.5.0 read   (run from 13:08:59Z)
+    gp_elite imported from: /tmp/suite_m5_4606ce4/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_runs_to_its_end_on_a_small_table
+    2 failed, 329 passed in 192.51s (0:03:12)
+=== 6429c80 1.5.1 after M5, correction 9: option 7 runs to its end on a table under 30 rows   (run from 13:12:17Z)
+    gp_elite imported from: /tmp/suite_m5_6429c80/gp_elite/__init__.py
