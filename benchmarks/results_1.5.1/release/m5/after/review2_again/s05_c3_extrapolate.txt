@@ -1,0 +1,82 @@
+engine 1.5.0
+2 columns named X0, X1 (the default); restarts=1; the axis the search is handed, or the refusal:
+  extrapolate_feature=0                  -> search handed axis 0 (extrapolation mode True)
+  extrapolate_feature=1                  -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=2                  -> search handed axis 2 (extrapolation mode True)
+  extrapolate_feature=-1                 -> search handed axis -1 (extrapolation mode True)
+  extrapolate_feature=-2                 -> search handed axis -2 (extrapolation mode True)
+  extrapolate_feature=10                 -> search handed axis 10 (extrapolation mode True)
+  extrapolate_feature=np.int64(1)        -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=np.int64(2)        -> search handed axis 2 (extrapolation mode True)
+  extrapolate_feature=np.int32(-1)       -> search handed axis -1 (extrapolation mode True)
+  extrapolate_feature=True               -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=False              -> search handed axis 0 (extrapolation mode True)
+  extrapolate_feature=np.True_           -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=1.0                -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=1.9                -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=-0.5               -> search handed axis 0 (extrapolation mode True)
+  extrapolate_feature=-0.99              -> search handed axis 0 (extrapolation mode True)
+  extrapolate_feature=2.0                -> search handed axis 2 (extrapolation mode True)
+  extrapolate_feature=np.float64(0.7)    -> search handed axis 0 (extrapolation mode True)
+  extrapolate_feature=nan                -> ValueError: cannot convert float NaN to integer
+  extrapolate_feature='X1'               -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature='X[1]'             -> ValueError: extrapolate_feature 'X[1]' absent de feature_names ['X0', 'X1']
+  extrapolate_feature='1'                -> ValueError: extrapolate_feature '1' absent de feature_names ['X0', 'X1']
+  extrapolate_feature='b'                -> ValueError: extrapolate_feature 'b' absent de feature_names ['X0', 'X1']
+  extrapolate_feature=''                 -> ValueError: extrapolate_feature '' absent de feature_names ['X0', 'X1']
+  extrapolate_feature=None               -> search handed axis None (extrapolation mode False)
+the same names given as feature_names=['a', 'b']:
+  extrapolate_feature='a'                -> search handed axis 0
+  extrapolate_feature='b'                -> search handed axis 1
+  extrapolate_feature='X1'               -> ValueError: extrapolate_feature 'X1' absent de feature_names ['a', 'b']
+  extrapolate_feature=1                  -> search handed axis 1
+  extrapolate_feature=True               -> search handed axis 1
+with the real engine, restarts=2, generations=3 (the choice among restarts reads the axis):
+  extrapolate_feature=1                  -> ran: X1 * |X0|
+  extrapolate_feature=-1                 -> ran: X1 * |X0|
+  extrapolate_feature=2                  -> IndexError: index 2 is out of bounds for axis 1 with size 2
+  extrapolate_feature=True               -> ran: X1 * |X0|
+  extrapolate_feature=-0.5               -> ran: X1 * |X0|
+after a refused extrapolate_feature=5: core._GENERIC_CSV_MODE = False | CSV_FEATURE_NAMES = ['X0', 'X1']
+
+engine 1.5.1
+2 columns named X0, X1 (the default); restarts=1; the axis the search is handed, or the refusal:
+  extrapolate_feature=0                  -> search handed axis 0 (extrapolation mode True)
+  extrapolate_feature=1                  -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=2                  -> ValueError: extrapolate_feature=2 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=-1                 -> ValueError: extrapolate_feature=-1 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=-2                 -> ValueError: extrapolate_feature=-2 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=10                 -> ValueError: extrapolate_feature=10 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=np.int64(1)        -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature=np.int64(2)        -> ValueError: extrapolate_feature=np.int64(2) n'est pas l'index d'une colonne (un entier de 0 
+  extrapolate_feature=np.int32(-1)       -> ValueError: extrapolate_feature=np.int32(-1) n'est pas l'index d'une colonne (un entier de 0
+  extrapolate_feature=True               -> ValueError: extrapolate_feature=True n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=False              -> ValueError: extrapolate_feature=False n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=np.True_           -> ValueError: extrapolate_feature=np.True_ n'est pas l'index d'une colonne (un entier de 0 à 1
+  extrapolate_feature=1.0                -> ValueError: extrapolate_feature=1.0 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=1.9                -> ValueError: extrapolate_feature=1.9 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=-0.5               -> ValueError: extrapolate_feature=-0.5 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=-0.99              -> ValueError: extrapolate_feature=-0.99 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=2.0                -> ValueError: extrapolate_feature=2.0 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=np.float64(0.7)    -> ValueError: extrapolate_feature=np.float64(0.7) n'est pas l'index d'une colonne (un entier d
+  extrapolate_feature=nan                -> ValueError: extrapolate_feature=nan n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature='X1'               -> search handed axis 1 (extrapolation mode True)
+  extrapolate_feature='X[1]'             -> ValueError: extrapolate_feature 'X[1]' absent de feature_names ['X0', 'X1']
+  extrapolate_feature='1'                -> ValueError: extrapolate_feature '1' absent de feature_names ['X0', 'X1']
+  extrapolate_feature='b'                -> ValueError: extrapolate_feature 'b' absent de feature_names ['X0', 'X1']
+  extrapolate_feature=''                 -> ValueError: extrapolate_feature '' absent de feature_names ['X0', 'X1']
+  extrapolate_feature=None               -> search handed axis None (extrapolation mode False)
+the same names given as feature_names=['a', 'b']:
+  extrapolate_feature='a'                -> search handed axis 0
+  extrapolate_feature='b'                -> search handed axis 1
+  extrapolate_feature='X1'               -> ValueError: extrapolate_feature 'X1' absent de feature_names ['a', 'b']
+  extrapolate_feature=1                  -> search handed axis 1
+  extrapolate_feature=True               -> ValueError: extrapolate_feature=True n'est pas l'index d'une colonne (un entier de 0 à 1)
+with the real engine, restarts=2, generations=3 (the choice among restarts reads the axis):
+  extrapolate_feature=1                  -> ran: X1 * |X0|
+  extrapolate_feature=-1                 -> ValueError: extrapolate_feature=-1 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=2                  -> ValueError: extrapolate_feature=2 n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=True               -> ValueError: extrapolate_feature=True n'est pas l'index d'une colonne (un entier de 0 à 1)
+  extrapolate_feature=-0.5               -> ValueError: extrapolate_feature=-0.5 n'est pas l'index d'une colonne (un entier de 0 à 1)
+after a refused extrapolate_feature=5: core._GENERIC_CSV_MODE = True | CSV_FEATURE_NAMES = ['X0', 'X1']
+

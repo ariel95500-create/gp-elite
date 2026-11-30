@@ -1,0 +1,40 @@
+== /venv15p
+1 X0*X1 seed 0                         X0 * X1
+2 noisy seed None                      0.167476 + 0.983517 * X0 * X1
+3 constant 3 seed 0                    3
+4 X0/X1 units kg, m/s                  m / v
+5 restarts 2, extrapolate_feature 1    0.167476 + 0.983517 * X1 * X0
+6 robust                               0.225783 + 0.973349 * X0 * X1
+7 X0*X1 seed 0 again                   X0 * X1
+8 constant 3 seed 0 again              3
+9 noisy seed None again                0.167476 + 0.983517 * X0 * X1
+10 20 rows seed None                   0.348968 + 0.972814 * X0 * X1
+11 GPEliteRegressor                    0.167476 + 0.983517 * X0 * X1
+12 stability_analysis                  ['(C + (C * (X[0] * X[1])))', '(C + (C * (X[1] * X[0])))']
+== /venv151r2
+1 X0*X1 seed 0                         X0 * X1
+2 noisy seed None                      0.167476 + 0.983517 * X0 * X1
+3 constant 3 seed 0                    3
+4 X0/X1 units kg, m/s                  m / v
+5 restarts 2, extrapolate_feature 1    0.167476 + 0.983517 * X1 * X0
+6 robust                               0.225783 + 0.973349 * X0 * X1
+7 X0*X1 seed 0 again                   X0 * X1
+8 constant 3 seed 0 again              3
+9 noisy seed None again                0.167476 + 0.983517 * X0 * X1
+10 20 rows seed None                   0.348968 + 0.972814 * X0 * X1
+11 GPEliteRegressor                    0.167476 + 0.983517 * X0 * X1
+12 stability_analysis                  ['(C + (C * (X[0] * X[1])))', '(C + (C * (X[1] * X[0])))']
+
+1.5.0 against 1.5.1, 11 fits in one process each, then stability_analysis
+  1 X0*X1 seed 0                         fields that differ: none         
+  2 noisy seed None                      fields that differ: none         
+  3 constant 3 seed 0                    fields that differ: ['mse_train'] (a constant model: mse_train 1000.0 -> 0.0, correction 1)
+  4 X0/X1 units kg, m/s                  fields that differ: none         
+  5 restarts 2, extrapolate_feature 1    fields that differ: none         
+  6 robust                               fields that differ: none         
+  7 X0*X1 seed 0 again                   fields that differ: none         
+  8 constant 3 seed 0 again              fields that differ: ['mse_train'] (a constant model: mse_train 1000.0 -> 0.0, correction 1)
+  9 noisy seed None again                fields that differ: none         
+  10 20 rows seed None                   fields that differ: none         
+  11 GPEliteRegressor                    fields that differ: none         
+  12 stability_analysis                  equal: True

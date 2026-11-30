@@ -1,0 +1,158 @@
+engine 1.5.0
+1. the key of X0 (X1 given as 1: m/s), no feature_names:
+  key 0                                          -> (True, 'consistent, output [kg s / m]')
+  key np.int64(0)                                -> (True, 'consistent, output [kg s / m]')
+  key '0'                                        -> (True, 'consistent, output [kg s / m]')
+  key 'X[0]'                                     -> (True, 'consistent, output [kg s / m]')
+  key ' X[0] '                                   -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X[00]'                                    -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X0'                                       -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X00'                                      -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'x0'                                       -> (False, 'output is [s / m] but target is [kg s / m]')
+  key True                                       -> (False, 'output is [dimensionless] but target is [kg s / m]')
+  key False                                      -> (False, 'output is [s / m] but target is [kg s / m]')
+  key -1                                         -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 2                                          -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 5                                          -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X5'                                       -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X[5]'                                     -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 0.0                                        -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'mass'                                     -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X²'                                       -> (False, 'output is [s / m] but target is [kg s / m]')
+2. 1-based keys, the mistake that a key out of range lets through:
+  {'X1': kg, 'X2': m/s} (meant X0, X1)           -> (False, 'output is [dimensionless] but target is [kg s / m]')
+  {1: kg, 2: m/s} (meant 0, 1)                   -> (False, 'output is [1 / kg] but target is [kg s / m]')
+  same, feature_names=['mass', 'speed']          -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+3. with feature_names (1.5.1 only; 1.5.0 has no such argument):
+  names ['mass', 'speed'], ['mass', 'speed']     -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+  names ['X1', 'X0'], ['X1', 'X0']               -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+  names ['X1', 'X0'], ['X[0]', 'X[1]']           -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+  names ['1', '0'], ['1', '0']                   -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+  names ['1', '0'], [1, 0]                       -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+  names ['mass', 'speed'], ['X0', 'X1']          -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+  names ['mass', 'speed'], ['Mass', 'speed']     -> TypeError: check_dimensions() got an unexpected keyword argument 'feature_names'
+4. the values (key 0), target as a dict:
+  value {'kg': 1}                                -> (True, 'consistent, output [kg s / m]')
+  value 'kg'                                     -> ValueError: dictionary update sequence element #0 has length 1; 2 is required
+  value 'N/(m/s^2)'                              -> ValueError: dictionary update sequence element #0 has length 1; 2 is required
+  value None                                     -> TypeError: 'NoneType' object is not iterable
+  value [('kg', 1)]                              -> (True, 'consistent, output [kg s / m]')
+  value mappingproxy({'kg': 1})                  -> (True, 'consistent, output [kg s / m]')
+  value 1                                        -> TypeError: 'int' object is not iterable
+  value np.int64(1)                              -> TypeError: 'numpy.int64' object is not iterable
+  value 1.0                                      -> TypeError: 'float' object is not iterable
+  value np.float64(1.0)                          -> TypeError: 'numpy.float64' object is not iterable
+  value True                                     -> TypeError: 'bool' object is not iterable
+  value 'kg*()'                                  -> ValueError: dictionary update sequence element #0 has length 1; 2 is required
+  value '(*)^2'                                  -> ValueError: dictionary update sequence element #0 has length 1; 2 is required
+5. the target:
+  target {'kg': 1, 'm': -1, 's': 1}              -> (True, 'consistent, output [kg s / m]')
+  target 'kg/(m/s)'                              -> AttributeError: 'str' object has no attribute 'get'
+  target 'kg*s/m'                                -> AttributeError: 'str' object has no attribute 'get'
+  target mappingproxy({'kg': 1, 'm': -1, 's': 1}) -> (True, 'consistent, output [kg s / m]')
+  target ''                                      -> AttributeError: 'str' object has no attribute 'get'
+  target None                                    -> (True, 'consistent, output [kg s / m]')
+  target {}                                      -> (False, 'output is [kg s / m] but target is [dimensionless]')
+6. audit_pareto on fits of y = X0 / X1 (3 generations):
+  names ['mass', 'speed']: model mass / speed, 1 entries on the front
+  feature_dims {0: {'kg': 1}, 1: {'m': 1, 's': -1}} -> 1/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'X[0]': {'kg': 1}, 'X[1]': {'m': 1, 's': -1}} -> 1/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'mass': {'kg': 1}, 'speed': {'m': 1, 's': -1}} -> 0/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'mass': 'kg', 'speed': 'm/s'}    -> 0/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'X0': {'kg': 1}, 'X1': {'m': 1, 's': -1}} -> 0/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'mass': {'kg': 1}, 'sped': {'m': 1, 's': -1}} -> 0/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {0: {'kg': 1}, 5: {'m': 1, 's': -1}} -> 0/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {0: {'kg': 1}}                    -> 0/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  names ['1', '0'] (as a DataFrame with integer column labels gives): model 1 / 0
+  feature_dims {'1': {'kg': 1}, '0': {'m': 1, 's': -1}} -> 0/1 sound
+  feature_dims {0: {'kg': 1}, 1: {'m': 1, 's': -1}} -> 1/1 sound
+  feature_dims {'X[0]': {'kg': 1}, 'X[1]': {'m': 1, 's': -1}} -> 1/1 sound
+7. units= of a fit (normalize_units_arg), 2 features named X0, X1, on the keys of X0:
+  units key 0                                    -> {0: {'kg': 1}, 1: {'m': 1, 's': -1}}
+  units key np.int64(0)                          -> ValueError: units: feature inconnue np.int64(0)
+  units key '0'                                  -> ValueError: units: feature inconnue '0'
+  units key ' X[0] '                             -> ValueError: units: feature inconnue ' X[0] '
+  units key 'X0'                                 -> {0: {'kg': 1}, 1: {'m': 1, 's': -1}}
+  units key True                                 -> ValueError: units: unités manquantes pour les features [0]
+  units key -1                                   -> ValueError: units: unités manquantes pour les features [0]
+  units key 0.0                                  -> ValueError: units: feature inconnue 0.0
+
+engine 1.5.1
+1. the key of X0 (X1 given as 1: m/s), no feature_names:
+  key 0                                          -> (True, 'consistent, output [kg s / m]')
+  key np.int64(0)                                -> (True, 'consistent, output [kg s / m]')
+  key '0'                                        -> (True, 'consistent, output [kg s / m]')
+  key 'X[0]'                                     -> (True, 'consistent, output [kg s / m]')
+  key ' X[0] '                                   -> (True, 'consistent, output [kg s / m]')
+  key 'X[00]'                                    -> (True, 'consistent, output [kg s / m]')
+  key 'X0'                                       -> (True, 'consistent, output [kg s / m]')
+  key 'X00'                                      -> (True, 'consistent, output [kg s / m]')
+  key 'x0'                                       -> ValueError: 'x0' names no feature; give its index, 'X[i]', 'Xi' or its name
+  key True                                       -> ValueError: True names no feature; give its index, 'X[i]', 'Xi' or its name
+  key False                                      -> ValueError: False names no feature; give its index, 'X[i]', 'Xi' or its name
+  key -1                                         -> ValueError: -1 names no feature: an index is 0 or more
+  key 2                                          -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 5                                          -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X5'                                       -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 'X[5]'                                     -> (False, 'output is [s / m] but target is [kg s / m]')
+  key 0.0                                        -> ValueError: 0.0 names no feature; give its index, 'X[i]', 'Xi' or its name
+  key 'mass'                                     -> ValueError: 'mass' names no feature; give its index, 'X[i]', 'Xi' or its name
+  key 'X²'                                       -> ValueError: 'X²' names no feature; give its index, 'X[i]', 'Xi' or its name
+2. 1-based keys, the mistake that a key out of range lets through:
+  {'X1': kg, 'X2': m/s} (meant X0, X1)           -> (False, 'output is [1 / kg] but target is [kg s / m]')
+  {1: kg, 2: m/s} (meant 0, 1)                   -> (False, 'output is [1 / kg] but target is [kg s / m]')
+  same, feature_names=['mass', 'speed']          -> ValueError: 2 names no feature: there are 2 features, so an index goes from 0 to 1
+3. with feature_names (1.5.1 only; 1.5.0 has no such argument):
+  names ['mass', 'speed'], ['mass', 'speed']     -> (True, 'consistent, output [kg s / m]')
+  names ['X1', 'X0'], ['X1', 'X0']               -> (True, 'consistent, output [kg s / m]')
+  names ['X1', 'X0'], ['X[0]', 'X[1]']           -> (True, 'consistent, output [kg s / m]')
+  names ['1', '0'], ['1', '0']                   -> (False, 'output is [m / kg s] but target is [kg s / m]')
+  names ['1', '0'], [1, 0]                       -> (False, 'output is [m / kg s] but target is [kg s / m]')
+  names ['mass', 'speed'], ['X0', 'X1']          -> (True, 'consistent, output [kg s / m]')
+  names ['mass', 'speed'], ['Mass', 'speed']     -> ValueError: 'Mass' names no feature (the features: mass, speed); give its index, 'X[i]', 'Xi' or its name
+4. the values (key 0), target as a dict:
+  value {'kg': 1}                                -> (True, 'consistent, output [kg s / m]')
+  value 'kg'                                     -> (True, 'consistent, output [kg s / m]')
+  value 'N/(m/s^2)'                              -> (True, 'consistent, output [kg s / m]')
+  value None                                     -> TypeError: 'NoneType' object is not iterable
+  value [('kg', 1)]                              -> (True, 'consistent, output [kg s / m]')
+  value mappingproxy({'kg': 1})                  -> (True, 'consistent, output [kg s / m]')
+  value 1                                        -> TypeError: 'int' object is not iterable
+  value np.int64(1)                              -> TypeError: 'numpy.int64' object is not iterable
+  value 1.0                                      -> TypeError: 'float' object is not iterable
+  value np.float64(1.0)                          -> TypeError: 'numpy.float64' object is not iterable
+  value True                                     -> TypeError: 'bool' object is not iterable
+  value 'kg*()'                                  -> ValueError: unite invalide 'kg*()' : groupe vide
+  value '(*)^2'                                  -> ValueError: unite invalide '(*)^2' : operateur '*' a la place d'une unite
+5. the target:
+  target {'kg': 1, 'm': -1, 's': 1}              -> (True, 'consistent, output [kg s / m]')
+  target 'kg/(m/s)'                              -> (True, 'consistent, output [kg s / m]')
+  target 'kg*s/m'                                -> (True, 'consistent, output [kg s / m]')
+  target mappingproxy({'kg': 1, 'm': -1, 's': 1}) -> (True, 'consistent, output [kg s / m]')
+  target ''                                      -> (False, 'output is [kg s / m] but target is [dimensionless]')
+  target None                                    -> (True, 'consistent, output [kg s / m]')
+  target {}                                      -> (False, 'output is [kg s / m] but target is [dimensionless]')
+6. audit_pareto on fits of y = X0 / X1 (3 generations):
+  names ['mass', 'speed']: model mass / speed, 1 entries on the front
+  feature_dims {0: {'kg': 1}, 1: {'m': 1, 's': -1}} -> 1/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'X[0]': {'kg': 1}, 'X[1]': {'m': 1, 's': -1}} -> 1/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'mass': {'kg': 1}, 'speed': {'m': 1, 's': -1}} -> 1/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'mass': 'kg', 'speed': 'm/s'}    -> 1/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'X0': {'kg': 1}, 'X1': {'m': 1, 's': -1}} -> 1/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  feature_dims {'mass': {'kg': 1}, 'sped': {'m': 1, 's': -1}} -> ValueError: 'sped' names no feature (the features: mass, speed); give its index, 'X[i]', 'Xi' or its name
+  feature_dims {0: {'kg': 1}, 5: {'m': 1, 's': -1}} -> ValueError: 5 names no feature: there are 2 features, so an index goes from 0 to 1
+  feature_dims {0: {'kg': 1}}                    -> 0/1 sound; keys of a row: ['expression', 'message', 'ok', 'size']
+  names ['1', '0'] (as a DataFrame with integer column labels gives): model 1 / 0
+  feature_dims {'1': {'kg': 1}, '0': {'m': 1, 's': -1}} -> 0/1 sound
+  feature_dims {0: {'kg': 1}, 1: {'m': 1, 's': -1}} -> 1/1 sound
+  feature_dims {'X[0]': {'kg': 1}, 'X[1]': {'m': 1, 's': -1}} -> 1/1 sound
+7. units= of a fit (normalize_units_arg), 2 features named X0, X1, on the keys of X0:
+  units key 0                                    -> {0: {'kg': 1}, 1: {'m': 1, 's': -1}}
+  units key np.int64(0)                          -> ValueError: units: feature inconnue np.int64(0)
+  units key '0'                                  -> ValueError: units: feature inconnue '0'
+  units key ' X[0] '                             -> ValueError: units: feature inconnue ' X[0] '
+  units key 'X0'                                 -> {0: {'kg': 1}, 1: {'m': 1, 's': -1}}
+  units key True                                 -> ValueError: units: unités manquantes pour les features [0]
+  units key -1                                   -> ValueError: units: unités manquantes pour les features [0]
+  units key 0.0                                  -> ValueError: units: feature inconnue 0.0
+
