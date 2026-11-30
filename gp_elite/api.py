@@ -490,6 +490,27 @@ class SRResult:
                 f"R²_val={r2}, size={self.size})")
 
 
+def _keeps_callers_random_state(fit):
+    """[1.5.1] The engine seeds the global generators of `random` and
+    `numpy.random` during a fit. The caller's own draws after a fit used to
+    follow from those seeds (audit of 1.5, point 2). Their state is now saved
+    when the fit starts and put back when it returns or raises; the fit
+    itself, and so its model, is unchanged."""
+    import functools
+
+    @functools.wraps(fit)
+    def wrapper(*args, **kwargs):
+        py_state = random.getstate()
+        np_state = np.random.get_state()
+        try:
+            return fit(*args, **kwargs)
+        finally:
+            random.setstate(py_state)
+            np.random.set_state(np_state)
+    return wrapper
+
+
+@_keeps_callers_random_state
 def symbolic_regression(
     X: np.ndarray,
     y: np.ndarray,
