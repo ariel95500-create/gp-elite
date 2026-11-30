@@ -1,4 +1,4 @@
-== review 2, s01, 2026-11-30 11:57 UTC, reviewed 00f6209; HEAD of the branch now 7a33c4e
+== review 2, s01, 2026-11-30 12:46 UTC, reviewed 00f6209; HEAD of the branch now df39ce8
 gp_elite/ and tests/ between 00f6209 and the HEAD of now: 0 lines of diff
 
 == 1. the wheel of 1.5.0 downloaded from PyPI now, against the SHA-256 recorded at publication

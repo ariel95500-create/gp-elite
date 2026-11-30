@@ -55,8 +55,8 @@ FAILED t/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_n
 FAILED t/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
 FAILED t/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
 FAILED t/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
-20 failed in 2.19s
+20 failed in 2.49s
 
 == /venv151r: 1.5.1 /venv151r/lib/python3.11/site-packages/gp_elite/__init__.py
-20 passed in 2.17s
+20 passed in 2.07s
 

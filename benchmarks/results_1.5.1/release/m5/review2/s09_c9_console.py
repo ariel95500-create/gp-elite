@@ -5,7 +5,7 @@ t, direction h, 1 restart), from an empty folder that holds no api.py,
 through the entry point of the `gp-elite` command (gp_elite.cli.main). The
 real symbolic_regression runs, made small: it is wrapped to force
 generations=3 and parallel=False, everything else as option 7 passes it.
-Two CSVs: 20 rows (as in test_9) and 60 rows.
+Four CSVs: 20 rows (as in test_9), 29, 30 and 60 rows.
 
     python s09_c9_console.py WORKDIR
 """
@@ -38,7 +38,7 @@ def main(work):
         k.update(generations=3, parallel=False)
         return real(*a, **k)
     api.symbolic_regression = small
-    for n in (20, 60):
+    for n in (20, 29, 30, 60):
         t = np.arange(1.0, n + 1.0)
         path = os.path.join(work, "trend_%d.csv" % n)
         with open(path, "w") as fh:

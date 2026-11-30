@@ -45,12 +45,12 @@ engine 1.5.1 | probe interleaved
 engine 1.5.0 | probe unseeded
   draws after a fit, the caller never seeded: (0.8756465124561769, -0.5687813972965485, 0.9907906639399136, -0.6299414781155396)
 engine 1.5.1 | probe unseeded
-  draws after a fit, the caller never seeded: (0.2210771295946966, -0.08957417081576277, 0.9265515241211578, -0.4862005345194669)
+  draws after a fit, the caller never seeded: (0.008324512412990037, 1.7322709741342381, 0.2316637398457414, 0.1601689394537577)
 
 engine 1.5.0 | probe unseeded
   draws after a fit, the caller never seeded: (0.8756465124561769, -0.5687813972965485, 0.9907906639399136, -0.6299414781155396)
 engine 1.5.1 | probe unseeded
-  draws after a fit, the caller never seeded: (0.3132245256602736, 1.9021019137329143, 0.11087366925363185, -0.31079246147427375)
+  draws after a fit, the caller never seeded: (0.9894010305531238, -0.5111745869861793, 0.6246716112233457, -2.2426722535674375)
 
 engine 1.5.0 | probe warning_location
   symbolic_regression from this script     -> warning attributed to s04_c2_random_state.py:141  [lambda: symbolic_regression(X, y, seed=0, **Q)),]
