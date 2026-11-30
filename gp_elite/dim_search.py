@@ -704,6 +704,8 @@ def parse_unit_string(s):
     # ('(m/s)^2'); a number where a unit is expected, but the 1 of '1/s',
     # and an empty group '()' are refused, where they became dimensions of
     # their own ('10*m' gave {'10': 1, 'm': 1}). (Audit of 1.5, point 4.)
+    # [after M5] So is an operator where a unit is expected: '(*)' gave
+    # {'*': 1}, and with the exponent of a group '(*)^2' gave {'*': 2}.
     def exponent(d):
         if peek() == "^":
             pos[0] += 1
@@ -730,6 +732,9 @@ def parse_unit_string(s):
         if t is not None and kind(t) == "num" and t != "1":
             raise ValueError("unite invalide %r : nombre %r a la place d'une "
                              "unite" % (s, t))
+        if t is not None and kind(t) == "op":
+            raise ValueError("unite invalide %r : operateur %r a la place "
+                             "d'une unite" % (s, t))
         pos[0] += 1
         if t is None:
             return {}
