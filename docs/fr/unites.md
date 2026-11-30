@@ -24,6 +24,10 @@ dérivées courantes (`N J W Pa Hz C V ohm T`), et les opérateurs `* / ^ ( )` :
 dictionnaires de dimensions (`{"m": 1, "s": -1}`) fonctionnent aussi, de même que
 les formes par nom (`{"X0": "kg"}`) et par indice (`{0: "kg"}`). Une chaîne mal
 formée (`"m/(s"`, `"kg^"`, `"m garbage"`) lève une erreur au lieu d'être devinée.
+Depuis la 1.5.1, un groupe entre parenthèses prend un exposant (`"(m/s)^2"`,
+`"kg*(m/s)^2"`), et un nombre à la place d'une unité (`"10*m"`, `"m*2"`), sauf
+le 1 de `"1/s"`, lève une erreur comme les autres. `check_dimensions` et
+`audit_pareto` lisent les mêmes formes, et une variable donnée par son nom.
 
 **Effet mesuré** — Feynman II.11.3, `x = q·Ef/(m·(w0²−w²))`, 5 variables,
 5 seeds, 40 générations, budget identique pour les deux premiers bras :

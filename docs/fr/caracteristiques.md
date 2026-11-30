@@ -54,7 +54,7 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 - **Sélection ε-lexicase** (La Cava 2016) pour préserver la diversité comportementale
 - **Validation hold-out** + sélection parcimonieuse du champion (tolérance R²)
 - **Normalisation sans décalage** préservant la structure multiplicative (x·y reste un produit propre), pour toutes les données depuis la 0.7
-- **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance mesuré
+- **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance mesuré. Jusqu'à la 1.5.1, l'import n'a pas d'effet, pas plus que le transfert entre problèmes du banc d'essai de la console : la recherche vide ces mémoires en démarrant, juste après leur chargement. L'export fonctionne ; la correction est prévue pour la 1.6
 
 
 ## Nouveautés

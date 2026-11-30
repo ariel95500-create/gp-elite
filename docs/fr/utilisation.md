@@ -147,6 +147,11 @@ quatre cœurs : fixez aussi `parallel=`. Sur une autre machine, le modèle peut
 encore différer : NumPy calcule des fonctions comme `exp` et `tanh` avec les
 instructions qu'offre le processeur, ce qui peut changer le dernier chiffre
 d'une valeur, et la recherche peut alors prendre un autre chemin.
+Avec `seed=None`, le réglage par défaut, un ajustement prend la graine 0 : deux
+appels rendent le même modèle ; passez des graines différentes pour voir combien
+les résultats varient. Depuis la 1.5.1, un ajustement laisse les générateurs
+globaux de `random` et de `numpy.random` comme il les a trouvés : vos propres
+tirages aléatoires après un ajustement sont ceux qu'ils auraient été sans lui.
 
 **Scripts et îles parallèles.** Sur une machine à quatre cœurs ou plus, les îles
 tournent dans des processus parallèles. Ces processus sont démarrés en mode
