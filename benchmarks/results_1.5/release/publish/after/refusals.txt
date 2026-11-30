@@ -1,0 +1,32 @@
+The two writes to GitHub that this session tried for the tag of 1.5.0, and the refusals, copied
+verbatim from the transcript of the session (outside the repository), with the times the transcript
+gives (UTC, 30 November 2026). Each refusal was reported to the author as it came, and neither was
+tried again another way.
+
+1. 09:00:26, creating the tag v1.5.0 on the merge commit through the REST API:
+
+   $ gh api repos/ariel95500-create/gp-elite/git/refs -f ref=refs/tags/v1.5.0 \
+       -f sha=17716641e8bde45fea1ca297c8ec5b9403a138ee
+   Exit code 1
+   {"message":"Write access to this GitHub API path is not permitted through this proxy. To change
+   files or add a branch, commit and `git push` instead, where your instructions allow it. If the
+   push is refused, go by that refusal.","documentation_url":"https://docs.anthropic.com/en/docs/claude-code/github-actions"}
+   gh: Write access to this GitHub API path is not permitted through this proxy. To change files or
+   add a branch, commit and `git push` instead, where your instructions allow it. If the push is
+   refused, go by that refusal. (HTTP 403)
+
+   The author then created the tag v1.5.0 himself, from the page of the release (its runs were
+   created at 09:02:48, publication.txt).
+
+2. 10:14:53, removing the tag V1.5.0, which the author had approved:
+
+   $ git push origin --delete refs/tags/V1.5.0
+   warning: push negotiation failed; proceeding anyway with push
+   error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
+   send-pack: unexpected disconnect while reading sideband packet
+   fatal: the remote end hung up unexpectedly
+   Everything up-to-date
+
+   git ls-remote --tags origin, read just before and just after, gave the same two lines:
+   17716641e8bde45fea1ca297c8ec5b9403a138ee	refs/tags/V1.5.0
+   17716641e8bde45fea1ca297c8ec5b9403a138ee	refs/tags/v1.5.0

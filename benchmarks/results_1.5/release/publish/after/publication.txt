@@ -1,0 +1,63 @@
+Read on 2026-11-30T12:47:29Z
+
+== PyPI, gp-elite 1.5.0 (https://pypi.org/pypi/gp-elite/1.5.0/json)
+  gp_elite-1.5.0-py3-none-any.whl      uploaded 2026-11-30T08:44:43.666914Z  size 256425  sha256 56ae15b33926f2d23d4589d5c2d4fbbac1cafd06daf4c60fc4975db9bca5959b
+  gp_elite-1.5.0.tar.gz                uploaded 2026-11-30T08:44:44.991522Z  size 288543  sha256 b86591e409dc6ad9ab27aa8172d78ff1f54da62230635dee1e1d5a82b560501c
+  description of the page identical to README.md of 327b8c7: True (8718 and 8718 characters, content type text/markdown)
+  gp_elite-1.5.0-py3-none-any.whl: its sha256 is the one in publish/files.txt: True
+  gp_elite-1.5.0.tar.gz: its sha256 is the one in publish/files.txt: True
+
+== GitHub, the release on the tag v1.5.0
+  name: 1.5.0 "Mosaic"
+  tag: v1.5.0, draft false, prerelease false
+  created_at 2026-11-30T08:03:21Z, published_at 2026-11-30T08:50:40Z
+  asset gp_elite-1.5.0-py3-none-any.whl size 256425 sha256:56ae15b33926f2d23d4589d5c2d4fbbac1cafd06daf4c60fc4975db9bca5959b uploaded 2026-11-30T08:50:14Z
+  asset gp_elite-1.5.0.tar.gz size 288543 sha256:b86591e409dc6ad9ab27aa8172d78ff1f54da62230635dee1e1d5a82b560501c uploaded 2026-11-30T08:50:13Z
+
+== GitHub, the releases (newest first, 5)
+  v1.5.0  1.5.0 "Mosaic"  published_at 2026-11-30T08:50:40Z
+  v1.4.0  1.4.0 "Signal"  published_at 2026-11-23T17:15:17Z
+  v1.3.0  1.3.0 — "Arc"  published_at 2026-11-10T08:18:40Z
+  v1.2.0  1.2.0 — "Classroom"  published_at 2026-11-06T11:55:45Z
+  v1.1.0  1.1.0 — "Coherent"  published_at 2026-11-02T12:05:27Z
+
+== GitHub, the tags of 1.5.0 (git/matching-refs, case as stored)
+  refs/tags/v1.5.0 -> 1771664 (commit)
+  refs/tags/V1.5.0 -> 1771664 (commit)
+== GitHub, every tag (the list API, in the order it gives)
+  v1.5.0 1771664
+  v1.4.0 6dc1e35
+  v1.3.0 e500ca7
+  v1.2.0 8d3d777
+  v1.1.0 efb3b97
+  v1.0.0 9b669a4
+  v0.9.0 82c4d10
+  v0.8.0 b4e83f5
+  v0.6.0 dd1dffc
+  v0.5.2 304b27c
+  v0.5.1 f271f8e
+  v0.5.0 184675d
+  v0.4.1 490baae
+  v0.4.0 0eb1228
+  v0.3.0 155c4d4
+  v0.2.2 1ab5e47
+  v0.2.0 ba387db
+  V1.5.0 1771664
+
+== GitHub Actions, the runs on the merge commit 1771664 (main and the two tags)
+  46386903922 Tests v1.5.0 push completed success created 2026-11-30T09:02:48Z updated 2026-11-30T09:09:07Z
+  46386903846 Draft PDF v1.5.0 push completed success created 2026-11-30T09:02:48Z updated 2026-11-30T09:03:38Z
+  46385176224 Draft PDF V1.5.0 push completed success created 2026-11-30T08:50:42Z updated 2026-11-30T08:51:37Z
+  46385176273 Tests V1.5.0 push completed success created 2026-11-30T08:50:42Z updated 2026-11-30T08:56:20Z
+  46378472116 Tests main push completed success created 2026-11-30T08:03:26Z updated 2026-11-30T08:09:59Z
+
+== GitHub Actions, the runs on the pull request #13 (head ed32d2c)
+  46376811655 Tests claude/peaceful-knuth-4q7m4p pull_request completed success created 2026-11-30T07:50:21Z updated 2026-11-30T07:57:01Z
+  46374615825 Tests claude/peaceful-knuth-4q7m4p push completed success created 2026-11-30T07:33:18Z updated 2026-11-30T07:39:56Z
+
+== /venv15p: gp-elite 1.5.0 installed from PyPI, its gp_elite/ against git show 1771664
+  imports 1.5.0 from /venv15p/lib/python3.11/site-packages/gp_elite/__init__.py python 3.11.18
+  29 of the 29 files of gp_elite/ at 1771664 are identical in /venv15p
+  files in /venv15p/gp_elite, __pycache__ aside: 29
+  gp_elite-1.5.0.dist-info: INSTALLER uv, direct_url.json absent (installed from an index, not from a file or a URL)
+  index settings of uv in this environment: UV_INDEX_URL=unset, UV_DEFAULT_INDEX=unset, UV_EXTRA_INDEX_URL=unset (unset: uv uses pypi.org)

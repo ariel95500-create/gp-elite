@@ -182,27 +182,33 @@ README (`publish/`).
   **Tests** workflow is green for ed32d2c, on its push and on the pull
   request, and for the merge commit on `main` (`ci_runs.txt`).
 - **PyPI.** The author published the two files on 30 November 2026, at
-  08:44 UTC, after the run on `main` had ended green. Their SHA-256 on PyPI are those of the files
-  built from 327b8c7 (`publish/files.txt`), and the description of the page
-  is the README. gp-elite 1.5.0, installed from PyPI in a fresh environment
-  here (`/venv15p`, with the packages of `/venv14p`), imports as 1.5.0, and
-  its 29 files of `gp_elite/` are identical to those of `main`, so to those
-  of the second candidate that M1 and M4 measured.
+  08:44 UTC (08:44:43 and 08:44:44), after the run on `main` had ended
+  green (at 08:09:59). Their SHA-256 on PyPI are those of the files built
+  from 327b8c7 (`publish/files.txt`), and the description of the page is the
+  README of 327b8c7, character for character. gp-elite 1.5.0, installed from
+  PyPI by uv in a fresh environment here (`/venv15p`, with the packages of
+  `/venv14p`), imports as 1.5.0, and its 29 files of `gp_elite/` are
+  identical to those of `main` (1771664), so to those of the second
+  candidate that M1 and M4 measured. These facts were read back for the
+  first review of M5 of 1.5.1 (`publish/after/publication.txt`, by
+  `publish/after/read_publication.sh`).
 - **The release page.** The release `1.5.0 "Mosaic"` on GitHub was published
-  at 08:50 UTC with the two files, whose SHA-256 are those of `publish/files.txt`.
-  Its tag is on the merge commit 1771664, and was spelled `V1.5.0`, with a
-  capital V, where the earlier tags are `v0.9.0` to `v1.4.0`. The **Tests**
-  workflow is green on the tag, and so is the **Draft PDF** workflow of the
-  paper (`ci_runs.txt`).
+  at 08:50 UTC (08:50:40) with the two files, whose SHA-256 are those of
+  `publish/files.txt`. Its tag is on the merge commit 1771664, and was
+  spelled `V1.5.0`, with a capital V, where the 17 earlier tags, `v0.2.0` to
+  `v1.4.0`, all have a lowercase v. The **Tests** workflow is green on the
+  tag, and so is the **Draft PDF** workflow of the paper (`ci_runs.txt`).
 - **The tag renamed.** At the author's request, the release was moved to a
   tag `v1.5.0` on the same commit, which the author created from the page
-  of the release at 09:02 UTC; **Tests** and **Draft PDF** are green on it
-  (runs 46386903922 and 46386903846). GitHub's pages and its API list the
-  tags without regard to case, so they show `v1.5.0` alone; git shows that
-  `V1.5.0` is still there, on the same commit. The author approved its
-  removal; the push that would have removed it was refused from this
+  of the release at 09:02 UTC, after the API had refused to create it from
+  this session; **Tests** and **Draft PDF** are green on it (runs
+  46386903922 and 46386903846). The release now carries `v1.5.0`, and the
+  list of releases shows it once. The tag `V1.5.0` is still there, on the
+  same commit: git and the API of the tags list both. The author approved
+  its removal; the push that would have removed it was refused from this
   session (HTTP 403), and it is left as it is, harmless to the release, to
-  PyPI and to `pip install`.
+  PyPI and to `pip install`. The two refusals, word for word:
+  `publish/after/refusals.txt`.
 
 ## Files
 
@@ -217,4 +223,6 @@ README (`publish/`).
 - `ci_runs.txt`: the runs of the Tests workflow on the branch.
 - `audit/`: the audit asked for before gate 14, its checks and their
   outputs.
-- `publish/`: the files to publish, built from the commit of gate 14.
+- `publish/`: the files to publish, built from the commit of gate 14;
+  `publish/after/`: the publication read back from PyPI, GitHub and
+  `/venv15p`, and the two refusals of the tags.
