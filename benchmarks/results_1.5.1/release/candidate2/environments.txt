@@ -1,7 +1,7 @@
-The second candidate of 1.5.1: commit 73b8aa7, built with uv build from a clean export (git archive) on 30 November 2026 at 13:18 UTC.
+The second candidate of 1.5.1: commit fddf51b, built with uv build from a clean export (git archive) on 30 November 2026 at 13:22 UTC.
 
-67c4b545d726b9c763afa37b04312be09c5e8838fd52ab104bb3b8afd9b97e16  gp_elite-1.5.1-py3-none-any.whl
-b0734e2d3561c23abaa9daadda9177cc83af0dc33232af0ed8ff45da5e3ce5f5  gp_elite-1.5.1.tar.gz
+8b9a6ff8051ab0be8afacecdd9f198c34791e71dbc44121c97c5247144b06569  gp_elite-1.5.1-py3-none-any.whl
+16cbd4ebca1b397f8163571c494088b8a9f35325d622f14c95437ff6a6e282af  gp_elite-1.5.1.tar.gz
 
 == /venv151r2: the wheel alone (--no-deps), with the packages of /venv14p (Python 3.11.18)
 cloudpickle==3.1.2
@@ -43,7 +43,7 @@ sympy==1.14.0
 threadpoolctl==3.7.0
 tzdata==2026.6
 
-== the files of gp_elite/ in the wheel (SHA-256), and whether each equals the file of 73b8aa7
+== the files of gp_elite/ in the wheel (SHA-256), and whether each equals the file of fddf51b
 f208171cf31166f3823603261640cc0ac8950ef93c14936d2f23a41d971062e0 gp_elite/__init__.py same
 e16f123ed31905a07d35fabaad6f115ae7880b04e3db20bb722bb3d0e73d04fe gp_elite/__main__.py same
 1c9b3c93ce218d683d07b2b8c3ed4f2302233b4cb69d7c726a88fe9d019cfe19 gp_elite/api.py same
@@ -54,7 +54,7 @@ e16f123ed31905a07d35fabaad6f115ae7880b04e3db20bb722bb3d0e73d04fe gp_elite/__main
 baa9cd4073cb32eacd289f633f855c6a3b504414758386c9599ae892c97ac778 gp_elite/data.py same
 3877f7c18e2ed58dc4b213d8652da8e51c63973d4519893604b82ea1e5e5485d gp_elite/datasets.py same
 c0754dde2cecb0a3fbd16323d112ef84cddfb3ac4cca1db8858d51151ea72097 gp_elite/dim_search.py same
-b9503098521eb7fb0cdc7709609e03d41645a086aa9c5ad9edec5c1b5284ac45 gp_elite/dimensions.py same
+54e508b9e3763bb14dd35566fd892617618e424610a1d934e14656d6f87a424c gp_elite/dimensions.py same
 348fc1cd7696179954d1c77845f924f2b9a943badbfca805d4097d88be31dc1d gp_elite/evaluation.py same
 b538030f4839ce17ae82f9ab4696b6f480e0b891acd4e6862112602ecab75dd2 gp_elite/final_choice.py same
 d18ee1673a51d87c29b330e8b2896d308e5ab87743d99adbd675190b5bcfc173 gp_elite/fitting.py same
