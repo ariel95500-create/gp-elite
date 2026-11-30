@@ -178,9 +178,12 @@ def _feature_index(key, feature_names=None):
             raise ValueError("%r names no feature%s; give its index, 'X[i]', "
                              "'Xi' or its name" % (key, known))
     if i < 0 or (names is not None and i >= len(names)):
-        of = "" if names is None else " of the %d" % len(names)
-        raise ValueError("%r names no feature%s: an index goes from 0 to the "
-                         "number of features minus one" % (key, of))
+        if names is None:
+            hint = "an index is 0 or more"
+        else:
+            hint = ("there are %d features, so an index goes from 0 to %d"
+                    % (len(names), len(names) - 1))
+        raise ValueError("%r names no feature: %s" % (key, hint))
     return i
 
 
