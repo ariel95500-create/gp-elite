@@ -1,0 +1,4 @@
+criteria C4: 205 jobs, 25 whose formula reaches 160 characters (A or B); problems: ['I.11.19', 'I.37.4', 'I.50.26', 'III.10.19', 'III.17.37', 'III.9.52']
+M1 C4: 205 jobs, 25 whose formula reaches 160 characters (A or B); problems: ['I.11.19', 'I.37.4', 'I.50.26', 'III.10.19', 'III.17.37', 'III.9.52']
+A1 phase1 (a1_151): 615 records, 68 with expr at 160 characters, by kind {'feyn': 25, 'feyn_n1': 31, 'ufeyn': 12}
+A1 tp (a1_151): 400 records, 0 with expr at 200 characters; front entries at 160: 0

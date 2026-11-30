@@ -10,27 +10,10 @@ refused by 1.5.0, parsed by 1.5.1: 28
 1.5.1: texts parsed into a dimension that is not a name: 1
    1.5.1 '(*)'        -> {'*': 1.0}   (1.5.0: {'*': 1.0})
 
-texts with a number in the place of a unit (not after '^', not the 1): 63
-   '*1^-1'        1.5.0 ValueError: unite invalide '*1^-1' : fin de chaine inattendue | 1.5.1 ValueError: unite invalide '*1^-1' : fin de chaine inattendue
-   '-*1^-1'       1.5.0 ValueError: unite invalide '-*1^-1' : jeton non reconnu | 1.5.1 ValueError: unite invalide '-*1^-1' : jeton non reconnu
-   '-/1^2'        1.5.0 ValueError: unite invalide '-/1^2' : jeton non reconnu | 1.5.1 ValueError: unite invalide '-/1^2' : jeton non reconnu
-   '/1^2'         1.5.0 ValueError: unite invalide '/1^2' : fin de chaine inattendue | 1.5.1 ValueError: unite invalide '/1^2' : fin de chaine inattendue
-   '1*1^-1'       1.5.0 {} | 1.5.1 {}
-   '1/1^2'        1.5.0 {} | 1.5.1 {}
-   '1^-1'         1.5.0 {} | 1.5.1 {}
-   '1^0.5'        1.5.0 {} | 1.5.1 {}
-   '1^2'          1.5.0 {} | 1.5.1 {}
-   'A*1^-1'       1.5.0 {'A': 1.0} | 1.5.1 {'A': 1.0}
-   'A/1^2'        1.5.0 {'A': 1.0} | 1.5.1 {'A': 1.0}
-   'C*1^-1'       1.5.0 {'A': 1.0, 's': 1.0} | 1.5.1 {'A': 1.0, 's': 1.0}
-   'C/1^2'        1.5.0 {'A': 1.0, 's': 1.0} | 1.5.1 {'A': 1.0, 's': 1.0}
-   'Hz*1^-1'      1.5.0 {'s': -1.0} | 1.5.1 {'s': -1.0}
-   'Hz/1^2'       1.5.0 {'s': -1.0} | 1.5.1 {'s': -1.0}
-   'J*1^-1'       1.5.0 {'kg': 1.0, 'm': 2.0, 's': -2.0} | 1.5.1 {'kg': 1.0, 'm': 2.0, 's': -2.0}
-   'J/1^2'        1.5.0 {'kg': 1.0, 'm': 2.0, 's': -2.0} | 1.5.1 {'kg': 1.0, 'm': 2.0, 's': -2.0}
-   'K*1^-1'       1.5.0 {'K': 1.0} | 1.5.1 {'K': 1.0}
-   'K/1^2'        1.5.0 {'K': 1.0} | 1.5.1 {'K': 1.0}
-   'N*1^-1'       1.5.0 {'kg': 1.0, 'm': 1.0, 's': -2.0} | 1.5.1 {'kg': 1.0, 'm': 1.0, 's': -2.0}
+texts with a number in the place of a unit (not after '^', not the 1): 2
+   of which parsed by 1.5.0: 0, parsed by 1.5.1: 0
+   ':>16}{'       1.5.0 ValueError: unite invalide ':>16}{' : caractere non autorise | 1.5.1 ValueError: unite invalide ':>16}{' : caractere non autorise
+   ':>18}'        1.5.0 ValueError: unite invalide ':>18}' : caractere non autorise | 1.5.1 ValueError: unite invalide ':>18}' : caractere non autorise
 
 the texts the documents cite:
    '10*m'         in the records: False 1.5.0 - | 1.5.1 -

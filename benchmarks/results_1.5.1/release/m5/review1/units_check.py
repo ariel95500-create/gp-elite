@@ -39,9 +39,22 @@ print("1.5.1: texts parsed into a dimension that is not a name: %d" % len(odd_b)
 for t, v in sorted(odd_b.items()):
     print("   1.5.1 %-12r -> %s   (1.5.0: %s)" % (t, v, a[t]))
 
-# texts with a number where a unit is expected (not an exponent, not the 1)
-num_unit = [t for t in a if re.search(r"(?:^|[*/(])\s*(?!1(?:[*/)\s]|$))-?\d", t)]
-print("\ntexts with a number in the place of a unit (not after '^', not the 1): %d" % len(num_unit))
+# texts with a number where a unit is expected (not an exponent, not the 1),
+# tokenized as parse_unit_string tokenizes
+def num_in_unit_place(t):
+    toks = re.findall(r"[A-Za-z_]+|-?\d+(?:\.\d+)?|[*/^()]", t)
+    for i, k in enumerate(toks):
+        if re.fullmatch(r"-?\d+(?:\.\d+)?", k) and k != "1" and not (i and toks[i - 1] == "^"):
+            return True
+    return False
+
+
+num_unit = [t for t in a if num_in_unit_place(t)]
+print("\ntexts with a number in the place of a unit (not after '^', not the 1): %d"
+      % len(num_unit))
+print("   of which parsed by 1.5.0: %d, parsed by 1.5.1: %d"
+      % (sum(1 for t in num_unit if isinstance(a[t], dict)),
+         sum(1 for t in num_unit if isinstance(b[t], dict))))
 for t in num_unit[:20]:
     print("   %-14r 1.5.0 %s | 1.5.1 %s" % (t, a[t], b[t]))
 

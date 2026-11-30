@@ -1,0 +1,37 @@
+== review 2, s01, 2026-11-30 11:57 UTC, reviewed 00f6209; HEAD of the branch now 7a33c4e
+gp_elite/ and tests/ between 00f6209 and the HEAD of now: 0 lines of diff
+
+== 1. the wheel of 1.5.0 downloaded from PyPI now, against the SHA-256 recorded at publication
+
+56ae15b33926f2d23d4589d5c2d4fbbac1cafd06daf4c60fc4975db9bca5959b  gp_elite-1.5.0-py3-none-any.whl
+recorded: 56ae15b33926f2d23d4589d5c2d4fbbac1cafd06daf4c60fc4975db9bca5959b  gp_elite-1.5.0-py3-none-any.whl
+recorded: Checking gp_elite-1.5.0-py3-none-any.whl: [32mPASSED[0m
+
+== 2. gp_elite/ of the PyPI wheel against gp_elite/ of 1771664
+identical: 29 files
+
+== 3. /venv15p: its installed files against its RECORD, and against 1771664
+RECORD of /venv15p: 36 files checked, 0 differ
+direct_url.json (an install from a file or URL): False
+/venv15p gp_elite/ == 1771664 gp_elite/
+
+== 4. /venv151r (the wheel of the candidate) and the working tree against 00f6209
+/venv151r gp_elite/ == 00f6209 gp_elite/
+working tree gp_elite/ == 00f6209 gp_elite/
+gp_elite/ and tests/ between f3eb5d3 (the candidate) and 00f6209: 0 lines of diff
+tests/test_corrections_1_5_1.py between 2ce686a (written first) and 00f6209: 0 lines of diff
+
+== 5. the versions each environment imports (run from /tmp/m5r2/s01)
+/venv15p 1.5.0 /venv15p/lib/python3.11/site-packages/gp_elite/__init__.py 3.11.18
+/venv151r 1.5.1 /venv151r/lib/python3.11/site-packages/gp_elite/__init__.py 3.11.18
+/venv15s 1.5.1 /home/user/gp-elite/gp_elite/__init__.py 3.11.18
+
+== 6. what each correction commit touches in gp_elite/
+1dc3886 gp_elite/api.py(+13 -0) 
+792e24e gp_elite/api.py(+21 -0) 
+0cad0c4 gp_elite/api.py(+10 -1) 
+2c258f2 gp_elite/dim_search.py(+24 -10) 
+cedd715 gp_elite/dimensions.py(+54 -10) 
+6a34791 gp_elite/stability.py(+13 -3) 
+3cae5f7 gp_elite/console.py(+5 -2) 
+f3eb5d3 gp_elite/__init__.py(+2 -2) 
