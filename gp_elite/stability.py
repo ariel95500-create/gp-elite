@@ -105,10 +105,17 @@ def stability_analysis(X, y, *, n_bootstrap=20, feature_names=None,
     if completed == 0:
         # [1.5.1] Say why, and carry median_r2 as on success (audit of 1.5,
         # point 7): a misspelled argument ended here with no reason given.
-        if verbose:
-            print("Stability: all runs failed. The first: %s" % first_error)
-        return dict(forms=[], top_form=None, top_frequency=0.0, n_bootstrap=0,
-                    median_r2=float("nan"), error=first_error)
+        # [after M5] With no run asked (n_bootstrap=0), none failed: no
+        # error, and no message that every run failed.
+        out = dict(forms=[], top_form=None, top_frequency=0.0, n_bootstrap=0,
+                   median_r2=float("nan"))
+        if first_error is not None:
+            out["error"] = first_error
+            if verbose:
+                print("Stability: all runs failed. The first: %s" % first_error)
+        elif verbose:
+            print("Stability: no run was asked (n_bootstrap=%d)." % n_bootstrap)
+        return out
 
     ranked = [(f, c / completed, examples[f])
               for f, c in forms.most_common()]
