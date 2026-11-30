@@ -490,27 +490,6 @@ class SRResult:
                 f"R²_val={r2}, size={self.size})")
 
 
-def _keeps_callers_random_state(fit):
-    """[1.5.1] The engine seeds the global generators of `random` and
-    `numpy.random` during a fit. The caller's own draws after a fit used to
-    follow from those seeds (audit of 1.5, point 2). Their state is now saved
-    when the fit starts and put back when it returns or raises; the fit
-    itself, and so its model, is unchanged."""
-    import functools
-
-    @functools.wraps(fit)
-    def wrapper(*args, **kwargs):
-        py_state = random.getstate()
-        np_state = np.random.get_state()
-        try:
-            return fit(*args, **kwargs)
-        finally:
-            random.setstate(py_state)
-            np.random.set_state(np_state)
-    return wrapper
-
-
-@_keeps_callers_random_state
 def symbolic_regression(
     X: np.ndarray,
     y: np.ndarray,
@@ -599,7 +578,12 @@ def symbolic_regression(
                   parcimonieuse finale (avec polissage LM) choisit dans le pool
                   global. Convertit la variance inter-seeds en fiabilité ;
                   rendu abordable par l'accélération LM (v26).
-    seed : graine de reproductibilité
+    seed : graine de reproductibilité. None rend le modèle de la graine 0
+           (le sens de None va au plan de la 1.6).
+           [1.5.1] L'ajustement rend à l'appelant les générateurs globaux de
+           `random` et de `numpy.random` dans l'état où il les a trouvés :
+           ses propres tirages après un ajustement sont ceux qu'ils auraient
+           été sans lui.
 
     Reproductibilité [v0.8] : à seed égal, deux ajustements sur les mêmes
     données rendent le même modèle, dans un même processus comme d'un
@@ -614,456 +598,469 @@ def symbolic_regression(
     --------
     SRResult
     """
-    # [v0.8] Entrées vérifiées : NaN/infini refusés avec la ligne et la
-    # colonne en cause, colonne non numérique nommée, y en colonne accepté,
-    # X 1-D pris comme une seule variable, noms de colonnes d'un DataFrame
-    # repris comme noms de variables.
-    X, y, feature_names = _prepare_fit_data(X, y, feature_names)
-    n_feat = X.shape[1]
-    # [v0.8] Cible d'échelle extrême : la recherche voit y / 10^k (voir
-    # _target_scale) ; le modèle livré est remis dans les unités de y à la
-    # fin. Pas avec une loss personnalisée, qui reçoit y tel quel.
-    _y_scale = _target_scale(y) if loss_fn is None else 1.0
-    if _y_scale != 1.0:
-        y = y / _y_scale
+    # [1.5.1] The engine seeds the global generators of `random` and
+    # `numpy.random` during a fit, so the caller's own draws after a fit
+    # followed from those seeds (audit of 1.5, point 2). Their state is saved
+    # here and put back when the fit returns or raises; the fit itself, and
+    # so its model, is unchanged. [after M5] In the body of the function, not
+    # in a wrapper: a wrapper moved the warning of an inexact formula into
+    # the package and hid the signature from inspect.getfullargspec.
+    _callers_python_state = random.getstate()
+    _callers_numpy_state = np.random.get_state()
+    try:
+        # [v0.8] Entrées vérifiées : NaN/infini refusés avec la ligne et la
+        # colonne en cause, colonne non numérique nommée, y en colonne accepté,
+        # X 1-D pris comme une seule variable, noms de colonnes d'un DataFrame
+        # repris comme noms de variables.
+        X, y, feature_names = _prepare_fit_data(X, y, feature_names)
+        n_feat = X.shape[1]
+        # [v0.8] Cible d'échelle extrême : la recherche voit y / 10^k (voir
+        # _target_scale) ; le modèle livré est remis dans les unités de y à la
+        # fin. Pas avec une loss personnalisée, qui reçoit y tel quel.
+        _y_scale = _target_scale(y) if loss_fn is None else 1.0
+        if _y_scale != 1.0:
+            y = y / _y_scale
 
-    if seed is not None:
-        random.seed(seed)
-        np.random.seed(seed)
+        if seed is not None:
+            random.seed(seed)
+            np.random.seed(seed)
 
-    # ── Normalisation (réutilise le sélecteur du moteur) ──
-    # [v0.5] La normalisation est CONSERVEE en mode constante mystere : la
-    # desactiver exposait le moteur aux amplitudes physiques brutes (m1*m2
-    # atteint 1e8 sur la gravitation) que _SAFE_LIMIT = 1e6 ecrete, ce qui
-    # detruisait la recherche. L'estimateur replie les facteurs d'echelle
-    # dans la constante rendue (voir GPEliteRegressor._deduce_constant).
-    # [v0.7] Valeurs inconnues REFUSÉES. Auparavant une faute de frappe
-    # passait en silence : operators='phsyical' -> 'physical', speed='fats'
-    # -> preset 'normal', normalize='divmx' -> min-max.
-    pool = (operators or "physical").lower()
-    if pool not in core._GENCSV_POOLS:
-        raise ValueError("operators=%r is not one of %s"
-                         % (operators, sorted(core._GENCSV_POOLS)))
-    if speed not in ("ultrafast", "fast", "normal", "thorough"):
-        raise ValueError("speed=%r is not one of ['ultrafast', 'fast', "
-                         "'normal', 'thorough']" % (speed,))
-    _norms = ("auto", "divmax", "shiftfree", "div", "minmax", "standard",
-              "zscore", "std", "none", "off", "raw", "identity", "smart",
-              "grouped")
-    if (normalize or "auto").lower() not in _norms:
-        raise ValueError("normalize=%r is not one of ['auto', 'divmax', "
-                         "'grouped', 'minmax', 'standard', 'none', 'smart']"
-                         % (normalize,))
-    scaler, _desc = core._choose_scaler(X, normalize, (-2.0, 2.0))
-    X_scaled = scaler.fit_transform(X)
+        # ── Normalisation (réutilise le sélecteur du moteur) ──
+        # [v0.5] La normalisation est CONSERVEE en mode constante mystere : la
+        # desactiver exposait le moteur aux amplitudes physiques brutes (m1*m2
+        # atteint 1e8 sur la gravitation) que _SAFE_LIMIT = 1e6 ecrete, ce qui
+        # detruisait la recherche. L'estimateur replie les facteurs d'echelle
+        # dans la constante rendue (voir GPEliteRegressor._deduce_constant).
+        # [v0.7] Valeurs inconnues REFUSÉES. Auparavant une faute de frappe
+        # passait en silence : operators='phsyical' -> 'physical', speed='fats'
+        # -> preset 'normal', normalize='divmx' -> min-max.
+        pool = (operators or "physical").lower()
+        if pool not in core._GENCSV_POOLS:
+            raise ValueError("operators=%r is not one of %s"
+                             % (operators, sorted(core._GENCSV_POOLS)))
+        if speed not in ("ultrafast", "fast", "normal", "thorough"):
+            raise ValueError("speed=%r is not one of ['ultrafast', 'fast', "
+                             "'normal', 'thorough']" % (speed,))
+        _norms = ("auto", "divmax", "shiftfree", "div", "minmax", "standard",
+                  "zscore", "std", "none", "off", "raw", "identity", "smart",
+                  "grouped")
+        if (normalize or "auto").lower() not in _norms:
+            raise ValueError("normalize=%r is not one of ['auto', 'divmax', "
+                             "'grouped', 'minmax', 'standard', 'none', 'smart']"
+                             % (normalize,))
+        scaler, _desc = core._choose_scaler(X, normalize, (-2.0, 2.0))
+        X_scaled = scaler.fit_transform(X)
 
-    # ── Pool d'opérateurs + noms de colonnes (mode CSV générique) ──
-    b_ops, b_w, u_ops, u_w = core._GENCSV_POOLS[pool]
-    core._GENERIC_BINARY_OPS, core._GENERIC_BINARY_WEIGHTS = list(b_ops), list(b_w)
-    core._GENERIC_UNARY_OPS, core._GENERIC_UNARY_WEIGHTS = list(u_ops), list(u_w)
-    core._GENERIC_CSV_MODE = True
-    core.CSV_FEATURE_NAMES = list(feature_names)
-    core.CSV_TARGET_NAME = "y"
+        # ── Pool d'opérateurs + noms de colonnes (mode CSV générique) ──
+        b_ops, b_w, u_ops, u_w = core._GENCSV_POOLS[pool]
+        core._GENERIC_BINARY_OPS, core._GENERIC_BINARY_WEIGHTS = list(b_ops), list(b_w)
+        core._GENERIC_UNARY_OPS, core._GENERIC_UNARY_WEIGHTS = list(u_ops), list(u_w)
+        core._GENERIC_CSV_MODE = True
+        core.CSV_FEATURE_NAMES = list(feature_names)
+        core.CSV_TARGET_NAME = "y"
 
-    fast = (speed == "fast")
-    ultrafast = (speed == "ultrafast")
-    thorough = (speed == "thorough")
+        fast = (speed == "fast")
+        ultrafast = (speed == "ultrafast")
+        thorough = (speed == "thorough")
 
-    cfg = core.make_cfg_nd(n_features=n_feat, x_min=-2.0, x_max=2.0,
-                           fast=fast, ultrafast=ultrafast, thorough=thorough, use_seeding=False,
-                           use_lib=True, use_cograph=True, use_seqmem=True)
-    # [v0.7] 'thorough' annonçait 200 générations, mais symbolic_regression
-    # imposait toujours son défaut de 100 (seul GPEliteRegressor appliquait
-    # le preset) : le défaut dépend maintenant du preset.
-    # [v1.2-H1] Patience : 30 générations quand le moteur choisit le budget
-    # (ni generations ni time_limit), aucune sinon, sauf entier explicite.
-    if patience is None:
-        cfg.PATIENCE = 30 if (generations is None and time_limit is None) else 0
-    else:
-        if (isinstance(patience, bool) or not isinstance(patience, (int, np.integer))
-                or patience < 0):
-            raise ValueError("patience must be None or an integer >= 0 "
-                             "(got %r)" % (patience,))
-        cfg.PATIENCE = int(patience)
-    if generations is None:
-        generations = 200 if thorough else 100
-    cfg.GENERATIONS = int(generations)
-    cfg.WRITE_LOG_CSV = False      # [v0.7] l'API n'ecrit aucun fichier
-    # [v0.4] Recherche contrainte par les dimensions (opt-in).
-    if units is not None:
-        from .dim_search import normalize_units_arg
-        cfg.FEAT_DIMS, cfg.TARGET_DIM = normalize_units_arg(
-            units, target_units, n_feat, feature_names)
-        cfg.UNKNOWN_CONST = bool(unknown_constant)   # [v0.5]
-    elif unknown_constant:
-        raise ValueError("unknown_constant=True exige units= et target_units=.")
-    cfg.N_POINTS = len(y)
-    cfg.VALIDATION_SPLIT = float(validation_split)
-    cfg.SEED = seed   # [REPRO] propage le seed pour le parallélisme déterministe
-    if parallel is not None:
-        cfg.PARALLEL_ISLANDS = bool(parallel)
-
-    # [v24-EXTRAP] Mode extrapolation : hold-out frontière + candidat linéaire.
-    cfg.EXTRAPOLATION_MODE = bool(extrapolate)
-    # [v24.1] Axe d'extrapolation (par nom ou index) + sens de la bande.
-    if extrapolate_feature is not None:
-        cfg.EXTRAPOLATION_MODE = True          # désigner un axe implique le mode
-        if isinstance(extrapolate_feature, str):
-            if extrapolate_feature not in feature_names:
-                raise ValueError(
-                    f"extrapolate_feature '{extrapolate_feature}' absent de "
-                    f"feature_names {feature_names}")
-            cfg.EXTRAPOLATION_FEATURE = feature_names.index(extrapolate_feature)
+        cfg = core.make_cfg_nd(n_features=n_feat, x_min=-2.0, x_max=2.0,
+                               fast=fast, ultrafast=ultrafast, thorough=thorough, use_seeding=False,
+                               use_lib=True, use_cograph=True, use_seqmem=True)
+        # [v0.7] 'thorough' annonçait 200 générations, mais symbolic_regression
+        # imposait toujours son défaut de 100 (seul GPEliteRegressor appliquait
+        # le preset) : le défaut dépend maintenant du preset.
+        # [v1.2-H1] Patience : 30 générations quand le moteur choisit le budget
+        # (ni generations ni time_limit), aucune sinon, sauf entier explicite.
+        if patience is None:
+            cfg.PATIENCE = 30 if (generations is None and time_limit is None) else 0
         else:
-            # [1.5.1] The index of a column, as the name above must be one
-            # (audit of 1.5, point 3): out of range, it was dropped by the
-            # search without a word, or raised IndexError after every
-            # restart had run.
-            _k_ext = int(extrapolate_feature)
-            if not 0 <= _k_ext < len(feature_names):
-                raise ValueError(
-                    f"extrapolate_feature={extrapolate_feature!r} n'est pas "
-                    f"l'index d'une colonne (0 à {len(feature_names) - 1})")
-            cfg.EXTRAPOLATION_FEATURE = _k_ext
-    if extrapolate_direction not in ("both", "high", "low"):
-        raise ValueError("extrapolate_direction doit être 'both', 'high' ou 'low'")
-    cfg.EXTRAPOLATION_DIRECTION = str(extrapolate_direction)
+            if (isinstance(patience, bool) or not isinstance(patience, (int, np.integer))
+                    or patience < 0):
+                raise ValueError("patience must be None or an integer >= 0 "
+                                 "(got %r)" % (patience,))
+            cfg.PATIENCE = int(patience)
+        if generations is None:
+            generations = 200 if thorough else 100
+        cfg.GENERATIONS = int(generations)
+        cfg.WRITE_LOG_CSV = False      # [v0.7] l'API n'ecrit aucun fichier
+        # [v0.4] Recherche contrainte par les dimensions (opt-in).
+        if units is not None:
+            from .dim_search import normalize_units_arg
+            cfg.FEAT_DIMS, cfg.TARGET_DIM = normalize_units_arg(
+                units, target_units, n_feat, feature_names)
+            cfg.UNKNOWN_CONST = bool(unknown_constant)   # [v0.5]
+        elif unknown_constant:
+            raise ValueError("unknown_constant=True exige units= et target_units=.")
+        cfg.N_POINTS = len(y)
+        cfg.VALIDATION_SPLIT = float(validation_split)
+        cfg.SEED = seed   # [REPRO] propage le seed pour le parallélisme déterministe
+        if parallel is not None:
+            cfg.PARALLEL_ISLANDS = bool(parallel)
 
-    # [CUSTOM-LOSS] Installe la fonction de coût personnalisée dans le moteur.
-    # Quand elle est active, on force le mode séquentiel : les workers spawn
-    # ne partagent pas la globale (et une fonction Python arbitraire ne se
-    # sérialise pas toujours proprement). Limitation assumée de cette version.
-    core._CUSTOM_LOSS_FN = loss_fn
-    if loss_fn is not None:
-        cfg.PARALLEL_ISLANDS = False
-        # Le linear scaling (a + b·f contre y) suppose un y supervisé : avec
-        # une loss custom (souvent sans y), il dénaturerait le champion (ex.
-        # le réduirait à ~0 face à un y factice). On le désactive globalement.
-        cfg.USE_LINEAR_SCALING = False
-        core._USE_LINEAR_SCALING = False
-
-    # [ROBUST] Régression robuste aux outliers. Active une loss de Huber par
-    # défaut (sauf loss_fn explicite), un scaling de coefficients robuste
-    # (IRLS, insensible aux points aberrants), en gardant la structure cherchée
-    # par GP. Le linear scaling MSE classique se ferait biaiser par les outliers.
-    if robust:
-        cfg.PARALLEL_ISLANDS = False
-        if loss_fn is None:
-            _delta_h = 1.345
-            def _huber(preds, X, y, _d=_delta_h):
-                # [FIX-ROBUST] Résidus STANDARDISÉS par une échelle robuste de y
-                # (1.4826*MAD ~ sigma). Sans cela la perte dépend de l'UNITÉ de y :
-                # combinée à une parcimonie absolue, elle rendait une constante
-                # moins coûteuse que la forme vraie dès que std(y) était petit
-                # (I.8.14, I.12.2, I.16.6 renvoyaient une constante ou une droite,
-                # même SANS bruit). delta=1.345 retrouve ici son sens statistique
-                # usuel : un seuil exprimé en écarts-types de résidu.
-                med = float(np.median(y))
-                s = 1.4826 * float(np.median(np.abs(y - med)))
-                if not (s > 0.0 and np.isfinite(s)):
-                    s = float(np.std(y)) or 1.0
-                r = (preds - y) / s; a = np.abs(r)
-                return float(np.mean(np.where(a <= _d, 0.5 * r**2, _d * (a - 0.5 * _d))))
-            core._CUSTOM_LOSS_FN = _huber
-        core._CUSTOM_LOSS_USE_SCALING = True
-        core._CUSTOM_LOSS_ROBUST = True
-        cfg.USE_LINEAR_SCALING = False
-        core._USE_LINEAR_SCALING = False
-        # [ROBUST] Sans le linear scaling MSE (qui d'ordinaire favorise les
-        # formes simples), le mode robuste tend à produire des arbres bouffis
-        # qui sacrifient l'interprétabilité — le cœur de la régression
-        # symbolique. Une légère parcimonie restaure des formules simples ET
-        # robustes (size ~7 au lieu de ~50), au prix d'un R² très légèrement
-        # inférieur.
-        # [FIX-ROBUST] La perte standardisée vit dans ~[0, 1] (~0.5 pour un
-        # modèle constant). L'ancienne pénalité de 0.5/noeud la DOMINAIT : une
-        # forme vraie de 10 noeuds coûtait 5.0, contre ~1.0 pour une constante
-        # — la structure ne pouvait mathématiquement pas gagner. 0.005/noeud
-        # conserve le rasoir d'Ockham (arbre-monstre de 60 noeuds : +0.30)
-        # sans jamais interdire la forme vraie (+0.05).
-        core._CUSTOM_LOSS_PARSIMONY = 0.005
-
-    _placeholder = lambda Xm: np.zeros(Xm.shape[0])
-    sink = contextlib.nullcontext() if verbose else contextlib.redirect_stdout(io.StringIO())
-    n_restarts = max(1, int(restarts))
-    _base_seed = seed if seed is not None else 0
-    # [v0.7-TIME] Echeance globale ; partagee ensuite entre redemarrages.
-    import time as _time
-    if time_limit is not None:
-        time_limit = float(time_limit)
-        if not (time_limit > 0 and np.isfinite(time_limit)):
-            raise ValueError("time_limit must be a positive number of seconds "
-                             "(got %r)" % (time_limit,))
-    _hard_deadline = (_time.time() + time_limit) if time_limit is not None else None
-    _time_hit = False
-    _restarts_done = 0
-    # [v0.8] La note « lancez avec PYTHONHASHSEED=0 », imprimée une fois par
-    # processus jusqu'à la 0.7, est retirée : les hachages d'arbres ne
-    # dépendent plus du hachage des chaînes de CPython, et seed= suffit
-    # (tests/test_guarantees.py, section 15).
-    try:
-        # ── [v27] MULTI-RESTART : n évolutions indépendantes, archives fusionnées ──
-        # Validité de la fusion : _split_holdout est déterministe (HOLDOUT_SEED
-        # fixe, indépendant du seed d'évolution) → tous les runs partagent
-        # EXACTEMENT les mêmes points de validation, leurs MSE sont comparables.
-        champions = []          # (champ_node, mse_val)
-        merged = {}             # expr_str -> (mse, se, size, node)  (dédup)
-        small = {}              # [1.4-S1] expr_str -> entrée notée en validation croisée
-        X_full = y_full = None
-        for k in range(n_restarts):
-            if _hard_deadline is not None:
-                _remaining = _hard_deadline - _time.time()
-                if k > 0 and _remaining <= 0:
-                    _time_hit = True
-                    break                      # temps epuise : on garde l'acquis
-                # part egale du temps restant pour ce redemarrage
-                cfg.DEADLINE = _time.time() + max(0.0, _remaining) / (n_restarts - k)
+        # [v24-EXTRAP] Mode extrapolation : hold-out frontière + candidat linéaire.
+        cfg.EXTRAPOLATION_MODE = bool(extrapolate)
+        # [v24.1] Axe d'extrapolation (par nom ou index) + sens de la bande.
+        if extrapolate_feature is not None:
+            cfg.EXTRAPOLATION_MODE = True          # désigner un axe implique le mode
+            if isinstance(extrapolate_feature, str):
+                if extrapolate_feature not in feature_names:
+                    raise ValueError(
+                        f"extrapolate_feature '{extrapolate_feature}' absent de "
+                        f"feature_names {feature_names}")
+                cfg.EXTRAPOLATION_FEATURE = feature_names.index(extrapolate_feature)
             else:
-                cfg.DEADLINE = None
-            sk = _base_seed + 1000 * k
-            random.seed(sk); np.random.seed(sk)
-            cfg.SEED = sk
-            with sink:
-                best, X_full, y_full = core.evolve(
-                    _placeholder, cfg, problem_key="GENERIC_CSV",
-                    X_override=X_scaled, y_override=y)
-            _restarts_done += 1
-            _time_hit = _time_hit or bool(getattr(core, "_TIME_LIMIT_HIT", False))
-            _vm = core._holdout_mse(best, X_full, y_full)
-            champions.append((best.copy(), _vm))
-            for (m, se, sz, nd) in list(getattr(core, "_VAL_CANDS", [])):
-                key = core.to_string(nd)
-                if key not in merged or m < merged[key][0]:
-                    merged[key] = (m, se, sz, nd.copy())
-            for t in list(getattr(core, "_SMALL_FRONT", [])):     # [1.4-S1]
-                key = core.to_string(t[3])
-                if key not in small or t[0] < small[key][0]:
-                    small[key] = (t[0], t[1], t[2], t[3].copy(), t[4], t[5])
+                # [1.5.1] The index of a column, as the name above must be one
+                # (audit of 1.5, point 3): out of range, it was dropped by the
+                # search without a word, or raised IndexError after every
+                # restart had run.
+                _k_ext = int(extrapolate_feature)
+                if not 0 <= _k_ext < len(feature_names):
+                    raise ValueError(
+                        f"extrapolate_feature={extrapolate_feature!r} n'est pas "
+                        f"l'index d'une colonne (0 à {len(feature_names) - 1})")
+                cfg.EXTRAPOLATION_FEATURE = _k_ext
+        if extrapolate_direction not in ("both", "high", "low"):
+            raise ValueError("extrapolate_direction doit être 'both', 'high' ou 'low'")
+        cfg.EXTRAPOLATION_DIRECTION = str(extrapolate_direction)
 
-        best, champ_val = min(champions, key=lambda t: t[1])
-        val_xs = getattr(core, "_VAL_XS", None)
-        val_ys = getattr(core, "_VAL_YS", None)
-        if val_xs is None and small and n_restarts > 1:
-            # [1.4-S1] Plusieurs redémarrages sur une table de moins de 30
-            # lignes : le choix de la validation croisée sur l'union de leurs
-            # candidats (les mêmes lignes, donc des erreurs comparables).
-            best = core._small_choose(list(small.values()), X_full, y_full)[3].copy()
+        # [CUSTOM-LOSS] Installe la fonction de coût personnalisée dans le moteur.
+        # Quand elle est active, on force le mode séquentiel : les workers spawn
+        # ne partagent pas la globale (et une fonction Python arbitraire ne se
+        # sérialise pas toujours proprement). Limitation assumée de cette version.
+        core._CUSTOM_LOSS_FN = loss_fn
+        if loss_fn is not None:
+            cfg.PARALLEL_ISLANDS = False
+            # Le linear scaling (a + b·f contre y) suppose un y supervisé : avec
+            # une loss custom (souvent sans y), il dénaturerait le champion (ex.
+            # le réduirait à ~0 face à un y factice). On le désactive globalement.
+            cfg.USE_LINEAR_SCALING = False
+            core._USE_LINEAR_SCALING = False
 
-        if n_restarts > 1 and val_xs is not None and merged:
-            # Réinstalle le pool GLOBAL puis rejoue la sélection finale dessus :
-            # polissage LM des meilleurs finalistes inter-runs, règle 1-SE,
-            # garde de stabilité (mode extrapolation) — comme en fin de run,
-            # mais sur l'union des connaissances des n restarts.
-            pool = sorted(merged.values(), key=lambda t: (t[0], t[2]))[:core._VAL_CANDS_MAX]
-            core._VAL_CANDS[:] = [t for t in pool]
-            with sink:
-                core._polish_finalists(core._finalists(cfg), X_full, y_full, cfg)   # [v0.8]
-                _sel, _sel_val = core._select_one_se(best, champ_val)
-                if _sel is not None:
-                    if (core._EXTRAP_PROBE_XS is not None
-                            and not core._is_numerically_stable(_sel)):
-                        _lin = core._make_linear_candidate(X_full, y_full, cfg)
-                        if _lin is not None and core._is_numerically_stable(_lin):
-                            _sel, _sel_val = _lin, core._holdout_mse(_lin, X_full, y_full)
-                    best, champ_val = _sel.copy(), _sel_val
+        # [ROBUST] Régression robuste aux outliers. Active une loss de Huber par
+        # défaut (sauf loss_fn explicite), un scaling de coefficients robuste
+        # (IRLS, insensible aux points aberrants), en gardant la structure cherchée
+        # par GP. Le linear scaling MSE classique se ferait biaiser par les outliers.
+        if robust:
+            cfg.PARALLEL_ISLANDS = False
+            if loss_fn is None:
+                _delta_h = 1.345
+                def _huber(preds, X, y, _d=_delta_h):
+                    # [FIX-ROBUST] Résidus STANDARDISÉS par une échelle robuste de y
+                    # (1.4826*MAD ~ sigma). Sans cela la perte dépend de l'UNITÉ de y :
+                    # combinée à une parcimonie absolue, elle rendait une constante
+                    # moins coûteuse que la forme vraie dès que std(y) était petit
+                    # (I.8.14, I.12.2, I.16.6 renvoyaient une constante ou une droite,
+                    # même SANS bruit). delta=1.345 retrouve ici son sens statistique
+                    # usuel : un seuil exprimé en écarts-types de résidu.
+                    med = float(np.median(y))
+                    s = 1.4826 * float(np.median(np.abs(y - med)))
+                    if not (s > 0.0 and np.isfinite(s)):
+                        s = float(np.std(y)) or 1.0
+                    r = (preds - y) / s; a = np.abs(r)
+                    return float(np.mean(np.where(a <= _d, 0.5 * r**2, _d * (a - 0.5 * _d))))
+                core._CUSTOM_LOSS_FN = _huber
+            core._CUSTOM_LOSS_USE_SCALING = True
+            core._CUSTOM_LOSS_ROBUST = True
+            cfg.USE_LINEAR_SCALING = False
+            core._USE_LINEAR_SCALING = False
+            # [ROBUST] Sans le linear scaling MSE (qui d'ordinaire favorise les
+            # formes simples), le mode robuste tend à produire des arbres bouffis
+            # qui sacrifient l'interprétabilité — le cœur de la régression
+            # symbolique. Une légère parcimonie restaure des formules simples ET
+            # robustes (size ~7 au lieu de ~50), au prix d'un R² très légèrement
+            # inférieur.
+            # [FIX-ROBUST] La perte standardisée vit dans ~[0, 1] (~0.5 pour un
+            # modèle constant). L'ancienne pénalité de 0.5/noeud la DOMINAIT : une
+            # forme vraie de 10 noeuds coûtait 5.0, contre ~1.0 pour une constante
+            # — la structure ne pouvait mathématiquement pas gagner. 0.005/noeud
+            # conserve le rasoir d'Ockham (arbre-monstre de 60 noeuds : +0.30)
+            # sans jamais interdire la forme vraie (+0.05).
+            core._CUSTOM_LOSS_PARSIMONY = 0.005
 
-            # [v27-EXTRAP] SÉLECTION-FRONTIÈRE MÉTA. Synthèse des études v24/v25 :
-            # la performance sur la bande-frontière PRÉDIT l'extrapolation
-            # (validé deux fois), mais retirer cette bande du train ruine la
-            # pente (leçon v25). Ici, la bande reste DANS le train ; elle sert
-            # uniquement de CRITÈRE pour départager les candidats inter-runs —
-            # là où la validation intérieure aléatoire ne classe pas le
-            # comportement au bord. Garde-sonde (divergence hors-plage) requis,
-            # départage parcimonieux à 1 erreur-type sur l'erreur de bande.
-            _featj = getattr(cfg, "EXTRAPOLATION_FEATURE", None)
-            if bool(getattr(cfg, "EXTRAPOLATION_MODE", False)) and _featj is not None:
-                j = int(_featj)
-                col = X_full[:, j]
-                k_band = max(8, int(round(0.20 * len(col))))
-                _dirn = str(getattr(cfg, "EXTRAPOLATION_DIRECTION", "both"))
-                if _dirn == "high":
-                    bidx = np.argsort(col)[-k_band:]
-                elif _dirn == "low":
-                    bidx = np.argsort(col)[:k_band]
+        _placeholder = lambda Xm: np.zeros(Xm.shape[0])
+        sink = contextlib.nullcontext() if verbose else contextlib.redirect_stdout(io.StringIO())
+        n_restarts = max(1, int(restarts))
+        _base_seed = seed if seed is not None else 0
+        # [v0.7-TIME] Echeance globale ; partagee ensuite entre redemarrages.
+        import time as _time
+        if time_limit is not None:
+            time_limit = float(time_limit)
+            if not (time_limit > 0 and np.isfinite(time_limit)):
+                raise ValueError("time_limit must be a positive number of seconds "
+                                 "(got %r)" % (time_limit,))
+        _hard_deadline = (_time.time() + time_limit) if time_limit is not None else None
+        _time_hit = False
+        _restarts_done = 0
+        # [v0.8] La note « lancez avec PYTHONHASHSEED=0 », imprimée une fois par
+        # processus jusqu'à la 0.7, est retirée : les hachages d'arbres ne
+        # dépendent plus du hachage des chaînes de CPython, et seed= suffit
+        # (tests/test_guarantees.py, section 15).
+        try:
+            # ── [v27] MULTI-RESTART : n évolutions indépendantes, archives fusionnées ──
+            # Validité de la fusion : _split_holdout est déterministe (HOLDOUT_SEED
+            # fixe, indépendant du seed d'évolution) → tous les runs partagent
+            # EXACTEMENT les mêmes points de validation, leurs MSE sont comparables.
+            champions = []          # (champ_node, mse_val)
+            merged = {}             # expr_str -> (mse, se, size, node)  (dédup)
+            small = {}              # [1.4-S1] expr_str -> entrée notée en validation croisée
+            X_full = y_full = None
+            for k in range(n_restarts):
+                if _hard_deadline is not None:
+                    _remaining = _hard_deadline - _time.time()
+                    if k > 0 and _remaining <= 0:
+                        _time_hit = True
+                        break                      # temps epuise : on garde l'acquis
+                    # part egale du temps restant pour ce redemarrage
+                    cfg.DEADLINE = _time.time() + max(0.0, _remaining) / (n_restarts - k)
                 else:
-                    half = max(4, k_band // 2)
-                    o = np.argsort(col); bidx = np.r_[o[:half], o[-half:]]
-                Xb, yb = X_full[bidx], y_full[bidx]
-                cands = [(core.tree_size(nd), nd) for (_m, _se2, _sz2, nd) in core._VAL_CANDS]
-                cands.append((core.tree_size(best), best))
-                _lin2 = core._make_linear_candidate(X_full, y_full, cfg)
-                if _lin2 is not None:
-                    cands.append((core.tree_size(_lin2), _lin2))
-                scored = []
-                for _sz3, nd in cands:
-                    if not core._is_numerically_stable(nd):
-                        continue
-                    try:
-                        pr = core.evaluate_vector(nd, Xb)
-                        e2 = (pr - yb) ** 2
-                        mB = float(np.mean(e2))
-                        if not np.isfinite(mB):
+                    cfg.DEADLINE = None
+                sk = _base_seed + 1000 * k
+                random.seed(sk); np.random.seed(sk)
+                cfg.SEED = sk
+                with sink:
+                    best, X_full, y_full = core.evolve(
+                        _placeholder, cfg, problem_key="GENERIC_CSV",
+                        X_override=X_scaled, y_override=y)
+                _restarts_done += 1
+                _time_hit = _time_hit or bool(getattr(core, "_TIME_LIMIT_HIT", False))
+                _vm = core._holdout_mse(best, X_full, y_full)
+                champions.append((best.copy(), _vm))
+                for (m, se, sz, nd) in list(getattr(core, "_VAL_CANDS", [])):
+                    key = core.to_string(nd)
+                    if key not in merged or m < merged[key][0]:
+                        merged[key] = (m, se, sz, nd.copy())
+                for t in list(getattr(core, "_SMALL_FRONT", [])):     # [1.4-S1]
+                    key = core.to_string(t[3])
+                    if key not in small or t[0] < small[key][0]:
+                        small[key] = (t[0], t[1], t[2], t[3].copy(), t[4], t[5])
+
+            best, champ_val = min(champions, key=lambda t: t[1])
+            val_xs = getattr(core, "_VAL_XS", None)
+            val_ys = getattr(core, "_VAL_YS", None)
+            if val_xs is None and small and n_restarts > 1:
+                # [1.4-S1] Plusieurs redémarrages sur une table de moins de 30
+                # lignes : le choix de la validation croisée sur l'union de leurs
+                # candidats (les mêmes lignes, donc des erreurs comparables).
+                best = core._small_choose(list(small.values()), X_full, y_full)[3].copy()
+
+            if n_restarts > 1 and val_xs is not None and merged:
+                # Réinstalle le pool GLOBAL puis rejoue la sélection finale dessus :
+                # polissage LM des meilleurs finalistes inter-runs, règle 1-SE,
+                # garde de stabilité (mode extrapolation) — comme en fin de run,
+                # mais sur l'union des connaissances des n restarts.
+                pool = sorted(merged.values(), key=lambda t: (t[0], t[2]))[:core._VAL_CANDS_MAX]
+                core._VAL_CANDS[:] = [t for t in pool]
+                with sink:
+                    core._polish_finalists(core._finalists(cfg), X_full, y_full, cfg)   # [v0.8]
+                    _sel, _sel_val = core._select_one_se(best, champ_val)
+                    if _sel is not None:
+                        if (core._EXTRAP_PROBE_XS is not None
+                                and not core._is_numerically_stable(_sel)):
+                            _lin = core._make_linear_candidate(X_full, y_full, cfg)
+                            if _lin is not None and core._is_numerically_stable(_lin):
+                                _sel, _sel_val = _lin, core._holdout_mse(_lin, X_full, y_full)
+                        best, champ_val = _sel.copy(), _sel_val
+
+                # [v27-EXTRAP] SÉLECTION-FRONTIÈRE MÉTA. Synthèse des études v24/v25 :
+                # la performance sur la bande-frontière PRÉDIT l'extrapolation
+                # (validé deux fois), mais retirer cette bande du train ruine la
+                # pente (leçon v25). Ici, la bande reste DANS le train ; elle sert
+                # uniquement de CRITÈRE pour départager les candidats inter-runs —
+                # là où la validation intérieure aléatoire ne classe pas le
+                # comportement au bord. Garde-sonde (divergence hors-plage) requis,
+                # départage parcimonieux à 1 erreur-type sur l'erreur de bande.
+                _featj = getattr(cfg, "EXTRAPOLATION_FEATURE", None)
+                if bool(getattr(cfg, "EXTRAPOLATION_MODE", False)) and _featj is not None:
+                    j = int(_featj)
+                    col = X_full[:, j]
+                    k_band = max(8, int(round(0.20 * len(col))))
+                    _dirn = str(getattr(cfg, "EXTRAPOLATION_DIRECTION", "both"))
+                    if _dirn == "high":
+                        bidx = np.argsort(col)[-k_band:]
+                    elif _dirn == "low":
+                        bidx = np.argsort(col)[:k_band]
+                    else:
+                        half = max(4, k_band // 2)
+                        o = np.argsort(col); bidx = np.r_[o[:half], o[-half:]]
+                    Xb, yb = X_full[bidx], y_full[bidx]
+                    cands = [(core.tree_size(nd), nd) for (_m, _se2, _sz2, nd) in core._VAL_CANDS]
+                    cands.append((core.tree_size(best), best))
+                    _lin2 = core._make_linear_candidate(X_full, y_full, cfg)
+                    if _lin2 is not None:
+                        cands.append((core.tree_size(_lin2), _lin2))
+                    scored = []
+                    for _sz3, nd in cands:
+                        if not core._is_numerically_stable(nd):
                             continue
-                        seB = float(np.std(e2, ddof=1) / np.sqrt(len(e2))) if len(e2) > 1 else 0.0
-                        scored.append((mB, seB, _sz3, nd))
-                    except Exception:
-                        continue
-                if scored:
-                    scored.sort(key=lambda t: t[0])
-                    thrB = scored[0][0] + scored[0][1]
-                    elig = [t for t in scored if t[0] <= thrB]
-                    elig.sort(key=lambda t: (t[2], t[0]))
-                    # [v27] CEINTURE FINALE : revérifie la stabilité du choix au
-                    # moment de le retenir (les sondes ont pu être resserrées) ;
-                    # descend la liste des éligibles puis TOUS les scorés ; en
-                    # dernier ressort, la droite — jamais un modèle divergent.
-                    _pick = None
-                    for _cand in (elig + scored):
-                        if core._is_numerically_stable(_cand[3]):
-                            _pick = _cand[3]; break
-                    if _pick is None and _lin2 is not None \
-                            and core._is_numerically_stable(_lin2):
-                        _pick = _lin2
-                    if _pick is not None:
-                        best = _pick.copy()
-                        champ_val = core._holdout_mse(best, X_full, y_full)
+                        try:
+                            pr = core.evaluate_vector(nd, Xb)
+                            e2 = (pr - yb) ** 2
+                            mB = float(np.mean(e2))
+                            if not np.isfinite(mB):
+                                continue
+                            seB = float(np.std(e2, ddof=1) / np.sqrt(len(e2))) if len(e2) > 1 else 0.0
+                            scored.append((mB, seB, _sz3, nd))
+                        except Exception:
+                            continue
+                    if scored:
+                        scored.sort(key=lambda t: t[0])
+                        thrB = scored[0][0] + scored[0][1]
+                        elig = [t for t in scored if t[0] <= thrB]
+                        elig.sort(key=lambda t: (t[2], t[0]))
+                        # [v27] CEINTURE FINALE : revérifie la stabilité du choix au
+                        # moment de le retenir (les sondes ont pu être resserrées) ;
+                        # descend la liste des éligibles puis TOUS les scorés ; en
+                        # dernier ressort, la droite — jamais un modèle divergent.
+                        _pick = None
+                        for _cand in (elig + scored):
+                            if core._is_numerically_stable(_cand[3]):
+                                _pick = _cand[3]; break
+                        if _pick is None and _lin2 is not None \
+                                and core._is_numerically_stable(_lin2):
+                            _pick = _lin2
+                        if _pick is not None:
+                            best = _pick.copy()
+                            champ_val = core._holdout_mse(best, X_full, y_full)
 
-        expression = core.to_string(best)
+            expression = core.to_string(best)
 
-        # ── [v27] FRONT DE PARETO complexité/précision ──
-        # Escalier des non-dominés : trié par taille croissante, un candidat
-        # entre au front s'il bat strictement la meilleure MSE vue jusque-là.
-        pareto_entries = []
-        if val_xs is None and small and y_full is not None and len(y_full) > 1:
-            # [1.4-S1] Sous 30 lignes : le front des candidats notés en
-            # validation croisée ; mse_validation et r2_validation y sont
-            # l'erreur croisée et son R².
-            var_v = float(np.var(y_full))
-            _best_mse = float("inf")
-            for (m, _se, sz, nd, _np, _o) in sorted(small.values(),
-                                                    key=lambda t: (t[2], t[0])):
-                if m < _best_mse * (1.0 - 1e-12):
-                    _best_mse = m
-                    _r2 = (1.0 - m / var_v) if var_v > 1e-15 else None
-                    pareto_entries.append(ParetoEntry(
-                        expression=core.to_string(nd), size=int(sz),
-                        mse_validation=float(m), r2_validation=_r2,
-                        node=nd.copy(), scaler=scaler, n_features=n_feat))
+            # ── [v27] FRONT DE PARETO complexité/précision ──
+            # Escalier des non-dominés : trié par taille croissante, un candidat
+            # entre au front s'il bat strictement la meilleure MSE vue jusque-là.
+            pareto_entries = []
+            if val_xs is None and small and y_full is not None and len(y_full) > 1:
+                # [1.4-S1] Sous 30 lignes : le front des candidats notés en
+                # validation croisée ; mse_validation et r2_validation y sont
+                # l'erreur croisée et son R².
+                var_v = float(np.var(y_full))
+                _best_mse = float("inf")
+                for (m, _se, sz, nd, _np, _o) in sorted(small.values(),
+                                                        key=lambda t: (t[2], t[0])):
+                    if m < _best_mse * (1.0 - 1e-12):
+                        _best_mse = m
+                        _r2 = (1.0 - m / var_v) if var_v > 1e-15 else None
+                        pareto_entries.append(ParetoEntry(
+                            expression=core.to_string(nd), size=int(sz),
+                            mse_validation=float(m), r2_validation=_r2,
+                            node=nd.copy(), scaler=scaler, n_features=n_feat))
+            if val_xs is not None and val_ys is not None and len(val_ys) > 1:
+                var_v = float(np.var(val_ys))
+                _all = list(merged.values()) if merged else []
+                _all.append((champ_val, 0.0, core.tree_size(best), best))
+                _all = [t for t in _all if core._is_numerically_stable(t[3])]
+                _all.sort(key=lambda t: (t[2], t[0]))          # taille puis MSE
+                _best_mse = float("inf")
+                for (m, _se, sz, nd) in _all:
+                    if m < _best_mse * (1.0 - 1e-12):
+                        _best_mse = m
+                        _r2 = (1.0 - m / var_v) if var_v > 1e-15 else None
+                        pareto_entries.append(ParetoEntry(
+                            expression=core.to_string(nd), size=int(sz),
+                            mse_validation=float(m), r2_validation=_r2,
+                            node=nd.copy(), scaler=scaler, n_features=n_feat))
+        finally:
+            core._GENERIC_CSV_MODE = False
+            core._CUSTOM_LOSS_FN = None   # [CUSTOM-LOSS] ne pas fuiter vers l'appel suivant
+            core._CUSTOM_SEEDS = None         # idem : seeds custom non persistants
+            core._CUSTOM_LOSS_PARSIMONY = 0.0  # idem : parcimonie custom réinitialisée
+            core._CUSTOM_LOSS_USE_SCALING = False  # idem : scaling custom réinitialisé
+            core._CUSTOM_LOSS_ROBUST = False       # idem : scaling robuste réinitialisé
+
+        # ── Métriques ──
+        # [v0.7] mse_train sur la partie ENTRAINEMENT seulement : auparavant sur
+        # toutes les données, hold-out compris (signalé par la revue externe).
+        tr_xs = getattr(core, "_VAL_TRAIN_XS", None)
+        tr_ys = getattr(core, "_VAL_TRAIN_YS", None)
+        if val_xs is None or tr_xs is None or tr_ys is None or len(tr_ys) == 0:
+            tr_xs, tr_ys = X_full, y_full
+        mse_tr = core._pure_mse(best, tr_xs, tr_ys)
+        # [1.5.1] For a constant model, _pure_mse adds a penalty of 1,000, which
+        # serves the BIC of the search; mse_train reports its plain mean squared
+        # error instead (audit of 1.5, point 1). Other models are unchanged.
+        try:
+            _p_tr = np.asarray(core.evaluate_vector(best, np.asarray(tr_xs, dtype=float)),
+                               dtype=float)
+            if float(np.std(_p_tr)) < 1e-6:
+                with np.errstate(all="ignore"):
+                    _m_tr = float(np.mean((_p_tr - np.asarray(tr_ys, dtype=float)) ** 2))
+                if math.isfinite(_m_tr):
+                    mse_tr = _m_tr
+        except Exception:
+            pass
+        r2_val = mse_val = None
         if val_xs is not None and val_ys is not None and len(val_ys) > 1:
-            var_v = float(np.var(val_ys))
-            _all = list(merged.values()) if merged else []
-            _all.append((champ_val, 0.0, core.tree_size(best), best))
-            _all = [t for t in _all if core._is_numerically_stable(t[3])]
-            _all.sort(key=lambda t: (t[2], t[0]))          # taille puis MSE
-            _best_mse = float("inf")
-            for (m, _se, sz, nd) in _all:
-                if m < _best_mse * (1.0 - 1e-12):
-                    _best_mse = m
-                    _r2 = (1.0 - m / var_v) if var_v > 1e-15 else None
-                    pareto_entries.append(ParetoEntry(
-                        expression=core.to_string(nd), size=int(sz),
-                        mse_validation=float(m), r2_validation=_r2,
-                        node=nd.copy(), scaler=scaler, n_features=n_feat))
-    finally:
-        core._GENERIC_CSV_MODE = False
-        core._CUSTOM_LOSS_FN = None   # [CUSTOM-LOSS] ne pas fuiter vers l'appel suivant
-        core._CUSTOM_SEEDS = None         # idem : seeds custom non persistants
-        core._CUSTOM_LOSS_PARSIMONY = 0.0  # idem : parcimonie custom réinitialisée
-        core._CUSTOM_LOSS_USE_SCALING = False  # idem : scaling custom réinitialisé
-        core._CUSTOM_LOSS_ROBUST = False       # idem : scaling robuste réinitialisé
+            preds = core.evaluate_vector(best, val_xs)
+            mse_val = float(np.mean((preds - val_ys) ** 2))
+            var = float(np.var(val_ys))
+            r2_val = (1.0 - mse_val / var) if var > 1e-15 else float("nan")
 
-    # ── Métriques ──
-    # [v0.7] mse_train sur la partie ENTRAINEMENT seulement : auparavant sur
-    # toutes les données, hold-out compris (signalé par la revue externe).
-    tr_xs = getattr(core, "_VAL_TRAIN_XS", None)
-    tr_ys = getattr(core, "_VAL_TRAIN_YS", None)
-    if val_xs is None or tr_xs is None or tr_ys is None or len(tr_ys) == 0:
-        tr_xs, tr_ys = X_full, y_full
-    mse_tr = core._pure_mse(best, tr_xs, tr_ys)
-    # [1.5.1] For a constant model, _pure_mse adds a penalty of 1,000, which
-    # serves the BIC of the search; mse_train reports its plain mean squared
-    # error instead (audit of 1.5, point 1). Other models are unchanged.
-    try:
-        _p_tr = np.asarray(core.evaluate_vector(best, np.asarray(tr_xs, dtype=float)),
-                           dtype=float)
-        if float(np.std(_p_tr)) < 1e-6:
-            with np.errstate(all="ignore"):
-                _m_tr = float(np.mean((_p_tr - np.asarray(tr_ys, dtype=float)) ** 2))
-            if math.isfinite(_m_tr):
-                mse_tr = _m_tr
-    except Exception:
-        pass
-    r2_val = mse_val = None
-    if val_xs is not None and val_ys is not None and len(val_ys) > 1:
-        preds = core.evaluate_vector(best, val_xs)
-        mse_val = float(np.mean((preds - val_ys) ** 2))
-        var = float(np.var(val_ys))
-        r2_val = (1.0 - mse_val / var) if var > 1e-15 else float("nan")
+        # [v0.8] Retour aux unités de y (cible d'échelle extrême, voir plus haut).
+        _best_eval = None
+        if _y_scale != 1.0:
+            _best_eval = best
+            best = core._scale_tree(best, _y_scale)
+            mse_tr = float(mse_tr) * _y_scale * _y_scale
+            if mse_val is not None:
+                mse_val = mse_val * _y_scale * _y_scale
+            for e in pareto_entries:
+                e.eval_node, e.y_scale = e.node, _y_scale
+                e.node = core._scale_tree(e.node, _y_scale)
+                e.mse_validation = float(e.mse_validation) * _y_scale * _y_scale
+            y = y * _y_scale
 
-    # [v0.8] Retour aux unités de y (cible d'échelle extrême, voir plus haut).
-    _best_eval = None
-    if _y_scale != 1.0:
-        _best_eval = best
-        best = core._scale_tree(best, _y_scale)
-        mse_tr = float(mse_tr) * _y_scale * _y_scale
-        if mse_val is not None:
-            mse_val = mse_val * _y_scale * _y_scale
+        # ── [v0.7] La formule LIVRÉE, en variables brutes, vérifiée ──
+        # L'arbre vit dans l'espace normalisé du moteur ; l'afficher avec les noms
+        # bruts donnait une formule fausse sur les données brutes (revue externe,
+        # bloquant n°1). On la réécrit en variables brutes et on vérifie qu'elle
+        # reproduit predict() sur les données d'entraînement.
+        raw_formula, expression = _build_raw_formula(
+            best, scaler, X, feature_names,
+            predictions=None if _best_eval is None else
+            _predict_raw(best, scaler, X, n_feat, _y_scale, _best_eval))
         for e in pareto_entries:
-            e.eval_node, e.y_scale = e.node, _y_scale
-            e.node = core._scale_tree(e.node, _y_scale)
-            e.mse_validation = float(e.mse_validation) * _y_scale * _y_scale
-        y = y * _y_scale
+            e.formula, e.expression = _build_raw_formula(
+                e.node, scaler, X, feature_names,
+                predictions=None if e.eval_node is None else
+                _predict_raw(e.node, scaler, X, n_feat, e.y_scale, e.eval_node))
+        if raw_formula is not None and not raw_formula.exact:
+            # [v0.7] Jamais en silence : la formule affichee est la fonction
+            # mathematique sans les garde-fous numeriques du moteur ; la ou l'un
+            # d'eux agit, elle s'ecarte de predict(), qui reste le modele.
+            # [v0.9] L'avertissement nomme les alternatives exactes du front de
+            # Pareto : imposer l'egalite formule = modele coute de la precision
+            # (phase 2, benchmarks/results_0.9/PLAN_PHASE2.md) ; le choix revient
+            # a l'utilisateur, qui a besoin de savoir qu'il existe.
+            # [1.4-W1] Depuis 1.3, l'arc sinus borne son argument à [-1, 1] : le
+            # texte le nomme parmi les garde-fous (benchmarks/results_1.4/PLAN.md).
+            import warnings
+            warnings.warn(
+                "GP_ELITE: the formula printed for the returned model departs from "
+                "predict() on %d of %d training rows (largest gap %.3g), most "
+                "often because a numerical safety net of the engine acts there (a "
+                "power capped at 1e6 or clipped, a division by a near-zero "
+                "denominator, an arcsine whose argument is clipped to [-1, 1]...). "
+                "predict() is the model; result.formula_exact is False. %s"
+                % (raw_formula.rows_off, len(y), raw_formula.max_error,
+                   _exact_alternatives(pareto_entries)),
+                RuntimeWarning, stacklevel=2)
 
-    # ── [v0.7] La formule LIVRÉE, en variables brutes, vérifiée ──
-    # L'arbre vit dans l'espace normalisé du moteur ; l'afficher avec les noms
-    # bruts donnait une formule fausse sur les données brutes (revue externe,
-    # bloquant n°1). On la réécrit en variables brutes et on vérifie qu'elle
-    # reproduit predict() sur les données d'entraînement.
-    raw_formula, expression = _build_raw_formula(
-        best, scaler, X, feature_names,
-        predictions=None if _best_eval is None else
-        _predict_raw(best, scaler, X, n_feat, _y_scale, _best_eval))
-    for e in pareto_entries:
-        e.formula, e.expression = _build_raw_formula(
-            e.node, scaler, X, feature_names,
-            predictions=None if e.eval_node is None else
-            _predict_raw(e.node, scaler, X, n_feat, e.y_scale, e.eval_node))
-    if raw_formula is not None and not raw_formula.exact:
-        # [v0.7] Jamais en silence : la formule affichee est la fonction
-        # mathematique sans les garde-fous numeriques du moteur ; la ou l'un
-        # d'eux agit, elle s'ecarte de predict(), qui reste le modele.
-        # [v0.9] L'avertissement nomme les alternatives exactes du front de
-        # Pareto : imposer l'egalite formule = modele coute de la precision
-        # (phase 2, benchmarks/results_0.9/PLAN_PHASE2.md) ; le choix revient
-        # a l'utilisateur, qui a besoin de savoir qu'il existe.
-        # [1.4-W1] Depuis 1.3, l'arc sinus borne son argument à [-1, 1] : le
-        # texte le nomme parmi les garde-fous (benchmarks/results_1.4/PLAN.md).
-        import warnings
-        warnings.warn(
-            "GP_ELITE: the formula printed for the returned model departs from "
-            "predict() on %d of %d training rows (largest gap %.3g), most "
-            "often because a numerical safety net of the engine acts there (a "
-            "power capped at 1e6 or clipped, a division by a near-zero "
-            "denominator, an arcsine whose argument is clipped to [-1, 1]...). "
-            "predict() is the model; result.formula_exact is False. %s"
-            % (raw_formula.rows_off, len(y), raw_formula.max_error,
-               _exact_alternatives(pareto_entries)),
-            RuntimeWarning, stacklevel=2)
-
-    return SRResult(
-        expression=expression,
-        r2_validation=r2_val,
-        mse_validation=mse_val,
-        mse_train=float(mse_tr),
-        size=core.tree_size(best),
-        depth=core.tree_depth(best),
-        feature_names=feature_names,
-        node=best,
-        scaler=scaler,   # [FIX] permet à predict de dénormaliser automatiquement
-        pareto=pareto_entries or None,   # [v27] front complexité/précision
-        time_limit_reached=bool(_time_hit),
-        restarts_completed=int(_restarts_done),
-        formula=raw_formula,
-        y_scale=float(_y_scale),
-        eval_node=_best_eval,
-    )
+        return SRResult(
+            expression=expression,
+            r2_validation=r2_val,
+            mse_validation=mse_val,
+            mse_train=float(mse_tr),
+            size=core.tree_size(best),
+            depth=core.tree_depth(best),
+            feature_names=feature_names,
+            node=best,
+            scaler=scaler,   # [FIX] permet à predict de dénormaliser automatiquement
+            pareto=pareto_entries or None,   # [v27] front complexité/précision
+            time_limit_reached=bool(_time_hit),
+            restarts_completed=int(_restarts_done),
+            formula=raw_formula,
+            y_scale=float(_y_scale),
+            eval_node=_best_eval,
+        )
+    finally:
+        random.setstate(_callers_python_state)
+        np.random.set_state(_callers_numpy_state)
