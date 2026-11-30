@@ -54,7 +54,9 @@ f3eb5d3 included. Two earlier runs are red, as the plan wants them: on
 2ce686a, the tests of the corrections committed before any correction, and
 on 2c258f2, pushed with the corrections 1 to 4 only, where under Python
 3.11 the five tests of the corrections 5, 7 and 9 fail and the 294 others
-pass. These runs are listed for gate 16.
+pass. `ci_runs.txt` lists the runs of the branch since its restart on main,
+read after the last of them had ended (9f16d56, green), with the summary
+lines of the red jobs.
 
 ## M5, two independent reviews
 
