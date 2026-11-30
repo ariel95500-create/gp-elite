@@ -711,14 +711,20 @@ def symbolic_regression(
             else:
                 # [1.5.1] The index of a column, as the name above must be one
                 # (audit of 1.5, point 3): out of range, it was dropped by the
-                # search without a word, or raised IndexError after every
-                # restart had run.
-                _k_ext = int(extrapolate_feature)
-                if not 0 <= _k_ext < len(feature_names):
+                # search without a word with one restart; with several, a value
+                # past the last column raised IndexError after every restart
+                # had run, and a negative one was read from the end. [after M5]
+                # A bool or a float is not an index either: it was truncated
+                # (True gave column 1, 1.9 column 1).
+                import numbers
+                if (isinstance(extrapolate_feature, bool)
+                        or not isinstance(extrapolate_feature, numbers.Integral)
+                        or not 0 <= int(extrapolate_feature) < len(feature_names)):
                     raise ValueError(
                         f"extrapolate_feature={extrapolate_feature!r} n'est pas "
-                        f"l'index d'une colonne (0 à {len(feature_names) - 1})")
-                cfg.EXTRAPOLATION_FEATURE = _k_ext
+                        f"l'index d'une colonne (un entier de 0 à "
+                        f"{len(feature_names) - 1})")
+                cfg.EXTRAPOLATION_FEATURE = int(extrapolate_feature)
         if extrapolate_direction not in ("both", "high", "low"):
             raise ValueError("extrapolate_direction doit être 'both', 'high' ou 'low'")
         cfg.EXTRAPOLATION_DIRECTION = str(extrapolate_direction)
