@@ -1,0 +1,15 @@
+engine 1.5.0 | probe audit_C
+  after the fit: (0.2854734806721313, 0.8501965476785818) | without a fit: (0.41661987254534116, 0.9296160928171479) | equal: False
+engine 1.5.1 | probe audit_C
+  after the fit: (0.41661987254534116, 0.9296160928171479) | without a fit: (0.41661987254534116, 0.9296160928171479) | equal: True
+
+engine 1.5.0 | probe restore
+  symbolic_regression(seed=None)                             restored: False | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=0)                                restored: False | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=7)                                restored: False | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=5, time_limit=-1) (raises)        restored: False | raised ValueError: time_limit must be a positive number of seconds (got -1.0)
+  symbolic_regression(seed=5, restarts=2, time_limit=60)     restored: False | -8.13132 + 9.44361 * exp(0.06489 * X1 * X0)
+  an exception inside the evolution                          restored: False | raised RuntimeError: inside the evolution
+  KeyboardInterrupt inside the evolution                     restored: False | raised KeyboardInterrupt: inside the evolution
+  GPEliteRegressor(random_state=0).fit                       restored: False | 0.0504919 + 1.00681 * X0 * X1
+  GPEliteRegressor(random_state=None).fit                    restored: False | 0.0504919 + 1.00681 * X0 * X1

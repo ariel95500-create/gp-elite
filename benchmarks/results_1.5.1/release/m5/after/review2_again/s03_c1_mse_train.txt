@@ -1,0 +1,41 @@
+== /venv15p (1.5.0)
+A constant 3 (audit B)               3                            size  1  mse_train 1000         indep 0            mse_val 0            y_scale 1  std(pred) 0
+B normal(0,1) (2nd y of test_1)      0                            size  1  mse_train 1000.94      indep 0.939947     mse_val 0.532123     y_scale 1  std(pred) 0
+C constant 5e6 (target scaled)       5e+06                        size  1  mse_train 1e+17        indep 0            mse_val 0            y_scale 1e+07  std(pred) 0
+D constant 1e-9 (target scaled)      1e-09                        size  1  mse_train 1e-15        indep 0            mse_val 0            y_scale 1e-09  std(pred) 0
+E 3 + normal(0, 0.01)                2.99851                      size  1  mse_train 1000         indep 0.000109025  mse_val 7.79539e-05  y_scale 1  std(pred) 4.44e-16
+F constant 3, validation_split=0     3                            size  1  mse_train 1000         indep 0            mse_val None         y_scale 1  std(pred) 0
+G constant 3, 20 rows (small path)   3                            size  1  mse_train 1000         indep 0            mse_val None         y_scale 1  std(pred) 0
+H X0*X1 (non-constant)               X0 * X1                      size  5  mse_train 3.82105e-31  indep 1.53047e-30  mse_val 1.97215e-30  y_scale 1  std(pred) 2.98
+I 2 + 1e-7*X0 (target scaled)        2 + 1e-07 * X0               size  5  mse_train 3.18033e-32  indep 3.18033e-32  mse_val 4.62593e-32  y_scale 1e-07  std(pred) 0.851
+J constant 3, robust=True            3                            size  1  mse_train 1000         indep 1.77494e-30  mse_val 1.77494e-30  y_scale 1  std(pred) 0
+K constant 3, restarts=2             3                            size  1  mse_train 1000         indep 0            mse_val 0            y_scale 1  std(pred) 0
+L 3 + 1e-4*normal (std 1e-4)         2.99989 + 0.00023422 * (sqrt size 39  mse_train 8.53982e-09  indep 8.53982e-09  mse_val 9.66506e-09  y_scale 0.0001  std(pred) 0.368
+
+== /venv151r2 (1.5.1)
+A constant 3 (audit B)               3                            size  1  mse_train 0            indep 0            mse_val 0            y_scale 1  std(pred) 0
+B normal(0,1) (2nd y of test_1)      0                            size  1  mse_train 0.939947     indep 0.939947     mse_val 0.532123     y_scale 1  std(pred) 0
+C constant 5e6 (target scaled)       5e+06                        size  1  mse_train 0            indep 0            mse_val 0            y_scale 1e+07  std(pred) 0
+D constant 1e-9 (target scaled)      1e-09                        size  1  mse_train 0            indep 0            mse_val 0            y_scale 1e-09  std(pred) 0
+E 3 + normal(0, 0.01)                2.99851                      size  1  mse_train 0.000109025  indep 0.000109025  mse_val 7.79539e-05  y_scale 1  std(pred) 4.44e-16
+F constant 3, validation_split=0     3                            size  1  mse_train 0            indep 0            mse_val None         y_scale 1  std(pred) 0
+G constant 3, 20 rows (small path)   3                            size  1  mse_train 0            indep 0            mse_val None         y_scale 1  std(pred) 0
+H X0*X1 (non-constant)               X0 * X1                      size  5  mse_train 3.82105e-31  indep 1.53047e-30  mse_val 1.97215e-30  y_scale 1  std(pred) 2.98
+I 2 + 1e-7*X0 (target scaled)        2 + 1e-07 * X0               size  5  mse_train 3.18033e-32  indep 3.18033e-32  mse_val 4.62593e-32  y_scale 1e-07  std(pred) 0.851
+J constant 3, robust=True            3                            size  1  mse_train 1.77494e-30  indep 1.77494e-30  mse_val 1.77494e-30  y_scale 1  std(pred) 0
+K constant 3, restarts=2             3                            size  1  mse_train 0            indep 0            mse_val 0            y_scale 1  std(pred) 0
+L 3 + 1e-4*normal (std 1e-4)         2.99989 + 0.00023422 * (sqrt size 39  mse_train 8.53982e-09  indep 8.53982e-09  mse_val 9.66506e-09  y_scale 0.0001  std(pred) 0.368
+
+== 1.5.0 against 1.5.1, field by field (every field but mse_train must be equal)
+A constant 3 (audit B)               model same: True; other fields differing: none; mse_train 1000.0 -> 0.0; 1.5.1 equals the independent MSE: True
+B normal(0,1) (2nd y of test_1)      model same: True; other fields differing: none; mse_train 1000.939947087691 -> 0.939947087691101; 1.5.1 equals the independent MSE: True
+C constant 5e6 (target scaled)       model same: True; other fields differing: none; mse_train 1e+17 -> 0.0; 1.5.1 equals the independent MSE: True
+D constant 1e-9 (target scaled)      model same: True; other fields differing: none; mse_train 1.0000000000000003e-15 -> 0.0; 1.5.1 equals the independent MSE: True
+E 3 + normal(0, 0.01)                model same: True; other fields differing: none; mse_train 1000.0001090251727 -> 0.00010902517269690804; 1.5.1 equals the independent MSE: True
+F constant 3, validation_split=0     model same: True; other fields differing: none; mse_train 1000.0 -> 0.0; 1.5.1 equals the independent MSE: True
+G constant 3, 20 rows (small path)   model same: True; other fields differing: none; mse_train 1000.0 -> 0.0; 1.5.1 equals the independent MSE: True
+H X0*X1 (non-constant)               model same: True; other fields differing: none; mse_train 3.821045009664276e-31 -> 3.821045009664276e-31; 1.5.1 equals the independent MSE: True
+I 2 + 1e-7*X0 (target scaled)        model same: True; other fields differing: none; mse_train 3.1803263726241456e-32 -> 3.1803263726241456e-32; 1.5.1 equals the independent MSE: True
+J constant 3, robust=True            model same: True; other fields differing: none; mse_train 1000.0 -> 1.7749370367472766e-30; 1.5.1 equals the independent MSE: True
+K constant 3, restarts=2             model same: True; other fields differing: none; mse_train 1000.0 -> 0.0; 1.5.1 equals the independent MSE: True
+L 3 + 1e-4*normal (std 1e-4)         model same: True; other fields differing: none; mse_train 8.5398248870345e-09 -> 8.5398248870345e-09; 1.5.1 equals the independent MSE: True

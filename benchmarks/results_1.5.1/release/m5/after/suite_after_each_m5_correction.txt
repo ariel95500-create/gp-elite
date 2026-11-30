@@ -65,3 +65,14 @@
     2 failed, 329 passed in 192.51s (0:03:12)
 === 6429c80 1.5.1 after M5, correction 9: option 7 runs to its end on a table under 30 rows   (run from 13:12:17Z)
     gp_elite imported from: /tmp/suite_m5_6429c80/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure
+    1 failed, 330 passed in 187.17s (0:03:07)
+=== fb82ec2 1.5.1 after M5, correction 7: with no run asked, none failed   (run from 13:15:27Z)
+    gp_elite imported from: /tmp/suite_m5_fb82ec2/gp_elite/__init__.py
+    331 passed in 188.15s (0:03:08)
+
+=== d787b85 and 9e903ee run again, one after the other: their first runs above started at the same
+    second and overlapped, their lines mixed (the block of 11 failures is that of 9e903ee, the block
+    of 17 that of d787b85).
+=== d787b85 1.5.1 after M5, correction 3: a bool or a float is not the index of a column   (run from 13:18:47Z)
+    gp_elite imported from: /tmp/suite_m5_d787b85/gp_elite/__init__.py
