@@ -12,6 +12,8 @@ to the code. Method as before:
 The author validates this plan before any change (gate 15), and decides the
 publication of 1.5.1 after its measurement (gate 16).
 
+Gate 15: the author validated this plan in full on 30 November 2026.
+
 ## Where it comes from
 
 Before gate 14 the author asked for an audit of the code, read as if for the
