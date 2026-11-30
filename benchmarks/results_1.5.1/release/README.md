@@ -203,6 +203,20 @@ which is not committed): 331 tests pass under each of the three, the 279 of
 `candidate2/m4/pytest_*.txt`). `twine check --strict` passes for the wheel
 and the source archive (`candidate2/m4/twine_check.txt`).
 
+### The CI
+
+`candidate2/ci_runs.txt`, written by `candidate2/ci_runs.py` at 17:39 UTC
+after the last run had ended, lists the runs of the **Tests** workflow after
+those of `ci_runs.txt`, from 00f6209 to 5f191e3. The runs of the round
+after M5 are red from 5004732 to 6429c80, as the order of the plan makes
+them, the tests before their corrections: in each of their 8 jobs the
+failing tests are those that the suite run on this machine failed at the
+same commit, 26 at 5004732 and at 6ad0d75 (those of the first candidate),
+then 23, 17, 11, 2 and 1. From fb82ec2 on, the 18 runs are green in their 8
+jobs, the candidate fddf51b included, each passing 331 tests in its job
+py3.11 / ubuntu-latest. 0e54764, fe9153a and 66e2e1f change only `*.md`
+files, which the workflow ignores, and have no run.
+
 ## Gate 16
 
 To come: the author decides the publication, its date, and a name if he

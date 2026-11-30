@@ -1,0 +1,136 @@
+The runs of the Tests workflow (.github/workflows/tests.yml) on the branch claude/peaceful-knuth-4q7m4p
+after those of ../ci_runs.txt (created after 2026-11-30T11:44:00Z), read through the GitHub API on
+2026-11-30 at 17:39 UTC by ci_runs.py, after the last of them had ended.
+
+run id, head commit, event, conclusion, created, updated, title
+46474380504 5f191e3 push success 2026-11-30T17:32:04Z 2026-11-30T17:38:57Z 1.5.1 second candidate: first_runs.txt, the total time of A1 follows …
+46448072285 899dcce push success 2026-11-30T15:14:50Z 2026-11-30T15:21:45Z 1.5.1 second candidate: M4 (331 tests under Python 3.9, 3.11 and 3.14…
+46446696550 07995ec push success 2026-11-30T15:07:46Z 2026-11-30T15:14:01Z 1.5.1 second candidate: first_runs.sh, written before it runs
+46446281407 a5fbd87 push success 2026-11-30T15:05:37Z 2026-11-30T15:12:54Z 1.5.1 second candidate: M1 (C2 all identical, C4 0.9985)
+46428781810 8afabd1 push success 2026-11-30T13:28:39Z 2026-11-30T13:43:28Z 1.5.1 after M5: the suite after each correction of the round, complete
+46428234112 0086447 push success 2026-11-30T13:25:25Z 2026-11-30T13:43:24Z 1.5.1 after M5: the suite reruns of corrections 3 and 4 done alone; t…
+46428100172 8fdd340 push success 2026-11-30T13:24:39Z 2026-11-30T13:41:45Z 1.5.1 after M5: the probes of review 2 replayed on the second candidate
+46427832015 b2753cc push success 2026-11-30T13:23:02Z 2026-11-30T13:38:25Z 1.5.1 after M5: the suite reruns and the replay of review 2 on the re…
+46427711832 453dcee push success 2026-11-30T13:22:18Z 2026-11-30T13:36:58Z 1.5.1 after M5: the second candidate built again from fddf51b (enviro…
+46427647022 fddf51b push success 2026-11-30T13:21:55Z 2026-11-30T13:36:36Z 1.5.1 after M5, correction 5: the message of an index past the last c…
+46427257108 aaf00e2 push success 2026-11-30T13:19:35Z 2026-11-30T13:33:46Z 1.5.1 after M5: the suite reruns and the replay of review 2 on the se…
+46427189508 3ba0dfc push success 2026-11-30T13:19:11Z 2026-11-30T13:30:59Z 1.5.1 after M5: the build of the second candidate 73b8aa7 (environmen…
+46426472243 73b8aa7 push success 2026-11-30T13:14:58Z 2026-11-30T13:30:07Z 1.5.1 after M5: the suite after each correction of the round, so far …
+46426379178 d3f3f9c push success 2026-11-30T13:14:24Z 2026-11-30T13:27:56Z 1.5.1 after M5: the suite at each commit of the first round, run afte…
+46425873003 208491d push success 2026-11-30T13:11:24Z 2026-11-30T13:25:53Z 1.5.1 after M5: M1 of the second candidate records the load of the ma…
+46425776854 1dd9fa2 push success 2026-11-30T13:10:49Z 2026-11-30T13:24:39Z 1.5.1 after M5: the scripts of the second candidate, before they run
+46425566744 84d95ed push success 2026-11-30T13:09:36Z 2026-11-30T13:21:25Z 1.5.1 after M5: the mutants of review 2, made again on the corrected …
+46424924074 fb82ec2 push success 2026-11-30T13:05:42Z 2026-11-30T13:20:22Z 1.5.1 after M5, correction 7: with no run asked, none failed
+46424856580 6429c80 push failure 2026-11-30T13:05:18Z 2026-11-30T13:18:08Z 1.5.1 after M5, correction 9: option 7 runs to its end on a table und…
+46424791670 4606ce4 push failure 2026-11-30T13:04:55Z 2026-11-30T13:15:48Z 1.5.1 after M5, correction 5: a key past the last column, and what 1.…
+46424594512 9e903ee push failure 2026-11-30T13:03:42Z 2026-11-30T13:12:46Z 1.5.1 after M5, correction 4: an operator where a unit is expected is…
+46424430925 d787b85 push failure 2026-11-30T13:02:44Z 2026-11-30T13:12:10Z 1.5.1 after M5, correction 3: a bool or a float is not the index of a…
+46424356185 a0a7960 push failure 2026-11-30T13:02:15Z 2026-11-30T13:11:04Z 1.5.1 after M5, correction 2: the generators restored in the body of …
+46424256073 6ad0d75 push failure 2026-11-30T13:01:38Z 2026-11-30T13:07:21Z 1.5.1 after M5: the script of the suite after each correction of the …
+46424203821 5004732 push failure 2026-11-30T13:01:19Z 2026-11-30T13:07:39Z 1.5.1 after M5: the plan of the round, and its tests, written before …
+46423456859 f230723 push success 2026-11-30T12:56:37Z 2026-11-30T13:02:56Z Release 1.5.1: M5, the report of the second review (the corrections t…
+46422435455 f983938 push success 2026-11-30T12:50:08Z 2026-11-30T12:57:53Z Release 1.5.1: M5, the work files of the second review so far, and th…
+46422198005 968c30c push success 2026-11-30T12:48:37Z 2026-11-30T12:56:26Z Release 1.5.1, after M5 review 1: the script that runs the suite at e…
+46422130870 1280b71 push success 2026-11-30T12:48:12Z 2026-11-30T12:53:08Z Release 1.5.1, after M5 review 1: the records it found missing (findi…
+46421606655 df39ce8 push success 2026-11-30T12:45:01Z 2026-11-30T12:51:31Z Release 1.5.1: M5, the report of the first review (the documents agai…
+46419698892 a2d4660 push success 2026-11-30T12:32:56Z 2026-11-30T12:42:02Z Release 1.5.1: M5, the work files of both reviews so far (in progress)
+46419648590 8e1286e push success 2026-11-30T12:32:36Z 2026-11-30T12:39:19Z Release 1.5.1: M5, the work files of both reviews so far (in progress)
+46419597304 98f4921 push success 2026-11-30T12:32:17Z 2026-11-30T12:39:14Z Release 1.5.1: M5, the work files of both reviews so far (in progress)
+46413051415 7a33c4e push success 2026-11-30T11:50:59Z 2026-11-30T11:57:37Z Release 1.5.1: M5, the work files of the first review so far (in prog…
+46412125037 00f6209 push success 2026-11-30T11:44:51Z 2026-11-30T11:51:23Z Release 1.5.1: the record of the CI runs of the branch
+
+The commits from 9f16d56 to 5f191e3 without a run of their own:
+  0e54764: changes only *.md files, which the workflow ignores (paths-ignore)
+  fe9153a: changes only *.md files, which the workflow ignores (paths-ignore)
+
+The red runs, each with the summary line of each of its jobs:
+- 5004732, run 46424203821, 1.5.1 after M5: the plan of the round, and its tests, written before …:
+    py3.10 / ubuntu-latest   job 141866841872  failure  26 failed, 305 passed in 263.75s (0:04:23)
+    py3.11 / ubuntu-latest   job 141866842123  failure  26 failed, 305 passed in 281.03s (0:04:41)
+    py3.12 / ubuntu-latest   job 141866841871  failure  26 failed, 305 passed in 174.06s (0:02:54)
+    py3.12 / windows-latest  job 141866841723  failure  26 failed, 305 passed in 305.59s (0:05:05)
+    py3.13 / ubuntu-latest   job 141866841730  failure  26 failed, 305 passed in 186.90s (0:03:06)
+    py3.14 / ubuntu-latest   job 141866841910  failure  26 failed, 305 passed in 195.09s (0:03:15)
+    py3.14 / windows-latest  job 141866841889  failure  26 failed, 305 passed in 301.68s (0:05:01)
+    py3.9 / ubuntu-24.04     job 141866841352  failure  26 failed, 305 passed in 191.95s (0:03:11)
+    the failing tests: 26 in all 8 jobs; the same as the first candidate in ../m5/after/new_tests_before_their_corrections.txt
+- 6ad0d75, run 46424256073, 1.5.1 after M5: the script of the suite after each correction of the …:
+    py3.10 / ubuntu-latest   job 141867022297  failure  26 failed, 305 passed in 235.71s (0:03:55)
+    py3.11 / ubuntu-latest   job 141867022338  failure  26 failed, 305 passed in 184.29s (0:03:04)
+    py3.12 / ubuntu-latest   job 141867022414  failure  26 failed, 305 passed in 303.01s (0:05:03)
+    py3.12 / windows-latest  job 141867022439  failure  26 failed, 305 passed in 215.02s (0:03:35)
+    py3.13 / ubuntu-latest   job 141867022049  failure  26 failed, 305 passed in 292.66s (0:04:52)
+    py3.14 / ubuntu-latest   job 141867022387  failure  26 failed, 305 passed in 292.00s (0:04:52)
+    py3.14 / windows-latest  job 141867022305  failure  26 failed, 305 passed in 163.88s (0:02:43)
+    py3.9 / ubuntu-24.04     job 141867022200  failure  26 failed, 305 passed in 257.44s (0:04:17)
+    the failing tests: 26 in all 8 jobs; the same as the first candidate in ../m5/after/new_tests_before_their_corrections.txt
+- a0a7960, run 46424356185, 1.5.1 after M5, correction 2: the generators restored in the body of …:
+    py3.10 / ubuntu-latest   job 141867370550  failure  23 failed, 308 passed in 239.59s (0:03:59)
+    py3.11 / ubuntu-latest   job 141867370416  failure  23 failed, 308 passed in 186.64s (0:03:06)
+    py3.12 / ubuntu-latest   job 141867370020  failure  23 failed, 308 passed in 210.02s (0:03:30)
+    py3.12 / windows-latest  job 141867370594  failure  23 failed, 308 passed in 286.87s (0:04:46)
+    py3.13 / ubuntu-latest   job 141867370555  failure  23 failed, 308 passed in 297.09s (0:04:57)
+    py3.14 / ubuntu-latest   job 141867370564  failure  23 failed, 308 passed in 138.41s (0:02:18)
+    py3.14 / windows-latest  job 141867370505  failure  23 failed, 308 passed in 201.05s (0:03:21)
+    py3.9 / ubuntu-24.04     job 141867370400  failure  23 failed, 308 passed in 210.18s (0:03:30)
+    the failing tests: 23 in all 8 jobs; the same as the run of a0a7960 in ../m5/after/suite_after_each_m5_correction.txt
+- d787b85, run 46424430925, 1.5.1 after M5, correction 3: a bool or a float is not the index of a…:
+    py3.10 / ubuntu-latest   job 141867636885  failure  17 failed, 314 passed in 180.84s (0:03:00)
+    py3.11 / ubuntu-latest   job 141867636987  failure  17 failed, 314 passed in 284.53s (0:04:44)
+    py3.12 / ubuntu-latest   job 141867637008  failure  17 failed, 314 passed in 209.20s (0:03:29)
+    py3.12 / windows-latest  job 141867636870  failure  17 failed, 314 passed in 252.35s (0:04:12)
+    py3.13 / ubuntu-latest   job 141867636824  failure  17 failed, 314 passed in 269.92s (0:04:29)
+    py3.14 / ubuntu-latest   job 141867636472  failure  17 failed, 314 passed in 285.33s (0:04:45)
+    py3.14 / windows-latest  job 141867637119  failure  17 failed, 314 passed in 301.08s (0:05:01)
+    py3.9 / ubuntu-24.04     job 141867636812  failure  17 failed, 314 passed in 262.94s (0:04:22)
+    the failing tests: 17 in all 8 jobs; the same as the run of d787b85 in ../m5/after/suite_after_each_m5_correction.txt
+- 9e903ee, run 46424594512, 1.5.1 after M5, correction 4: an operator where a unit is expected is…:
+    py3.10 / ubuntu-latest   job 141868189806  failure  11 failed, 320 passed in 230.22s (0:03:50)
+    py3.11 / ubuntu-latest   job 141868189419  failure  11 failed, 320 passed in 275.90s (0:04:35)
+    py3.12 / ubuntu-latest   job 141868189947  failure  11 failed, 320 passed in 270.15s (0:04:30)
+    py3.12 / windows-latest  job 141868189835  failure  11 failed, 320 passed in 154.07s (0:02:34)
+    py3.13 / ubuntu-latest   job 141868190524  failure  11 failed, 320 passed in 151.64s (0:02:31)
+    py3.14 / ubuntu-latest   job 141868189905  failure  11 failed, 320 passed in 195.92s (0:03:15)
+    py3.14 / windows-latest  job 141868189772  failure  11 failed, 320 passed in 204.47s (0:03:24)
+    py3.9 / ubuntu-24.04     job 141868189906  failure  11 failed, 320 passed in 203.11s (0:03:23)
+    the failing tests: 11 in all 8 jobs; the same as the run of 9e903ee in ../m5/after/suite_after_each_m5_correction.txt
+- 4606ce4, run 46424791670, 1.5.1 after M5, correction 5: a key past the last column, and what 1.…:
+    py3.10 / ubuntu-latest   job 141868871572  failure  2 failed, 329 passed in 343.68s (0:05:43)
+    py3.11 / ubuntu-latest   job 141868871982  failure  2 failed, 329 passed in 159.19s (0:02:39)
+    py3.12 / ubuntu-latest   job 141868871940  failure  2 failed, 329 passed in 207.87s (0:03:27)
+    py3.12 / windows-latest  job 141868871974  failure  2 failed, 329 passed in 207.31s (0:03:27)
+    py3.13 / ubuntu-latest   job 141868872007  failure  2 failed, 329 passed in 256.77s (0:04:16)
+    py3.14 / ubuntu-latest   job 141868871945  failure  2 failed, 329 passed in 288.14s (0:04:48)
+    py3.14 / windows-latest  job 141868872013  failure  2 failed, 329 passed in 193.35s (0:03:13)
+    py3.9 / ubuntu-24.04     job 141868871997  failure  2 failed, 329 passed in 199.44s (0:03:19)
+    the failing tests: 2 in all 8 jobs; the same as the run of 4606ce4 in ../m5/after/suite_after_each_m5_correction.txt
+- 6429c80, run 46424856580, 1.5.1 after M5, correction 9: option 7 runs to its end on a table und…:
+    py3.10 / ubuntu-latest   job 141869088645  failure  1 failed, 330 passed in 240.97s (0:04:00)
+    py3.11 / ubuntu-latest   job 141869088179  failure  1 failed, 330 passed in 275.31s (0:04:35)
+    py3.12 / ubuntu-latest   job 141869088767  failure  1 failed, 330 passed in 317.07s (0:05:17)
+    py3.12 / windows-latest  job 141869088719  failure  1 failed, 330 passed in 306.60s (0:05:06)
+    py3.13 / ubuntu-latest   job 141869088809  failure  1 failed, 330 passed in 188.46s (0:03:08)
+    py3.14 / ubuntu-latest   job 141869088693  failure  1 failed, 330 passed in 286.28s (0:04:46)
+    py3.14 / windows-latest  job 141869088652  failure  1 failed, 330 passed in 262.75s (0:04:22)
+    py3.9 / ubuntu-24.04     job 141869088788  failure  1 failed, 330 passed in 209.03s (0:03:29)
+    the failing tests: 1 in all 8 jobs; the same as the run of 6429c80 in ../m5/after/suite_after_each_m5_correction.txt
+
+After the last red run, 18 runs, all green; the summary line of the job py3.11 / ubuntu-latest:
+  fb82ec2 run 46424924074, 8 of 8 jobs green; py3.11 job 141869318370: 331 passed in 213.97s (0:03:33)
+  84d95ed run 46425566744, 8 of 8 jobs green; py3.11 job 141871508692: 331 passed in 247.81s (0:04:07)
+  1dd9fa2 run 46425776854, 8 of 8 jobs green; py3.11 job 141872213063: 331 passed in 245.53s (0:04:05)
+  208491d run 46425873003, 8 of 8 jobs green; py3.11 job 141872543978: 331 passed in 249.69s (0:04:09)
+  d3f3f9c run 46426379178, 8 of 8 jobs green; py3.11 job 141874297205: 331 passed in 272.50s (0:04:32)
+  73b8aa7 run 46426472243, 8 of 8 jobs green; py3.11 job 141874623726: 331 passed in 195.38s (0:03:15)
+  3ba0dfc run 46427189508, 8 of 8 jobs green; py3.11 job 141877091336: 331 passed in 163.39s (0:02:43)
+  aaf00e2 run 46427257108, 8 of 8 jobs green; py3.11 job 141877314797: 331 passed in 184.19s (0:03:04)
+  fddf51b run 46427647022, 8 of 8 jobs green; py3.11 job 141878667019: 331 passed in 285.05s (0:04:45)
+  453dcee run 46427711832, 8 of 8 jobs green; py3.11 job 141878898235: 331 passed in 189.94s (0:03:09)
+  b2753cc run 46427832015, 8 of 8 jobs green; py3.11 job 141879326322: 331 passed in 277.24s (0:04:37)
+  8fdd340 run 46428100172, 8 of 8 jobs green; py3.11 job 141880263736: 331 passed in 276.23s (0:04:36)
+  0086447 run 46428234112, 8 of 8 jobs green; py3.11 job 141880713306: 331 passed in 193.51s (0:03:13)
+  8afabd1 run 46428781810, 8 of 8 jobs green; py3.11 job 141882620984: 331 passed in 184.45s (0:03:04)
+  a5fbd87 run 46446281407, 8 of 8 jobs green; py3.11 job 141944453083: 331 passed in 288.52s (0:04:48)
+  07995ec run 46446696550, 8 of 8 jobs green; py3.11 job 141945910965: 331 passed in 277.31s (0:04:37)
+  899dcce run 46448072285, 8 of 8 jobs green; py3.11 job 141950761694: 331 passed in 145.08s (0:02:25)
+  5f191e3 run 46474380504, 8 of 8 jobs green; py3.11 job 142044464685: 331 passed in 141.68s (0:02:21)
