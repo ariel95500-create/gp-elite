@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.5.1
+
+Seven corrections found by the audit of the code made before the
+publication of 1.5.0 (`benchmarks/results_1.5/release/audit/`), all present
+in 1.4.0 already, none of which changes a model
+(`benchmarks/results_1.5.1/`):
+- `mse_train` of a model that is a constant is its mean squared error on
+  the training rows; it was 1,000 too large, a penalty the search adds to
+  constants;
+- a fit leaves the global generators of `random` and `numpy.random` as it
+  found them, so the caller's own draws after a fit are those they would
+  have been without it;
+- `extrapolate_feature` given as an integer must be the index of a column,
+  or `ValueError`; out of range, it was ignored without a word with one
+  restart, and raised `IndexError` after every restart with several;
+- units given as text: a group in parentheses takes an exponent
+  (`"(m/s)^2"`); a number where a unit is expected (`"10*m"`), but the 1 of
+  `"1/s"`, and an empty group are refused, where they became dimensions of
+  their own;
+- `check_dimensions` and `audit_pareto` read a feature given as `Xi` or by
+  its name (`feature_names=`, new and optional, for `check_dimensions`), and
+  units given as text; a key that names no feature raises `ValueError`,
+  where the feature was taken as dimensionless;
+- `stability_analysis` says why when every run fails (`error`), and its
+  result then carries `median_r2`, NaN;
+- option 7 of the console (forecasting) runs once GP_ELITE is installed; it
+  looked for a file `api.py` in the current folder.
+
+Each correction has its tests (`tests/test_corrections_1_5_1.py`, 20 tests,
+all failing on 1.5.0). Measured beside 1.5.0 from PyPI, the models are the
+same at equal seed and equal work (the comparisons of 1.5: the 13 reference
+configurations, 615 fits of the 41 Feynman equations, the 400 of the TP
+diagnostic and the console), and so is the speed (696.1 s against 693.1 s
+for 205 fits).
+
+Left for 1.6, since their correction changes results: the dimension of
+`max2` and `min2` under units (the product of their arguments', where it is
+their common one); the import of a grammar and the transfer between
+problems of the console's benchmark, which `evolve` empties at its start;
+the bias of the Syracuse mode towards little-used features, off in parallel
+workers; and what `seed=None` gives, the model of seed 0.
+
 ## 1.5.0 — "Mosaic"
 
 The engine in modules. Until 1.4.0 it was one file, `gp_elite/core.py`, of
