@@ -52,3 +52,65 @@
     19 failed, 280 passed in 185.70s (0:03:05)
 === 792e24e 1.5.1, correction 2: a fit leaves the caller's random generators as they were
     gp_elite imported from: /tmp/suite_792e24e/gp_elite/__init__.py
+    _____________ test_7_stability_analysis_says_why_every_run_failed ______________
+        def test_7_stability_analysis_says_why_every_run_failed():
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+    16 failed, 283 passed in 183.45s (0:03:03)
+=== 0cad0c4 1.5.1, correction 3: an integer extrapolate_feature must be a column index
+    gp_elite imported from: /tmp/suite_0cad0c4/gp_elite/__init__.py
+    _____________ test_7_stability_analysis_says_why_every_run_failed ______________
+        def test_7_stability_analysis_says_why_every_run_failed():
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+    13 failed, 286 passed in 183.45s (0:03:03)
+=== 2c258f2 1.5.1, correction 4: units as text, a group takes an exponent, a number is refused
+    gp_elite imported from: /tmp/suite_2c258f2/gp_elite/__init__.py
+    _____________ test_7_stability_analysis_says_why_every_run_failed ______________
+        def test_7_stability_analysis_says_why_every_run_failed():
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+    5 failed, 294 passed in 187.96s (0:03:07)
+=== cedd715 1.5.1, correction 5: check_dimensions reads features by Xi or name, units as text
+    gp_elite imported from: /tmp/suite_cedd715/gp_elite/__init__.py
+    _____________ test_7_stability_analysis_says_why_every_run_failed ______________
+        def test_7_stability_analysis_says_why_every_run_failed():
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+    2 failed, 297 passed in 192.32s (0:03:12)
+=== 6a34791 1.5.1, correction 7: stability_analysis says why every run failed
+    gp_elite imported from: /tmp/suite_6a34791/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+    1 failed, 298 passed in 202.79s (0:03:22)
+=== 3cae5f7 1.5.1, correction 9: option 7 of the console imports the API of the package
+    gp_elite imported from: /tmp/suite_3cae5f7/gp_elite/__init__.py
+    299 passed in 185.83s (0:03:05)
+=== ended 2026-11-30T13:14:07Z
