@@ -1,0 +1,50 @@
+texts: 1.5.0 4702, 1.5.1 4702, same set: True
+parsed by 1.5.0: 4108; by 1.5.1: 4106
+parsed by 1.5.0 and the same with 1.5.1: 4078; not the same: 30
+of the changed, refused by 1.5.1: 30; parsed differently: 0
+of the changed: an empty group 2, an operator before ')' 28, other 0
+of the changed, 1.5.0 gave a key ')': 30
+refused by 1.5.0, parsed by 1.5.1: 28
+
+1.5.0: texts parsed into a dimension that is not a name (')', '*', a number...): 31
+1.5.1: texts parsed into a dimension that is not a name: 1
+   1.5.1 '(*)'        -> {'*': 1.0}   (1.5.0: {'*': 1.0})
+
+texts with a number in the place of a unit (not after '^', not the 1): 63
+   '*1^-1'        1.5.0 ValueError: unite invalide '*1^-1' : fin de chaine inattendue | 1.5.1 ValueError: unite invalide '*1^-1' : fin de chaine inattendue
+   '-*1^-1'       1.5.0 ValueError: unite invalide '-*1^-1' : jeton non reconnu | 1.5.1 ValueError: unite invalide '-*1^-1' : jeton non reconnu
+   '-/1^2'        1.5.0 ValueError: unite invalide '-/1^2' : jeton non reconnu | 1.5.1 ValueError: unite invalide '-/1^2' : jeton non reconnu
+   '/1^2'         1.5.0 ValueError: unite invalide '/1^2' : fin de chaine inattendue | 1.5.1 ValueError: unite invalide '/1^2' : fin de chaine inattendue
+   '1*1^-1'       1.5.0 {} | 1.5.1 {}
+   '1/1^2'        1.5.0 {} | 1.5.1 {}
+   '1^-1'         1.5.0 {} | 1.5.1 {}
+   '1^0.5'        1.5.0 {} | 1.5.1 {}
+   '1^2'          1.5.0 {} | 1.5.1 {}
+   'A*1^-1'       1.5.0 {'A': 1.0} | 1.5.1 {'A': 1.0}
+   'A/1^2'        1.5.0 {'A': 1.0} | 1.5.1 {'A': 1.0}
+   'C*1^-1'       1.5.0 {'A': 1.0, 's': 1.0} | 1.5.1 {'A': 1.0, 's': 1.0}
+   'C/1^2'        1.5.0 {'A': 1.0, 's': 1.0} | 1.5.1 {'A': 1.0, 's': 1.0}
+   'Hz*1^-1'      1.5.0 {'s': -1.0} | 1.5.1 {'s': -1.0}
+   'Hz/1^2'       1.5.0 {'s': -1.0} | 1.5.1 {'s': -1.0}
+   'J*1^-1'       1.5.0 {'kg': 1.0, 'm': 2.0, 's': -2.0} | 1.5.1 {'kg': 1.0, 'm': 2.0, 's': -2.0}
+   'J/1^2'        1.5.0 {'kg': 1.0, 'm': 2.0, 's': -2.0} | 1.5.1 {'kg': 1.0, 'm': 2.0, 's': -2.0}
+   'K*1^-1'       1.5.0 {'K': 1.0} | 1.5.1 {'K': 1.0}
+   'K/1^2'        1.5.0 {'K': 1.0} | 1.5.1 {'K': 1.0}
+   'N*1^-1'       1.5.0 {'kg': 1.0, 'm': 1.0, 's': -2.0} | 1.5.1 {'kg': 1.0, 'm': 1.0, 's': -2.0}
+
+the texts the documents cite:
+   '10*m'         in the records: False 1.5.0 - | 1.5.1 -
+   'm*2'          in the records: False 1.5.0 - | 1.5.1 -
+   '1/s'          in the records: True  1.5.0 {'s': -1.0} | 1.5.1 {'s': -1.0}
+   '(m/s)^2'      in the records: False 1.5.0 - | 1.5.1 -
+   'kg*(m/s)^2'   in the records: False 1.5.0 - | 1.5.1 -
+   '()'           in the records: True  1.5.0 {')': 1.0} | 1.5.1 ValueError: unite invalide '()' : groupe vide
+   'm/(s'         in the records: False 1.5.0 - | 1.5.1 -
+   'kg^'          in the records: False 1.5.0 - | 1.5.1 -
+   'm garbage'    in the records: False 1.5.0 - | 1.5.1 -
+   '(*)'          in the records: True  1.5.0 {'*': 1.0} | 1.5.1 {'*': 1.0}
+   '(/)'          in the records: False 1.5.0 - | 1.5.1 -
+   '(^)'          in the records: False 1.5.0 - | 1.5.1 -
+   'm*(*)'        in the records: False 1.5.0 - | 1.5.1 -
+   '1'            in the records: True  1.5.0 {} | 1.5.1 {}
+   '(1)'          in the records: True  1.5.0 {} | 1.5.1 {}
