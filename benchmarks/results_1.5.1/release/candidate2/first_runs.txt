@@ -1,0 +1,30 @@
+first_runs.sh, 2026-11-30T15:14, load before: 1.23 1.31 1.34
+  150: 1.5.0 /tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/first_runs/venv150/lib/python3.11/site-packages/gp_elite/__init__.py
+  151: 1.5.1 /tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/first_runs/venv151/lib/python3.11/site-packages/gp_elite/__init__.py
+the new environments:
+  150: .pyc of scikit-learn 0, of SciPy 0, of gp_elite 24
+  151: .pyc of scikit-learn 0, of SciPy 0, of gp_elite 24
+after runs 1 and 2:
+  150: .pyc of scikit-learn 0, of SciPy 0, of gp_elite 24
+  151: .pyc of scikit-learn 0, of SciPy 0, of gp_elite 24
+after the imports:
+  150: .pyc of scikit-learn 107, of SciPy 405, of gp_elite 24
+  151: .pyc of scikit-learn 107, of SciPy 405, of gp_elite 24
+time_s, in the order of the runs
+              run150_1  run151_1  run150_2  run151_2  run150_3  run151_3
+A_feyn            1.01      0.95      0.97      1.04      1.02      0.92
+B_cpu             2.83      2.67      2.75      2.85      2.73      2.63
+C_big             2.53      2.61      2.48      2.55      2.50      2.51
+D_units           2.73      2.58      2.59      2.59      2.47      2.66
+E_minmax          3.75      3.47      3.69      3.69      2.11      2.18
+F_robust          2.46      2.45      2.42      2.47      2.47      2.41
+G_restarts        1.27      1.27      1.26      1.28      1.21      1.17
+H_parallel        0.77      0.74      0.81      0.80      0.68      0.73
+I_sklearn         3.34      3.34      3.52      3.28      1.89      1.91
+J_extrap          1.23      1.31      1.24      1.28      1.15      1.22
+K_thorough        0.56      0.55      0.67      0.54      0.51      0.55
+L_standard        3.02      3.04      2.99      3.07      1.64      1.75
+M_twice           1.86      1.89      2.09      1.92      1.88      1.98
+total             27.4      26.9      27.5      27.4      22.2      22.6
+the models of the six runs, every field but the time: identical
+load after: 1.54 1.47 1.40, 15:17
