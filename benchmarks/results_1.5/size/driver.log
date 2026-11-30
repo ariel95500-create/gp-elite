@@ -1,0 +1,92 @@
+--- size study, bench of 2cb14bf, Model name: Intel(R) Xeon(R) Processor, 4 cores
+benchmarks/results_1.5/size/driver.sh: 24: cannot open /home/user/size_records/campaign.jsonl: No such file
+--- slice 2026-11-23T21:11 (0 done), Model name: Intel(R) Xeon(R) Processor
+1845 jobs to run, 0 already done
+25 done, 9 s elapsed, 1819 left
+50 done, 30 s elapsed, 1792 left
+75 done, 374 s elapsed, 1770 left
+100 done, 475 s elapsed, 1745 left
+125 done, 542 s elapsed, 1720 left
+150 done, 761 s elapsed, 1694 left
+175 done, 998 s elapsed, 1669 left
+200 done, 1059 s elapsed, 1643 left
+225 done, 1265 s elapsed, 1620 left
+250 done, 1607 s elapsed, 1595 left
+275 done, 1869 s elapsed, 1567 left
+300 done, 2118 s elapsed, 1545 left
+325 done, 2226 s elapsed, 1519 left
+time slice over: 1498 jobs left for the next call
+r100         first 10 fits: median     0.3 s, budget    30 s
+r1000        first 10 fits: median     0.3 s, budget    30 s
+r10000       first 10 fits: median     0.8 s, budget    30 s
+r100000      first 10 fits: median     5.3 s, budget    30 s
+r100000_10T  first 10 fits: median     5.3 s, budget   300 s
+k5           first 10 fits: median     0.3 s, budget    30 s
+k10          first 10 fits: median     0.3 s, budget    30 s
+k20          first 10 fits: median     0.4 s, budget    30 s
+k20_10T      first 10 fits: median     0.4 s, budget   300 s
+--- slice 2026-11-23T21:56 (347 done), Model name: Intel(R) Xeon(R) Processor
+1498 jobs to run, 347 already done
+25 done, 161 s elapsed, 1473 left
+50 done, 210 s elapsed, 1448 left
+75 done, 385 s elapsed, 1422 left
+100 done, 783 s elapsed, 1398 left
+125 done, 810 s elapsed, 1373 left
+150 done, 849 s elapsed, 1347 left
+175 done, 1133 s elapsed, 1323 left
+200 done, 1356 s elapsed, 1298 left
+225 done, 1419 s elapsed, 1273 left
+250 done, 1700 s elapsed, 1248 left
+275 done, 2058 s elapsed, 1222 left
+300 done, 2287 s elapsed, 1198 left
+325 done, 2585 s elapsed, 1170 left
+350 done, 2646 s elapsed, 1148 left
+375 done, 3082 s elapsed, 1122 left
+400 done, 3201 s elapsed, 1098 left
+425 done, 3236 s elapsed, 1072 left
+450 done, 3402 s elapsed, 1046 left
+475 done, 3778 s elapsed, 1023 left
+500 done, 3797 s elapsed, 997 left
+525 done, 3868 s elapsed, 973 left
+550 done, 4169 s elapsed, 945 left
+575 done, 4365 s elapsed, 923 left
+600 done, 4402 s elapsed, 897 left
+625 done, 4691 s elapsed, 873 left
+650 done, 5117 s elapsed, 848 left
+675 done, 5253 s elapsed, 823 left
+700 done, 5518 s elapsed, 798 left
+725 done, 5625 s elapsed, 772 left
+750 done, 6121 s elapsed, 748 left
+775 done, 6177 s elapsed, 723 left
+800 done, 6217 s elapsed, 697 left
+time slice over: 685 jobs left for the next call
+--- slice 2026-11-23T23:43 (1160 done), Model name: Intel(R) Xeon(R) Processor
+685 jobs to run, 1160 already done
+25 done, 458 s elapsed, 659 left
+50 done, 504 s elapsed, 635 left
+75 done, 546 s elapsed, 609 left
+100 done, 872 s elapsed, 585 left
+125 done, 1106 s elapsed, 560 left
+150 done, 1154 s elapsed, 534 left
+175 done, 1447 s elapsed, 510 left
+200 done, 1818 s elapsed, 484 left
+225 done, 2051 s elapsed, 460 left
+250 done, 2361 s elapsed, 434 left
+275 done, 2406 s elapsed, 410 left
+300 done, 2884 s elapsed, 384 left
+325 done, 3016 s elapsed, 359 left
+350 done, 3041 s elapsed, 335 left
+375 done, 3186 s elapsed, 307 left
+400 done, 3552 s elapsed, 285 left
+425 done, 3576 s elapsed, 259 left
+450 done, 3645 s elapsed, 235 left
+475 done, 3873 s elapsed, 209 left
+500 done, 4080 s elapsed, 185 left
+525 done, 4115 s elapsed, 159 left
+550 done, 4316 s elapsed, 135 left
+575 done, 4846 s elapsed, 110 left
+600 done, 4935 s elapsed, 84 left
+625 done, 5100 s elapsed, 60 left
+650 done, 5197 s elapsed, 32 left
+675 done, 5694 s elapsed, 10 left
+--- all done 2026-11-24T01:23
