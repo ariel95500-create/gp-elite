@@ -122,3 +122,49 @@ gate 16:
 
 `benchmarks/results_1.5.1/`: the run of the new tests on 1.5.0, the runs of
 C2 and their comparisons, the timings of C4, and the release.
+
+## After M5 (30 November 2026)
+
+The two reviews of M5 (`release/M5_review1.md`, `release/M5_review2.md`)
+found that the first candidate (f3eb5d3) leaves part of four corrections
+undone and changes three behaviours of 1.5.0 that no text announced:
+- **left undone:** a key past the last column is still taken without a word
+  (correction 5); an operator where a unit is expected, `(*)`, is still read
+  as a unit (correction 4); a bool or a float given as `extrapolate_feature`
+  is truncated, not refused (correction 3); option 7 of the console still
+  fails, after the fit, on a table under 30 rows (correction 9); with
+  `n_bootstrap=0`, `stability_analysis` says every run failed (correction 7);
+- **changed without a word:** the wrapper of correction 2 moves the warning
+  of an inexact formula into the package and hides the signature of
+  `symbolic_regression` from `inspect.getfullargspec`; correction 5 refuses
+  units given as pairs or as a mapping that is not a `dict`, which 1.5.0
+  read, and reads a key written in digits as a name before an index; and
+  correction 4 accepts `(*)^2`, which 1.5.0 refused.
+
+They are corrected as the corrections were, and none of these corrections
+changes a model:
+1. **The tests first,** committed before any change of the code: in
+   `tests/test_corrections_1_5_1.py`, one test or more for each case left
+   undone, each failing on 1.5.0 and on the first candidate, and tests that
+   hold the corrections more tightly, each failing on 1.5.0; in
+   `tests/test_corrections_1_5_1_unchanged.py`, one test or more for each
+   behaviour changed without a word, each passing on 1.5.0 and failing on
+   the first candidate (`release/m5/after/new_tests_before_their_corrections.txt`).
+2. **Then the corrections,** one commit each; after each, the whole suite
+   runs, and the only tests that fail are those of the corrections not yet
+   made, which is recorded.
+3. **Then the second candidate:** the version stays 1.5.1. Its wheel is
+   built and measured as the plan asks of the wheel built for the release
+   (M1 and M4), with one change that removes a deviation: C2 compares it
+   with a run of A1 made now with 1.5.0 installed from PyPI, as written above
+   ("Against 1.5.0 from PyPI"), and also with the run of the wheel of 1.5.0
+   of 24 November that the criteria and the first M1 used.
+
+Two deviations from this plan, both reported to the author on 30 November:
+- C2 of the criteria and of the first M1 compared 1.5.1 with the run of 24
+  November of the wheel of 1.5.0 (`../results_1.5/split/a1/runs/a1_rel2`),
+  whose 29 files are those published on PyPI, and not with a run of 1.5.0
+  installed from PyPI;
+- after each of the seven corrections only its own tests were run, not the
+  whole suite; the suite was run at each of their commits afterwards
+  (`release/m5/after/suite_at_each_commit.txt`).

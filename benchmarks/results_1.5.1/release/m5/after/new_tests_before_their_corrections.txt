@@ -1,0 +1,86 @@
+The tests written after M5 (tests/test_corrections_1_5_1.py, its section after M5, and
+tests/test_corrections_1_5_1_unchanged.py), run before any correction of the code, on
+2026-11-30T13:00Z, each file copied alone into /tmp/newtests, against:
+- the first candidate: the working tree, gp_elite/ of f3eb5d3 (/venv15s, Python 3.11.18);
+- 1.5.0 from PyPI (/venv15p, Python 3.11.18).
+
+=== the first candidate
+gp_elite 1.5.1 /home/user/gp-elite/gp_elite/__init__.py
+E           TypeError: unsupported format string passed to NoneType.__format__
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[True]
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[False]
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[k2] - F...
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[1.9] - ...
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[0.5] - ...
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[1.0] - ...
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(/)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(^)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)*m]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[m/(/)]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_0]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_1]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X2]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X[2]]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[5]
+FAILED test_corrections_1_5_1.py::test_5_audit_pareto_refuses_a_key_past_the_last_column
+FAILED test_corrections_1_5_1.py::test_5_the_message_of_a_key_that_names_no_feature
+FAILED test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure - Asse...
+FAILED test_corrections_1_5_1.py::test_9_option_7_runs_to_its_end_on_a_small_table
+FAILED test_corrections_1_5_1_unchanged.py::test_2_the_warning_of_an_inexact_formula_names_the_callers_line
+FAILED test_corrections_1_5_1_unchanged.py::test_2_through_the_estimator_it_names_the_estimator
+FAILED test_corrections_1_5_1_unchanged.py::test_2_the_signature_is_the_function_s_own
+FAILED test_corrections_1_5_1_unchanged.py::test_4_an_operator_raised_to_a_power_stays_refused
+FAILED test_corrections_1_5_1_unchanged.py::test_5_units_given_as_pairs_or_as_a_mapping_are_read_as_before
+FAILED test_corrections_1_5_1_unchanged.py::test_5_a_key_in_digits_is_a_column_index
+26 failed, 26 passed in 7.27s
+
+=== 1.5.0 from PyPI
+gp_elite 1.5.0 /venv15p/lib/python3.11/site-packages/gp_elite/__init__.py
+FAILED test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+FAILED test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+FAILED test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+FAILED test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+FAILED test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+FAILED test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+FAILED test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+FAILED test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+FAILED test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+FAILED test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+FAILED test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+FAILED test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+FAILED test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+FAILED test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+FAILED test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+FAILED test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+FAILED test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+FAILED test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+FAILED test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+FAILED test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+FAILED test_corrections_1_5_1.py::test_1_the_errors_of_a_constant_model_add_up_over_the_rows
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[True]
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[False]
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[k2] - F...
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[1.9] - ...
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[0.5] - ...
+FAILED test_corrections_1_5_1.py::test_3_a_bool_or_a_float_is_refused[1.0] - ...
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(/)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(^)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)*m]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[m/(/)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(m*)]
+FAILED test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(kg/)]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_0]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_1]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X2]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X[2]]
+FAILED test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[5]
+FAILED test_corrections_1_5_1.py::test_5_audit_pareto_refuses_a_key_past_the_last_column
+FAILED test_corrections_1_5_1.py::test_5_the_names_are_read_in_their_order_and_the_formula_both_ways
+FAILED test_corrections_1_5_1.py::test_5_a_negative_index_and_Xi_beyond_nine
+FAILED test_corrections_1_5_1.py::test_5_the_message_of_a_key_that_names_no_feature
+FAILED test_corrections_1_5_1.py::test_7_the_first_exception_is_kept_and_printed
+FAILED test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure - KeyE...
+FAILED test_corrections_1_5_1.py::test_9_option_7_runs_to_its_end_on_a_small_table
+46 failed, 6 passed in 7.34s
