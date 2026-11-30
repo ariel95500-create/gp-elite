@@ -137,7 +137,9 @@ the last digit of a value, and the search can then take another path.
 With `seed=None`, the default, a fit is seeded with 0: two calls give the same
 model; pass different seeds to see how much the results vary. Since 1.5.1 a fit
 leaves the global generators of `random` and `numpy.random` as it found them, so
-your own random draws after a fit are those they would have been without it.
+your own random draws after a fit are those they would have been without it: a
+script that draws its data after a fit gets other data than with 1.5.0, and so
+other models.
 
 **Scripts and parallel islands.** On machines with four cores or more, islands run
 in parallel worker processes. Those workers are started with `spawn` on every

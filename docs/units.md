@@ -25,8 +25,12 @@ per-name (`{"X0": "kg"}`) and per-index (`{0: "kg"}`) forms. A malformed string
 (`"m/(s"`, `"kg^"`, `"m garbage"`) raises an error instead of being guessed.
 Since 1.5.1 a group in parentheses takes an exponent (`"(m/s)^2"`,
 `"kg*(m/s)^2"`), and a number where a unit is expected (`"10*m"`, `"m*2"`), but
-the 1 of `"1/s"`, raises an error like the others. `check_dimensions` and
-`audit_pareto` read the same forms, and a feature given by its name.
+the 1 of `"1/s"`, an operator where a unit is expected (`"(*)"`) and an empty
+group (`"()"`) raise an error like the others. `check_dimensions` and
+`audit_pareto` read the same forms, and a feature given by its name: through the
+argument `feature_names=` of `check_dimensions`, and with the names of the result
+for `audit_pareto`. A key that names no feature raises an error, and so does an
+index past the last column when the names are known.
 
 **Measured effect** — Feynman II.11.3, `x = q·Ef/(m·(w0²−w²))`, 5 variables,
 5 seeds, 40 generations, identical budget for the first two arms:

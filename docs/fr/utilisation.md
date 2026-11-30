@@ -151,7 +151,9 @@ Avec `seed=None`, le réglage par défaut, un ajustement prend la graine 0 : deu
 appels rendent le même modèle ; passez des graines différentes pour voir combien
 les résultats varient. Depuis la 1.5.1, un ajustement laisse les générateurs
 globaux de `random` et de `numpy.random` comme il les a trouvés : vos propres
-tirages aléatoires après un ajustement sont ceux qu'ils auraient été sans lui.
+tirages aléatoires après un ajustement sont ceux qu'ils auraient été sans lui. Un
+script qui tire ses données après un ajustement obtient donc d'autres données
+qu'avec la 1.5.0, et d'autres modèles.
 
 **Scripts et îles parallèles.** Sur une machine à quatre cœurs ou plus, les îles
 tournent dans des processus parallèles. Ces processus sont démarrés en mode
