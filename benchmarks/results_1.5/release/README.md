@@ -175,6 +175,26 @@ the paper does not change. The files to publish are built again from the
 commit of this decision, since the description of the PyPI page is the
 README (`publish/`).
 
+## Publication (30 November 2026)
+
+- **The merge.** The pull request of the release (#13) was merged into
+  `main` by a merge commit, 1771664, whose tree is that of ed32d2c. The
+  **Tests** workflow is green for ed32d2c, on its push and on the pull
+  request, and for the merge commit on `main` (`ci_runs.txt`).
+- **PyPI.** The author published the two files on 30 November 2026, at
+  08:44 UTC, after the run on `main` had ended green. Their SHA-256 on PyPI are those of the files
+  built from 327b8c7 (`publish/files.txt`), and the description of the page
+  is the README. gp-elite 1.5.0, installed from PyPI in a fresh environment
+  here (`/venv15p`, with the packages of `/venv14p`), imports as 1.5.0, and
+  its 29 files of `gp_elite/` are identical to those of `main`, so to those
+  of the second candidate that M1 and M4 measured.
+- **The release page.** The release `1.5.0 "Mosaic"` on GitHub was published
+  at 08:50 UTC with the two files, whose SHA-256 are those of `publish/files.txt`.
+  Its tag is on the merge commit 1771664, and is spelled `V1.5.0`, with a
+  capital V, where the earlier tags are `v0.9.0` to `v1.4.0`. The **Tests**
+  workflow is green on the tag, and so is the **Draft PDF** workflow of the
+  paper (`ci_runs.txt`).
+
 ## Files
 
 - `run_m1.sh`, `M1.log`, `M1_A1.txt`, `M1_A3.txt`, `M1_A3_timing.jsonl`,
