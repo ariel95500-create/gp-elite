@@ -1,0 +1,15 @@
+== docs/usage.md | docs/fr/utilisation.md
+   EN: With `seed=None`, the default, a fit is seeded with 0: two calls give the same model; pass different seeds to see how much the results vary. Since 1.5.1 a fit leaves the global generators of `random` and `numpy.random` as it found them, so your own random draws after a fit are those they would have been without it.
+   FR: Avec `seed=None`, le réglage par défaut, un ajustement prend la graine 0 : deux appels rendent le même modèle ; passez des graines différentes pour voir combien les résultats varient. Depuis la 1.5.1, un ajustement laisse les générateurs globaux de `random` et de `numpy.random` comme il les a trouvés : vos propres tirages aléatoires après un ajustement sont ceux qu'ils auraient été sans lui.
+   code spans equal: True (3)
+   numbers outside code spans equal: True  EN ['0', '1.5.1']  FR ['0', '1.5.1']
+== docs/units.md | docs/fr/unites.md
+   EN: Since 1.5.1 a group in parentheses takes an exponent (`"(m/s)^2"`, `"kg*(m/s)^2"`), and a number where a unit is expected (`"10*m"`, `"m*2"`), but the 1 of `"1/s"`, raises an error like the others. `check_dimensions` and `audit_pareto` read the same forms, and a feature given by its name.
+   FR: Depuis la 1.5.1, un groupe entre parenthèses prend un exposant (`"(m/s)^2"`, `"kg*(m/s)^2"`), et un nombre à la place d'une unité (`"10*m"`, `"m*2"`), sauf le 1 de `"1/s"`, lève une erreur comme les autres. `check_dimensions` et `audit_pareto` lisent les mêmes formes, et une variable donnée par son nom.
+   code spans equal: True (7)
+   numbers outside code spans equal: True  EN ['1.5.1', '1']  FR ['1.5.1', '1']
+== docs/features.md | docs/fr/caracteristiques.md
+   EN: - **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage. Up to 1.5.1 the import has no effect, nor has the transfer between problems of the console's benchmark: the search empties these memories when it starts, just after they were loaded. The export works; the correction is planned for 1.6
+   FR: - **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance mesuré. Jusqu'à la 1.5.1, l'import n'a pas d'effet, pas plus que le transfert entre problèmes du banc d'essai de la console : la recherche vide ces mémoires en démarrant, juste après leur chargement. L'export fonctionne ; la correction est prévue pour la 1.6
+   code spans equal: True (0)
+   numbers outside code spans equal: True  EN ['1.5.1', '1.6']  FR ['1.5.1', '1.6']

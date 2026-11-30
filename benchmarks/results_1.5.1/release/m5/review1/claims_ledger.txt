@@ -1,0 +1,185 @@
+M5 review 1: every claim checked, one per line.
+Format: document:line | the claim (short) | verdict (ok, or the finding number of review1_report.md) | evidence
+Paths: R = benchmarks/results_1.5.1, R5 = benchmarks/results_1.5, W = this folder (review1/).
+
+== CHANGELOG.md (the 1.5.1 entry, L3-43)
+CHANGELOG:5-6 | seven corrections, from the audit before the publication of 1.5.0 | ok | R5/release/audit/README.md points 1,2,3,4,5,7,9
+CHANGELOG:6-7 | all present in 1.4.0 already | ok | audit README L13; check_api.txt, check_units.txt (both versions)
+CHANGELOG:7-8 | none of which changes a model | ok | W/a1_compare.txt (criteria and M1 C2 identical)
+CHANGELOG:9-10 | mse_train of a constant model is its MSE on the training rows | ok | gp_elite/api.py L982-995
+CHANGELOG:10-11 | it was 1,000 too large, a penalty the search adds to constants | finding 6 | scoring.py L223, L253; api.py@1771664 L952, L965
+CHANGELOG:12-14 | a fit leaves random and numpy.random as found | ok | api.py L493-513 (wrapper, try/finally); sklearn_api.py L35, L117
+CHANGELOG:15-16 | an integer extrapolate_feature must be a column index, or ValueError | ok | api.py L717-727
+CHANGELOG:16-17 | out of range: ignored with one restart, IndexError after every restart with several | finding 13 | R5/release/audit/check_api.txt D (-1, restarts=2: ran)
+CHANGELOG:18-19 | a group in parentheses takes an exponent | ok | dim_search.py factor()/exponent(); R/checks units: 28 texts newly parsed
+CHANGELOG:19-21 | a number where a unit is expected, but the 1, refused | ok | dim_search.py (kind num, t != "1"); tests test_4 (c1, c3)
+CHANGELOG:20-21 | an empty group refused, where they became dimensions of their own | ok | W/units_check.txt ('()' and '()^2')
+CHANGELOG:22-24 | check_dimensions and audit_pareto read Xi, a name, feature_names= new and optional | ok | dimensions.py L153-174, L187, L227
+CHANGELOG:24 | and units given as text | ok | dimensions.py _as_dimension, target_dim
+CHANGELOG:24-25 | a key that names no feature raises ValueError | finding 1 | W/feature_index_ast.txt
+CHANGELOG:26-27 | stability_analysis says why (error), carries median_r2 NaN | ok | stability.py L105-111
+CHANGELOG:28-29 | option 7 runs once GP_ELITE is installed | finding 12 | tests/test_corrections_1_5_1.py test_9 (reaches the API only)
+CHANGELOG:29 | it looked for a file api.py in the current folder | ok | console.py@1771664 (import api)
+CHANGELOG:31-32 | tests/test_corrections_1_5_1.py, 20 tests, all failing on 1.5.0 | ok | R/c1_new_tests_on_1.5.0.txt (20 failed)
+CHANGELOG:32 | measured beside 1.5.0 from PyPI | finding 4 | R/run_criteria.sh L5-8 (a1_rel2), W/venv15p_check.txt
+CHANGELOG:32-35 | the models the same: 13 configurations, 615 fits of 41 equations, 400 TP, console | ok | W/a1_compare.txt
+CHANGELOG:35-36 | speed 693.1 s against 695.0 s for 205 fits | ok | W/c4_timing.txt (M1: B 693.08, A 695.05)
+CHANGELOG:38-40 | left for 1.6: max2/min2 dimension, the product where it is their common one | ok | dimensions.py _combine (unknown binary: _mul)
+CHANGELOG:40-41 | grammar import and benchmark transfer, emptied by evolve at its start | ok | search.py L235-238; memory.py import_grammar fills transitions
+CHANGELOG:42-43 | the Syracuse bias, off in parallel workers | ok | audit README point 10
+CHANGELOG:43 | seed=None gives the model of seed 0 | ok | api.py L789 (_base_seed), L823-825
+
+== CITATION.cff
+CITATION.cff:14 | version: 1.5.1 | ok | pyproject.toml, environments.txt
+CITATION.cff:15 | date-released: 2026-11-30 | finding 9 | PLAN L118 (gate 16 decides the date); f3eb5d3 message
+
+== docs/usage.md L137-140 and docs/fr/utilisation.md L150-154 (each claim checked in both)
+usage:137 / utilisation:150 | seed=None is the default | ok | api.py L525 (seed: Optional[int] = None)
+usage:137 / utilisation:150 | a fit is seeded with 0 | ok | api.py L789, L823-825
+usage:137-138 / utilisation:150-151 | two calls give the same model | ok | api.py (re-seeded per restart); audit check_api.txt C2
+usage:138-139 / utilisation:152-153 | since 1.5.1 the global generators are left as found | ok | api.py L493-513
+usage:139-140 / utilisation:153-154 | your draws after a fit are those without it | ok | same; test_2 (c3, M4)
+usage vs utilisation | the two languages | ok | W/en_fr.txt
+
+== docs/units.md L24-28 and docs/fr/unites.md L25-30
+units:24-25 / unites:25-26 | a malformed string raises an error instead of being guessed | finding 3 | R/checks/units_1.5.1.json "(*)"
+units:26-27 / unites:27-28 | since 1.5.1 a group takes an exponent ("(m/s)^2", "kg*(m/s)^2") | ok | dim_search.py; test_4 group (c3, M4)
+units:27-28 / unites:28-29 | a number ("10*m", "m*2"), but the 1 of "1/s", raises like the others | ok (but "like the others": finding 3) | dim_search.py; test_4 number
+units:28 / unites:29-30 | check_dimensions and audit_pareto read the same forms | ok | dimensions.py _as_dimension, _feature_index
+units:28 / unites:30 | and a feature given by its name | finding 14 | dimensions.py L166, L172-174
+units vs unites | the two languages | ok | W/en_fr.txt
+
+== docs/features.md L55 and docs/fr/caracteristiques.md L57
+features:55 / caracteristiques:57 | up to 1.5.1 the import has no effect | finding 15 (wording) | CHANGELOG L40-41
+features:55 / caracteristiques:57 | nor the transfer of the console's benchmark | ok | search.py L235-238; console.py L676, L839-843, L970-975
+features:55 / caracteristiques:57 | the search empties these memories when it starts, just after they were loaded | ok | same
+features:55 / caracteristiques:57 | the export works | ok | console.py export_grammar calls; audit point 8
+features:55 / caracteristiques:57 | the correction is planned for 1.6 | ok | PLAN L68-71, CHANGELOG L38-43
+features vs caracteristiques | the two languages | ok | W/en_fr.txt
+
+== benchmarks/results_1.5.1/PLAN.md (its statements of fact and what the release did of it)
+PLAN:3-4 | written on 30 November, before any change to the code | ok | 78deb28 09:02:56 < 1dc3886 09:07:34
+PLAN:15 | gate 15 validated on 30 November | ok | line added in 2ce686a, before 1dc3886
+PLAN:19-25 | the audit, ten defects, the decision of gate 14 | ok | R5/release/README.md L163-171; audit README
+PLAN:29-34 | correction 1 as planned | ok (wording: finding 6) | api.py L982-995
+PLAN:35-41 | correction 2 as planned | ok | api.py L493-513
+PLAN:42-44 | correction 3 as planned, before any fit | ok | api.py L717-727 (before the restart loop L813)
+PLAN:45-49 | correction 4 as planned; every well-formed unit that parses today parses the same | ok | W/units_check.txt
+PLAN:50-55 | correction 5: a key that names no feature raises ValueError | finding 1 | W/feature_index_ast.txt
+PLAN:56-59 | correction 7 as planned | ok | stability.py
+PLAN:60-61 | correction 9 as planned | ok | console.py L1099-1106
+PLAN:63-66 | what the documents say of what stays until 1.6 | ok | usage/utilisation, features/caracteristiques, CHANGELOG
+PLAN:75-78 | the tests first, failing on 1.5.0 from PyPI, the rest of the suite passing | ok | c1 record; ci_runs.txt (2ce686a: 20 failed, 279 passed)
+PLAN:79-80 | one commit per correction, after which the whole suite passes | finding 7 | git log times; ci_runs.txt
+PLAN:89-90 | C2 against 1.5.0 from PyPI | finding 4 | run_criteria.sh L5-8
+PLAN:123-124 | records: the runs of C2 | finding 2 | git ls-files (no a1_151r)
+
+== benchmarks/results_1.5.1/README.md
+README:3-4 | PLAN validated (gate 15) before any change to the code | ok | git log
+README:8-9 | 20 tests committed (2ce686a) before any correction | ok | git log; W/claims (test count by reading the file: 1+2+1+3+3+5+3+1+1)
+README:9-11 | on 1.5.0 from PyPI all 20 fail | ok | c1 record
+README:10-11 | each for the reason the audit gives | finding 11 | c1 record (AttributeError for test_5_audit_pareto)
+README:15-21 | the seven correction commits (7 hashes) | ok | git log subjects
+README:23 | 4,702 unit texts | ok | W/units_check.txt
+README:24 | 4,108 parse with 1.5.0 | ok | same
+README:24 | 4,078 parse the same with 1.5.1 | ok | same
+README:25 | the 30 others | ok | same
+README:25-26 | malformed: an empty group or an operator before ")" | ok | same (2 + 28)
+README:26 | that 1.5.0 turned into a dimension ")" | ok | same (30 of 30)
+README:30-31 | run_criteria.sh committed before it ran | ok | 0469d9e 09:13:42 < a1_151/started.txt 09:13:44
+README:31 | 09:13 to 10:24 UTC | ok | criteria.log
+README:32 | working tree in /venv15s, 1.5.0 from PyPI in /venv15p | ok | criteria.log
+README:36 | C1: fail on 1.5.0, pass on 1.5.1 | ok | c1, c3
+README:37 | C2: 13 configurations identical | ok | W/a1_compare.txt
+README:37 | C2: 615 fits identical | ok | same
+README:37 | C2: 400 TP identical | ok | same
+README:37 | C2: the console | ok (finding 16 on the comparison) | W/console_lines.txt
+README:37 | no model was a constant, so no mse_train differs | ok | W/a1_compare.txt (0 constants, min size 5 and 3)
+README:38 | C3: 299 passed under 3.9.25, 3.11.18, 3.14.6 | ok | c3_pytest_*.txt
+README:38 | the 279 of 1.5.0 and the 20 | ok | R5/release/candidate2/m4/summary.txt (279)
+README:39 | C4: 205 fits per engine, interleaved | ok | W/c4_timing.txt
+README:39 | alone on the machine | finding 17 | no record
+README:39 | 693.1 s for 1.5.0 | ok | W/c4_timing.txt (693.10)
+README:39 | 696.1 s for 1.5.1 | ok | same (696.08)
+README:39 | a ratio of 1.0043 | ok | same (1.004300)
+README:39 | the same formula in all 205 | finding 8 | W/truncation.txt (25 jobs at 160 characters)
+README:39 | the import 0.098 s and 0.099 s | ok (raw times not kept: finding 17) | c4_a3.txt
+README:41-43 | a1_rel2 is the run of the wheel of the second candidate | ok | R5/release/candidate2/run_m1.sh L14-15; a1_rel2/engine.txt
+README:42-43 | whose 29 files are those published on PyPI | finding 5 (no committed record of the PyPI side) | W/venv15p_check.txt
+README:47-48 | release/: the candidate, M1, M4, then M5 and gate 16 | ok | release/
+
+== benchmarks/results_1.5.1/release/README.md
+release:4 | 4 cores of an Intel Xeon | ok | M1.log
+release:4-6 | every fit in its own process, PYTHONHASHSEED=0, one BLAS thread, but M_twice | ok | run_a1.sh, speed_equivalence.py run(), phase1_bench.py, tp_diagnostic.py, time_a3.py
+release:10-11 | f3eb5d3 carries the engine of 3cae5f7 | ok | W/env_check.txt (gp_elite/ differs only in __version__)
+release:11-14 | changes only the version number (pyproject, __init__, CITATION) and opens the CHANGELOG | ok | W/env_check.txt
+release:14-15 | built with uv build from a clean export, 10:26 UTC | ok | build.sh, environments.txt L1
+release:15-17 | SHA-256 of the wheel and the archive | ok | W/env_check.txt (outside the repository: equal)
+release:16-17 | the 29 files of gp_elite/ in the wheel, each equal to the commit | ok | W/env_check.txt (29 of 29 by git show f3eb5d3)
+release:17-18 | /venv151r: the wheel alone with the packages of /venv14p (3.11.18) | ok | environments.txt
+release:18-19 | the comparison is 1.5.0 from PyPI (/venv15p) | ok for C4 (C2: finding 4) | run_m1.sh
+release:21 | M1 from 10:26 to 11:27 UTC | ok | M1.log
+release:24-28 | C2 all identical: 13, 615, 400, console | ok on the raw run outside the repository; finding 2 (not committed) | W/a1_compare.txt
+release:25-26 | a1_rel2's 29 files are those published on PyPI | finding 5 | W/venv15p_check.txt
+release:28-29 | no model is a constant, so no mse_train differs | ok | W/a1_compare.txt
+release:30-31 | C4 alone on the machine, 205 fits per engine, interleaved | ok (alone: finding 17) | W/c4_timing.txt
+release:31-32 | 695.0 s for 1.5.0, 693.1 s for the wheel, ratio 0.9972 | ok | W/c4_timing.txt (695.05, 693.08, 0.997166)
+release:32 | within the 3 % | ok | same
+release:33-34 | the same first 160 characters in all 205 jobs | ok | W/c4_timing.txt, truncation.txt
+release:35 | import 0.107 s and 0.114 s, median of 20 | ok (raw times not kept: finding 17) | M1_C4.txt
+release:35-36 | on the working tree, an hour earlier, 0.098 s and 0.099 s | ok | c4_a3.txt; criteria.log 10:14 vs M1 11:27
+release:37-38 | tests of the door and of the corrections: 96 passed | ok | M1_tests.txt; 76 (R5 candidate2/M1_A4.txt) + 20
+release:42-43 | the suite of f3eb5d3, copied alone into an empty folder | ok | m4/run.sh
+release:43-45 | a fresh environment per Python, the pins of the M4 of 1.4 | ok | m4/requirements_* vs R1.4 m4 (same but gp-elite)
+release:45-46 | each importing the installed 1.5.1 | ok | m4/summary.txt
+release:46-47 | from 11:27 to 11:36 UTC, last file at 11:36:54 | start ok; end: finding 17 | m4/summary.txt (start only)
+release:47-48 | 299 tests under each of the three; 279 + 20 | ok | m4/pytest_*.txt
+release:48-49 | twine check --strict passes for both files | ok | m4/twine_check.txt
+release:51-53 | Tests green from 3cae5f7 on every commit with a run, f3eb5d3 included | ok | W/ci_runs_check.txt, gh_runs_branch.tsv
+release:53-54 | two earlier runs red, as the plan wants them | red ok; "as the plan wants": finding 7 | W/ci_logs.txt
+release:54-55 | on 2ce686a, the tests before any correction | ok | W/ci_logs.txt (8 jobs, 20 failed)
+release:55-57 | on 2c258f2, corrections 1-4 only; under 3.11 the five tests of 5, 7, 9 fail, 294 pass | ok | W/ci_logs.txt (job 141742436354)
+release:57-59 | ci_runs.txt lists the runs since the restart, read after the last ended (9f16d56, green) | ok | W/ci_runs_check.txt
+release:63-69 | M5 and gate 16 to come | ok |
+
+== benchmarks/results_1.5.1/release/ci_runs.txt
+ci151:3 | read at 11:44 UTC, after the last run had ended | ok | API: 9f16d56 run updated 11:43:47Z
+ci151:4-5 | a push runs its last commit; paths-ignore *.md and paper/ | ok | .github/workflows/tests.yml L9-12
+ci151:5-6 | 78deb28, 5ba515a, ee4b052 changed only documents, no run | ok | git show --stat; W/gh_runs_branch.tsv
+ci151:6-8 | 1dc3886, 792e24e, 0cad0c4 pushed with 2c258f2; cedd715, 6a34791 with 3cae5f7 | consistent (no runs of their own); the push events were not all readable | W/gh_runs_branch.tsv
+ci151:9 | the matrix, 8 jobs | ok | tests.yml L23-34; W/gh_jobs.tsv
+ci151:12-21 | the 10 rows (id, commit, event, conclusion, created, updated) | ok | W/ci_runs_check.txt
+ci151:24-25 | 2ce686a: all 8 jobs failed | ok | W/gh_jobs.tsv
+ci151:25-27 | job 141741220191: 20 failed, 279 passed in 277.15s (pytest 9.2.0) | ok | W/ci_logs.txt
+ci151:27-28 | job 141741220170: 20 failed, 279 passed in 244.42s (pytest 8.4.2) | ok | same
+ci151:29 | 2c258f2: all 8 jobs failed | ok | W/gh_jobs.tsv
+ci151:29-31 | job 141742436354: 5 failed, 294 passed in 272.34s (9.2.0) | ok | W/ci_logs.txt
+ci151:31-32 | job 141742436340: 5 failed, 294 passed in 201.59s (8.4.2) | ok | same
+ci151:33-35 | the five: three of correction 5, one of 7, one of 9, in both | ok | same (and in all 8 jobs)
+ci151:37-39 | from 3cae5f7 every run green, 8 jobs | ok | W/gh_runs_branch.tsv, gh_jobs.tsv
+ci151:38-40 | jobs 141744503239 (269.26 s), 141783195229 (185.59 s), 141821744258 (189.25 s): 299 passed, pytest 9.2.0 | ok | W/ci_logs.txt
+ci151:42 | 10 runs, 8 green and 2 red | ok | W/ci_runs_check.txt
+
+== what this branch added to benchmarks/results_1.5/release/README.md (L178-205)
+r15:180-181 | PR #13 merged by a merge commit 1771664 whose tree is ed32d2c's | ok | git rev-parse (trees equal)
+r15:182-183 | Tests green for ed32d2c (push, PR) and the merge on main | ok | W/ci_runs_check.txt
+r15:184-185 | the author published on PyPI at 08:44 UTC | finding 5 (no record; PyPI not queried) |
+r15:185 | after the run on main had ended green | ok outside the repository (08:09:59Z); its end time missing from the record: finding 5 | W/gh_tags_release.txt
+r15:185-186 | SHA-256 on PyPI those of the files built from 327b8c7 | finding 5 |
+r15:186-187 | the description of the page is the README | finding 5 |
+r15:187-190 | /venv15p imports 1.5.0, its 29 files those of main, so of the second candidate | ok outside the repository; no record: finding 5 | W/venv15p_check.txt; criteria.log
+r15:191-192 | the release published at 08:50 UTC with the two files of files.txt | ok outside the repository; no record: finding 5 | W/gh_tags_release.txt
+r15:193 | its tag on 1771664, spelled V1.5.0 | ok | W/gh_tags_release.txt; git show-ref
+r15:194 | the earlier tags are v0.9.0 to v1.4.0 | finding 10 | W/gh_tags_release.txt (v0.2.0 to v1.4.0)
+r15:194-196 | Tests and Draft PDF green on the tag | ok | ci_runs.txt L100-101; API
+r15:197-199 | moved to a tag v1.5.0 on the same commit, created at 09:02 UTC | ok | API (runs created 09:02:48Z); git show-ref
+r15:199-200 | Tests and Draft PDF green on it (runs 46386903922, 46386903846) | ok outside the repository; no record: finding 5 | W/gh_tags_release.txt
+r15:200-201 | GitHub's pages and its API list the tags without regard to case: v1.5.0 alone | finding 10 | W/gh_tags_release.txt (the API lists V1.5.0)
+r15:201-202 | git shows V1.5.0 still there, on the same commit | ok | git show-ref --tags
+r15:203-204 | the removal refused from this session (HTTP 403) | finding 5 (no record) |
+
+== what this branch added to benchmarks/results_1.5/release/ci_runs.txt (L98-107)
+ci15:98 | read at 08:57 UTC, the runs since 9245f6a | ok (complete) | W/gh_runs_all.tsv
+ci15:100-106 | the 7 rows | ok; 3 rows lack the 'updated' column: finding 5 | W/ci_runs_check.txt
+ci15:100, 102 | 8 jobs green (tag, main) | ok | API job counts (success 8, success 8)
+ci15:107 | 327b8c7 pushed with ed32d2c, no run of its own | ok | merge-base; W/gh_runs_all.tsv

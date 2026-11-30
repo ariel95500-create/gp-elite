@@ -1,0 +1,83 @@
+engine 1.5.0 | probe audit_C
+  after the fit: (0.2854734806721313, 0.8501965476785818) | without a fit: (0.41661987254534116, 0.9296160928171479) | equal: False
+engine 1.5.1 | probe audit_C
+  after the fit: (0.41661987254534116, 0.9296160928171479) | without a fit: (0.41661987254534116, 0.9296160928171479) | equal: True
+
+engine 1.5.0 | probe restore
+  symbolic_regression(seed=None)                             restored: False | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=0)                                restored: False | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=7)                                restored: False | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=5, time_limit=-1) (raises)        restored: False | raised ValueError: time_limit must be a positive number of seconds (got -1.0)
+  symbolic_regression(seed=5, restarts=2, time_limit=60)     restored: False | -8.13132 + 9.44361 * exp(0.06489 * X1 * X0)
+  an exception inside the evolution                          restored: False | raised RuntimeError: inside the evolution
+  KeyboardInterrupt inside the evolution                     restored: False | raised KeyboardInterrupt: inside the evolution
+  GPEliteRegressor(random_state=0).fit                       restored: False | 0.0504919 + 1.00681 * X0 * X1
+  GPEliteRegressor(random_state=None).fit                    restored: False | 0.0504919 + 1.00681 * X0 * X1
+  stability_analysis(n_bootstrap=2)                          restored: False | ['(C + (C * (C * (X[1] * X[0]))))', '(C + (C * (X[1] * X[0])))']
+  core.evolve called directly (not a fit of the API)         restored: False | (15.410705 * (X0 * X1))
+engine 1.5.1 | probe restore
+  symbolic_regression(seed=None)                             restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=0)                                restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=7)                                restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=5, time_limit=-1) (raises)        restored: True  | raised ValueError: time_limit must be a positive number of seconds (got -1.0)
+  symbolic_regression(seed=5, restarts=2, time_limit=60)     restored: True  | -8.13132 + 9.44361 * exp(0.06489 * X1 * X0)
+  an exception inside the evolution                          restored: True  | raised RuntimeError: inside the evolution
+  KeyboardInterrupt inside the evolution                     restored: True  | raised KeyboardInterrupt: inside the evolution
+  GPEliteRegressor(random_state=0).fit                       restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  GPEliteRegressor(random_state=None).fit                    restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  stability_analysis(n_bootstrap=2)                          restored: True  | ['(C + (C * (C * (X[1] * X[0]))))', '(C + (C * (X[1] * X[0])))']
+  core.evolve called directly (not a fit of the API)         restored: False | (15.410705 * (X0 * X1))
+
+engine 1.5.0 | probe caller_state_and_model
+  seed=None after caller states 1, 2, then after a fit: ['0.0504919 + 1.00681 * X0 * X1', '0.0504919 + 1.00681 * X0 * X1', '0.0504919 + 1.00681 * X0 * X1'] | all equal: True
+engine 1.5.1 | probe caller_state_and_model
+  seed=None after caller states 1, 2, then after a fit: ['0.0504919 + 1.00681 * X0 * X1', '0.0504919 + 1.00681 * X0 * X1', '0.0504919 + 1.00681 * X0 * X1'] | all equal: True
+
+engine 1.5.0 | probe interleaved
+  problem 1: sum(X) 291.759629825851 | model -0.00277091 + 1.00106 * X0 * X1 | mse_validation 0.113804
+  problem 2: sum(X) 304.563495112463 | model 0.0962904 + 0.98002 * X0 * X1 | mse_validation 0.0383931
+  problem 3: sum(X) 289.964213625191 | model -0.0296653 + 1.00881 * X0 * X1 | mse_validation 0.084425
+engine 1.5.1 | probe interleaved
+  problem 1: sum(X) 291.759629825851 | model -0.00277091 + 1.00106 * X0 * X1 | mse_validation 0.113804
+  problem 2: sum(X) 303.464284869288 | model 0.0562691 + 0.988386 * X0 * X1 | mse_validation 0.0901796
+  problem 3: sum(X) 315.339981533522 | model -0.0733968 + 1.00795 * X0 * X1 | mse_validation 0.094226
+
+engine 1.5.0 | probe unseeded
+  draws after a fit, the caller never seeded: (0.8756465124561769, -0.5687813972965485, 0.9907906639399136, -0.6299414781155396)
+engine 1.5.1 | probe unseeded
+  draws after a fit, the caller never seeded: (0.2210771295946966, -0.08957417081576277, 0.9265515241211578, -0.4862005345194669)
+
+engine 1.5.0 | probe unseeded
+  draws after a fit, the caller never seeded: (0.8756465124561769, -0.5687813972965485, 0.9907906639399136, -0.6299414781155396)
+engine 1.5.1 | probe unseeded
+  draws after a fit, the caller never seeded: (0.3132245256602736, 1.9021019137329143, 0.11087366925363185, -0.31079246147427375)
+
+engine 1.5.0 | probe warning_location
+  symbolic_regression from this script     -> warning attributed to s04_c2_random_state.py:141  [lambda: symbolic_regression(X, y, seed=0, **Q)),]
+  GPEliteRegressor.fit from this script    -> warning attributed to gp_elite/sklearn_api.py:117  [self.model_ = symbolic_regression(]
+  with filterwarnings('ignore', RuntimeWarning, module='__main__'): 0 warning(s) still shown
+engine 1.5.1 | probe warning_location
+  symbolic_regression from this script     -> warning attributed to gp_elite/api.py:506  [return fit(*args, **kwargs)]
+  GPEliteRegressor.fit from this script    -> warning attributed to gp_elite/api.py:506  [return fit(*args, **kwargs)]
+  with filterwarnings('ignore', RuntimeWarning, module='__main__'): 1 warning(s) still shown
+
+engine 1.5.0 | probe introspection
+  inspect.signature: (X: 'np.ndarray', y: 'np.ndarray', feature_names: 'Optional[Sequence[str]]' = None, *, ope...
+  __name__ 'symbolic_regression', __wrapped__: False, __code__.co_name 'symbolic_regression'
+  __kwdefaults__: 19 keyword defaults
+  inspect.getfullargspec: args ['X', 'y', 'feature_names'], varargs None, varkw None, kwonlyargs 19
+  pickled and loaded back, the same object: True
+engine 1.5.1 | probe introspection
+  inspect.signature: (X: 'np.ndarray', y: 'np.ndarray', feature_names: 'Optional[Sequence[str]]' = None, *, ope...
+  __name__ 'symbolic_regression', __wrapped__: True, __code__.co_name 'wrapper'
+  __kwdefaults__: None
+  inspect.getfullargspec: args [], varargs args, varkw kwargs, kwonlyargs 0
+  pickled and loaded back, the same object: True
+
+engine 1.5.0 | probe parallel
+  symbolic_regression(seed=0, parallel=True)                 restored: False | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=None, parallel=True)              restored: False | 0.0504919 + 1.00681 * X0 * X1
+engine 1.5.1 | probe parallel
+  symbolic_regression(seed=0, parallel=True)                 restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=None, parallel=True)              restored: True  | 0.0504919 + 1.00681 * X0 * X1
+
