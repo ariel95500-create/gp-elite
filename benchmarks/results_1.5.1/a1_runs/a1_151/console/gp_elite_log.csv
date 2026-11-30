@@ -1,0 +1,3 @@
+gen,island,fit,raw,size,depth,expr,elapsed
+9,0,-1415.4021321583964,5.641749320974876e-09,34,10,(43064.370673 * ((5.766247 - (elongation / (((-0.994485 * elongation) + abs(elongation)) * -0.999403))) * (((-0.068033 * (0.570269 * (((-0.999403 * elongation) + abs(elongation)) * -0.1337))) - elongation) + abs((sqrt(elongation))²)))),0.7584714889526367
+9,1,-2234.0630654237093,5.641755042232403e-09,3,2,(24.974004 * elongation),0.7589447498321533
