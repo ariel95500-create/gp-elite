@@ -1,3 +1,54 @@
 --- started 2026-11-30T12:48:40Z
 === 2ce686a 1.5.1: gate 15, and the tests of the seven corrections, written first
     gp_elite imported from: /tmp/suite_2ce686a/gp_elite/__init__.py
+    ________ test_1_mse_train_of_a_constant_model_is_its_mean_squared_error ________
+        def test_1_mse_train_of_a_constant_model_is_its_mean_squared_error():
+    _____________ test_7_stability_analysis_says_why_every_run_failed ______________
+        def test_7_stability_analysis_says_why_every_run_failed():
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+    20 failed, 279 passed in 188.99s (0:03:08)
+=== 1dc3886 1.5.1, correction 1: mse_train of a constant model is its mean squared error
+    gp_elite imported from: /tmp/suite_1dc3886/gp_elite/__init__.py
+    _____________ test_7_stability_analysis_says_why_every_run_failed ______________
+        def test_7_stability_analysis_says_why_every_run_failed():
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+    19 failed, 280 passed in 185.70s (0:03:05)
+=== 792e24e 1.5.1, correction 2: a fit leaves the caller's random generators as they were
+    gp_elite imported from: /tmp/suite_792e24e/gp_elite/__init__.py
