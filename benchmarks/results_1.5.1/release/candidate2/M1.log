@@ -1,3 +1,12 @@
 --- M1 of the second candidate starts 2026-11-30T13:28, Model name: Intel(R) Xeon(R) Processor, 4 cores, kernel 6.18.44-fc-v880, up since 2026-11-30 12:31:40
 B, the wheel: 1.5.1 /venv151r2/lib/python3.11/site-packages/gp_elite/__init__.py python 3.11.18
 A, 1.5.0 from PyPI: 1.5.0 /venv15p/lib/python3.11/site-packages/gp_elite/__init__.py python 3.11.18
+--- A1 of 1.5.0 from PyPI done 14:00
+--- A1 of the wheel done 14:32
+--- C2: ALL IDENTICAL | against a1_rel2: ALL IDENTICAL | 1.5.0 twice: ALL IDENTICAL | console: all identical 14:32
+--- before C4: load 3.07 3.78 3.93, Python processes running: 1 (21873 [python] <defunct>;)
+--- C4: 205 fits each; total A 710.1 s, B 709.0 s, ratio 0.9985; same formula in 205 A3 holds (within 3 %)  15:02
+--- after C4: load 1.00 1.00 1.39
+--- the door and the corrections: 128 passed in 5.63s 15:02
+--- units:  the same dimension 4105   another dimension 0  
+--- M1 ends 2026-11-30T15:02
