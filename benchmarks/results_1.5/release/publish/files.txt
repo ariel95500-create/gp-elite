@@ -1,0 +1,15 @@
+The files to publish of 1.5.0 "Mosaic": commit 327b8c7, built with uv build from a clean export (git archive) on 30 November 2026 at 07:32 UTC.
+
+56ae15b33926f2d23d4589d5c2d4fbbac1cafd06daf4c60fc4975db9bca5959b  gp_elite-1.5.0-py3-none-any.whl
+b86591e409dc6ad9ab27aa8172d78ff1f54da62230635dee1e1d5a82b560501c  gp_elite-1.5.0.tar.gz
+
+== the files of gp_elite/ in the wheel against those of the second candidate (../candidate2/environments.txt)
+29 files in the wheel, 29 in the second candidate, 29 identical
+METADATA: gp_elite-1.5.0.dist-info/METADATA 10357 bytes
+
+== twine check --strict
+Checking gp_elite-1.5.0-py3-none-any.whl: [32mPASSED[0m
+Checking gp_elite-1.5.0.tar.gz: [32mPASSED[0m
+
+== the wheel alone in a fresh environment (/venv15pub), with the packages of /venv14p
+imports 1.5.0 from /venv15pub/lib/python3.11/site-packages/gp_elite/__init__.py under Python 3.11.18
