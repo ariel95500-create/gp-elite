@@ -1,0 +1,34 @@
+4702 texts; 4108 parse with 1.5.0, 4078 of them the same with 1.5.1
+parse with 1.5.0 and not the same with 1.5.1 (30):
+   of which malformed, an empty group or an operator before ')', which 1.5.0 read as a dimension ')': 30
+   '()'                   1.5.0 {')': 1.0} | 1.5.1 ValueError: unite invalide '()' : groupe vide
+   '()^2'                 1.5.0 {')': 2.0} | 1.5.1 ValueError: unite invalide '()^2' : groupe vide
+   '(1*)'                 1.5.0 {')': 1.0} | 1.5.1 ValueError: unite invalide '(1*)' : parenthese inattendue
+   '(A*)'                 1.5.0 {')': 1.0, 'A': 1.0} | 1.5.1 ValueError: unite invalide '(A*)' : parenthese inattendue
+   '(C*)'                 1.5.0 {')': 1.0, 'A': 1.0, 's': 1.0} | 1.5.1 ValueError: unite invalide '(C*)' : parenthese inattendue
+   '(Hz*)'                1.5.0 {')': 1.0, 's': -1.0} | 1.5.1 ValueError: unite invalide '(Hz*)' : parenthese inattendue
+   '(J*)'                 1.5.0 {')': 1.0, 'kg': 1.0, 'm': 2.0, 's': -2.0} | 1.5.1 ValueError: unite invalide '(J*)' : parenthese inattendue
+   '(K*)'                 1.5.0 {')': 1.0, 'K': 1.0} | 1.5.1 ValueError: unite invalide '(K*)' : parenthese inattendue
+   '(N*)'                 1.5.0 {')': 1.0, 'kg': 1.0, 'm': 1.0, 's': -2.0} | 1.5.1 ValueError: unite invalide '(N*)' : parenthese inattendue
+   '(Pa*)'                1.5.0 {')': 1.0, 'kg': 1.0, 'm': -1.0, 's': -2.0} | 1.5.1 ValueError: unite invalide '(Pa*)' : parenthese inattendue
+   '(T*)'                 1.5.0 {')': 1.0, 'A': -1.0, 'kg': 1.0, 's': -2.0} | 1.5.1 ValueError: unite invalide '(T*)' : parenthese inattendue
+   '(V*)'                 1.5.0 {')': 1.0, 'A': -1.0, 'kg': 1.0, 'm': 2.0, 's': -3.0} | 1.5.1 ValueError: unite invalide '(V*)' : parenthese inattendue
+   '(W*)'                 1.5.0 {')': 1.0, 'kg': 1.0, 'm': 2.0, 's': -3.0} | 1.5.1 ValueError: unite invalide '(W*)' : parenthese inattendue
+   '(current*)'           1.5.0 {')': 1.0, 'A': 1.0} | 1.5.1 ValueError: unite invalide '(current*)' : parenthese inattendue
+   '(cycle*)'             1.5.0 {')': 1.0, 'cycle': 1.0} | 1.5.1 ValueError: unite invalide '(cycle*)' : parenthese inattendue
+   '(dimensionless*)'     1.5.0 {')': 1.0} | 1.5.1 ValueError: unite invalide '(dimensionless*)' : parenthese inattendue
+   '(kg*)'                1.5.0 {')': 1.0, 'kg': 1.0} | 1.5.1 ValueError: unite invalide '(kg*)' : parenthese inattendue
+   '(length*)'            1.5.0 {')': 1.0, 'm': 1.0} | 1.5.1 ValueError: unite invalide '(length*)' : parenthese inattendue
+   '(m*)'                 1.5.0 {')': 1.0, 'm': 1.0} | 1.5.1 ValueError: unite invalide '(m*)' : parenthese inattendue
+   '(mass*)'              1.5.0 {')': 1.0, 'kg': 1.0} | 1.5.1 ValueError: unite invalide '(mass*)' : parenthese inattendue
+   '(meter*)'             1.5.0 {')': 1.0, 'm': 1.0} | 1.5.1 ValueError: unite invalide '(meter*)' : parenthese inattendue
+   '(ohm*)'               1.5.0 {')': 1.0, 'A': -2.0, 'kg': 1.0, 'm': 2.0, 's': -3.0} | 1.5.1 ValueError: unite invalide '(ohm*)' : parenthese inattendue
+   '(rad*)'               1.5.0 {')': 1.0} | 1.5.1 ValueError: unite invalide '(rad*)' : parenthese inattendue
+   '(s*)'                 1.5.0 {')': 1.0, 's': 1.0} | 1.5.1 ValueError: unite invalide '(s*)' : parenthese inattendue
+   '(sec*)'               1.5.0 {')': 1.0, 's': 1.0} | 1.5.1 ValueError: unite invalide '(sec*)' : parenthese inattendue
+   '(sr*)'                1.5.0 {')': 1.0} | 1.5.1 ValueError: unite invalide '(sr*)' : parenthese inattendue
+   '(temp*)'              1.5.0 {')': 1.0, 'K': 1.0} | 1.5.1 ValueError: unite invalide '(temp*)' : parenthese inattendue
+   '(temperature*)'       1.5.0 {')': 1.0, 'K': 1.0} | 1.5.1 ValueError: unite invalide '(temperature*)' : parenthese inattendue
+   '(time*)'              1.5.0 {')': 1.0, 's': 1.0} | 1.5.1 ValueError: unite invalide '(time*)' : parenthese inattendue
+   '(voltage*)'           1.5.0 {')': 1.0, 'V': 1.0} | 1.5.1 ValueError: unite invalide '(voltage*)' : parenthese inattendue
+refused by 1.5.0, parsed by 1.5.1 (28): '(1)^2' -> {}, '(A)^2' -> {'A': 2.0}, '(C)^2' -> {'A': 2.0, 's': 2.0}, '(Hz)^2' -> {'s': -2.0}, '(J)^2' -> {'kg': 2.0, 'm': 4.0, 's': -4.0}, '(K)^2' -> {'K': 2.0}, '(N)^2' -> {'kg': 2.0, 'm': 2.0, 's': -4.0}, '(Pa)^2' -> {'kg': 2.0, 'm': -2.0, 's': -4.0}, '(T)^2' -> {'A': -2.0, 'kg': 2.0, 's': -4.0}, '(V)^2' -> {'A': -2.0, 'kg': 2.0, 'm': 4.0, 's': -6.0}, '(W)^2' -> {'kg': 2.0, 'm': 4.0, 's': -6.0}, '(current)^2' -> {'A': 2.0}

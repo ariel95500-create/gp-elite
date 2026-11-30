@@ -700,18 +700,11 @@ def parse_unit_string(s):
     def peek():
         return toks[pos[0]] if pos[0] < len(toks) else None
 
-    def factor():
-        t = peek()
-        if t == "(":
-            pos[0] += 1
-            d = expr()
-            if peek() == ")":
-                pos[0] += 1
-            return d
-        pos[0] += 1
-        if t is None:
-            return {}
-        d = dict(_DERIVED[t]) if t in _DERIVED else _unit(t)
+    # [1.5.1] A group in parentheses takes an exponent, as a unit does
+    # ('(m/s)^2'); a number where a unit is expected, but the 1 of '1/s',
+    # and an empty group '()' are refused, where they became dimensions of
+    # their own ('10*m' gave {'10': 1, 'm': 1}). (Audit of 1.5, point 4.)
+    def exponent(d):
         if peek() == "^":
             pos[0] += 1
             e = peek()
@@ -721,6 +714,27 @@ def parse_unit_string(s):
             except (TypeError, ValueError):
                 raise ValueError("unite invalide %r : exposant illisible" % s)
         return d
+
+    def factor():
+        t = peek()
+        if t == "(":
+            pos[0] += 1
+            if peek() == ")":
+                raise ValueError("unite invalide %r : groupe vide" % s)
+            d = expr()
+            if peek() == ")":
+                pos[0] += 1
+            return exponent(d)
+        if t == ")":
+            raise ValueError("unite invalide %r : parenthese inattendue" % s)
+        if t is not None and kind(t) == "num" and t != "1":
+            raise ValueError("unite invalide %r : nombre %r a la place d'une "
+                             "unite" % (s, t))
+        pos[0] += 1
+        if t is None:
+            return {}
+        d = dict(_DERIVED[t]) if t in _DERIVED else _unit(t)
+        return exponent(d)
 
     def expr():
         d = factor()
