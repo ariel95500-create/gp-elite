@@ -59,14 +59,16 @@ corrections (`m4/summary.txt`, `m4/pytest_*.txt`). `twine check --strict`
 passes for the wheel and the source archive (`m4/twine_check.txt`).
 
 The **Tests** workflow of the repository is green from 3cae5f7, the last
-correction, on every commit of the branch that has a run, the candidate
-f3eb5d3 included. Two earlier runs are red, as the order of the plan
-makes them, the tests before the corrections: on 2ce686a, the tests of the
-corrections committed before any correction, and on 2c258f2, pushed with
-the corrections 1 to 4 only, where under Python 3.11 the five tests of the
-corrections 5, 7 and 9, not yet made, fail and the 294 others pass. `ci_runs.txt` lists the runs of the branch since its restart on main,
+correction, to 9f16d56, on every commit of the branch that has a run, the
+candidate f3eb5d3 included. Two earlier runs are red, as the order of the
+plan makes them, the tests before the corrections: on 2ce686a, the tests of
+the corrections committed before any correction, and on 2c258f2, pushed
+with the corrections 1 to 4 only, where under Python 3.11 the five tests of
+the corrections 5, 7 and 9, not yet made, fail and the 294 others pass.
+`ci_runs.txt` lists the runs of the branch since its restart on main,
 read after the last of them had ended (9f16d56, green), with the summary
-lines of the red jobs.
+lines of the red jobs; the runs after it are in `candidate2/ci_runs.txt`
+("The second candidate", below).
 
 ## M5, two independent reviews
 
@@ -111,6 +113,95 @@ change of the code (5004732):
   `m5/after/units_round.txt`); the mutants of the second review made again
   on the corrected code, with 7 more, all 21 caught
   (`m5/after/mutants_again.txt`).
+- **The probes of the second review,** its scripts s03 to s10, run again
+  unchanged but for the engine on the wheel of the second candidate
+  (`m5/after/review2_again.sh`, `m5/after/review2_again/`): each correction
+  does what `M5_review2.md` says. On a first build, from 73b8aa7, they
+  printed the message of an index past the last column as "2 names no
+  feature of the 2: an index goes from 0 to the number of features minus
+  one", which the commit message of fddf51b quotes; fddf51b changes only
+  that message, which reads "2 names no feature: there are 2 features, so
+  an index goes from 0 to 1", the suite passing there too (331 tests,
+  `m5/after/suite_after_each_m5_correction.txt`), and the second candidate
+  was built again from it, the probes run again on that build.
+
+## The second candidate
+
+Commit fddf51b, the version still 1.5.1. Its wheel and source archive were
+built as those of the first, with `uv build` from a clean export
+(`candidate2/build.sh`, 30 November at 13:22 UTC);
+`candidate2/environments.txt` gives their SHA-256, the SHA-256 of each of
+the 29 files of `gp_elite/` in the wheel, each equal to the file of the
+commit, and the packages of `/venv151r2`, the wheel alone with the packages
+of `/venv14p` (Python 3.11.18). The first build, from 73b8aa7 (3ba0dfc),
+was replaced, its message of correction 5 being the former one.
+
+### M1 (30 November 2026, 13:28 to 15:02 UTC)
+
+`candidate2/run_m1.sh`, one step after the other (`candidate2/M1.log`):
+- **C2, the same models:** A1 of 1.5 in full, run with 1.5.0 installed
+  from PyPI (`/venv15p`), as the plan writes C2, then with the wheel: all
+  identical, the 13 configurations, the 615 fits of F41, U41 and F41N1 with
+  the defaults, the 400 of the TP diagnostic and the console
+  (`candidate2/M1_C2.txt`). The wheel is identical as well to the run of 24
+  November (`candidate2/M1_C2_against_a1_rel2.txt`), and so are the two
+  runs of 1.5.0 to each other (`candidate2/M1_C2_two_runs_of_1.5.0.txt`).
+  The lines of the result of the console are identical whole in the three
+  runs (`candidate2/M1_C2_console_lines.txt`). The raw runs:
+  `candidate2/a1_runs/`.
+- **C4, the speed:** F41 with the defaults, 205 fits per engine, the two
+  engines interleaved fit by fit, 1.5.0 from PyPI against the wheel: 710.1 s
+  and 709.0 s, a ratio of 0.9985, within the 3 % of the criterion; the same
+  first 160 characters of the formula in all 205 jobs
+  (`candidate2/M1_C4.txt`, `candidate2/M1_C4_timing.jsonl`). The import of
+  `gp_elite`, beside: 0.107 s for both (median of 20). The load of the
+  machine before C4: 3.07, 3.78 and 3.93 over 1, 5 and 15 minutes, A1
+  having run its fits four at a time until it ended at 14:32, and no Python
+  process running (the one listed had ended, `<defunct>`); after it: 1.00,
+  1.00 and 1.39, C4 running one fit at a time (`candidate2/M1.log`).
+- **The tests of the door and of the corrections,** from the tests of
+  fddf51b, against the installed wheel: 128 passed
+  (`candidate2/M1_tests.txt`).
+- **The texts of units** read by the wheel (`candidate2/units_wheel.txt`):
+  of the 4,702 texts the first candidate read, only `(*)` changes, from a
+  dimension to refused; of the 4,108 that 1.5.0 parses, 4,077 parse the
+  same, the 31 others are refused (the 30 malformed texts of the criteria
+  and `(*)`), and none gets another dimension. The texts gathered from the
+  repository now include one more, `speed`, from the new tests, which the
+  wheel reads as a dimension of its own.
+
+The total time of the 13 configurations, one run of each, which no
+criterion uses, is 22.3 s for 1.5.0 and 27.0 s for the wheel
+(`candidate2/M1_C2.txt`), the difference in E_minmax, I_sklearn and
+L_standard. It follows the environment, not the engine
+(`candidate2/first_runs.sh`, run alone on the machine after M4, and
+`candidate2/first_runs.txt`). These three configurations import parts of
+scikit-learn inside the time they measure, and `speed_equivalence.py` runs
+each configuration without writing bytecode. The environment of 1.5.0 held
+most of that bytecode since 09:45 (the 405 files of SciPy and 86 of the 107
+of scikit-learn that these imports write); that of the wheel, new, wrote
+them at 14:01, after its 13 configurations had run (the dates of the `.pyc`
+files). In two new environments, the 13 configurations take 26.9 s to
+27.5 s with either engine, twice, and 22.2 s with 1.5.0 and 22.6 s with the
+wheel once that bytecode is written; the models of the six runs are
+identical. The runs before agree: 27.0 s for 1.5.0 on 24 November
+(`a1_rel2`) and 26.9 s for the first candidate (`a1_151r`), in
+environments that wrote that bytecode during their A1, and 22.4 s for the
+working tree in the criteria (`a1_151`), whose environment held it since 24
+November.
+
+### M4 (30 November 2026)
+
+`candidate2/m4/run.sh`, as for the first candidate: the test suite of
+fddf51b, copied alone into an empty folder, against the wheel, installed in
+a fresh environment for each of Python 3.9.25, 3.11.18 and 3.14.6 with the
+pins of the M4 of 1.4 (`candidate2/m4/requirements_*.txt`), each importing
+the installed 1.5.1, from 15:03 UTC (`candidate2/m4/summary.txt` records
+the start; its last file was written at 15:14:02, by its time on disk,
+which is not committed): 331 tests pass under each of the three, the 279 of
+1.5.0 and the 52 of the corrections (`candidate2/m4/summary.txt`,
+`candidate2/m4/pytest_*.txt`). `twine check --strict` passes for the wheel
+and the source archive (`candidate2/m4/twine_check.txt`).
 
 ## Gate 16
 

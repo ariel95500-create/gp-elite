@@ -4,36 +4,43 @@
 
 Seven corrections found by the audit of the code made before the
 publication of 1.5.0 (`benchmarks/results_1.5/release/audit/`), all present
-in 1.4.0 already, none of which changes a model
+in 1.4.0 already; none of them changes a model at equal inputs
 (`benchmarks/results_1.5.1/`):
-- `mse_train` of a model that is a constant is its mean squared error on
-  the training rows; it was 1,000 too large, a penalty the search adds to
-  constants;
+- `mse_train` of a model whose predictions vary by less than 1e-6 on the
+  training rows, a constant, is its mean squared error on those rows; it
+  carried a penalty of 1,000 that the search adds to constants, in the units
+  of the search, so 1,000 × 10^(2k) for a target the search divides by 10^k;
 - a fit leaves the global generators of `random` and `numpy.random` as it
   found them, so the caller's own draws after a fit are those they would
-  have been without it;
-- `extrapolate_feature` given as an integer must be the index of a column,
-  or `ValueError`; out of range, it was ignored without a word with one
-  restart, and raised `IndexError` after every restart with several;
+  have been without it; a script that draws its data after a fit therefore
+  gets other data than with 1.5.0, and so other models;
+- `extrapolate_feature` given as a number must be an integer, the index of
+  a column, or `ValueError`: out of range, it was ignored without a word
+  with one restart, and with several it raised `IndexError` after every
+  restart past the last column, or was read from the end when negative; a
+  bool or a float was truncated (`True` gave column 1);
 - units given as text: a group in parentheses takes an exponent
   (`"(m/s)^2"`); a number where a unit is expected (`"10*m"`), but the 1 of
-  `"1/s"`, and an empty group are refused, where they became dimensions of
-  their own;
+  `"1/s"`, an operator (`"(*)"`) and an empty group are refused, where they
+  became dimensions of their own;
 - `check_dimensions` and `audit_pareto` read a feature given as `Xi` or by
-  its name (`feature_names=`, new and optional, for `check_dimensions`), and
-  units given as text; a key that names no feature raises `ValueError`,
-  where the feature was taken as dimensionless;
+  its name (`feature_names=`, new and optional, for `check_dimensions`; the
+  names of the result for `audit_pareto`), and units given as text; a key
+  that names no feature raises `ValueError`, and so does an index past the
+  last column when the names are known, where the feature was left without
+  its dimension; keys and units given as 1.5.0 took them are read as before;
 - `stability_analysis` says why when every run fails (`error`), and its
   result then carries `median_r2`, NaN;
-- option 7 of the console (forecasting) runs once GP_ELITE is installed; it
-  looked for a file `api.py` in the current folder.
+- option 7 of the console (forecasting) runs once GP_ELITE is installed, on
+  a table of any size; it looked for a file `api.py` in the current folder.
 
-Each correction has its tests (`tests/test_corrections_1_5_1.py`, 20 tests,
-all failing on 1.5.0). Measured beside 1.5.0 from PyPI, the models are the
-same at equal seed and equal work (the comparisons of 1.5: the 13 reference
-configurations, 615 fits of the 41 Feynman equations, the 400 of the TP
-diagnostic and the console), and so is the speed (693.1 s against 695.0 s
-for 205 fits).
+Each correction has its tests: `tests/test_corrections_1_5_1.py`, 46 tests,
+all failing on 1.5.0, and `tests/test_corrections_1_5_1_unchanged.py`, 6
+tests of what the corrections must not change. Measured beside 1.5.0
+installed from PyPI, the models are the same at equal inputs (the
+comparisons of 1.5: the 13 reference configurations, the 615 fits of the 41
+Feynman equations, the 400 of the TP diagnostic and the console), and so is
+the speed (709.0 s for 205 fits, against 710.1 s with 1.5.0).
 
 Left for 1.6, since their correction changes results: the dimension of
 `max2` and `min2` under units (the product of their arguments', where it is
