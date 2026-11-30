@@ -13,3 +13,20 @@ engine 1.5.0 | probe restore
   KeyboardInterrupt inside the evolution                     restored: False | raised KeyboardInterrupt: inside the evolution
   GPEliteRegressor(random_state=0).fit                       restored: False | 0.0504919 + 1.00681 * X0 * X1
   GPEliteRegressor(random_state=None).fit                    restored: False | 0.0504919 + 1.00681 * X0 * X1
+  stability_analysis(n_bootstrap=2)                          restored: False | ['(C + (C * (C * (X[1] * X[0]))))', '(C + (C * (X[1] * X[0])))']
+  core.evolve called directly (not a fit of the API)         restored: False | (15.410705 * (X0 * X1))
+engine 1.5.1 | probe restore
+  symbolic_regression(seed=None)                             restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=0)                                restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=7)                                restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  symbolic_regression(seed=5, time_limit=-1) (raises)        restored: True  | raised ValueError: time_limit must be a positive number of seconds (got -1.0)
+  symbolic_regression(seed=5, restarts=2, time_limit=60)     restored: True  | -8.13132 + 9.44361 * exp(0.06489 * X1 * X0)
+  an exception inside the evolution                          restored: True  | raised RuntimeError: inside the evolution
+  KeyboardInterrupt inside the evolution                     restored: True  | raised KeyboardInterrupt: inside the evolution
+  GPEliteRegressor(random_state=0).fit                       restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  GPEliteRegressor(random_state=None).fit                    restored: True  | 0.0504919 + 1.00681 * X0 * X1
+  stability_analysis(n_bootstrap=2)                          restored: True  | ['(C + (C * (C * (X[1] * X[0]))))', '(C + (C * (X[1] * X[0])))']
+  core.evolve called directly (not a fit of the API)         restored: False | (15.410705 * (X0 * X1))
+
+engine 1.5.0 | probe caller_state_and_model
+  seed=None after caller states 1, 2, then after a fit: ['0.0504919 + 1.00681 * X0 * X1', '0.0504919 + 1.00681 * X0 * X1', '0.0504919 + 1.00681 * X0 * X1'] | all equal: True

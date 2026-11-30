@@ -76,3 +76,23 @@
     of 17 that of d787b85).
 === d787b85 1.5.1 after M5, correction 3: a bool or a float is not the index of a column   (run from 13:18:47Z)
     gp_elite imported from: /tmp/suite_m5_d787b85/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(/)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(^)]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[(*)*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_an_operator_where_a_unit_is_expected_is_refused[m/(/)]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_0]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[2_1]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[X[2]]
+    FAILED tests/test_corrections_1_5_1.py::test_5_a_key_past_the_last_column_is_refused_when_the_names_are_known[5]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_refuses_a_key_past_the_last_column
+    FAILED tests/test_corrections_1_5_1.py::test_5_the_message_of_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_no_run_asked_is_not_a_failure
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_runs_to_its_end_on_a_small_table
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_4_an_operator_raised_to_a_power_stays_refused
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_units_given_as_pairs_or_as_a_mapping_are_read_as_before
+    FAILED tests/test_corrections_1_5_1_unchanged.py::test_5_a_key_in_digits_is_a_column_index
+    17 failed, 314 passed in 189.78s (0:03:09)
+=== 9e903ee 1.5.1 after M5, correction 4: an operator where a unit is expected is refused   (run from 13:21:58Z)
+    gp_elite imported from: /tmp/suite_m5_9e903ee/gp_elite/__init__.py
