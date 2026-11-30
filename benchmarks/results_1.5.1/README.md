@@ -44,5 +44,5 @@ PyPI (`../results_1.5/release/publish/files.txt`).
 
 ## The release
 
-To come, as the plan gives it: M1 on the wheel, the documents, M4, M5, and
-gate 16.
+`release/`: the candidate f3eb5d3, M1 (C2 and C4 on its wheel), M4, then
+M5 and gate 16.

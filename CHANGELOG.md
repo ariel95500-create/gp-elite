@@ -32,7 +32,7 @@ Each correction has its tests (`tests/test_corrections_1_5_1.py`, 20 tests,
 all failing on 1.5.0). Measured beside 1.5.0 from PyPI, the models are the
 same at equal seed and equal work (the comparisons of 1.5: the 13 reference
 configurations, 615 fits of the 41 Feynman equations, the 400 of the TP
-diagnostic and the console), and so is the speed (696.1 s against 693.1 s
+diagnostic and the console), and so is the speed (693.1 s against 695.0 s
 for 205 fits).
 
 Left for 1.6, since their correction changes results: the dimension of
