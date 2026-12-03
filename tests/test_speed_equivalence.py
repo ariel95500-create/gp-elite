@@ -913,13 +913,16 @@ def test_typed_builder_and_mutation_draw_the_same():
 
 def _any_tree(rng, d, n_feat):
     """Any tree, dimensionally sound or not, with every operator the
-    inference rules know and one they do not."""
+    inference rules of 0.8 know and one they do not, unary (foo) and binary
+    (bar). [1.6-C6] The binary one was max2, which fell to the rule of an
+    unknown operator until 1.5.1; it has its own rule since C6, so the
+    unknown one is now named bar, drawn at the same place."""
     if d <= 0 or rng.random() < 0.25:
         return Node(rng.choice(["X[%d]" % i for i in range(n_feat)] + [1.5, 2.0, -0.25]))
     if rng.random() < 0.4:
         return Node(rng.choice(["neg", "abs", "sqrt", "sq", "cube", "inv", "exp",
                                 "log", "sin", "cos", "tanh", "foo"]), _any_tree(rng, d - 1, n_feat))
-    op = rng.choice(["+", "-", "*", "/", "pow", "max2"])
+    op = rng.choice(["+", "-", "*", "/", "pow", "bar"])
     return Node(op, _any_tree(rng, d - 1, n_feat), _any_tree(rng, d - 1, n_feat))
 
 
