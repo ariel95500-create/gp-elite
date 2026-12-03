@@ -1,0 +1,18 @@
+The files to publish of 1.5.1 "Grout": commit e407627, built with uv build from a clean export (git archive) on 03 December 2026 at 07:45 UTC.
+
+95bc8d9cff93d913740a3a2e83ea438d5dc2f5ec6aeb40a45c7fb7a762767b7d  gp_elite-1.5.1-py3-none-any.whl
+2b5785925b83e1183ad225b1cdfb6d29ca66cddb912df0b0eaf44b83da47f049  gp_elite-1.5.1.tar.gz
+
+== the files of gp_elite/ in the wheel against those of the second candidate (../candidate2/environments.txt)
+29 files in the wheel, 29 in the second candidate, 29 identical
+METADATA: gp_elite-1.5.1.dist-info/METADATA 10357 bytes
+
+== twine check --strict
+Downloading cryptography (4.7MiB)
+ Downloaded cryptography
+Installed 27 packages in 151ms
+Checking gp_elite-1.5.1-py3-none-any.whl: [32mPASSED[0m
+Checking gp_elite-1.5.1.tar.gz: [32mPASSED[0m
+
+== the wheel alone in a fresh environment (/venv151pub), with the packages of /venv14p
+imports 1.5.1 from /venv151pub/lib/python3.11/site-packages/gp_elite/__init__.py under Python 3.11.18
