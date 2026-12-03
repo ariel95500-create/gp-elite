@@ -1,0 +1,6 @@
+campaign of V1, commit dec0ab5, 2026-12-03T10:25:03Z, Model name: Intel(R) Xeon(R) Processor, 4 cores, load 1.06 2.85 3.47
+B, the wheel: gp_elite-1.5.1-py3-none-any.whl, sha256 1fe4b53c1e3b48c4d5548bd7bf244359ded5dce755cdc8abc90a37a54e3617dd
+B, the files of gp_elite/ in the wheel: 29, 29 equal to those of dec0ab5
+A 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py numpy 2.4.6
+B 1.5.1 /venv16v1/lib/python3.11/site-packages/gp_elite/__init__.py numpy 2.4.6
+820 jobs to run with 2 engines
