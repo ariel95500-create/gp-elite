@@ -217,7 +217,26 @@ jobs, the candidate fddf51b included, each passing 331 tests in its job
 py3.11 / ubuntu-latest. 0e54764, fe9153a and 66e2e1f change only `*.md`
 files, which the workflow ignores, and have no run.
 
-## Gate 16
+## Gate 16 (30 November to 3 December 2026)
 
-To come: the author decides the publication, its date, and a name if he
-wants one.
+The author received the measurements of the two candidates and why there
+are two; the two reviews of M5, what each found and what was done
+(`M5_review1.md`, `M5_review2.md`); the two deviations from the plan, and
+that the second candidate compares C2 with a run of 1.5.0 installed from
+PyPI and that its round ran the whole suite after each correction; and the
+changes a user can see, which the CHANGELOG lists: inputs that 1.5.0 took
+without a word now raise `ValueError`, a script that draws its data after a
+fit gets other data than with 1.5.0, and so other models, the `mse_train`
+of a constant model loses the penalty of the search, and option 7 of the
+console runs.
+
+He decided on 3 December 2026:
+- 1.5.1 is published as measured, the second candidate (fddf51b);
+- its name he left to me: "Grout", the mortar set between the tiles of a
+  mosaic, which fills the gaps and leaves the picture as it was: 1.5.1
+  closes gaps that 1.5.0 "Mosaic" left open, and changes none of its
+  models.
+
+`CITATION.cff` is dated 3 December 2026, the day of the decision; the paper
+does not change. The files to publish are built again from the commit of
+this decision (`publish/`).

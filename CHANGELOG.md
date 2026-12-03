@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.1
+## 1.5.1 — "Grout"
 
 Seven corrections found by the audit of the code made before the
 publication of 1.5.0 (`benchmarks/results_1.5/release/audit/`), all present
