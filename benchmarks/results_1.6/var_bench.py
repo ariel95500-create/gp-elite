@@ -29,6 +29,8 @@ Usage, from the root of a copy of the repository without the package:
   python benchmarks/results_1.6/var_bench.py run --python PY --out R.jsonl \\
          --cells k5,k10,k20,k20u [--seeds 0,1,2,3,4] [--draws 0] \\
          [--workers 4] [--max-seconds S]
+  python benchmarks/results_1.6/var_bench.py run-paired --python A --out a.jsonl \\
+         --python B --out b.jsonl --cells k5,k10,k20,k20u [--pairs 2]
   python benchmarks/results_1.6/var_bench.py data F41:0 k20 [--draw 1]
 """
 import argparse
@@ -235,6 +237,76 @@ def run_one(job):
 
 # ─────────────────────────────────────────────────────────── driver ──
 
+def _record(j, p, out):
+    so, se = p.communicate()
+    lines = [l for l in so.splitlines() if l.startswith("{")]
+    if p.returncode == 0 and lines:
+        rec = json.loads(lines[-1])
+    else:                               # a crash is recorded, never hidden
+        rec = dict(j, status="CRASH", err=1e30, r2=-1e30, error=(se or so)[-400:])
+    with open(out, "a") as fh:
+        fh.write(json.dumps(rec) + "\n")
+
+
+def _done(out):
+    d = set()
+    if os.path.exists(out):
+        with open(out) as fh:
+            for line in fh:
+                if line.strip():
+                    d.add(key(json.loads(line)))
+    return d
+
+
+def drive_paired(pythons, outs, pairs, cells, seeds, draws, max_seconds=None):
+    """Runs every job with each engine (one interpreter and one output file
+    each), the engines of one job started at the same time, so that they run
+    under the same load; `pairs` jobs at a time, as phase1_bench.py run-paired
+    does. Resumes like drive()."""
+    done = [_done(out) for out in outs]
+    todo = [j for j in all_jobs(cells, seeds, draws)
+            if any(key(j) not in d for d in done)]
+    print("%d jobs to run with %d engines" % (len(todo), len(pythons)), flush=True)
+    env = dict(os.environ, PYTHONHASHSEED="0", OMP_NUM_THREADS="1",
+               OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    env.pop("PYTHONPATH", None)
+    running, t_start, n_done = [], time.time(), 0
+    while todo or running:
+        if max_seconds is not None and time.time() - t_start > max_seconds and todo:
+            print("time slice over: %d jobs left for the next call" % len(todo),
+                  flush=True)
+            todo = []
+        while todo and len(running) < pairs:
+            j = todo.pop(0)
+            procs = []
+            for i, python in enumerate(pythons):
+                if key(j) in done[i]:
+                    continue
+                procs.append((i, subprocess.Popen(
+                    [python, os.path.abspath(__file__), "one", json.dumps(j)],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                    env=env, cwd=os.path.dirname(BENCH))))
+            running.append((j, procs))
+        time.sleep(0.2)
+        still = []
+        for j, procs in running:
+            left = []
+            for i, p in procs:
+                if p.poll() is None:
+                    left.append((i, p))
+                else:
+                    _record(j, p, outs[i])
+            if left:
+                still.append((j, left))
+            else:
+                n_done += 1
+                if n_done % 25 == 0:
+                    print("%d jobs done, %.0f s elapsed, %d left" % (
+                        n_done, time.time() - t_start, len(todo) + len(still)),
+                        flush=True)
+        running = still
+
+
 def drive(python, out, workers, cells, seeds, draws, max_seconds=None):
     """Runs the jobs not yet in `out`, in the order of all_jobs. With
     max_seconds, stops launching fits after that time and returns once the
@@ -269,15 +341,7 @@ def drive(python, out, workers, cells, seeds, draws, max_seconds=None):
             if p.poll() is None:
                 still.append((j, p))
                 continue
-            so, se = p.communicate()
-            lines = [l for l in so.splitlines() if l.startswith("{")]
-            if p.returncode == 0 and lines:
-                rec = json.loads(lines[-1])
-            else:                       # a crash is recorded, never hidden
-                rec = dict(j, status="CRASH", err=1e30, r2=-1e30,
-                           error=(se or so)[-400:])
-            with open(out, "a") as fh:
-                fh.write(json.dumps(rec) + "\n")
+            _record(j, p, out)
             n_done += 1
             if n_done % 25 == 0:
                 print("%d done, %.0f s elapsed, %d left" % (
@@ -313,6 +377,14 @@ def main():
     r.add_argument("--draws", default="0")
     r.add_argument("--workers", type=int, default=4)
     r.add_argument("--max-seconds", type=float, default=None)
+    rp = sub.add_parser("run-paired")
+    rp.add_argument("--python", action="append", required=True)
+    rp.add_argument("--out", action="append", required=True)
+    rp.add_argument("--cells", required=True)
+    rp.add_argument("--seeds", default=None)
+    rp.add_argument("--draws", default="0")
+    rp.add_argument("--pairs", type=int, default=2)
+    rp.add_argument("--max-seconds", type=float, default=None)
     o = sub.add_parser("one")
     o.add_argument("job")
     d = sub.add_parser("data")
@@ -327,6 +399,15 @@ def main():
                 raise SystemExit("unknown cell %r" % c)
         drive(a.python, a.out, a.workers, cells, _ints(a.seeds),
               _ints(a.draws), a.max_seconds)
+    elif a.cmd == "run-paired":
+        cells = a.cells.split(",")
+        for c in cells:
+            if c not in CELLS:
+                raise SystemExit("unknown cell %r" % c)
+        if len(a.python) != len(a.out):
+            raise SystemExit("one --out per --python")
+        drive_paired(a.python, a.out, a.pairs, cells, _ints(a.seeds),
+                     _ints(a.draws), a.max_seconds)
     elif a.cmd == "one":
         print(json.dumps(run_one(json.loads(a.job))))
     elif a.cmd == "data":
