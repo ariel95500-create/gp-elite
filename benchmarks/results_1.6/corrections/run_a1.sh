@@ -13,8 +13,8 @@ SPLIT=/home/user/gp-elite/benchmarks/results_1.5/split
 REF=/home/user/gp-elite/benchmarks/results_1.5.1/release/candidate2/a1_runs/a1_151r2
 R=/home/user/gp-elite/benchmarks/results_1.6/corrections
 cd /home/user/gp-elite || exit 1
-if [ "$(git rev-parse --short HEAD)" != "$C" ] || ! git diff --quiet HEAD -- gp_elite; then
-  echo "the working tree is not $C"; exit 1
+if ! git diff --quiet $C -- gp_elite; then
+  echo "the gp_elite/ of the working tree is not that of $C"; exit 1
 fi
 echo "A1 of $C starts $(date -u +%Y-%m-%dT%H:%M:%SZ), load $(cut -d' ' -f1-3 /proc/loadavg)" > $R/a1.log
 rm -rf $OUT && sh $SPLIT/run_a1.sh /venv15s/bin/python $OUT full
