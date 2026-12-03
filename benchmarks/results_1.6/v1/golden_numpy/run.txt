@@ -1,0 +1,124 @@
+run.sh, 2026-12-03T12:21:36Z, HEAD 7e0ede6, Model name: Intel(R) Xeon(R) Processor
+1.5.1: /home/user/release_151/gp_elite-1.5.1-py3-none-any.whl, sha256 95bc8d9cff93d913740a3a2e83ea438d5dc2f5ec6aeb40a45c7fb7a762767b7d
+V1: dec0ab5; its gp_elite/ equal to the working tree's: yes
+/venv151p/bin/python: Python 3.11.18, NumPy 2.4.6, pytest 9.2.0
+/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/venv/bin/python: Python 3.12.3, NumPy 2.5.5, pytest 9.2.0
+
+1. the outputs
+NumPy   setting                                                                    1.5.1 = V1 bit for bit structure  numbers    differing from the record
+2.4.6   NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR yes                    same       35         0
+2.4.6   NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR,AVX2,FMA3,OPENBLAS_CORETYPE=Sandybridge yes                    same       35         6
+2.4.6   OPENBLAS_CORETYPE=Haswell                                                  yes                    same       35         5
+2.4.6   OPENBLAS_CORETYPE=Nehalem                                                  yes                    same       35         6
+2.4.6   OPENBLAS_CORETYPE=Prescott                                                 yes                    same       35         6
+2.4.6   OPENBLAS_CORETYPE=Sandybridge                                              yes                    same       35         6
+2.4.6   OPENBLAS_CORETYPE=SkylakeX                                                 yes                    same       35         0
+2.4.6   OPENBLAS_CORETYPE=Zen                                                      yes                    same       35         5
+2.4.6   default                                                                    yes                    same       35         0
+2.5.5   NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR yes                    same       35         8
+2.5.5   NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR,AVX2,FMA3,OPENBLAS_CORETYPE=Sandybridge yes                    same       35         8
+2.5.5   OPENBLAS_CORETYPE=Haswell                                                  yes                    same       35         10
+2.5.5   OPENBLAS_CORETYPE=Nehalem                                                  yes                    same       35         8
+2.5.5   OPENBLAS_CORETYPE=Prescott                                                 yes                    same       35         8
+2.5.5   OPENBLAS_CORETYPE=Sandybridge                                              yes                    same       35         8
+2.5.5   OPENBLAS_CORETYPE=SkylakeX                                                 yes                    same       35         8
+2.5.5   OPENBLAS_CORETYPE=Zen                                                      yes                    same       35         10
+2.5.5   default                                                                    yes                    same       35         8
+
+the largest relative difference from the record, numbers above 1e-9: 6.98e-09
+the largest absolute difference from the record, numbers below 1e-9: 1.12e-16
+records: 36; engines: [('1.5.1', '/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/seeds.py'), ('V1', '/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v16/gp_elite/seeds.py')]
+
+2. the corrected test file (99d189d34dc4ba8f), in each setting
+NumPy 2.4.6 | default | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.62s
+NumPy 2.4.6 | default | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.24s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Haswell | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.68s
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Haswell | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.37s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Sandybridge | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.96s
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Sandybridge | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.08s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Nehalem | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.92s
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Nehalem | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.30s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Prescott | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.57s
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Prescott | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.40s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Zen | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.67s
+NumPy 2.4.6 | OPENBLAS_CORETYPE=Zen | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.27s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | OPENBLAS_CORETYPE=SkylakeX | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.48s
+NumPy 2.4.6 | OPENBLAS_CORETYPE=SkylakeX | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.26s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.81s
+NumPy 2.4.6 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.26s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.4.6 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR,AVX2,FMA3,OPENBLAS_CORETYPE=Sandybridge | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.80s
+NumPy 2.4.6 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR,AVX2,FMA3,OPENBLAS_CORETYPE=Sandybridge | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.42s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | default | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.83s
+NumPy 2.5.5 | default | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.16s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Haswell | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.88s
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Haswell | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.38s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Sandybridge | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.94s
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Sandybridge | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.33s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Nehalem | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 4.04s
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Nehalem | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.55s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Prescott | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.77s
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Prescott | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.23s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Zen | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.61s
+NumPy 2.5.5 | OPENBLAS_CORETYPE=Zen | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.47s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | OPENBLAS_CORETYPE=SkylakeX | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.62s
+NumPy 2.5.5 | OPENBLAS_CORETYPE=SkylakeX | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.15s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.81s
+NumPy 2.5.5 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.39s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+NumPy 2.5.5 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR,AVX2,FMA3,OPENBLAS_CORETYPE=Sandybridge | V1 (/home/user/gp-elite/gp_elite/__init__.py) | 8 passed in 3.79s
+NumPy 2.5.5 | NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR,AVX2,FMA3,OPENBLAS_CORETYPE=Sandybridge | 1.5.1 (/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/golden_numpy/v151/gp_elite/__init__.py) | 3 failed, 5 passed in 3.28s
+      FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first - A...
+      FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+
+end 2026-12-03T12:25:07Z
