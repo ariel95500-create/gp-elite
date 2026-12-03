@@ -1331,6 +1331,8 @@ class FragmentSequenceMemory:
             print(f"\n[TRANSFER-IMPORT] Grammar injected from {filepath} "
                   f"({len(self.transitions)} rules: {n_generic} generic decay={decay:.2f} "
                   f"| {n_specific} specific decay={decay * SPECIFIC_PENALTY:.3f}).")
+        # [1.6-C8] the next evolve() keeps what was imported, once
+        state._KEEP_LIBRARIES = True
         return True
 
 
@@ -1381,3 +1383,5 @@ def warm_transfer(decay_lib: float = 0.4,
     kept_trans = len(state.SEQ_MEM.transitions)
     print(f"[TRANSFER] Decay applied — "
           f"fragments={kept_frags}  edges={kept_edges}  transitions={kept_trans}")
+    # [1.6-C8] the next evolve() keeps what the transfer carried, once
+    state._KEEP_LIBRARIES = True
