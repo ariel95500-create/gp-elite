@@ -4,3 +4,7 @@ engine 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py numpy 2
 25 done, 69 s elapsed, 131 left
 50 done, 118 s elapsed, 106 left
 75 done, 215 s elapsed, 78 left
+100 done, 327 s elapsed, 56 left
+125 done, 471 s elapsed, 28 left
+150 done, 661 s elapsed, 3 left
+end 2026-12-03T08:58:36Z, load 3.54 3.59 2.15
