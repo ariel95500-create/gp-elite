@@ -1,0 +1,3 @@
+=== dec0ab5 1.6, V1: the seed finders choose their columns   (run from 09:46:42Z)
+    gp_elite imported from: /tmp/suite16_dec0ab5/gp_elite/__init__.py
+    348 passed in 189.59s (0:03:09)
