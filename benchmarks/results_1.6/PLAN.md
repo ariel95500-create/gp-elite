@@ -14,6 +14,10 @@ The author validates this plan before any change (gate 17), and decides at
 the same gate what `seed=None` means (below). He decides the publication of
 1.6 after its measurement (gate 18).
 
+Gate 17: the author validated this plan in full on 3 December 2026, and
+chose (a) for `seed=None`: it stays the model of seed 0, written in the
+documents.
+
 ## What 1.6 has to do
 
 **The variables.** The size study of 1.5 measured 1.4.0, whose models 1.5.1
