@@ -12,10 +12,10 @@ cd /home/user/gp-elite || exit 1
 if ! git diff --quiet $C -- gp_elite; then echo "the gp_elite/ of the working tree is not that of $C"; exit 1; fi
 echo "mechanics of V1 on $C, start $(date -u +%Y-%m-%dT%H:%M:%SZ), load $(cut -d' ' -f1-3 /proc/loadavg)" > $M/mechanics.log
 rm -f $M/seeds.jsonl
-python3 -I $V/mechanics.py seeds --a /venv151p/bin/python --b /venv15s/bin/python --out $M/seeds.jsonl
-python3 -I $V/mechanics.py report $M/seeds.jsonl > $M/seeds.txt 2>&1
+/venv151p/bin/python -I $V/mechanics.py seeds --a /venv151p/bin/python --b /venv15s/bin/python --out $M/seeds.jsonl
+/venv151p/bin/python -I $V/mechanics.py report $M/seeds.jsonl > $M/seeds.txt 2>&1
 echo "items 3 and 4 done $(date -u +%H:%M:%S)" >> $M/mechanics.log
-python3 -I $V/mechanics.py screen --python /venv15s/bin/python > $M/screen.txt 2>&1
+/venv151p/bin/python -I $V/mechanics.py screen --python /venv15s/bin/python > $M/screen.txt 2>&1
 echo "item 2 done $(date -u +%H:%M:%S)" >> $M/mechanics.log
 sh $M/run_a1.sh $C
 echo "item 1 done, end $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $M/mechanics.log
