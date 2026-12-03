@@ -1,0 +1,6 @@
+start 2026-12-03T08:46:59Z, Model name: Intel(R) Xeon(R) Processor, 4 cores, load 0.17 0.08 0.03
+engine 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py numpy 2.4.6 python 3.11.18
+156 jobs to run, 0 already done
+25 done, 69 s elapsed, 131 left
+50 done, 118 s elapsed, 106 left
+75 done, 215 s elapsed, 78 left
