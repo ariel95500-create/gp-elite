@@ -1,0 +1,42 @@
+The runs of the Tests workflow (.github/workflows/tests.yml) on the branch claude/peaceful-knuth-4q7m4p
+for 1.5.1, from the restart of the branch on main (1771664, the merge of pull request #13) to the
+measurements of the candidate (9f16d56), read through the GitHub API on 30 November 2026 at 11:44 UTC,
+after the last of them had ended. A push runs the workflow on its last commit only, and the workflow
+ignores pushes that change only *.md files or paper/ (paths-ignore): 78deb28 (the plan), 5ba515a (the
+pages) and ee4b052 (the tag of 1.5.0) changed only documents and have no run; 1dc3886, 792e24e and
+0cad0c4 (the corrections 1, 2 and 3) were pushed with 2c258f2 (the correction 4), and cedd715 and
+6a34791 (the corrections 5 and 7) with 3cae5f7 (the correction 9).
+The matrix: Python 3.9 to 3.14 on Ubuntu (3.9 on ubuntu-24.04), 3.12 and 3.14 on Windows; 8 jobs.
+
+run id, head commit, event, conclusion, created, updated, title
+46411052357 9f16d56 push success 2026-11-30T11:37:36Z 2026-11-30T11:43:47Z Release 1.5.1: M1 and M4 hold on the wheel of the candidate
+46400073273 0570d8b push success 2026-11-30T10:26:50Z 2026-11-30T10:36:09Z Release 1.5.1: the build of the candidate f3eb5d3 (environments.txt)
+46399939886 89d98bc push success 2026-11-30T10:26:01Z 2026-11-30T10:34:34Z Release 1.5.1: the scripts of the build, M1 and M4, before they run
+46399860257 f3eb5d3 push success 2026-11-30T10:25:30Z 2026-11-30T10:31:45Z Release 1.5.1: the candidate, the version number and the CHANGELOG
+46399787575 0131fdb push success 2026-11-30T10:25:04Z 2026-11-30T10:30:50Z 1.5.1: the criteria hold on the corrections
+46388547413 0469d9e push success 2026-11-30T09:13:45Z 2026-11-30T09:19:53Z 1.5.1: the script of the criteria C2, C4 and C3, before it runs
+46388423227 3cae5f7 push success 2026-11-30T09:12:55Z 2026-11-30T09:18:16Z 1.5.1, correction 9: option 7 of the console imports the API of the pa…
+46387804476 2c258f2 push failure 2026-11-30T09:08:50Z 2026-11-30T09:13:59Z 1.5.1, correction 4: units as text, a group takes an exponent, a numbe…
+46387441740 2ce686a push failure 2026-11-30T09:06:24Z 2026-11-30T09:12:55Z 1.5.1: gate 15, and the tests of the seven corrections, written first
+46386097799 ad176d7 push success 2026-11-30T08:57:14Z 2026-11-30T09:03:26Z Release 1.5.0: the publication, checked
+
+The two red runs, as the plan wants them (the tests of the corrections committed before the corrections):
+- 2ce686a, run 46387441740, the 20 tests of tests/test_corrections_1_5_1.py and no correction: all 8 jobs
+  failed. The last summary line of the log of its job py3.11 / ubuntu-latest (job 141741220191):
+    20 failed, 279 passed in 277.15s (0:04:37)      (pytest 9.2.0)
+  and of its job py3.9 / ubuntu-24.04 (job 141741220170):
+    20 failed, 279 passed in 244.42s (0:04:04)      (pytest 8.4.2)
+- 2c258f2, run 46387804476, the corrections 1 to 4: all 8 jobs failed. Its job py3.11 / ubuntu-latest
+  (job 141742436354):
+    5 failed, 294 passed in 272.34s (0:04:32)       (pytest 9.2.0)
+  and its job py3.9 / ubuntu-24.04 (job 141742436340):
+    5 failed, 294 passed in 201.59s (0:03:21)       (pytest 8.4.2)
+  The five failing tests, in both: the three tests of the correction 5 (check_dimensions and
+  audit_pareto), the one of the correction 7 (stability_analysis) and the one of the correction 9
+  (option 7 of the console).
+
+From 3cae5f7 on, every run is green, its 8 jobs included: the job py3.11 / ubuntu-latest passed 299 tests
+in the runs of 3cae5f7 (job 141744503239, 269.26 s), of the candidate f3eb5d3 (job 141783195229, 185.59 s)
+and of 9f16d56 (job 141821744258, 189.25 s), each under pytest 9.2.0.
+
+In all: 10 runs, 8 green and 2 red.

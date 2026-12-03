@@ -1,0 +1,22 @@
+== release/ci_runs.txt (1.5.1)
+   46411052357 Tests    ok 
+   46400073273 Tests    ok 
+   46399939886 Tests    ok 
+   46399860257 Tests    ok 
+   46399787575 Tests    ok 
+   46388547413 Tests    ok 
+   46388423227 Tests    ok 
+   46387804476 Tests    ok 
+   46387441740 Tests    ok 
+   46386097799 Tests    ok 
+   10 rows, 0 with a remark
+== lines added by the branch to results_1.5/release/ci_runs.txt
+   46385176273 Tests    ok 
+   46385176224 Draft PDF no 'updated' column (API: 2026-11-30T08:51:37Z) 
+   46378472116 Tests    no 'updated' column (API: 2026-11-30T08:09:59Z) 
+   46376811655 Tests    no 'updated' column (API: 2026-11-30T07:57:01Z) 
+   46374615825 Tests    ok 
+   45963532745 Tests    ok 
+   45457989343 Tests    ok 
+   7 rows, 3 with a remark
+== the API: runs of the branch created from 08:57 to 11:44 UTC on 30 November: 10, success 8, failure 2

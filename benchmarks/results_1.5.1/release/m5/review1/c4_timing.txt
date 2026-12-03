@@ -1,0 +1,35 @@
+== criteria C4 (c4_a3_timing.jsonl)
+   records: 205, distinct i: 205, i = 0..204 contiguous: True
+   problems: 41, seeds: [0, 1, 2, 3, 4]
+   total A 693.1000 s (693.1), total B 696.0800 s (696.1), ratio B/A 1.004300 (1.0043)
+   ratio of the rounded totals 696.1/693.1 = 1.004328
+   median per fit A 0.380 s, B 0.390 s; max A 28.42, max B 27.52
+   same A_expr == B_expr: 205 of 205
+   longest formula kept: 160 characters; formulas of exactly 160: 50
+   order A,B on even i and B,A on odd i: True (exceptions: [])
+   fits where A faster: 95, B faster: 72, equal: 38
+== M1 C4 (release/M1_C4_timing.jsonl)
+   records: 205, distinct i: 205, i = 0..204 contiguous: True
+   problems: 41, seeds: [0, 1, 2, 3, 4]
+   total A 695.0500 s (695.0), total B 693.0800 s (693.1), ratio B/A 0.997166 (0.9972)
+   ratio of the rounded totals 693.1/695.0 = 0.997266
+   median per fit A 0.390 s, B 0.390 s; max A 28.00, max B 28.65
+   same A_expr == B_expr: 205 of 205
+   longest formula kept: 160 characters; formulas of exactly 160: 50
+   order A,B on even i and B,A on odd i: True (exceptions: [])
+   fits where A faster: 77, B faster: 77, equal: 51
+== 1.5 A3 (results_1.5/split/a3_timing.jsonl), for reference
+   records: 205, distinct i: 205, i = 0..204 contiguous: True
+   problems: 41, seeds: [0, 1, 2, 3, 4]
+   total A 678.2300 s (678.2), total B 680.1200 s (680.1), ratio B/A 1.002787 (1.0028)
+   ratio of the rounded totals 680.1/678.2 = 1.002802
+   median per fit A 0.380 s, B 0.380 s; max A 26.98, max B 27.00
+   same A_expr == B_expr: 205 of 205
+   longest formula kept: 160 characters; formulas of exactly 160: 50
+   order A,B on even i and B,A on odd i: True (exceptions: [])
+   fits where A faster: 84, B faster: 69, equal: 52
+== the formulas across runs
+   criteria A (1.5.0 PyPI) == M1 A (1.5.0 PyPI): 205 of 205
+   criteria B (tree) == M1 B (wheel): 205 of 205
+   criteria A == 1.5 A3 B (1.5 split engine): 205 of 205
+   same jobs (problem, seed) in the three runs: True

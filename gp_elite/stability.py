@@ -51,7 +51,11 @@ def stability_analysis(X, y, *, n_bootstrap=20, feature_names=None,
                         sorted by frequency descending
         top_form      : the most frequent canonical form
         top_frequency : its frequency in [0, 1]
+        median_r2     : the median R² of the runs' champions on the original
+                        data (NaN when every run failed)
         n_bootstrap   : number of resamples actually completed
+        error         : only when every run failed, the exception of the
+                        first one, as "Type: message"
 
     Notes
     -----
@@ -71,6 +75,7 @@ def stability_analysis(X, y, *, n_bootstrap=20, feature_names=None,
     examples = {}
     r2s = []
     completed = 0
+    first_error = None      # [1.5.1] why a run failed, said if all fail
     for b in range(n_bootstrap):
         idx = rng.randint(0, n, size=n)          # bootstrap resample
         Xb, yb = X[idx], y[idx]
@@ -79,7 +84,9 @@ def stability_analysis(X, y, *, n_bootstrap=20, feature_names=None,
                 Xb, yb, feature_names=feature_names, operators=operators,
                 generations=generations, speed=speed,
                 seed=int(rng.randint(0, 1_000_000)), **kwargs)
-        except Exception:
+        except Exception as e:
+            if first_error is None:
+                first_error = "%s: %s" % (type(e).__name__, e)
             continue
         form = _canonical_form(r.node)
         forms[form] += 1
@@ -96,9 +103,19 @@ def stability_analysis(X, y, *, n_bootstrap=20, feature_names=None,
             print(f"  bootstrap {b + 1}/{n_bootstrap}: {form}")
 
     if completed == 0:
-        if verbose:
-            print("Stability: all runs failed.")
-        return dict(forms=[], top_form=None, top_frequency=0.0, n_bootstrap=0)
+        # [1.5.1] Say why, and carry median_r2 as on success (audit of 1.5,
+        # point 7): a misspelled argument ended here with no reason given.
+        # [after M5] With no run asked (n_bootstrap=0), none failed: no
+        # error, and no message that every run failed.
+        out = dict(forms=[], top_form=None, top_frequency=0.0, n_bootstrap=0,
+                   median_r2=float("nan"))
+        if first_error is not None:
+            out["error"] = first_error
+            if verbose:
+                print("Stability: all runs failed. The first: %s" % first_error)
+        elif verbose:
+            print("Stability: no run was asked (n_bootstrap=%d)." % n_bootstrap)
+        return out
 
     ranked = [(f, c / completed, examples[f])
               for f, c in forms.most_common()]

@@ -1,0 +1,16 @@
+environments.txt: 29 files of gp_elite/ listed, 29 marked same
+files of gp_elite/ in the tree of f3eb5d3: 29; listed: 29; same names: True
+listed SHA-256 equal to the file of f3eb5d3: 29 of 29
+files changed 3cae5f7..f3eb5d3: 44; of them outside benchmarks/ and docs/: ['CHANGELOG.md', 'CITATION.cff', 'gp_elite/__init__.py', 'pyproject.toml']
+files changed f3eb5d3..00f6209: 23; of them outside benchmarks/ and docs/: ['CHANGELOG.md']
+f3eb5d3 itself changes: ['CHANGELOG.md', 'CITATION.cff', 'gp_elite/__init__.py', 'pyproject.toml']
+diff of gp_elite/ 3cae5f7..f3eb5d3, the changed lines:
+   -        __version__ = "1.5.0"
+   +        __version__ = "1.5.1"
+   -    __version__ = "1.5.0"
+   +    __version__ = "1.5.1"
+gp_elite-1.5.1-py3-none-any.whl: SHA-256 418812509e8ca7e0, as listed: True
+gp_elite-1.5.1.tar.gz: SHA-256 d0399c1e6ef5c50b, as listed: True
+the wheel: 29 files of gp_elite/; listed SHA-256 equal to the wheel's: 29
+wheel METADATA: Version 1.5.1
+the source archive: 28 .py files of gp_elite/, equal to f3eb5d3: 28

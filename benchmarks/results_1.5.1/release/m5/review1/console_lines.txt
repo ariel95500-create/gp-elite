@@ -1,0 +1,25 @@
+== a1_rel2 (1.5.0, repository)
+   captured by compare_a1.py: ['Leave blank to skip. Examples: kg | m/s | kg', 'If the law carries a dimensioned constant', 'Deduce an unknown constant', 'force =', 'Deduced constant', 'Deduced constant']
+   full line: Leave blank to skip. Examples: kg | m/s | kg*m/s^2 | s^-1 | 1
+   full line: If the law carries a dimensioned constant that is
+   full line: Deduce an unknown constant? [y/N] :
+   full line: force = 250 * elongation
+   full line: Deduced constant units : [kg / s^2]
+   full line: Deduced constant value : 250
+== a1_151 (criteria, repository)
+   captured by compare_a1.py: ['Leave blank to skip. Examples: kg | m/s | kg', 'If the law carries a dimensioned constant', 'Deduce an unknown constant', 'force =', 'Deduced constant', 'Deduced constant']
+   full line: Leave blank to skip. Examples: kg | m/s | kg*m/s^2 | s^-1 | 1
+   full line: If the law carries a dimensioned constant that is
+   full line: Deduce an unknown constant? [y/N] :
+   full line: force = 250 * elongation
+   full line: Deduced constant units : [kg / s^2]
+   full line: Deduced constant value : 250
+== a1_151r (M1, outside the repository)
+   captured by compare_a1.py: ['Leave blank to skip. Examples: kg | m/s | kg', 'If the law carries a dimensioned constant', 'Deduce an unknown constant', 'force =', 'Deduced constant', 'Deduced constant']
+   full line: Leave blank to skip. Examples: kg | m/s | kg*m/s^2 | s^-1 | 1
+   full line: If the law carries a dimensioned constant that is
+   full line: Deduce an unknown constant? [y/N] :
+   full line: force = 250 * elongation
+   full line: Deduced constant units : [kg / s^2]
+   full line: Deduced constant value : 250
+== the full lines equal in the three runs: True

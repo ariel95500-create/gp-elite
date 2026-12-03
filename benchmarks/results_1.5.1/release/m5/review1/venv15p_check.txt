@@ -1,0 +1,7 @@
+/venv15p (outside the repository): 29 files under gp_elite/ (no __pycache__)
+   against 1771664: 29 files in its tree, 29 of the installed equal
+   against 327b8c7: 29 files in its tree, 29 of the installed equal
+   against 96ce1b6: 29 files in its tree, 29 of the installed equal
+dist-info: gp_elite-1.5.0.dist-info
+   INSTALLER: uv
+   METADATA Version: Version: 1.5.0

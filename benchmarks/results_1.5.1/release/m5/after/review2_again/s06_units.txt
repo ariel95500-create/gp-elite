@@ -1,0 +1,124 @@
+== s06_units_eval.py run with /venv15p and /venv151r2; corpus of 1-5 tokens + hand-written texts
+1.5.0 against 1.5.1: 579230 texts
+  parsed by both, the same dimension:         5979
+  parsed by both, another dimension:             0  []
+  parsed by 1.5.0, refused by 1.5.1:         13334
+  refused by 1.5.0, parsed by 1.5.1:            34
+  refused by both:                          559883
+
+the refusals of 1.5.1 among the texts 1.5.0 parsed, by reason (a text may have several):
+  a ')' after an operator or first         294
+  a number where a unit is expected      13068
+  an empty group                           208
+  with none of these reasons:                0  []
+  of the refused, 1.5.0 gave a dimension named by a number or ')': 13094; a dimension without one: 240
+  examples of the latter (the numbers cancel, or a group is raised to a power):
+     '(*)'          1.5.0 {'*': 1.0}                         1.5.1 ValueError: unite invalide '(*)' : operateur '*' a la place d'une unit
+     '(/)'          1.5.0 {'/': 1.0}                         1.5.1 ValueError: unite invalide '(/)' : operateur '/' a la place d'une unit
+     '(^)'          1.5.0 {'^': 1.0}                         1.5.1 ValueError: unite invalide '(^)' : operateur '^' a la place d'une unit
+     '2/2'          1.5.0 {}                                 1.5.1 ValueError: unite invalide '2/2' : nombre '2' a la place d'une unite
+     '(()/)'        1.5.0 {}                                 1.5.1 ValueError: unite invalide '(()/)' : groupe vide
+     '((*))'        1.5.0 {'*': 1.0}                         1.5.1 ValueError: unite invalide '((*))' : operateur '*' a la place d'une un
+     '((/))'        1.5.0 {'/': 1.0}                         1.5.1 ValueError: unite invalide '((/))' : operateur '/' a la place d'une un
+     '((^))'        1.5.0 {'^': 1.0}                         1.5.1 ValueError: unite invalide '((^))' : operateur '^' a la place d'une un
+     '()/()'        1.5.0 {}                                 1.5.1 ValueError: unite invalide '()/()' : groupe vide
+     '(*)*1'        1.5.0 {'*': 1.0}                         1.5.1 ValueError: unite invalide '(*)*1' : operateur '*' a la place d'une un
+     '(*)*N'        1.5.0 {'*': 1.0, 'kg': 1.0, 'm': 1.0, 's': -2.0} 1.5.1 ValueError: unite invalide '(*)*N' : operateur '*' a la place d'une un
+     '(*)*m'        1.5.0 {'*': 1.0, 'm': 1.0}               1.5.1 ValueError: unite invalide '(*)*m' : operateur '*' a la place d'une un
+
+the texts 1.5.1 parses and 1.5.0 refused: all hold a group followed by '^': True
+     '(1)^1'        1.5.0 ValueError: unite invalide '(1)^1' : fin de chaine 1.5.1 {}
+     '(1)^2'        1.5.0 ValueError: unite invalide '(1)^2' : fin de chaine 1.5.1 {}
+     '(N)^1'        1.5.0 ValueError: unite invalide '(N)^1' : fin de chaine 1.5.1 {'kg': 1.0, 'm': 1.0, 's': -2.0}
+     '(N)^2'        1.5.0 ValueError: unite invalide '(N)^2' : fin de chaine 1.5.1 {'kg': 2.0, 'm': 2.0, 's': -4.0}
+     '(m)^1'        1.5.0 ValueError: unite invalide '(m)^1' : fin de chaine 1.5.1 {'m': 1.0}
+     '(m)^2'        1.5.0 ValueError: unite invalide '(m)^2' : fin de chaine 1.5.1 {'m': 2.0}
+     '(s)^1'        1.5.0 ValueError: unite invalide '(s)^1' : fin de chaine 1.5.1 {'s': 1.0}
+     '(s)^2'        1.5.0 ValueError: unite invalide '(s)^2' : fin de chaine 1.5.1 {'s': 2.0}
+
+texts 1.5.1 accepts with a dimension named by an operator, a parenthesis or a number: 0 (accepted the same way by 1.5.0: 0; refused by 1.5.0: 0)
+
+hand-written texts:
+  'm*2'          1.5.0 {'2': 1.0, 'm': 1.0}                          | 1.5.1 ValueError: unite invalide 'm*2' : nombre '2' a la place d'une unite
+  '10*m'         1.5.0 {'10': 1.0, 'm': 1.0}                         | 1.5.1 ValueError: unite invalide '10*m' : nombre '10' a la place d'une unite
+  '()'           1.5.0 {')': 1.0}                                    | 1.5.1 ValueError: unite invalide '()' : groupe vide
+  '(m/s)^2'      1.5.0 ValueError: unite invalide '(m/s)^2' : fin de | 1.5.1 {'m': 2.0, 's': -2.0}
+  'kg*(m/s)^2'   1.5.0 ValueError: unite invalide 'kg*(m/s)^2' : fin | 1.5.1 {'kg': 1.0, 'm': 2.0, 's': -2.0}
+  'kg*m^2/s^2'   both  {'kg': 1.0, 'm': 2.0, 's': -2.0}
+  'm/s'          both  {'m': 1.0, 's': -1.0}
+  '1/s'          both  {'s': -1.0}
+  '1'            both  {}
+  '2'            1.5.0 {'2': 1.0}                                    | 1.5.1 ValueError: unite invalide '2' : nombre '2' a la place d'une unite
+  '1.0'          1.5.0 {'1.0': 1.0}                                  | 1.5.1 ValueError: unite invalide '1.0' : nombre '1.0' a la place d'une unite
+  '1.0/s'        1.5.0 {'1.0': 1.0, 's': -1.0}                       | 1.5.1 ValueError: unite invalide '1.0/s' : nombre '1.0' a la place d'une unite
+  '0'            1.5.0 {'0': 1.0}                                    | 1.5.1 ValueError: unite invalide '0' : nombre '0' a la place d'une unite
+  '-1'           1.5.0 {'-1': 1.0}                                   | 1.5.1 ValueError: unite invalide '-1' : nombre '-1' a la place d'une unite
+  's^-1'         both  {'s': -1.0}
+  's^(-1)'       both  ValueError: unite invalide 's^(-1)' : exposant illisible
+  '(1/s)^2'      1.5.0 ValueError: unite invalide '(1/s)^2' : fin de | 1.5.1 {'s': -2.0}
+  '1^2'          both  {}
+  'm/1'          both  {'m': 1.0}
+  '1*m'          both  {'m': 1.0}
+  '(1)'          both  {}
+  '((m/s))^2'    1.5.0 ValueError: unite invalide '((m/s))^2' : fin  | 1.5.1 {'m': 2.0, 's': -2.0}
+  '(m/s)^2^2'    both  ValueError: unite invalide '(m/s)^2^2' : fin de chaine inattendue
+  'm^2^3'        both  ValueError: unite invalide 'm^2^3' : fin de chaine inattendue
+  'm/(s)^2'      1.5.0 ValueError: unite invalide 'm/(s)^2' : fin de | 1.5.1 {'m': 1.0, 's': -2.0}
+  '(kg*m)^-1'    1.5.0 ValueError: unite invalide '(kg*m)^-1' : fin  | 1.5.1 {'kg': -1.0, 'm': -1.0}
+  '(m/)'         1.5.0 {')': -1.0, 'm': 1.0}                         | 1.5.1 ValueError: unite invalide '(m/)' : parenthese inattendue
+  'm*()'         1.5.0 {')': 1.0, 'm': 1.0}                          | 1.5.1 ValueError: unite invalide 'm*()' : groupe vide
+  'kg*()'        1.5.0 {')': 1.0, 'kg': 1.0}                         | 1.5.1 ValueError: unite invalide 'kg*()' : groupe vide
+  '10^3*m'       1.5.0 {'10': 3.0, 'm': 1.0}                         | 1.5.1 ValueError: unite invalide '10^3*m' : nombre '10' a la place d'une unite
+  '1e3*m'        both  ValueError: unite invalide '1e3*m' : operateur manquant entre '1' et 'e'
+  'm^0.5'        both  {'m': 0.5}
+  '(m^2)^0.5'    1.5.0 ValueError: unite invalide '(m^2)^0.5' : fin  | 1.5.1 {'m': 1.0}
+  'N*m'          both  {'kg': 1.0, 'm': 2.0, 's': -2.0}
+  'J/(kg*K)'     both  {'K': -1.0, 'm': 2.0, 's': -2.0}
+  'W/(m^2*K)'    both  {'K': -1.0, 'kg': 1.0, 's': -3.0}
+  'm^3/(kg*s^2)' both  {'kg': -1.0, 'm': 3.0, 's': -2.0}
+  ' m / s '      both  {'m': 1.0, 's': -1.0}
+  'kg m'         both  ValueError: unite invalide 'kg m' : operateur manquant entre 'kg' et 'm'
+  'm**2'         both  ValueError: unite invalide 'm**2' : deux operateurs consecutifs
+  'm^-2'         both  {'m': -2.0}
+  '(m)'          both  {'m': 1.0}
+  '(s)^-1'       1.5.0 ValueError: unite invalide '(s)^-1' : fin de  | 1.5.1 {'s': -1.0}
+  'rad'          both  {}
+  'sr'           both  {}
+  'rad/s'        both  {'s': -1.0}
+  '1/(s*m)'      both  {'m': -1.0, 's': -1.0}
+  '1/1'          both  {}
+  '-'            both  {}
+  'none'         both  {}
+  'dimensionless' both  {}
+  ''             both  {}
+  'metre'        both  {'metre': 1.0}
+  'meter^2'      both  {'m': 2.0}
+  '01/s'         1.5.0 {'01': 1.0, 's': -1.0}                        | 1.5.1 ValueError: unite invalide '01/s' : nombre '01' a la place d'une unite
+  '2/2'          1.5.0 {}                                            | 1.5.1 ValueError: unite invalide '2/2' : nombre '2' a la place d'une unite
+  'm*2/2'        1.5.0 {'m': 1.0}                                    | 1.5.1 ValueError: unite invalide 'm*2/2' : nombre '2' a la place d'une unite
+  '(2)'          1.5.0 {'2': 1.0}                                    | 1.5.1 ValueError: unite invalide '(2)' : nombre '2' a la place d'une unite
+  '(m*2)'        1.5.0 {'2': 1.0, 'm': 1.0}                          | 1.5.1 ValueError: unite invalide '(m*2)' : nombre '2' a la place d'une unite
+  'm^(2)'        both  ValueError: unite invalide 'm^(2)' : exposant illisible
+  '1/s^2'        both  {'s': -2.0}
+  'Hz^2'         both  {'s': -2.0}
+  '(Hz)^2'       1.5.0 ValueError: unite invalide '(Hz)^2' : fin de  | 1.5.1 {'s': -2.0}
+  'ohm*A'        both  {'A': -1.0, 'kg': 1.0, 'm': 2.0, 's': -3.0}
+  '(V/A)^2'      1.5.0 ValueError: unite invalide '(V/A)^2' : fin de | 1.5.1 {'A': -4.0, 'kg': 2.0, 'm': 4.0, 's': -6.0}
+
+the units= argument of a fit (normalize_units_arg), 2 features:
+  units=['1', 'm/s'], '(m/s)^2'                1.5.0 ValueError: unite invalide '(m/s)^2' : fin de chaine inattendue
+                                               1.5.1 {0: {}, 1: {'m': 1.0, 's': -1.0}} | target {'m': 2.0, 's': -2.0}
+  units=['kg', '10*m'], 'kg*m'                 1.5.0 {0: {'kg': 1.0}, 1: {'10': 1.0, 'm': 1.0}} | target {'kg': 1.0, 'm': 1.0}
+                                               1.5.1 ValueError: unite invalide '10*m' : nombre '10' a la place d'une unite
+  units=[0, 'm'], 'm'                          1.5.0 {0: {'0': 1.0}, 1: {'m': 1.0}} | target {'m': 1.0}
+                                               1.5.1 ValueError: unite invalide 0 : nombre '0' a la place d'une unite
+  units=[1, 'm'], 'm'                          1.5.0 {0: {}, 1: {'m': 1.0}} | target {'m': 1.0}
+                                               1.5.1 {0: {}, 1: {'m': 1.0}} | target {'m': 1.0}
+  units=[1.0, 'm'], 'm'                        1.5.0 {0: {'1.0': 1.0}, 1: {'m': 1.0}} | target {'m': 1.0}
+                                               1.5.1 ValueError: unite invalide 1.0 : nombre '1.0' a la place d'une unite
+  units=[None, 'm'], 'm'                       1.5.0 {0: {}, 1: {'m': 1.0}} | target {'m': 1.0}
+                                               1.5.1 {0: {}, 1: {'m': 1.0}} | target {'m': 1.0}
+  units=[{'m': 1}, 's'], 1                     1.5.0 {0: {'m': 1.0}, 1: {'s': 1.0}} | target {}
+                                               1.5.1 {0: {'m': 1.0}, 1: {'s': 1.0}} | target {}
+  units={'X0': 'kg', 'X1': 'm/s'}, 'kg*m/s'    1.5.0 {0: {'kg': 1.0}, 1: {'m': 1.0, 's': -1.0}} | target {'kg': 1.0, 'm': 1.0, 's': -1.0}
+                                               1.5.1 {0: {'kg': 1.0}, 1: {'m': 1.0, 's': -1.0}} | target {'kg': 1.0, 'm': 1.0, 's': -1.0}

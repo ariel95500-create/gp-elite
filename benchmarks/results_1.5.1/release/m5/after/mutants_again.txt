@@ -1,0 +1,23 @@
+the tests of fb82ec2 on mutants of gp_elite/ of fb82ec2 (Python 3.11.18)
+none                           all pass    test_    52 passed in 4.91s | no mutation (control)
+c1_zero                        caught      test_1   1 failed, 1 passed, 50 deselected in 2.72s | correction 1 reports 0 for every constant model
+c1_all_rows                    caught      test_1   1 failed, 1 passed, 50 deselected in 2.62s | correction 1 computes the MSE on all the rows, hold-out included
+c2_restore_on_exception_only   caught      test_2   2 failed, 4 passed, 46 deselected in 1.78s | correction 2 puts the generators back only when the fit raises
+c2_numpy_only                  caught      test_2   3 failed, 3 passed, 46 deselected in 1.85s | correction 2 puts back numpy.random only
+c2_python_only                 caught      test_2   3 failed, 3 passed, 46 deselected in 1.87s | correction 2 puts back random only
+c3_upper_only                  caught      test_3   1 failed, 8 passed, 43 deselected in 1.13s | correction 3 checks only the upper bound
+c3_bool_taken                  caught      test_3   2 failed, 7 passed, 43 deselected in 1.41s | correction 3 takes a bool as an index
+c4_no_stray_paren              caught      test_4   2 failed, 14 passed, 36 deselected in 0.68s | correction 4 without the refusal of a stray ')'
+c4_no_group_exponent           caught      test_4   3 failed, 13 passed, 36 deselected in 0.70s | correction 4 without the exponent of a group
+c4_operator_taken              caught      test_4   6 failed, 10 passed, 36 deselected in 0.69s | correction 4 reads an operator where a unit is expected as a unit
+c5_negative_index_kept         caught      test_5   1 failed, 13 passed, 38 deselected in 1.52s | correction 5 without the refusal of a negative index
+c5_no_upper_bound              caught      test_5   6 failed, 8 passed, 38 deselected in 1.52s | correction 5 without the refusal of an index past the last column
+c5_names_reversed              caught      test_5   1 failed, 13 passed, 38 deselected in 1.50s | correction 5 maps a name to the wrong column (reversed order)
+c5_Xi_first_digit_only         caught      test_5   1 failed, 13 passed, 38 deselected in 1.56s | correction 5 reads only the first digit of 'Xi' (X12 -> column 1)
+c5_audit_without_names         caught      test_5   3 failed, 11 passed, 38 deselected in 1.59s | correction 5: audit_pareto does not pass the names of the result
+c5_every_value_parsed          caught      test_5   1 failed, 13 passed, 38 deselected in 1.49s | correction 5 parses every unit value that is not a dict, as the first candidate
+c7_last_error                  caught      test_7   1 failed, 2 passed, 49 deselected in 0.80s | correction 7 keeps the last exception, not the first
+c7_no_reason_printed           caught      test_7   1 failed, 2 passed, 49 deselected in 0.64s | correction 7 prints no reason when verbose
+c7_error_when_no_run           caught      test_7   1 failed, 2 passed, 49 deselected in 0.65s | correction 7 says that every run failed when none was asked
+c9_broken_after_the_fit        caught      test_9   1 failed, 1 passed, 50 deselected in 1.00s | correction 9, option 7 raises once the fit has returned
+c9_r2_formatted_again          caught      test_9   1 failed, 1 passed, 50 deselected in 0.96s | correction 9 formats a missing R² of validation again

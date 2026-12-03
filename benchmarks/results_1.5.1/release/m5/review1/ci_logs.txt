@@ -1,0 +1,219 @@
+job 141741219723 | pytest-9.2.0 | 20 failed, 279 passed in 279.47s (0:04:39) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141741220103 | pytest-9.2.0 | 20 failed, 279 passed in 335.14s (0:05:35) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141741220139 | pytest-9.2.0 | 20 failed, 279 passed in 162.70s (0:02:42) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141741220170 | pytest-8.4.2 | 20 failed, 279 passed in 244.42s (0:04:04) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141741220191 | pytest-9.2.0 | 20 failed, 279 passed in 277.15s (0:04:37) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141741220230 | pytest-9.2.0 | 20 failed, 279 passed in 304.12s (0:05:04) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141741220251 | pytest-9.2.0 | 20 failed, 279 passed in 287.71s (0:04:47) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141741220255 | pytest-9.2.0 | 20 failed, 279 passed in 199.96s (0:03:19) | FAILED lines: 20
+    FAILED tests/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+    FAILED tests/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+    FAILED tests/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+    FAILED tests/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436038 | pytest-9.2.0 | 5 failed, 294 passed in 196.97s (0:03:16) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436313 | pytest-9.2.0 | 5 failed, 294 passed in 160.55s (0:02:40) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436340 | pytest-8.4.2 | 5 failed, 294 passed in 201.59s (0:03:21) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436344 | pytest-9.2.0 | 5 failed, 294 passed in 199.61s (0:03:19) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436345 | pytest-9.2.0 | 5 failed, 294 passed in 247.30s (0:04:07) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436347 | pytest-9.2.0 | 5 failed, 294 passed in 208.39s (0:03:28) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436354 | pytest-9.2.0 | 5 failed, 294 passed in 272.34s (0:04:32) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141742436446 | pytest-9.2.0 | 5 failed, 294 passed in 178.90s (0:02:58) | FAILED lines: 5
+    FAILED tests/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+    FAILED tests/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+    FAILED tests/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+    FAILED tests/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+job 141744503239 | pytest-9.2.0 | 299 passed in 269.26s (0:04:29) | FAILED lines: 0
+job 141783195229 | pytest-9.2.0 | 299 passed in 185.59s (0:03:05) | FAILED lines: 0
+job 141821744258 | pytest-9.2.0 | 299 passed in 189.25s (0:03:09) | FAILED lines: 0

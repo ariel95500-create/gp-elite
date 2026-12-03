@@ -1,0 +1,46 @@
+engine 1.5.0
+  every run fails (operators='phsyical'), verbose=False
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0}
+     printed: (nothing)
+  every run fails (operators='phsyical'), verbose=True
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0}
+     printed: Stability: all runs failed.
+  every run fails (a misspelled keyword, generation=2), verbose=True
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0}
+     printed: Stability: all runs failed.
+  n_bootstrap=0 (no run at all), verbose=True
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0}
+     printed: Stability: all runs failed.
+  seed given through **{'seed': 1} (the commit's 'seed= passed in kwargs')
+     result: {'forms': 1, 'top_form': '(C * (X[0] * X[1]))', 'top_frequency': 1.0, 'median_r2': 1.0, 'n_bootstrap': 2}
+     printed: (nothing)
+  the first of 3 runs fails, the others complete, verbose=False
+     result: {'forms': 1, 'top_form': '(C * (X[0] * X[1]))', 'top_frequency': 1.0, 'median_r2': 1.0, 'n_bootstrap': 2}
+     printed: (nothing)
+  every run completes, verbose=False (the keys of the result)
+     result: {'forms': 1, 'top_form': '(C * (X[0] * X[1]))', 'top_frequency': 1.0, 'median_r2': 1.0, 'n_bootstrap': 2}
+     printed: (nothing)
+
+engine 1.5.1
+  every run fails (operators='phsyical'), verbose=False
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0, 'median_r2': nan, 'error': "ValueError: operators='phsyical' is not one of ['conserve', 'full', 'physical', 'poly', 'trig']"}
+     printed: (nothing)
+  every run fails (operators='phsyical'), verbose=True
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0, 'median_r2': nan, 'error': "ValueError: operators='phsyical' is not one of ['conserve', 'full', 'physical', 'poly', 'trig']"}
+     printed: Stability: all runs failed. The first: ValueError: operators='phsyical' is not one of ['conserve', 'full', 'ph
+  every run fails (a misspelled keyword, generation=2), verbose=True
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0, 'median_r2': nan, 'error': "TypeError: symbolic_regression() got an unexpected keyword argument 'generation'"}
+     printed: Stability: all runs failed. The first: TypeError: symbolic_regression() got an unexpected keyword argument 'ge
+  n_bootstrap=0 (no run at all), verbose=True
+     result: {'forms': 0, 'top_form': None, 'top_frequency': 0.0, 'n_bootstrap': 0, 'median_r2': nan}
+     printed: Stability: no run was asked (n_bootstrap=0).
+  seed given through **{'seed': 1} (the commit's 'seed= passed in kwargs')
+     result: {'forms': 1, 'top_form': '(C * (X[0] * X[1]))', 'top_frequency': 1.0, 'median_r2': 1.0, 'n_bootstrap': 2}
+     printed: (nothing)
+  the first of 3 runs fails, the others complete, verbose=False
+     result: {'forms': 1, 'top_form': '(C * (X[0] * X[1]))', 'top_frequency': 1.0, 'median_r2': 1.0, 'n_bootstrap': 2}
+     printed: (nothing)
+  every run completes, verbose=False (the keys of the result)
+     result: {'forms': 1, 'top_form': '(C * (X[0] * X[1]))', 'top_frequency': 1.0, 'median_r2': 1.0, 'n_bootstrap': 2}
+     printed: (nothing)
+

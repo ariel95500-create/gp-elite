@@ -1,0 +1,54 @@
+== criteria C2: a1_rel2 (A) against a1_151 (B, committed)
+   A engine: 1.5.0 /venv15r2/lib/python3.11/site-packages/gp_elite/__init__.py 2.4.6 3.11.18
+   B engine: 1.5.0 /home/user/gp-elite/gp_elite/__init__.py 2.4.6 3.11.18
+   B started 2026-11-30T09:13:44Z ended 2026-11-30T09:45:22Z
+   equiv: 13 configurations, 0 different; constant models in B: none
+   phase1  A 615 records (0 duplicate keys), B 615 (0 dup), in one only 0, different 0
+   phase1 kinds in B: {'feyn': 205, 'feyn_n1': 205, 'ufeyn': 205}; mse_train among the fields: False
+   phase1 models in B that are a constant (no variable in expr): 0; min size 5
+   phase1 formulas kept at the limit of 160 characters: 68 of 615
+   tp      A 400 records (0 duplicate keys), B 400 (0 dup), in one only 0, different 0
+   tp: mse_train among the fields: False; models that are a constant: 0; min size 3
+   console: same result lines and best formula: True (6 lines compared)
+      | Leave blank to skip. Examples: kg | m/s | kg
+      | If the law carries a dimensioned constant
+      | Deduce an unknown constant
+      | force =
+      | Deduced constant
+      | Deduced constant
+== M1 C2: a1_rel2 (A) against /home/user/a1_151r (B, OUTSIDE the repository, not committed)
+   A engine: 1.5.0 /venv15r2/lib/python3.11/site-packages/gp_elite/__init__.py 2.4.6 3.11.18
+   B engine: 1.5.1 /venv151r/lib/python3.11/site-packages/gp_elite/__init__.py 2.4.6 3.11.18
+   B started 2026-11-30T10:26:10Z ended 2026-11-30T10:57:52Z
+   equiv: 13 configurations, 0 different; constant models in B: none
+   phase1  A 615 records (0 duplicate keys), B 615 (0 dup), in one only 0, different 0
+   phase1 kinds in B: {'feyn': 205, 'feyn_n1': 205, 'ufeyn': 205}; mse_train among the fields: False
+   phase1 models in B that are a constant (no variable in expr): 0; min size 5
+   phase1 formulas kept at the limit of 160 characters: 68 of 615
+   tp      A 400 records (0 duplicate keys), B 400 (0 dup), in one only 0, different 0
+   tp: mse_train among the fields: False; models that are a constant: 0; min size 3
+   console: same result lines and best formula: True (6 lines compared)
+      | Leave blank to skip. Examples: kg | m/s | kg
+      | If the law carries a dimensioned constant
+      | Deduce an unknown constant
+      | force =
+      | Deduced constant
+      | Deduced constant
+== criteria run a1_151 (as A) against the M1 run /home/user/a1_151r (as B)
+   A engine: 1.5.0 /home/user/gp-elite/gp_elite/__init__.py 2.4.6 3.11.18
+   B engine: 1.5.1 /venv151r/lib/python3.11/site-packages/gp_elite/__init__.py 2.4.6 3.11.18
+   B started 2026-11-30T10:26:10Z ended 2026-11-30T10:57:52Z
+   equiv: 13 configurations, 0 different; constant models in B: none
+   phase1  A 615 records (0 duplicate keys), B 615 (0 dup), in one only 0, different 0
+   phase1 kinds in B: {'feyn': 205, 'feyn_n1': 205, 'ufeyn': 205}; mse_train among the fields: False
+   phase1 models in B that are a constant (no variable in expr): 0; min size 5
+   phase1 formulas kept at the limit of 160 characters: 68 of 615
+   tp      A 400 records (0 duplicate keys), B 400 (0 dup), in one only 0, different 0
+   tp: mse_train among the fields: False; models that are a constant: 0; min size 3
+   console: same result lines and best formula: True (6 lines compared)
+      | Leave blank to skip. Examples: kg | m/s | kg
+      | If the law carries a dimensioned constant
+      | Deduce an unknown constant
+      | force =
+      | Deduced constant
+      | Deduced constant

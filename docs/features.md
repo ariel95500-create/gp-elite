@@ -52,7 +52,7 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 - **ε-lexicase selection** (La Cava 2016) to preserve behavioral diversity
 - **Hold-out validation** + parsimonious champion selection (R² tolerance)
 - **Shift-free normalization** preserving multiplicative structure (x·y stays a clean product), for all data since 0.7
-- **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage
+- **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage. In 1.5.1 and before, the import has no effect, nor has the transfer between problems of the console's benchmark: the search empties these memories when it starts, just after they were loaded. The export works; the correction is planned for 1.6
 
 
 ## What's new

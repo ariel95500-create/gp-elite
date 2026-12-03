@@ -1,0 +1,9 @@
+texts: 4702 with the first candidate, 4703 now (only now: ['speed']; only then: [])
+of the 4702 texts read by both, against the first candidate:
+  the same dimension                  4105 
+  another dimension                      0 
+  a dimension then, refused now          1 '(*)' -> ValueError: unite invalide '(*)' : operateur '*' a la place d'une unite
+  refused then, a dimension now          0 
+  refused both times                   596 
+against 1.5.0: 4108 texts parse with 1.5.0, 4077 of them the same now
+  parsed by both with another dimension: 0 []

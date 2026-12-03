@@ -1,0 +1,96 @@
+engine 1.5.0
+folder /tmp/m5r2/s09/15p holds api.py: False
+
+-- 20 rows: symbolic_regression reached: False []
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 20 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+   [ERROR] api.py must be in the same folder (No module named 'api')
+   ended with: a normal return
+
+-- 29 rows: symbolic_regression reached: False []
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 29 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+   [ERROR] api.py must be in the same folder (No module named 'api')
+   ended with: a normal return
+
+-- 30 rows: symbolic_regression reached: False []
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 30 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+   [ERROR] api.py must be in the same folder (No module named 'api')
+   ended with: a normal return
+
+-- 60 rows: symbolic_regression reached: False []
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 60 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+   [ERROR] api.py must be in the same folder (No module named 'api')
+   ended with: a normal return
+
+engine 1.5.1
+folder /tmp/m5r2/s09/151r2 holds api.py: False
+
+-- 20 rows: symbolic_regression reached: True [{'generations': 30, 'restarts': 1, 'extrapolate_feature': 't', 'extrapolate_direction': 'high'}]
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 20 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+     Done in 0s
+   FORECAST RESULT
+     Model     : 1 + 2 * t
+     R² (val)  : n/a   taille : 5
+     Projection beyond the data (t observed: 1 → 20):
+       t =       21.9   →   y ≈ 44.8000
+       t =      24.75   →   y ≈ 50.5000
+       t =       29.5   →   y ≈ 60.0000
+       t =      34.25   →   y ≈ 69.5000
+   ended with: a normal return
+
+-- 29 rows: symbolic_regression reached: True [{'generations': 30, 'restarts': 1, 'extrapolate_feature': 't', 'extrapolate_direction': 'high'}]
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 29 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+     Done in 0s
+   FORECAST RESULT
+     Model     : 1 + 2 * t
+     R² (val)  : n/a   taille : 5
+     Projection beyond the data (t observed: 1 → 29):
+       t =       31.8   →   y ≈ 64.6000
+       t =         36   →   y ≈ 73.0000
+       t =         43   →   y ≈ 87.0000
+       t =         50   →   y ≈ 101.0000
+   ended with: a normal return
+
+-- 30 rows: symbolic_regression reached: True [{'generations': 30, 'restarts': 1, 'extrapolate_feature': 't', 'extrapolate_direction': 'high'}]
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 30 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+     Done in 0s
+   FORECAST RESULT
+     Model     : 1 + 2 * t
+     R² (val)  : 1.0000   taille : 5
+       [size=  5] R²_val=1.000000  1 + 2 * t
+     Projection beyond the data (t observed: 1 → 30):
+       t =       32.9   →   y ≈ 66.8000
+       t =      37.25   →   y ≈ 75.5000
+       t =       44.5   →   y ≈ 90.0000
+       t =      51.75   →   y ≈ 104.5000
+   ended with: a normal return
+
+-- 60 rows: symbolic_regression reached: True [{'generations': 30, 'restarts': 1, 'extrapolate_feature': 't', 'extrapolate_direction': 'high'}]
+       7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+     ★ FORECAST mode — extrapolate a trend beyond the data
+     ✓ 60 points | forecasting 'y' along 't'  (dir=high, restarts=1)
+     Done in 0s
+   FORECAST RESULT
+     Model     : 1 + 2 * t
+     R² (val)  : 1.0000   taille : 5
+       [size=  5] R²_val=1.000000  1 + 2 * t
+     Projection beyond the data (t observed: 1 → 60):
+       t =       65.9   →   y ≈ 132.8000
+       t =      74.75   →   y ≈ 150.5000
+       t =       89.5   →   y ≈ 180.0000
+       t =      104.2   →   y ≈ 209.5000
+   ended with: a normal return
+

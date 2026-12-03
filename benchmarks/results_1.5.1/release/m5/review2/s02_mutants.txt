@@ -1,0 +1,16 @@
+tests of 00f6209 on mutants of gp_elite/ of 00f6209 (Python 3.11.18)
+none                           all pass    test_    20 passed in 2.02s | no mutation (control)
+c1_zero                        NOT caught  test_1   1 passed, 19 deselected in 1.17s | correction 1 reports 0 for every constant model
+c1_all_rows                    NOT caught  test_1   1 passed, 19 deselected in 1.22s | correction 1 computes the MSE on all the rows, hold-out included
+c2_no_finally                  caught      test_2   1 failed, 2 passed, 17 deselected in 0.54s | correction 2 restores the generators only when the fit returns
+c2_numpy_only                  caught      test_2   3 failed, 17 deselected in 0.59s | correction 2 restores numpy.random only
+c3_upper_only                  caught      test_3   1 failed, 2 passed, 17 deselected in 0.47s | correction 3 checks only the upper bound
+c4_no_stray_paren              NOT caught  test_4   8 passed, 12 deselected in 0.02s | correction 4 without the refusal of a stray ')' (claimed by the commit)
+c4_no_group_exponent           caught      test_4   3 failed, 5 passed, 12 deselected in 0.02s | correction 4 without the exponent of a group
+c5_negative_index_kept         NOT caught  test_5   3 passed, 17 deselected in 0.29s | correction 5 without the refusal of a negative index
+c5_names_reversed              NOT caught  test_5   3 passed, 17 deselected in 0.29s | correction 5 maps a name to the wrong column (reversed order)
+c5_Xi_first_digit_only         NOT caught  test_5   3 passed, 17 deselected in 0.29s | correction 5 reads only the first digit of 'Xi' (X12 -> column 1)
+c5_audit_without_names         caught      test_5   1 failed, 2 passed, 17 deselected in 0.29s | correction 5: audit_pareto does not pass the names of the result
+c7_last_error                  NOT caught  test_7   1 passed, 19 deselected in 0.02s | correction 7 keeps the last exception, not the first
+c7_no_reason_printed           NOT caught  test_7   1 passed, 19 deselected in 0.02s | correction 7 prints no reason when verbose
+c9_broken_after_the_fit        NOT caught  test_9   1 passed, 19 deselected in 0.16s | correction 9, option 7 raises once the fit has returned

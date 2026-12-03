@@ -1,0 +1,32 @@
+_feature_index, lines 153-174 of gp_elite/dimensions.py (HEAD)
+  its parameters: ['key', 'feature_names']
+  line 159  if isinstance(key, numbers.Integral) and (not isinstance(key, bool))
+  line 164  if ks.startswith('X[') and ks.endswith(']') and ks[2:-1].isdigit()
+  line 166  if feature_names is not None and ks in [str(n) for n in feature_names]
+  line 168  if ks.startswith('X') and ks[1:].isdigit()
+  line 170  if ks.isdigit()
+  line 172    raise ValueError(f"check_dimensions: {key!r} names no feature; give its inde
+  line 160  if key < 0
+  line 162    return int(key)
+  line 165    return int(ks[2:-1])
+  line 167    return [str(n) for n in feature_names].index(ks)
+  line 169    return int(ks[1:])
+  line 171    return int(ks)
+  line 161    raise ValueError(f'check_dimensions: feature {key!r} is not an index')
+  calls len() (a bound on the number of features): False
+
+_leaf_dim, lines 86-90:
+  | def _leaf_dim(v, feat_dims):
+  |     """Dimension of a leaf of value `v`."""
+  |     if isinstance(v, (int, float)) and not isinstance(v, bool):
+  |         return dict(DIMENSIONLESS)          # a fitted constant is dimensionless*
+  |     return dict(feat_dims.get(str(v), DIMENSIONLESS))
+
+check_dimensions, lines 187-216: the loop over the keys
+  | for k, v in feature_dims.items():
+  |     fd[f'X[{_feature_index(k, feature_names)}]'] = _as_dimension(v)
+
+1.5.0 (1771664) check_dimensions: the loop over the keys
+  | for k, v in feature_dims.items():
+  |     key = k if str(k).startswith('X[') else f'X[{k}]'
+  |     fd[key] = v

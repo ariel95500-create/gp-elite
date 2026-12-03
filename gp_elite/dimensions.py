@@ -150,20 +150,80 @@ def _combine(node, dl, dr):
     return _mul(dl, dr)
 
 
-def check_dimensions(node, feature_dims, target_dim=None):
+def _feature_index(key, feature_names=None):
+    """[1.5.1] The column a key of feature_dims names: an index (a NumPy
+    integer included), 'X[i]', a text of digits (an index, as in 1.5.0), a
+    name of feature_names, or 'Xi'. A key that names no feature raises
+    ValueError; it used to leave the feature without its dimension, without
+    a word (audit of 1.5, point 5). [after M5] When the number of features
+    is known (feature_names given, as audit_pareto always does), an index
+    past the last column names no feature either. Without the names that
+    number is not known, and only a negative index is refused."""
+    import numbers
+    import re
+    names = None if feature_names is None else [str(n) for n in feature_names]
+    if isinstance(key, numbers.Integral) and not isinstance(key, bool):
+        i = int(key)
+    else:
+        ks = str(key).strip()
+        m = re.fullmatch(r"X\[([0-9]+)\]", ks) or re.fullmatch(r"([0-9]+)", ks)
+        if m:
+            i = int(m.group(1))
+        elif names is not None and ks in names:
+            return names.index(ks)
+        elif re.fullmatch(r"X[0-9]+", ks):
+            i = int(ks[1:])
+        else:
+            known = "" if names is None else " (the features: %s)" % ", ".join(names)
+            raise ValueError("%r names no feature%s; give its index, 'X[i]', "
+                             "'Xi' or its name" % (key, known))
+    if i < 0 or (names is not None and i >= len(names)):
+        if names is None:
+            hint = "an index is 0 or more"
+        else:
+            hint = ("there are %d features, so an index goes from 0 to %d"
+                    % (len(names), len(names) - 1))
+        raise ValueError("%r names no feature: %s" % (key, hint))
+    return i
+
+
+def _as_dimension(v):
+    """[1.5.1] A dimension given as a unit text ('m/s') is parsed. [after M5]
+    Any other value is taken as 1.5.0 took it: a dict, or what dict() reads,
+    a mapping or pairs. The first candidate of 1.5.1 parsed every value that
+    was not a dict, and so refused a mapping or pairs that 1.5.0 read."""
+    if isinstance(v, str):
+        from .dim_search import parse_unit_string
+        return parse_unit_string(v)
+    return v
+
+
+def check_dimensions(node, feature_dims, target_dim=None, feature_names=None):
     """Check one expression tree for dimensional consistency.
 
-    feature_dims : dict mapping feature index or 'X[i]' -> dimension dict
-    target_dim   : optional dimension of the target; if given, the formula's
-                   output dimension must match it.
+    feature_dims  : dict mapping a feature to its dimension. The feature is
+                    given by its index, 'X[i]', a text of digits (an
+                    index), its name when feature_names is given, or 'Xi';
+                    the dimension by a dict (or a mapping, or pairs, as
+                    dict() reads them) or by a unit text ('m/s').
+    target_dim    : optional dimension of the target, a dict or a mapping,
+                    or a unit text; if given, the formula's output
+                    dimension must match it.
+    feature_names : optional names of the features, in the order of the
+                    columns.
 
-    Returns (ok: bool, message: str).
+    Returns (ok: bool, message: str). A key that names no feature raises
+    ValueError: a name that is none of feature_names, a negative index, or,
+    when feature_names is given, an index past the last column. Without
+    feature_names the number of columns is not known, and a feature given
+    past the last one is not checked.
     """
     # normalize keys to 'X[i]'
     fd = {}
     for k, v in feature_dims.items():
-        key = k if str(k).startswith("X[") else f"X[{k}]"
-        fd[key] = v
+        fd[f"X[{_feature_index(k, feature_names)}]"] = _as_dimension(v)
+    if target_dim is not None:
+        target_dim = _as_dimension(target_dim)
     try:
         out = _infer(node, fd)
     except _DimError as e:
@@ -177,20 +237,27 @@ def check_dimensions(node, feature_dims, target_dim=None):
 def audit_pareto(result, feature_dims, target_dim=None, verbose=True):
     """Audit every entry on a result's Pareto front for dimensional soundness.
 
+    feature_dims and target_dim are read as by check_dimensions, with the
+    names of the result's features [1.5.1]: a feature may be given by its
+    name, units by a text, and a key that names no feature, an index past
+    the last column included, raises ValueError.
+
     Returns a list of dicts: {size, expression, ok, message}. Prints a table
     if verbose. Entries flagged not-ok are empirical-only (still possibly
     useful, but not candidate physical laws).
     """
+    # [1.5.1] the features may be named as in the result
+    names = getattr(result, "feature_names", None)
     entries = result.pareto if getattr(result, "pareto", None) else None
     if not entries:
         # fall back to the single champion
-        ok, msg = check_dimensions(result.node, feature_dims, target_dim)
+        ok, msg = check_dimensions(result.node, feature_dims, target_dim, names)
         rows = [dict(size=result.size, expression=result.expression,
                      ok=ok, message=msg)]
     else:
         rows = []
         for e in entries:
-            ok, msg = check_dimensions(e.node, feature_dims, target_dim)
+            ok, msg = check_dimensions(e.node, feature_dims, target_dim, names)
             rows.append(dict(size=e.size, expression=e.expression,
                              ok=ok, message=msg))
 

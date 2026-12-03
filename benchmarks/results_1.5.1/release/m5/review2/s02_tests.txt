@@ -1,0 +1,62 @@
+== /venv15p: 1.5.0 /venv15p/lib/python3.11/site-packages/gp_elite/__init__.py
+E   AssertionError: ('3', 1000.0)
+test_corrections_1_5_1.py:36: AssertionError: ('3', 1000.0)
+E   assert (0.8756465124...7906639399136) == (0.0523635988...4691855978616)
+test_corrections_1_5_1.py:52: assert (0.8756465124...7906639399136) == (0.0523635988...4691855978616)
+E   assert (0.8756465124...7906639399136) == (0.0523635988...4691855978616)
+test_corrections_1_5_1.py:52: assert (0.8756465124...7906639399136) == (0.0523635988...4691855978616)
+E   assert (0.6229016948...9317108973948) == (0.3238327648...0828937395717)
+test_corrections_1_5_1.py:64: assert (0.6229016948...9317108973948) == (0.3238327648...0828937395717)
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:72: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:72: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:72: Failed: DID NOT RAISE ValueError
+E   ValueError: unite invalide '(m/s)^2' : fin de chaine inattendue
+E   ValueError: unite invalide 'kg*(m/s)^2' : fin de chaine inattendue
+E   ValueError: unite invalide '(kg*m)^-1' : fin de chaine inattendue
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:93: Failed: DID NOT RAISE ValueError
+E   assert False
+test_corrections_1_5_1.py:102: assert False
+E   Failed: DID NOT RAISE ValueError
+test_corrections_1_5_1.py:108: Failed: DID NOT RAISE ValueError
+E   AttributeError: 'str' object has no attribute 'get'
+E   KeyError: 'median_r2'
+test_corrections_1_5_1.py:126: KeyError: 'median_r2'
+E   assert ([])
+test_corrections_1_5_1.py:155: assert ([])
+FAILED t/test_corrections_1_5_1.py::test_1_mse_train_of_a_constant_model_is_its_mean_squared_error
+FAILED t/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[0]
+FAILED t/test_corrections_1_5_1.py::test_2_a_fit_leaves_the_callers_random_generators_as_they_were[None]
+FAILED t/test_corrections_1_5_1.py::test_2_a_call_that_raises_leaves_them_too
+FAILED t/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[2]
+FAILED t/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[-1]
+FAILED t/test_corrections_1_5_1.py::test_3_an_extrapolate_feature_out_of_range_is_refused[10]
+FAILED t/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(m/s)^2-dims0]
+FAILED t/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[kg*(m/s)^2-dims1]
+FAILED t/test_corrections_1_5_1.py::test_4_a_group_in_parentheses_takes_an_exponent[(kg*m)^-1-dims2]
+FAILED t/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[m*2]
+FAILED t/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[10*m]
+FAILED t/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[2]
+FAILED t/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[()]
+FAILED t/test_corrections_1_5_1.py::test_4_a_number_or_an_empty_group_is_refused[kg*()]
+FAILED t/test_corrections_1_5_1.py::test_5_check_dimensions_reads_Xi_and_names_and_units_as_text
+FAILED t/test_corrections_1_5_1.py::test_5_check_dimensions_refuses_a_key_that_names_no_feature
+FAILED t/test_corrections_1_5_1.py::test_5_audit_pareto_reads_units_as_text_and_the_names_of_the_result
+FAILED t/test_corrections_1_5_1.py::test_7_stability_analysis_says_why_every_run_failed
+FAILED t/test_corrections_1_5_1.py::test_9_option_7_of_the_console_reaches_the_api_of_the_package
+20 failed in 2.49s
+
+== /venv151r: 1.5.1 /venv151r/lib/python3.11/site-packages/gp_elite/__init__.py
+20 passed in 2.07s
+

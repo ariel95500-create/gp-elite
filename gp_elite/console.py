@@ -1096,10 +1096,13 @@ def _interactive_menu():
         import sys as _sys7
         # [1.5] gp_elite.core, the module that held this code in 1.4.0
         _sys7.modules.setdefault("core", _sys7.modules[__package__ + ".core"])
+        # [1.5.1] The API of the package: `import api` looked for a file
+        # api.py in the current folder, so once GP_ELITE was installed this
+        # option always stopped here (audit of 1.5, point 9).
         try:
-            import api as _api7
+            from . import api as _api7
         except Exception as _e:
-            print(f"[ERROR] api.py must be in the same folder ({_e})")
+            print(f"[ERROR] the API of gp_elite could not be imported ({_e})")
             _pause(); return
         print("\n  Evolving (1–3 minutes depending on the machine)...")
         _t7 = time.time()
@@ -1113,7 +1116,10 @@ def _interactive_menu():
         print("FORECAST RESULT")
         print("=" * 70)
         print(f"  Model     : {r7.expression}")
-        print(f"  R² (val)  : {r7.r2_validation:.4f}   taille : {r7.size}")
+        # [after M5] Under 30 rows a fit keeps no hold-out, and has no R² of
+        # validation: formatting None stopped the option here, after the fit.
+        _r2v7 = "n/a" if r7.r2_validation is None else f"{r7.r2_validation:.4f}"
+        print(f"  R² (val)  : {_r2v7}   taille : {r7.size}")
         if r7.pareto:
             print("\n  Pareto front (complexity ↔ accuracy):")
             for _e7 in r7.pareto:

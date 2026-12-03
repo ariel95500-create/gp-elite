@@ -1,0 +1,6 @@
+tests of f3eb5d3, wheel gp_elite-1.5.1-py3-none-any.whl 418812509e8ca7e0, 2026-11-30T11:27
+[3.9.25] 3.9.25 1.5.1 /venvt151_3.9.25/lib/python3.9/site-packages/gp_elite/__init__.py 299 passed in 223.01s (0:03:43)
+[3.11.18] 3.11.18 1.5.1 /venvt151_3.11.18/lib/python3.11/site-packages/gp_elite/__init__.py 299 passed in 185.72s (0:03:05)
+[3.14.6] 3.14.6 1.5.1 /venvt151_3.14.6/lib/python3.14/site-packages/gp_elite/__init__.py 299 passed in 172.90s (0:02:52)
+twine: warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead. Checking gp_elite-1.5.1-py3-none-any.whl: [32mPASSED[0m Checking gp_elite-1.5.1.tar.gz: [32mPASSED[0m 
+all done
