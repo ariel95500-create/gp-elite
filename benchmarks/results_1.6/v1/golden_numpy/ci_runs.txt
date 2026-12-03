@@ -1,4 +1,4 @@
-ci_runs.sh, 2026-12-03T12:06:23Z, branch claude/peaceful-knuth-4q7m4p
+ci_runs.sh, 2026-12-03T12:44:36Z, branch claude/peaceful-knuth-4q7m4p
 
 run 505, 14ed4c3 (1.6, step 1: the bench of the variables, its checks, and the baseline script): success
    py3.10 / ubuntu-latest: success, numpy-2.2.6, 331 passed in 193.25s (0:03:13)
@@ -576,3 +576,23 @@ run 522, 7e0ede6 (1.6, V1: the campaign so far (running, detached since 10:25 UT
       FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
       FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
    py3.9 / ubuntu-24.04: success, numpy-2.0.2, 348 passed in 338.13s (0:05:38)
+
+run 523, fcc21e6 (1.6, V1: the campaign so far (running): Dvar and k20u done, Dreal under way): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 349 passed in 200.63s (0:03:20)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 349 passed in 287.53s (0:04:47)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 219.73s (0:03:39)
+   py3.12 / windows-latest: success, numpy-2.5.5, 349 passed in 318.17s (0:05:18)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 206.84s (0:03:26)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 187.77s (0:03:07)
+   py3.14 / windows-latest: success, numpy-2.5.5, 349 passed in 206.34s (0:03:26)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 349 passed in 204.02s (0:03:24)
+
+run 524, 4f5730c (1.6, V1: the campaign so far (running): Dreal 100 of 130): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 349 passed in 292.07s (0:04:52)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 349 passed in 194.60s (0:03:14)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 209.68s (0:03:29)
+   py3.12 / windows-latest: success, numpy-2.5.5, 349 passed in 231.25s (0:03:51)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 172.52s (0:02:52)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 293.78s (0:04:53)
+   py3.14 / windows-latest: success, numpy-2.5.5, 349 passed in 304.35s (0:05:04)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 349 passed in 253.59s (0:04:13)

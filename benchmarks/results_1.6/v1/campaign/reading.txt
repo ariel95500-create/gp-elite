@@ -1,0 +1,32 @@
+Dvar and k20u: 820 records in A, 820 in B; Dreal: 130 and 130
+crashes: A 0, B 0; Dreal A 0, B 0
+engines: A ['/venv151p/lib/python3.11/site-packages/gp_elite/__init__.py'], B ['/venv16v1/lib/python3.11/site-packages/gp_elite/__init__.py']
+
+HOLDS   1. k20: B has at least 20 more exact laws than A (108, 156 of 205)
+HOLDS   2. k5 and k10 together: at least 10 more in B (283, 320 of 410), and neither fewer than A minus 3 (k5 144, 160; k10 139, 160)
+HOLDS   3. no equation exact at three seeds or more in A, in k5, k10 or k20, falls to one seed or none in B (none)
+HOLDS   4. k20u: B no fewer exact laws than A minus 3 (110, 158 of 205), and every model of B passes check_dimensions (0 fail)
+HOLDS   5. R6 folds, median test R²: B not more than 0.005 below A (0.8095, 0.8095; 30 fits); R6 + R7raw, collapses out of domain: B not more than A + 2 (10, 10 of 65)
+HOLDS   6. median time to the first generation of B at most twice A's in each cell of Dvar (k5 0.284 s, 0.433 s; k10 0.361 s, 0.540 s; k20 0.568 s, 0.741 s)
+
+V1 is ADOPTED: all six hold.
+
+Beside, deciding nothing:
+| cell | exact A | exact B | near A | near B | elementary seed A | B | tolerant seed A | B | uses an added variable A | B | median generations (budget reached) A | B |
+| k5 | 144 | 160 | 23 | 6 | 35 | 40 | 25 | 15 | 12 | 13 | 86.5 | 86.0 |
+| k10 | 139 | 160 | 23 | 10 | 30 | 40 | 30 | 15 | 14 | 16 | 89.5 | 86.5 |
+| k20 | 108 | 156 | 42 | 9 | 30 | 40 | 55 | 15 | 28 | 19 | 87 | 86.0 |
+| k20u | 110 | 158 | 34 | 3 | 30 | 40 | 55 | 15 | 26 | 18 | 69 | 67.0 |
+
+Exact laws by equation (seeds of 5), A -> B, where they differ:
+   I.16.6     k5 0 -> 1; k10 0 -> 1; k20 0 -> 1
+   I.27.6     k5 0 -> 5; k10 0 -> 5; k20 1 -> 5; k20u 0 -> 5
+   III.15.12  k10 0 -> 5; k20 0 -> 5; k20u 0 -> 5
+   I.10.7     k20 1 -> 5; k20u 0 -> 5
+   I.15.10    k20 0 -> 5; k20u 0 -> 5
+   I.34.1     k20 0 -> 5; k20u 0 -> 5
+   I.44.4     k5 0 -> 5; k10 0 -> 5; k20 1 -> 5; k20u 0 -> 5
+   II.11.3    k20 0 -> 5; k20u 0 -> 5
+   II.11.27   k20 0 -> 5; k20u 2 -> 5
+   II.13.23   k20 0 -> 5; k20u 0 -> 5
+   II.24.17   k5 0 -> 5; k10 0 -> 5; k20 0 -> 5; k20u 0 -> 5

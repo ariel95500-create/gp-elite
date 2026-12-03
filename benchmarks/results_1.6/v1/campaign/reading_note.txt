@@ -1,0 +1,12 @@
+The reading of the campaign, as campaign.sh runs it (python3 -I
+read_campaign.py campaign ...), stopped at its first lines
+(reading_crash_python3.txt, 12:34 UTC): read_campaign.py imports
+benchmarks/feynman_bench.py for the names of the equations, and feynman_bench
+imports gp_elite, which the system's python3 does not have. The same had
+happened to the readings of the mechanics (../mechanics/mechanics.log). The
+reading was run again, unchanged, at 12:44 UTC, with the Python of A, which has
+gp_elite 1.5.1 (only for that import: the reading runs no engine):
+    /venv151p/bin/python -I benchmarks/results_1.6/v1/read_campaign.py campaign \
+        dvar_A.jsonl dvar_B.jsonl dreal_A.jsonl dreal_B.jsonl > reading.txt
+The reading of the confirmation (read_campaign.py confirmation) does not
+import feynman_bench; campaign.sh is left as it ran.
