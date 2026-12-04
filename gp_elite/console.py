@@ -21,7 +21,7 @@ from .tree import (Node, to_string, tree_depth, tree_size)
 from .simplification import (simplify)
 from .evaluation import (evaluate, evaluate_vector)
 from .datasets import (DECOY_FEATURES, SYRACUSE_N_FEATURES,
-                       _collatz_flight_time, _v2, generate_syracuse_dataset)
+                       _collatz_flight_time, generate_syracuse_dataset)
 from .scoring import (_pure_mse, _scale_tree, _target_scale, fitness, raw_mse)
 from .memory import (warm_transfer)
 from .search import (evolve)
@@ -1023,23 +1023,13 @@ def _interactive_menu():
                 if n_check < 2 or n_check > n_end_raw:
                     continue
                 true_flight = _collatz_flight_time(n_check)
-                # Construire le vecteur de features pour n_check
-                v2_val  = float(_v2(n_check))
-                op_val  = float(n_check) / (2.0 ** v2_val)
-                m4_val  = 1.0 if n_check % 4 == 1 else -1.0
-                feats_raw = np.array([
-                    np.log2(float(n_check)),
-                    v2_val,
-                    op_val,
-                    m4_val,
-                ], dtype=np.float64)
-                # Normaliser chaque feature avec les min/max du dataset
-                feats_scaled = np.array([
-                    -2.0 + 4.0 * (feats_raw[i] - state._SYRACUSE_FEAT_MINS[i])
-                    / max(state._SYRACUSE_FEAT_MAXS[i] - state._SYRACUSE_FEAT_MINS[i], 1e-12)
-                    for i in range(SYRACUSE_N_FEATURES)
-                ])
-                x_arr       = feats_scaled.reshape(1, -1)
+                # [1.6-C11] The features of n_check are its row of the
+                # dataset, which holds every integer from 2 to N_MAX in
+                # order, normalised as the model saw them. Until 1.5.1 this
+                # loop built 4 features of an older dataset while the dataset
+                # has 10 (SYRACUSE_N_FEATURES): IndexError, the console ended
+                # on a fatal error and never exported its grammar.
+                x_arr       = _X_syrac[n_check - 2].reshape(1, -1)
                 y_norm_pred = float(evaluate_vector(best, x_arr)[0])
                 # Dénormaliser y → espace naturel (nb d'étapes)
                 y_pred_nat  = y_min_r + (y_norm_pred + 2.0) / 4.0 * (y_max_r - y_min_r)
