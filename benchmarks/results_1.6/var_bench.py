@@ -12,6 +12,10 @@ what the plan asks of it:
   tfk10, tfk20  the 78 equations of the frozen test set TF78, 1,000
                 training rows and 1,000 test rows drawn from their datasets,
                 10 and 20 added variables drawn as for F41, seed 5 only
+  k20_10T       the cell k20 at ten times the budget, time_limit 300 s and
+                generations 10,000, as the size bench ran its cells at 10T
+                (M3 of release/../PLAN_RELEASE_1.6.md); its data are those
+                of k20
   draws         draw d >= 1 draws other added columns and another order of
                 the columns, the law's own rows unchanged; draw 0, the
                 default, is the size bench's
@@ -63,7 +67,11 @@ CELLS = {
     "k20u": ("F41", 1000, 20, True),
     "tfk10": ("TF78", 1000, 10, False),
     "tfk20": ("TF78", 1000, 20, False),
+    "k20_10T": ("F41", 1000, 20, False),
 }
+# the budget factor of a cell, 1 unless given: time_limit and generations
+# multiplied by it, as in the size bench (M3 of the release of 1.6)
+BUDGET_FACTOR = {"k20_10T": 10}
 # the codes of the data of the size bench, (training rows, added variables)
 DATA_CODE = {(1000, 5): 4, (1000, 10): 5, (1000, 20): 6}
 
@@ -192,7 +200,8 @@ def run_one(job):
         return orig(*args, **kwargs)
     C.evolve_island = counted
 
-    kw = dict(generations=GENERATIONS, time_limit=TIME_LIMIT,
+    factor = BUDGET_FACTOR.get(job["cell"], 1)
+    kw = dict(generations=GENERATIONS * factor, time_limit=TIME_LIMIT * factor,
               seed=job["seed"], parallel=False, verbose=False, operators=pool,
               feature_names=names)
     units = tunits = None
@@ -213,7 +222,7 @@ def run_one(job):
              if isinstance(v, (int, float, str, bool)) or v is None}
     rec = dict(job)
     rec.update(n_train=int(len(ytr)), n_features=len(names), n_law=int(nv),
-               time_limit=TIME_LIMIT, time=round(dt, 2), generations=gens[0],
+               time_limit=TIME_LIMIT * factor, time=round(dt, 2), generations=gens[0],
                to_first_gen=None if first[0] is None else round(first[0] - t0, 3),
                size=int(r.size), err=e, r2=1.0 - e,
                status="EXACT" if e < 1e-9 else "NEAR" if e < 1e-3 else "MISS",
@@ -227,6 +236,8 @@ def run_one(job):
                date=time.strftime("%Y-%m-%dT%H:%M:%S"),
                pythonhashseed=os.environ.get("PYTHONHASHSEED"),
                python=sys.version.split()[0], numpy=np.__version__)
+    if factor != 1:
+        rec["budget_factor"] = factor
     if under_units:                         # the guarantee of units=
         from gp_elite.dimensions import check_dimensions
         ok, msg = check_dimensions(r.node, {c: units[nm] for c, nm in
