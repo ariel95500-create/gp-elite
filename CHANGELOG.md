@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.6.0
+
+The seed finders choose their columns. Most exact laws are found at the
+first generation, from the seeds placed before it. Past six columns of one
+sign for the binomial finder, and past eight columns for the elementary
+one, 1.5.1 limited the combinations of columns it tried, and from 23
+columns the binomial finder gave up. 1.6 ranks the columns by how much of
+the target each one explains alone among the others, and adds the forms of
+three columns among those ranked first. On the 41-equation bench with
+variables that play no part in the law added to 1,000 rows, measured beside
+1.5.1 before the release (`benchmarks/results_1.6/v1/campaign/`), the exact
+laws went from 108 of 205 to 156 with 20 added variables, and from 283 of
+410 to 320 with 5 and 10; on four new draws of the added variables, from
+199 of 328 to 255. Below their limits the finders are those of 1.5.1,
+operation for operation, so a table of up to six columns gives the models
+of 1.5.1. The start of a fit on many columns takes 1.3 to 1.5 times as
+long. The figures of the release measurement follow.
+
+### Added
+- The ranking of the columns, and the forms of three columns of the
+  binomial and elementary finders past their limits.
+
+### Fixed
+- `max2` and `min2` take the dimension of their arguments, which must be
+  the same, as for `+` and `-`; they were given the dimension of a
+  product, so that `max2` of two lengths was an area.
+- `evolve` keeps, for its first generation, a grammar the console imported
+  and the libraries it carries from one problem of its benchmark to the
+  next; it cleared them, so that neither reached the search.
+- In the Syracuse mode, the workers of the parallel islands count the usage
+  of the features, as the main process does, so that its bias towards the
+  little-used features acts in them too.
+- Mode 5 of the console checks its famous values on the rows of its
+  dataset, and exports its grammar; it ended on an `IndexError` after its
+  result.
+- Mode 5 of the console loads the shared grammar of the folder, as mode 4
+  does; with that file in the folder it stopped before its search.
+
+### Documented
+- `seed=None` is the model of seed 0.
+
 ## 1.5.1 — "Grout"
 
 Seven corrections found by the audit of the code made before the
