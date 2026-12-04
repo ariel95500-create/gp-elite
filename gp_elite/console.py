@@ -963,13 +963,15 @@ def _interactive_menu():
         print()
 
         import os
-        # [FIX] Ne charger la grammaire que si elle est compatible avec le problème actuel.
-        # Une grammaire construite sur Syracuse (10 features, X[8]/X[9]) est incompatible
-        # avec ND1 (3 features) — le SeqMem essaierait de construire des arbres avec des
-        # terminaux inexistants → crash silencieux ou arbres invalides.
-        _grammar_ok = (os.path.exists("grammar_shared_base.json") and
-                       nd_key == "SYRACUSE")   # uniquement si même type de problème
-        if hasattr(state, 'SEQ_MEM') and _grammar_ok:
+        # [1.6-C12] The shared grammar of the folder is loaded when the file
+        # is there, as mode 4 and the command line SYRACUSE load it
+        # (structural rules only, decay 0.4). Until 1.5.1 the test also read
+        # nd_key, a name only mode 4 sets: with the file in the folder, mode
+        # 5 stopped before its search (UnboundLocalError). A rule naming a
+        # terminal this problem lacks cannot place it: the memory of
+        # sequences keeps only the operators of the active pool and the
+        # terminals of the problem (next_op, build_top_down).
+        if hasattr(state, 'SEQ_MEM') and os.path.exists("grammar_shared_base.json"):
             state.SEQ_MEM.import_grammar("grammar_shared_base.json",
                                                 decay=0.4, structural_only=True)
             print(f"[TRANSFER] Structural grammar loaded (structural_only, decay=0.4)")
