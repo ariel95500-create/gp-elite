@@ -103,3 +103,15 @@ B 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
 0 jobs to run with 2 engines
 --- the benches of 1.4 2026-12-04T13:50
 2848 jobs to run with 2 engines
+25 jobs done, 432 s elapsed, 2822 left
+50 jobs done, 826 s elapsed, 2797 left
+75 jobs done, 1248 s elapsed, 2772 left
+100 jobs done, 1505 s elapsed, 2748 left
+125 jobs done, 1670 s elapsed, 2722 left
+150 jobs done, 1826 s elapsed, 2697 left
+175 jobs done, 1853 s elapsed, 2672 left
+200 jobs done, 1875 s elapsed, 2647 left
+225 jobs done, 1971 s elapsed, 2623 left
+250 jobs done, 2001 s elapsed, 2597 left
+275 jobs done, 2248 s elapsed, 2573 left
+300 jobs done, 2503 s elapsed, 2548 left
