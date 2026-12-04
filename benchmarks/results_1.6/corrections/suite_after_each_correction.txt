@@ -22,3 +22,10 @@
 === d6111bd 1.6, C10: the workers of the Syracuse mode count the usage of the features   (run from 09:10:22Z)
     gp_elite imported from: /tmp/suite16_d6111bd/gp_elite/__init__.py
     341 passed in 181.61s (0:03:01)
+=== f41b474 1.6, C11: mode 5 checks the famous values on the rows of its dataset   (run from 01:11:12Z)
+    gp_elite imported from: /tmp/suite16_f41b474/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_6_console.py::test_c12_mode_5_loads_the_shared_grammar_of_the_folder
+    1 failed, 352 passed in 184.75s (0:03:04)
+=== 191d623 1.6, C12: mode 5 loads the shared grammar of the folder without reading nd_key   (run from 01:14:36Z)
+    gp_elite imported from: /tmp/suite16_191d623/gp_elite/__init__.py
+    353 passed in 180.59s (0:03:00)
