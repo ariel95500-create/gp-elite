@@ -1,0 +1,26 @@
+--- rebuild 2026-12-04T11:10:07Z, Model name: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, kernel 6.18.44-fc-v1252, up since 2026-12-04 11:05:35
+== 1. the files of the candidate, rebuilt from 22cfebd, then as M1 recorded them
+1f309c2959d883fdf883a12e5498ad2b976c7e158cd44dc08fcef47b18c560f8  gp_elite-1.6.0-py3-none-any.whl
+cfbc0909c206467c8130b25dbd40c35d34c631e308738ead78a2136d2bb5b772  gp_elite-1.6.0.tar.gz
+d1bfe48c5b9943a7d728a278a19a1c13471b0e8bc28fae139d7fae822f995943  gp_elite-1.6.0-py3-none-any.whl
+a736e6f3cdbc9e6b6a2d4cc2c9406db4f38aa528fa88a052ea9052d90c2fef19  gp_elite-1.6.0.tar.gz
+== 2. the environments, from the freezes of M1
+/venv16r 18 packages in the freeze of M1
+/venv16rx 28 packages in the freeze of M1
+/venv151p 18 packages in the freeze of M1
+/venv16r (Python 3.11.18): the same 18 packages as in M1, gp_elite 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
+/venv16rx (Python 3.11.18): the same 28 packages as in M1, gp_elite 1.6.0 /venv16rx/lib/python3.11/site-packages/gp_elite/__init__.py
+/venv151p (Python 3.11.18): the same 18 packages as in M1, gp_elite 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+the gp_elite/ files of the wheel equal to those of 22cfebd:
+29 files, 29 equal to the commit
+== 3. the wheel of 1.5.1 published on PyPI, then as M1 recorded it, and /venv151p against it
+95bc8d9cff93d913740a3a2e83ea438d5dc2f5ec6aeb40a45c7fb7a762767b7d
+wheel published (95bc8d9cff93d913740a3a2e83ea438d5dc2f5ec6aeb40a45c7fb7a762767b7d)
+29 files, 29 identical in /venv151p
+== 4. the Pythons of M4
+/root/.local/share/uv/python/cpython-3.9.25-linux-x86_64-gnu/bin/python3.9: Python 3.9.25
+/usr/bin/python3.11: Python 3.11.18
+/root/.local/share/uv/python/cpython-3.14.6-linux-x86_64-gnu/bin/python3.14: Python 3.14.6
+== 5. the data cache of the campaigns
+124 datasets loaded and checked; 124 files in /home/user/rel14_m2_run/benchmarks/_pmlb_cache
+--- rebuild ends 2026-12-04T11:12:23Z
