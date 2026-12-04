@@ -1,0 +1,5 @@
+--- M2 starts 2026-12-04T02:25, benches of fdc4f9e, kernel 6.18.44-fc-v1252, up since 2026-12-04 00:41:07, load 2.78 3.67 3.75
+A 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+B 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
+--- TP and TPT10 2026-12-04T02:25
+400 jobs to run with 2 engines
