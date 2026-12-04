@@ -18,6 +18,10 @@ Gate 17: the author validated this plan in full on 3 December 2026, and
 chose (a) for `seed=None`: it stays the model of seed 0, written in the
 documents.
 
+Added on 4 December 2026, by the author's decision: the corrections C11 and
+C12 (below), two faults of mode 5 of the console found beside the report of
+C10 (`c10/console_bugs.txt`), in 1.5.1 as published.
+
 ## What 1.6 has to do
 
 **The variables.** The size study of 1.5 measured 1.4.0, whose models 1.5.1
@@ -132,6 +136,27 @@ returns the models of 1.5.1, identical.
   of the Syracuse mode acts in them too. Reported beside, deciding nothing:
   mode 5 of the console with parallel islands, seeds 0 to 4, before and
   after.
+
+### C11 and C12 (added on 4 December 2026)
+
+Made as C6, C8 and C10: their tests first, failing on 1.5.1, committed
+before the corrections; then each correction, one commit, and the whole
+suite after each; then A1 of 1.5 in full returns the models of 1.5.1,
+identical. Both touch only mode 5 of the console.
+
+- **C11:** the verification on a few famous values, after the final result
+  of mode 5, takes the features of each value from the row of the dataset
+  (which holds every integer from 2 to N_MAX, in order, normalised as the
+  model saw them). It built 4 features of an older dataset while the
+  dataset has 10: the console ended on an IndexError, and never exported
+  the grammar of the run.
+- **C12:** mode 5 loads the shared grammar of the folder when the file is
+  there, as mode 4 and the command line `SYRACUSE` load it (structural
+  rules only, decay 0.4). Its test also read `nd_key`, a name only mode 4
+  sets: with the file in the folder, mode 5 stopped before its search. A
+  rule naming a terminal this problem lacks cannot place it: the memory of
+  sequences keeps only the operators of the active pool and the terminals
+  of the problem (`next_op`, `build_top_down`).
 
 ## S: what `seed=None` means (decided at gate 17)
 
