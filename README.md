@@ -74,6 +74,10 @@ if __name__ == "__main__":         # needed in scripts, not in notebooks
     print(result.r2_validation)    # its score on rows held out (None below 30 rows)
 ```
 
+Without `seed=`, a fit is seeded with 0: on the same machine, the same call
+on the same data returns the same formula. Pass other seeds to see how much
+the result varies.
+
 With scikit-learn, `GPEliteRegressor` is an estimator like the others:
 
 ```python

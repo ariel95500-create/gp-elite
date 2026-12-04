@@ -4,6 +4,14 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 
 ## Caractéristiques techniques
 
+- **Des chercheurs de graines qui choisissent leurs colonnes** (v1.6) :
+  au-delà de six colonnes d'un même signe pour le chercheur binomial, et de
+  huit colonnes pour les chercheurs élémentaires, les colonnes sont classées
+  selon la part de la cible que chacune explique seule parmi les autres, et
+  les formes de trois colonnes parmi les premières classées sont essayées
+  aussi ; jusqu'à ces limites, les chercheurs sont ceux de la 1.5.1,
+  opération pour opération : sur une table de six colonnes au plus, un
+  ajustement rend les modèles de la 1.5.1 à graine égale et travail égal
 - **Plus de graines tolérantes au bruit** (v1.4) : une seconde passe qui pondère
   les lignes par y² et n'exige plus que la cible garde un signe, des balayages du
   logarithme, du sinus et du cosinus sur toute leur bibliothèque, et de
@@ -54,7 +62,7 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 - **Sélection ε-lexicase** (La Cava 2016) pour préserver la diversité comportementale
 - **Validation hold-out** + sélection parcimonieuse du champion (tolérance R²)
 - **Normalisation sans décalage** préservant la structure multiplicative (x·y reste un produit propre), pour toutes les données depuis la 0.7
-- **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance mesuré. Jusqu'à la 1.5.1 incluse, l'import n'a pas d'effet, pas plus que le transfert entre problèmes du banc d'essai de la console : la recherche vide ces mémoires en démarrant, juste après leur chargement. L'export fonctionne ; la correction est prévue pour la 1.6
+- **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance mesuré. Depuis la 1.6, la recherche qui suit un import, ou le transfert entre problèmes du banc d'essai de la console, part de ces mémoires. Jusqu'à la 1.5.1 incluse, ni l'un ni l'autre n'avait d'effet : la recherche vidait les mémoires en démarrant, juste après leur chargement
 
 
 ## Nouveautés

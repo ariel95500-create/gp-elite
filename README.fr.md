@@ -73,6 +73,10 @@ if __name__ == "__main__":         # nécessaire dans un script, pas dans un not
     print(resultat.r2_validation)  # son score sur des lignes tenues à l'écart (None sous 30 lignes)
 ```
 
+Sans `seed=`, un ajustement prend la graine 0 : sur la même machine, le même
+appel sur les mêmes données rend la même formule. Passez d'autres graines pour
+voir combien le résultat varie.
+
 Avec scikit-learn, `GPEliteRegressor` est un estimateur comme les autres :
 
 ```python

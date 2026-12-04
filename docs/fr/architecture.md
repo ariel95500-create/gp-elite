@@ -14,16 +14,17 @@ moteur ou le modifier.
 
 ## Les modules
 
-Du plus bas au plus haut. Un module n'importe que les modules placés au-dessus
-de lui dans ce tableau, jamais un module placé en dessous, et aucun n'importe
-`core.py`. Quelques fonctions importent, au moment où elles s'exécutent, des
-modules du paquet extérieurs au moteur (`dim_search`, `dimensions` et
-`formula`, et `api` pour l'option 7 de la console), qui importent eux-mêmes
-`gp_elite.core`. `tests/test_layering.py` vérifie ces règles.
+Du plus bas au plus haut, avec leurs lignes dans la 1.6.0. Un module n'importe
+que les modules placés au-dessus de lui dans ce tableau, jamais un module
+placé en dessous, et aucun n'importe `core.py`. Quelques fonctions importent,
+au moment où elles s'exécutent, des modules du paquet extérieurs au moteur
+(`dim_search`, `dimensions` et `formula`, et `api` pour l'option 7 de la
+console), qui importent eux-mêmes `gp_elite.core`. `tests/test_layering.py`
+vérifie ces règles.
 
 | module | ce qu'il contient | lignes |
 |---|---|---|
-| `state` | l'état partagé : les noms qui changent pendant un ajustement | 72 |
+| `state` | l'état partagé : les noms qui changent pendant un ajustement | 75 |
 | `numeric` | les opérateurs protégés, scalaires et vectoriels : les formes sûres des opérations qu'utilisent les formules | 242 |
 | `config` | la trace d'un ajustement (`TRACE`), `Config`, les réserves d'opérateurs, les configurations de la console | 621 |
 | `tree` | l'arbre d'une formule : `Node`, ses empreintes, son texte et sa forme sympy, sa taille, sa profondeur, sa complexité et ses constantes | 475 |
@@ -33,14 +34,14 @@ modules du paquet extérieurs au moteur (`dim_search`, `dimensions` et
 | `scoring` | la mise à l'échelle linéaire et robuste, les erreurs, l'échelle de la cible, l'usage des variables, `fitness` | 477 |
 | `fitting` | l'ajustement des constantes : Levenberg-Marquardt et Adam | 295 |
 | `genetic` | les arbres aléatoires, la déduplication, la sélection ε-lexicase et par tournoi, le croisement, les mutations, les rangs de Pareto, les arbres stigmergiques | 899 |
-| `memory` | la bibliothèque de fragments, les points sondes et les signatures sémantiques, le co-graphe, la mémoire de séquences, `warm_transfer` | 1 383 |
+| `memory` | la bibliothèque de fragments, les points sondes et les signatures sémantiques, le co-graphe, la mémoire de séquences, `warm_transfer` | 1 387 |
 | `final_choice` | l'arrêt anticipé, la patience, la validation, les finalistes et leur polissage, le domaine proche, la règle d'un écart-type, les petites tables | 1 004 |
-| `seeds` | les graines placées avant la première génération : motifs, lois de puissance, formes binomiales, élémentaires et tolérantes au bruit | 1 624 |
+| `seeds` | les graines placées avant la première génération : motifs, lois de puissance, formes binomiales, élémentaires et tolérantes au bruit, et depuis la 1.6 le classement des colonnes que leurs chercheurs essaient | 1 715 |
 | `islands` | `Island`, la migration, une génération d'une île (`evolve_island`), la remise à zéro des îles exploratrices | 778 |
-| `parallel` | les îles en parallèle : les processus, leurs réserves, la garde du module principal | 409 |
-| `search` | la séparation de la validation, le candidat linéaire, et `evolve`, qui mène un ajustement des graines au choix final | 922 |
+| `parallel` | les îles en parallèle : les processus, leurs réserves, la garde du module principal | 420 |
+| `search` | la séparation de la validation, le candidat linéaire, et `evolve`, qui mène un ajustement des graines au choix final | 930 |
 | `data` | les mises à l'échelle, le chargement des fichiers CSV et leurs dépendances facultatives, les problèmes de la console | 581 |
-| `console` | le résultat affiché, le rapport des leurres, le graphique, `run`, le banc d'essai et le menu interactif | 1 450 |
+| `console` | le résultat affiché, le rapport des leurres, le graphique, `run`, le banc d'essai et le menu interactif | 1 448 |
 | `core` | la porte : tous les noms qu'avait `gp_elite.core` dans la 1.4.0 (plus bas) | 856 |
 
 Autour du moteur, les modules que la 1.4.0 avait déjà ne changent pas : `api`
@@ -54,8 +55,8 @@ appelle `evolve`, qui place les graines, fait tourner les générations des île
 
 ## L'état partagé
 
-61 noms tiennent des données qui peuvent changer une fois le moteur importé :
-52 changent pendant un ajustement (les lignes de validation, les mémoires cache,
+62 noms tiennent des données qui peuvent changer une fois le moteur importé :
+53 changent pendant un ajustement (les lignes de validation, les mémoires cache,
 la perte personnalisée, les réserves d'opérateurs du mode CSV, les mémoires de
 la recherche...), et 9 sont des interrupteurs des graines et du choix final que
 seuls les tests modifient. Ils vivent dans `gp_elite/state.py`, et chaque

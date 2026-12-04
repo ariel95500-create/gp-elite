@@ -32,6 +32,12 @@ argument `feature_names=` of `check_dimensions`, and with the names of the resul
 for `audit_pareto`. A key that names no feature raises an error, and so does an
 index past the last column when the names are known.
 
+Since 1.6, `max2` and `min2`, which only the pools of the console hold, take
+the dimension of their arguments, which must be the same, as for `+` and `-`.
+Up to 1.5.1, `check_dimensions`, `audit_pareto` and the gate of dimensions
+gave them the dimension of a product, so that the larger of two lengths was
+an area.
+
 **Measured effect** — Feynman II.11.3, `x = q·Ef/(m·(w0²−w²))`, 5 variables,
 5 seeds, 40 generations, identical budget for the first two arms:
 

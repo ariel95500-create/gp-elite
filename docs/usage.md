@@ -52,6 +52,13 @@ Hooke's law it returns:
   Deduced constant value : 250
 ```
 
+The other modes run the problems and benchmarks built into the console
+(modes 1 to 5), or extrapolate a trend beyond your data (mode 7). Mode 5,
+the flight time of the Collatz sequence, works since 1.6: up to 1.5.1 it
+ended on an `IndexError` after printing its result, without exporting its
+grammar, and it stopped before its search when the folder held the shared
+grammar `grammar_shared_base.json`.
+
 ### Programmatically (notebooks, pipelines)
 
 ```python

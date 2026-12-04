@@ -14,16 +14,16 @@ read the engine or change it.
 
 ## The modules
 
-From the lowest to the highest. A module imports only the modules above it
-in this table, never one below it, and none imports `core.py`. A few
-functions import, when they run, modules of the package outside the engine
-(`dim_search`, `dimensions` and `formula`, and `api` for option 7 of the
-console), which themselves import `gp_elite.core`. `tests/test_layering.py`
-checks these rules.
+From the lowest to the highest, with their lines in 1.6.0. A module imports
+only the modules above it in this table, never one below it, and none
+imports `core.py`. A few functions import, when they run, modules of the
+package outside the engine (`dim_search`, `dimensions` and `formula`, and
+`api` for option 7 of the console), which themselves import
+`gp_elite.core`. `tests/test_layering.py` checks these rules.
 
 | module | what it holds | lines |
 |---|---|---|
-| `state` | the shared state: the names that change while a fit runs | 72 |
+| `state` | the shared state: the names that change while a fit runs | 75 |
 | `numeric` | the protected operators, scalar and vectorised: the safe forms of the operations formulas use | 242 |
 | `config` | the run trace (`TRACE`), `Config`, the pools of operators, the configurations the console makes | 621 |
 | `tree` | the tree of a formula: `Node`, its hashes, its text and sympy form, its size, depth, complexity and constants | 475 |
@@ -33,14 +33,14 @@ checks these rules.
 | `scoring` | linear and robust scaling, the errors, the scale of the target, the usage of the variables, `fitness` | 477 |
 | `fitting` | the fitting of constants: Levenberg-Marquardt and Adam | 295 |
 | `genetic` | random trees, deduplication, ε-lexicase and tournament selection, crossover, mutations, Pareto ranks, stigmergic trees | 899 |
-| `memory` | the fragment library, the probe set and semantic signatures, the co-graph, the sequence memory, `warm_transfer` | 1,383 |
+| `memory` | the fragment library, the probe set and semantic signatures, the co-graph, the sequence memory, `warm_transfer` | 1,387 |
 | `final_choice` | early stop, patience, the hold-out, the finalists and their polish, the near domain, the rule of one standard error, the small tables | 1,004 |
-| `seeds` | the seeds placed before the first generation: motifs, power laws, binomial, elementary and noise-tolerant forms | 1,624 |
+| `seeds` | the seeds placed before the first generation: motifs, power laws, binomial, elementary and noise-tolerant forms, and since 1.6 the ranking of the columns their finders try | 1,715 |
 | `islands` | `Island`, migration, one generation of an island (`evolve_island`), the reset of the explorer islands | 778 |
-| `parallel` | the islands in parallel: the workers, the pools of processes, the guard of the main module | 409 |
-| `search` | the hold-out split, the linear candidate, and `evolve`, which runs a fit from the seeds to the final choice | 922 |
+| `parallel` | the islands in parallel: the workers, the pools of processes, the guard of the main module | 420 |
+| `search` | the hold-out split, the linear candidate, and `evolve`, which runs a fit from the seeds to the final choice | 930 |
 | `data` | the scalers, the loading of CSV files and their optional dependencies, the problems of the console | 581 |
-| `console` | the printed result, the decoy report, the plot, `run`, the benchmark and the interactive menu | 1,450 |
+| `console` | the printed result, the decoy report, the plot, `run`, the benchmark and the interactive menu | 1,448 |
 | `core` | the door: every name `gp_elite.core` had in 1.4.0 (below) | 856 |
 
 Around the engine, the modules that 1.4.0 already had do not change: `api`
@@ -54,7 +54,7 @@ parallel or not), and makes the final choice.
 
 ## The shared state
 
-61 names hold data that can change once the engine is imported: 52 change
+62 names hold data that can change once the engine is imported: 53 change
 while a fit runs (the hold-out rows, the caches, the custom loss, the pools
 of operators of the CSV mode, the memories of the search...), and 9 are
 switches of the seeds and of the final choice that only the tests set. They

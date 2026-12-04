@@ -4,6 +4,13 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 
 ## Technical features
 
+- **Seed finders that choose their columns** (v1.6): past six columns of one
+  sign for the binomial finder, and past eight columns for the elementary
+  ones, the columns are ranked by how much of the target each one explains
+  alone among the others, and the forms of three columns among those ranked
+  first are tried as well; up to these limits the finders are those of
+  1.5.1, operation for operation, so on a table of up to six columns a fit
+  returns the models of 1.5.1 at equal seed and equal work
 - **More noise-tolerant seeds** (v1.4): a second pass that weights the rows by
   y² and does not need the target to keep one sign, scans of the logarithm, the
   sine and the cosine over their whole library, and new forms up to twelve
@@ -52,7 +59,7 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 - **ε-lexicase selection** (La Cava 2016) to preserve behavioral diversity
 - **Hold-out validation** + parsimonious champion selection (R² tolerance)
 - **Shift-free normalization** preserving multiplicative structure (x·y stays a clean product), for all data since 0.7
-- **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage. In 1.5.1 and before, the import has no effect, nor has the transfer between problems of the console's benchmark: the search empties these memories when it starts, just after they were loaded. The export works; the correction is planned for 1.6
+- **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage. Since 1.6 the search that follows an import, or the transfer between problems of the console's benchmark, starts from these memories. Up to 1.5.1 neither had any effect: the search emptied the memories when it started, just after they were loaded
 
 
 ## What's new
