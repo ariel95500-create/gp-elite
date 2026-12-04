@@ -1,0 +1,16 @@
+| run | R2 validation | MSE validation | MSE train | size | features of the formula | time (s) | exit | end |
+| before_0 | 0.7293 | 0.2387525 | 0.20647 | 49 | X[0] X[2] X[4] X[7] X[8] X[9] | 57.1 | 1 | IndexError at the verification on famous values |
+| before_1 | 0.7124 | 0.2535999 | 0.2087895 | 38 | X[0] X[2] X[6] X[8] X[9] | 62.5 | 1 | IndexError at the verification on famous values |
+| before_2 | 0.7208 | 0.2462117 | 0.2059887 | 47 | X[0] X[2] X[8] X[9] | 102.0 | 1 | IndexError at the verification on famous values |
+| before_3 | 0.7326 | 0.2357865 | 0.2131055 | 59 | X[0] X[2] X[3] X[7] X[8] X[9] | 54.2 | 1 | IndexError at the verification on famous values |
+| before_4 | 0.7275 | 0.2402954 | 0.1856519 | 61 | X[0] X[1] X[2] X[7] X[8] X[9] | 59.1 | 1 | IndexError at the verification on famous values |
+| after_0 | 0.7181 | 0.2485722 | 0.2340505 | 69 | X[0] X[1] X[2] X[3] X[4] X[5] X[7] X[8] X[9] | 63.3 | 1 | IndexError at the verification on famous values |
+| after_0_again | 0.7181 | 0.2485722 | 0.2340505 | 69 | X[0] X[1] X[2] X[3] X[4] X[5] X[7] X[8] X[9] | 64.1 | 1 | IndexError at the verification on famous values |
+| after_1 | 0.7711 | 0.2018328 | 0.2012498 | 59 | X[0] X[2] X[7] X[9] | 70.3 | 1 | IndexError at the verification on famous values |
+| after_2 | 0.6954 | 0.26861 | 0.2408792 | 55 | X[0] X[1] X[2] X[3] X[6] X[7] X[9] | 59.2 | 1 | IndexError at the verification on famous values |
+| after_3 | 0.6967 | 0.2674249 | 0.2306152 | 55 | X[0] X[1] X[2] X[4] X[6] X[7] X[9] | 52.8 | 1 | IndexError at the verification on famous values |
+| after_4 | 0.6952 | 0.2687986 | 0.2477984 | 40 | X[0] X[2] X[7] X[8] X[9] | 56.0 | 1 | IndexError at the verification on famous values |
+before: median R2 validation 0.7275, median MSE validation 2.4030e-01, median size 49, median count of features 6, parallel islands in 5 of 5 runs
+after: median R2 validation 0.6967, median MSE validation 2.6742e-01, median size 55, median count of features 7, parallel islands in 5 of 5 runs
+after_0 run twice: the same champion, number for number
+engines: [('after', '/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/c10/after/gp_elite/__init__.py,'), ('before', '/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/c10/before/gp_elite/__init__.py,')]
