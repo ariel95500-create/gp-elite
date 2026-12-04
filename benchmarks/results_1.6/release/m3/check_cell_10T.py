@@ -33,7 +33,7 @@ def load(name, source):
 
 
 old = load("var_bench_before", subprocess.run(
-    ["git", "-C", os.path.dirname(PATH), "show", "%s:benchmarks/results_1.6/var_bench.py" % COMMIT],
+    ["git", "-C", "/home/user/gp-elite", "show", "%s:benchmarks/results_1.6/var_bench.py" % COMMIT],
     capture_output=True, text=True, check=True).stdout)
 new = load("var_bench_after", open(PATH, encoding="utf-8").read())
 

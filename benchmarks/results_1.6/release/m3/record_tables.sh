@@ -94,4 +94,5 @@ for nb in GP_ELITE_demo.ipynb examples/quickstart.ipynb examples/quickstart.fr.i
   run $s $W/$(dirname $nb) - $PY $O/scripts/$s.py
 done
 echo "--- end $(date -u +%Y-%m-%dT%H:%M:%S), $(grep -c '"event": "table"' $O/tables.jsonl) fits, $(grep -c '"event": "v1_acts"' $O/tables.jsonl) actions of V1" >> $L
-mkdir -p $D/tables_record && cp $O/tables.jsonl $L $D/tables_record/ && cp -r $O/out $D/tables_record/
+rm -rf $D/tables_record && mkdir -p $D/tables_record && cp $O/tables.jsonl $L $D/tables_record/ \
+  && cp -r $O/out $D/tables_record/outputs_cut_to_one_generation
