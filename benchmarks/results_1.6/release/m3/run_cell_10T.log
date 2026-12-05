@@ -1,3 +1,10 @@
 --- the cell k20_10T starts 2026-12-05T02:44, benches of 286b59f, kernel 6.18.44-fc-v1252, load 0.17 0.68 0.78
 1.6.0 from 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
 205 jobs to run, 0 already done
+25 done, 302 s elapsed, 177 left
+50 done, 702 s elapsed, 155 left
+75 done, 1163 s elapsed, 130 left
+100 done, 1629 s elapsed, 105 left
+--- the cell k20_10T starts 2026-12-05T03:55, benches of 286b59f, kernel 6.18.44-fc-v1252, load 0.07 0.02 0.00
+1.6.0 from 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
+88 jobs to run, 117 already done
