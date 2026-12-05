@@ -256,3 +256,6 @@ B 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
 900 jobs done, 6341 s elapsed, 75 left
 925 jobs done, 6574 s elapsed, 50 left
 950 jobs done, 6898 s elapsed, 25 left
+975 jobs done, 7283 s elapsed, 0 left
+--- the columns of the tables 2026-12-05T02:09
+--- M2 ends 2026-12-05T02:10, load 1.81 3.22 3.52; records:    12828 total

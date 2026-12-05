@@ -1,0 +1,188 @@
+Benches: 3092 jobs in 1.5.1, 3092 in 1.6.0, the same jobs: True; crashes 0 and 0
+  engines: [('1.5.1', '/venv151p/lib/python3.11/site-packages/gp_elite/__init__.py')]; [('1.6.0', '/venv16r/lib/python3.11/site-packages/gp_elite/__init__.py')]
+TP: 400 jobs in 1.5.1, 400 in 1.6.0, the same jobs: True; crashes 0 and 0
+  engines: [('1.5.1', '/venv151p/lib/python3.11/site-packages/gp_elite/__init__.py')]; [('1.6.0', '/venv16r/lib/python3.11/site-packages/gp_elite/__init__.py')]
+TPT10: 400 jobs in 1.5.1, 400 in 1.6.0, the same jobs: True; crashes 0 and 0
+  engines: [('1.5.1', '/venv151p/lib/python3.11/site-packages/gp_elite/__init__.py')]; [('1.6.0', '/venv16r/lib/python3.11/site-packages/gp_elite/__init__.py')]
+Added variables: 976 jobs in 1.5.1, 976 in 1.6.0, the same jobs: True; crashes 0 and 0
+  engines: [('1.5.1', '/venv151p/lib/python3.11/site-packages/gp_elite/__init__.py')]; [('1.6.0', '/venv16r/lib/python3.11/site-packages/gp_elite/__init__.py')]
+Columns: 3092 jobs of the benches described, all of them: True
+
+| indicator | 1.5.1 | 1.6.0 |
+|---|---|---|
+| F41 exact | 170 | 168 |
+| F41N1 structure retrieved | 150 | 150 |
+| F41N10 structure retrieved | 94 | 94 |
+| TF78 exact | 212 | 212 |
+| TS14 test exact | 8 | 8 |
+| R6 folds median R² | 0.8095 | 0.8095 |
+| R6 out-of-domain collapses | 5 | 5 |
+| R6 worst out-of-domain R² | -224.2 | -224.2 |
+| R7raw folds median R² | 0.8787 | 0.8787 |
+| R7raw out-of-domain collapses | 6 | 6 |
+| R7raw worst out-of-domain R² | -232.5 | -232.5 |
+| TR25 folds median R² | 0.7466 | 0.7466 |
+| TR25 out-of-domain collapses | 37 | 37 |
+| TR25 worst out-of-domain R² | -1661000000000.0 | -1661000000000.0 |
+| TR25raw folds median R² | 0.758 | 0.758 |
+| TR25raw out-of-domain collapses | 27 | 27 |
+| TR25raw worst out-of-domain R² | -17110.0 | -17110.0 |
+| R6 + R7raw out-of-domain collapses | 11 | 11 |
+| formula_exact False, R6 + R7raw folds and test | 4 | 4 |
+| crashes | 0 | 0 |
+| fits | 3092 | 3092 |
+| U41 exact | 174 | 174 |
+| U41N1 structure retrieved | 150 | 150 |
+| U41N10 structure retrieved | 93 | 93 |
+| TF78 under units exact | 224 | 224 |
+| fits under units | 1005 | 1005 |
+| fits under units passing the audit | 1005 | 1005 |
+| crashes under units | 0 | 0 |
+| under units, median time of a fit (s) | 30.26 | 30.28 |
+| under units, longest fit (s) | 32.05 | 31.98 |
+| TF78N1 structure retrieved | 37 | 37 |
+| TF78N10 structure retrieved | 28 | 28 |
+| TF78N1 under units structure retrieved | 37 | 37 |
+| TF78N10 under units structure retrieved | 31 | 31 |
+| k5 exact | 141 | 157 |
+| k10 exact | 139 | 160 |
+| k20 exact | 105 | 154 |
+| k20u exact | 110 | 157 |
+| tfk10 exact | 41 | 40 |
+| tfk20 exact | 29 | 40 |
+| every fit under units (the benches and k20u): passing the audit | 1366 of 1366 | 1366 of 1366 |
+
+Where 1.6 does not act: 2882 fits of 3092 are on tables of at most six columns; 780 of them reach no time budget in either version, of which 0 differ in formula, test error or formula_exact. The same recorded formula in 3015 fits of 3092.
+  tables of more than six columns: 45 (V1 can act on 38); their fits, and how many return another formula:
+    real     547_no2                       7 columns,  0 of one sign: 10 fits, 0 other formulas
+    real     561_cpu                       7 columns,  0 of one sign: 10 fits, 0 other formulas
+    realraw  547_no2                       7 columns,  5 of one sign: 10 fits, 0 other formulas
+    realraw  561_cpu                       7 columns,  3 of one sign: 10 fits, 0 other formulas
+    realraw  561_cpu                       7 columns,  4 of one sign: 10 fits, 0 other formulas
+    tf       feynman_II_36_38              8 columns,  8 of one sign, V1 can act: 5 fits, 1 other formulas
+    tf       feynman_I_9_18                9 columns,  9 of one sign, V1 can act: 5 fits, 0 other formulas
+    tf       feynman_test_1                7 columns,  7 of one sign, V1 can act: 5 fits, 3 other formulas
+    tf       feynman_test_20               7 columns,  7 of one sign, V1 can act: 5 fits, 0 other formulas
+    tf       feynman_test_6                7 columns,  7 of one sign, V1 can act: 5 fits, 0 other formulas
+    tf_n1    feynman_II_36_38              8 columns,  8 of one sign, V1 can act: 1 fits, 0 other formulas
+    tf_n1    feynman_I_9_18                9 columns,  9 of one sign, V1 can act: 1 fits, 0 other formulas
+    tf_n1    feynman_test_1                7 columns,  7 of one sign, V1 can act: 1 fits, 1 other formulas
+    tf_n1    feynman_test_20               7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    tf_n1    feynman_test_6                7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    tf_n10   feynman_II_36_38              8 columns,  8 of one sign, V1 can act: 1 fits, 1 other formulas
+    tf_n10   feynman_I_9_18                9 columns,  9 of one sign, V1 can act: 1 fits, 0 other formulas
+    tf_n10   feynman_test_1                7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    tf_n10   feynman_test_20               7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    tf_n10   feynman_test_6                7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    tr       1028_SWD                     10 columns,  0 of one sign, V1 can act: 10 fits, 0 other formulas
+    tr       229_pwLinear                 10 columns,  0 of one sign, V1 can act: 10 fits, 0 other formulas
+    tr       522_pm10                      7 columns,  0 of one sign: 10 fits, 0 other formulas
+    tr       666_rmftsa_ladata            10 columns,  0 of one sign, V1 can act: 10 fits, 0 other formulas
+    tr       solar_flare                  10 columns,  0 of one sign, V1 can act: 10 fits, 0 other formulas
+    trraw    1028_SWD                     10 columns, 10 of one sign, V1 can act: 10 fits, 0 other formulas
+    trraw    229_pwLinear                 10 columns,  0 of one sign, V1 can act: 10 fits, 1 other formulas
+    trraw    522_pm10                      7 columns,  5 of one sign: 10 fits, 0 other formulas
+    trraw    666_rmftsa_ladata            10 columns, 10 of one sign, V1 can act: 10 fits, 0 other formulas
+    trraw    solar_flare                  10 columns,  0 of one sign, V1 can act: 10 fits, 0 other formulas
+    utf      feynman_II_36_38              8 columns,  8 of one sign, V1 can act: 5 fits, 0 other formulas
+    utf      feynman_I_9_18                9 columns,  9 of one sign, V1 can act: 5 fits, 5 other formulas
+    utf      feynman_test_1                7 columns,  7 of one sign, V1 can act: 5 fits, 3 other formulas
+    utf      feynman_test_20               7 columns,  7 of one sign, V1 can act: 5 fits, 0 other formulas
+    utf      feynman_test_6                7 columns,  7 of one sign, V1 can act: 5 fits, 0 other formulas
+    utf_n1   feynman_II_36_38              8 columns,  8 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n1   feynman_I_9_18                9 columns,  9 of one sign, V1 can act: 1 fits, 1 other formulas
+    utf_n1   feynman_test_1                7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n1   feynman_test_20               7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n1   feynman_test_6                7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n10  feynman_II_36_38              8 columns,  8 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n10  feynman_I_9_18                9 columns,  9 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n10  feynman_test_1                7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n10  feynman_test_20               7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+    utf_n10  feynman_test_6                7 columns,  7 of one sign, V1 can act: 1 fits, 0 other formulas
+
+TP: | arm | law 1.5.1 | law 1.6.0 | useful | useful | median time | median time |
+  | plain | 123 | 123 | 174 | 174 | 11.1 s | 11.1 s |
+  | units | 120 | 120 | 139 | 139 | 13.0 s | 13.0 s |
+
+Criteria written before the run (PLAN_RELEASE_1.6.md, M2):
+  [met] where 1.6 does not act (tables of at most six columns, no time budget reached), the formula, the test error and formula_exact are those of 1.5.1 (780 fits, 0 differ)
+  [met] TP: the 400 models are those of 1.5.1 (400 of 400 the same)
+  [met] TP, plain arm: median time at most 1.5 times 1.5.1's (11.1 s, 11.1 s, ratio 1.00)
+  [met] TP, units arm: median time at most 1.5 times 1.5.1's (13.0 s, 13.0 s, ratio 1.00)
+  [met] F41: not more than 3 fewer exact laws than 1.5.1 (170 -> 168)
+  [met] F41: no equation exact at three seeds or more falls to one or none (none)
+  [met] F41N1: not more than 3 fewer structures than 1.5.1 (150 -> 150)
+  [met] F41N10: not more than 3 fewer structures than 1.5.1 (94 -> 94)
+  [met] R6 folds median R² not more than 0.005 below 1.5.1 (0.8095 -> 0.8095)
+  [met] R6 + R7raw collapses out of domain not more than 1.5.1 plus 2 (11 -> 11)
+  [met] U41: not more than 3 fewer exact laws than 1.5.1 (174 -> 174)
+  [met] U41: no equation exact at three seeds or more falls to one or none (none)
+  [met] U41N1: not more than 3 fewer structures than 1.5.1 (150 -> 150)
+  [met] U41N10: not more than 3 fewer structures than 1.5.1 (93 -> 93)
+  [met] every model returned under units passes check_dimensions, k20u included (1366 of 1366)
+  [met] k20: at least 20 more exact laws than 1.5.1 (105 -> 154 of 205)
+  [met] k5 + k10: at least 10 more exact laws than 1.5.1 (280 -> 317 of 410), neither cell below 1.5.1 minus 3 (k5 141 -> 157, k10 139 -> 160)
+  [met] no equation exact at three seeds or more in 1.5.1, in k5, k10 or k20, falls to one or none (none)
+  [met] k20u: not fewer exact laws than 1.5.1 minus 3 (110 -> 157 of 205), and every model passes check_dimensions (0 fail)
+  [met] Dvar: the median time to the first generation at most twice 1.5.1's in each cell (k5 0.437 s -> 0.609 s; k10 0.519 s -> 0.776 s; k20 0.739 s -> 1.011 s)
+ALL MET
+
+Reported, deciding nothing:
+  by suite (1.5.1 -> 1.6.0): fits, status changed, exact, structure, seeds placed, formula_exact False, budget reached:
+    F41: {'fits': 205, 'status changed': 2, 'exact 1.5.1': 170, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 40, 'tolerant seeds 1.5.1': 15, 'formula_exact False 1.5.1': 6, 'budget reached 1.5.1': 47, 'exact 1.6.0': 168, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 40, 'tolerant seeds 1.6.0': 15, 'formula_exact False 1.6.0': 6, 'budget reached 1.6.0': 46}
+    F41N1: {'fits': 205, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 150, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 165, 'formula_exact False 1.5.1': 7, 'budget reached 1.5.1': 205, 'exact 1.6.0': 0, 'structure 1.6.0': 150, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 165, 'formula_exact False 1.6.0': 7, 'budget reached 1.6.0': 205}
+    F41N10: {'fits': 205, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 94, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 130, 'formula_exact False 1.5.1': 14, 'budget reached 1.5.1': 205, 'exact 1.6.0': 0, 'structure 1.6.0': 94, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 130, 'formula_exact False 1.6.0': 13, 'budget reached 1.6.0': 205}
+    R6: {'fits': 60, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 0, 'formula_exact False 1.5.1': 0, 'budget reached 1.5.1': 60, 'exact 1.6.0': 0, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 0, 'formula_exact False 1.6.0': 0, 'budget reached 1.6.0': 60}
+    R7raw: {'fits': 70, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 0, 'formula_exact False 1.5.1': 8, 'budget reached 1.5.1': 70, 'exact 1.6.0': 0, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 0, 'formula_exact False 1.6.0': 8, 'budget reached 1.6.0': 70}
+    TF78: {'fits': 390, 'status changed': 0, 'exact 1.5.1': 212, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 25, 'tolerant seeds 1.5.1': 95, 'formula_exact False 1.5.1': 16, 'budget reached 1.5.1': 175, 'exact 1.6.0': 212, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 25, 'tolerant seeds 1.6.0': 95, 'formula_exact False 1.6.0': 15, 'budget reached 1.6.0': 176}
+    TF78 under units: {'fits': 390, 'status changed': 0, 'exact 1.5.1': 224, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 25, 'tolerant seeds 1.5.1': 80, 'formula_exact False 1.5.1': 10, 'budget reached 1.5.1': 171, 'exact 1.6.0': 224, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 25, 'tolerant seeds 1.6.0': 85, 'formula_exact False 1.6.0': 10, 'budget reached 1.6.0': 171}
+    TF78N1: {'fits': 78, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 37, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 60, 'formula_exact False 1.5.1': 2, 'budget reached 1.5.1': 78, 'exact 1.6.0': 0, 'structure 1.6.0': 37, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 60, 'formula_exact False 1.6.0': 2, 'budget reached 1.6.0': 78}
+    TF78N1 under units: {'fits': 78, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 37, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 47, 'formula_exact False 1.5.1': 0, 'budget reached 1.5.1': 78, 'exact 1.6.0': 0, 'structure 1.6.0': 37, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 47, 'formula_exact False 1.6.0': 1, 'budget reached 1.6.0': 78}
+    TF78N10: {'fits': 78, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 28, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 51, 'formula_exact False 1.5.1': 4, 'budget reached 1.5.1': 78, 'exact 1.6.0': 0, 'structure 1.6.0': 28, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 51, 'formula_exact False 1.6.0': 5, 'budget reached 1.6.0': 78}
+    TF78N10 under units: {'fits': 78, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 31, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 42, 'formula_exact False 1.5.1': 1, 'budget reached 1.5.1': 78, 'exact 1.6.0': 0, 'structure 1.6.0': 31, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 42, 'formula_exact False 1.6.0': 1, 'budget reached 1.6.0': 78}
+    TR25: {'fits': 250, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 0, 'formula_exact False 1.5.1': 31, 'budget reached 1.5.1': 250, 'exact 1.6.0': 0, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 0, 'formula_exact False 1.6.0': 31, 'budget reached 1.6.0': 250}
+    TR25raw: {'fits': 250, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 7, 'formula_exact False 1.5.1': 32, 'budget reached 1.5.1': 250, 'exact 1.6.0': 0, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 7, 'formula_exact False 1.6.0': 32, 'budget reached 1.6.0': 250}
+    TS14: {'fits': 140, 'status changed': 1, 'exact 1.5.1': 14, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 20, 'formula_exact False 1.5.1': 31, 'budget reached 1.5.1': 119, 'exact 1.6.0': 14, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 20, 'formula_exact False 1.6.0': 29, 'budget reached 1.6.0': 118}
+    U41: {'fits': 205, 'status changed': 0, 'exact 1.5.1': 174, 'structure 1.5.1': 0, 'elementary seeds 1.5.1': 40, 'tolerant seeds 1.5.1': 15, 'formula_exact False 1.5.1': 8, 'budget reached 1.5.1': 37, 'exact 1.6.0': 174, 'structure 1.6.0': 0, 'elementary seeds 1.6.0': 40, 'tolerant seeds 1.6.0': 15, 'formula_exact False 1.6.0': 9, 'budget reached 1.6.0': 37}
+    U41N1: {'fits': 205, 'status changed': 0, 'exact 1.5.1': 0, 'structure 1.5.1': 150, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 125, 'formula_exact False 1.5.1': 8, 'budget reached 1.5.1': 205, 'exact 1.6.0': 0, 'structure 1.6.0': 150, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 125, 'formula_exact False 1.6.0': 7, 'budget reached 1.6.0': 205}
+    U41N10: {'fits': 205, 'status changed': 1, 'exact 1.5.1': 0, 'structure 1.5.1': 93, 'elementary seeds 1.5.1': 0, 'tolerant seeds 1.5.1': 115, 'formula_exact False 1.5.1': 6, 'budget reached 1.5.1': 205, 'exact 1.6.0': 0, 'structure 1.6.0': 93, 'elementary seeds 1.6.0': 0, 'tolerant seeds 1.6.0': 115, 'formula_exact False 1.6.0': 6, 'budget reached 1.6.0': 205}
+  added variables, by cell: exact, near, elementary and tolerant seeds placed, formulas taking in an added variable (1.5.1 -> 1.6.0):
+    k5     exact 141 -> 157, near 21 -> 5, elementary 35 -> 40, tolerant 25 -> 15, added variable 16 -> 12
+    k10    exact 139 -> 160, near 23 -> 9, elementary 30 -> 40, tolerant 30 -> 15, added variable 16 -> 17
+    k20    exact 105 -> 154, near 39 -> 7, elementary 30 -> 40, tolerant 55 -> 15, added variable 28 -> 22
+    k20u   exact 110 -> 157, near 33 -> 3, elementary 30 -> 40, tolerant 55 -> 15, added variable 30 -> 19
+    tfk10  exact 41 -> 40, near 8 -> 10, elementary 4 -> 4, tolerant 18 -> 18, added variable 12 -> 15
+    tfk20  exact 29 -> 40, near 13 -> 10, elementary 4 -> 4, tolerant 28 -> 19, added variable 14 -> 13
+  exact laws by equation where they differ (seeds of 5; k5, k10, k20, k20u):
+    I.16.6     k5 0 -> 1; k10 0 -> 1; k20 0 -> 1
+    I.27.6     k5 0 -> 5; k10 0 -> 5; k20 1 -> 5; k20u 0 -> 5
+    III.15.12  k10 0 -> 5; k20 0 -> 5; k20u 0 -> 5
+    I.10.7     k20 0 -> 5; k20u 0 -> 5
+    I.11.19    k20u 1 -> 0
+    I.15.10    k20 0 -> 5; k20u 0 -> 5
+    I.34.1     k20 0 -> 5; k20u 0 -> 5
+    I.44.4     k5 0 -> 5; k10 0 -> 5; k20 1 -> 5; k20u 0 -> 5
+    II.11.3    k20 0 -> 5; k20u 0 -> 5
+    II.11.27   k20 0 -> 5; k20u 2 -> 5
+    II.13.23   k20 0 -> 5; k20u 0 -> 5
+    II.24.17   k5 0 -> 5; k10 0 -> 5; k20 0 -> 5; k20u 0 -> 5
+  TP, the law by experiment and arm, 1.5.1 -> 1.6.0:
+    chute            plain 20 -> 20   units 20 -> 20
+    eclairement      plain 14 -> 14   units 20 -> 20
+    gaz              plain 17 -> 17   units 20 -> 20
+    lentille         plain 2 -> 2   units 0 -> 0
+    pendule          plain 17 -> 17   units 20 -> 20
+    puissance        plain 20 -> 20   units 20 -> 20
+    rc               plain 15 -> 15   units 0 -> 0
+    refroidissement  plain 3 -> 3   units 0 -> 0
+    ressort          plain 15 -> 15   units 20 -> 20
+    snell            plain 0 -> 0   units 0 -> 0
+
+The frozen test sets, published as measured, deciding nothing:
+  TF78 exact 212 -> 212; TS14 test exact 8 -> 8; TR25 folds median R² 0.7466 -> 0.7466; TF78 under units exact 224 -> 224
+  TF78N, the structure: TF78N1 37 -> 37 of 78; TF78N10 28 -> 28 of 78; TF78N1 under units 37 -> 37 of 78; TF78N10 under units 31 -> 31 of 78
+  TF78 with added variables, exact of 78: tfk10 41 -> 40 (the baseline of 1.5.1 in step 1: 42); tfk20 29 -> 40 (the baseline of 1.5.1 in step 1: 30)
+  TPT10: the models of 1.5.1 in 400 fits of 400
+  TPT10: | arm | law 1.5.1 | law 1.6.0 | useful | useful |
+    | plain | 107 | 107 | 173 | 173 |
+    | units | 103 | 103 | 122 | 122 |
