@@ -64,6 +64,16 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 
 ## What's new
 
+**1.6** — the seed finders choose their columns: on the 41 Feynman
+equations of the decision bench with variables that play no part in the law
+added to 1,000 rows, the exact law comes back in 157, 160 and 154 fits of
+205 with 5, 10 and 20 of them, against 141, 139 and 105 for 1.5.1 measured
+beside it, the seeds finding at the first generation all the laws they find
+without them ([limits, point 9](../LIMITATIONS.md#9-size-and-kind-of-data)).
+Up to six columns, the models of 1.5.1 at equal seed and equal work. And
+five corrections: `max2` and `min2` under units, the import of a grammar,
+the Syracuse mode in parallel, and two in mode 5 of the console, which now
+runs to its end.
 **1.5 "Mosaic"** — the engine in modules: `gp_elite/core.py`, one file of 12,999 lines,
 becomes 17 modules by role and the module of the shared state
 ([how the engine is organised](architecture.md)). At equal seed and equal work

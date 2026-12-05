@@ -67,6 +67,17 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 
 ## Nouveautés
 
+**1.6** — les chercheurs de graines choisissent leurs colonnes : sur les 41
+équations de Feynman du banc de décision avec des variables qui ne jouent aucun
+rôle dans la loi ajoutées à 1 000 lignes, la loi exacte revient dans 157, 160 et
+154 ajustements sur 205 avec 5, 10 et 20 d'entre elles, contre 141, 139 et 105
+pour la 1.5.1 mesurée à côté, les graines trouvant dès la première génération
+toutes les lois qu'elles trouvent sans elles
+([limites, point 9](../../LIMITATIONS.fr.md#9-la-taille-et-la-nature-des-données)).
+Jusqu'à six colonnes, les modèles de la 1.5.1 à graine égale et travail égal.
+Et cinq corrections : `max2` et `min2` sous unités, l'import d'une grammaire, le
+mode Syracuse en parallèle, et deux dans le mode 5 de la console, qui va
+désormais jusqu'au bout.
 **1.5 « Mosaic »** — le moteur en modules : `gp_elite/core.py`, un seul fichier de 12 999
 lignes, devient 17 modules, un par rôle, et le module de l'état partagé
 ([comment le moteur est organisé](architecture.md)). À graine égale et travail

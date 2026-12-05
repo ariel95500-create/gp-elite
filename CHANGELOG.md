@@ -8,15 +8,48 @@ sign for the binomial finder, and past eight columns for the elementary
 one, 1.5.1 limited the combinations of columns it tried, and from 23
 columns the binomial finder gave up. 1.6 ranks the columns by how much of
 the target each one explains alone among the others, and adds the forms of
-three columns among those ranked first. On the 41-equation bench with
-variables that play no part in the law added to 1,000 rows, measured beside
-1.5.1 before the release (`benchmarks/results_1.6/v1/campaign/`), the exact
-laws went from 108 of 205 to 156 with 20 added variables, and from 283 of
-410 to 320 with 5 and 10; on four new draws of the added variables, from
-199 of 328 to 255. Below their limits the finders are those of 1.5.1,
-operation for operation, so a table of up to six columns gives the models
-of 1.5.1. The start of a fit on many columns takes 1.3 to 1.5 times as
-long. The figures of the release measurement follow.
+three columns among those ranked first. Below their limits the finders are
+those of 1.5.1, operation for operation. The change was decided by a
+comparison written before it ran (`benchmarks/results_1.6/PLAN.md`): on
+the 41-equation bench with variables that play no part in the law added to
+1,000 rows, the exact laws went from 108 of 205 to 156 with 20 added
+variables and from 283 of 410 to 320 with 5 and 10, and from 199 of 328 to
+255 on four new draws of the added variables
+(`benchmarks/results_1.6/v1/campaign/`). Measured on the package, side by
+side with 1.5.1 installed from PyPI (`benchmarks/results_1.6/release/`), on
+the 3,092 fits of the bench, of its noisy and units kinds and of the frozen
+test sets, on the 976 with added variables, at 30 s per fit, and on the 800
+of the TP diagnostic and its frozen set, with the defaults:
+
+- with 5, 10 and 20 added variables, the exact law comes back in 157, 160
+  and 154 fits of 205 against 141, 139 and 105, and in 157 against 110 with
+  20 added and units; in every cell the seeds find at the first generation
+  the 150 laws they find without added variables, where those of 1.5.1
+  find 135, 130 and 100; the start of a fit takes 1.4 to 1.5 times as long.
+  At ten times the time, 1.6.0 gives 157 with 20 added;
+- on tables of at most six columns, where neither version reaches its
+  budget, the recorded formula, the error on the test rows and
+  `formula_exact` are those of 1.5.1, to the bit (780 fits), and the 400
+  models of the TP diagnostic are those of 1.5.1, at the same median time;
+- without added variables, the bench gives 168 exact laws of 205 against
+  170 (two fits that run to their budget with both versions), 174 with
+  units with both, and the structure under noise in 150 and 94 fits with
+  both, and in 150 and 93 with units; the real data give the same figures;
+- every one of the 1,366 models returned under units passed the audit of
+  units;
+- on the frozen test sets, which decide nothing: 212 exact laws of 390 with
+  both versions, and 224 with units; 8 of 70 on the Strogatz systems with
+  both; on the frozen noisy set, the structure in 37 and 28 fits of 78 with
+  both, and with units in 37 and 31; on the frozen TP tables, the law in 107
+  and 103 fits of 200 with both; with added variables on the frozen
+  equations, 40 exact laws of 78 against 41 with 10 added, and 40 against
+  29 with 20.
+
+The release measurement ran on a machine slower than that of the earlier
+releases (`benchmarks/results_1.6/release/README.md`): a fit that runs to
+its budget of 30 s makes fewer generations there, so such fits find a little
+less with both versions; on the earlier machine, 1.4.0 found 171 exact laws
+of the bench.
 
 ### Added
 - The ranking of the columns, and the forms of three columns of the
