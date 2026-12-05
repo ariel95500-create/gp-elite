@@ -1,0 +1,1494 @@
+The public figures of 286b59f, for M3 of PLAN_RELEASE_1.6.md (public_figures.py)
+
+== The sources and their tables (columns as the seed finders receive them: V1 can act past six columns of one sign or eight columns)
+
+F41                          the 41 Feynman equations of the decision bench, without noise
+                             41 tables, 1 to 6 columns, at most 6 of one sign, 0 with more than six columns: V1 cannot act
+F41N                         the same with 1 % and 10 % noise on the target (F41N1, F41N10)
+                             82 tables, 1 to 6 columns, at most 6 of one sign, 0 with more than six columns: V1 cannot act
+U41                          the 41 with their units (U41)
+                             41 tables, 1 to 6 columns, at most 6 of one sign, 0 with more than six columns: V1 cannot act
+U41N                         the 41 with their units and noise (U41N1, U41N10)
+                             82 tables, 1 to 6 columns, at most 6 of one sign, 0 with more than six columns: V1 cannot act
+R7                           the 7 real datasets of the bench: 6 standardised (R6), 7 in their units (R7raw)
+                             78 tables, 2 to 7 columns, at most 5 of one sign, 24 with more than six columns: V1 cannot act
+                               real ('547_no2', 'fold0'): 7 columns, 0 of one sign
+                               real ('547_no2', 'fold1'): 7 columns, 0 of one sign
+                               real ('547_no2', 'fold2'): 7 columns, 0 of one sign
+                               real ('547_no2', 'fold3'): 7 columns, 0 of one sign
+                               real ('547_no2', 'fold4'): 7 columns, 0 of one sign
+                               real ('547_no2', 'ood'): 7 columns, 0 of one sign
+                               real ('561_cpu', 'fold0'): 7 columns, 0 of one sign
+                               real ('561_cpu', 'fold1'): 7 columns, 0 of one sign
+                               real ('561_cpu', 'fold2'): 7 columns, 0 of one sign
+                               real ('561_cpu', 'fold3'): 7 columns, 0 of one sign
+                               real ('561_cpu', 'fold4'): 7 columns, 0 of one sign
+                               real ('561_cpu', 'ood'): 7 columns, 0 of one sign
+                               realraw ('547_no2', 'fold0'): 7 columns, 5 of one sign
+                               realraw ('547_no2', 'fold1'): 7 columns, 5 of one sign
+                               realraw ('547_no2', 'fold2'): 7 columns, 5 of one sign
+                               realraw ('547_no2', 'fold3'): 7 columns, 5 of one sign
+                               realraw ('547_no2', 'fold4'): 7 columns, 5 of one sign
+                               realraw ('547_no2', 'ood'): 7 columns, 5 of one sign
+                               realraw ('561_cpu', 'fold0'): 7 columns, 3 of one sign
+                               realraw ('561_cpu', 'fold1'): 7 columns, 3 of one sign
+                               realraw ('561_cpu', 'fold2'): 7 columns, 4 of one sign
+                               realraw ('561_cpu', 'fold3'): 7 columns, 3 of one sign
+                               realraw ('561_cpu', 'fold4'): 7 columns, 3 of one sign
+                               realraw ('561_cpu', 'ood'): 7 columns, 4 of one sign
+TF78                         frozen test set: 78 other Feynman equations
+                             78 tables, 2 to 9 columns, at most 9 of one sign, 5 with more than six columns: V1 can act on 5 tables
+                               tf ('feynman_II_36_38', 'test'): 8 columns, 8 of one sign  <- V1 can act
+                               tf ('feynman_I_9_18', 'test'): 9 columns, 9 of one sign  <- V1 can act
+                               tf ('feynman_test_1', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               tf ('feynman_test_20', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               tf ('feynman_test_6', 'test'): 7 columns, 7 of one sign  <- V1 can act
+TF78U                        TF78 under units
+                             78 tables, 2 to 9 columns, at most 9 of one sign, 5 with more than six columns: V1 can act on 5 tables
+                               utf ('feynman_II_36_38', 'test'): 8 columns, 8 of one sign  <- V1 can act
+                               utf ('feynman_I_9_18', 'test'): 9 columns, 9 of one sign  <- V1 can act
+                               utf ('feynman_test_1', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               utf ('feynman_test_20', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               utf ('feynman_test_6', 'test'): 7 columns, 7 of one sign  <- V1 can act
+TF78N                        TF78 with 1 % and 10 % noise (TF78N)
+                             156 tables, 2 to 9 columns, at most 9 of one sign, 10 with more than six columns: V1 can act on 10 tables
+                               tf_n1 ('feynman_II_36_38', 'test'): 8 columns, 8 of one sign  <- V1 can act
+                               tf_n1 ('feynman_I_9_18', 'test'): 9 columns, 9 of one sign  <- V1 can act
+                               tf_n1 ('feynman_test_1', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               tf_n1 ('feynman_test_20', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               tf_n1 ('feynman_test_6', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               tf_n10 ('feynman_II_36_38', 'test'): 8 columns, 8 of one sign  <- V1 can act
+                               tf_n10 ('feynman_I_9_18', 'test'): 9 columns, 9 of one sign  <- V1 can act
+                               tf_n10 ('feynman_test_1', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               tf_n10 ('feynman_test_20', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               tf_n10 ('feynman_test_6', 'test'): 7 columns, 7 of one sign  <- V1 can act
+TF78NU                       TF78N under units
+                             156 tables, 2 to 9 columns, at most 9 of one sign, 10 with more than six columns: V1 can act on 10 tables
+                               utf_n1 ('feynman_II_36_38', 'test'): 8 columns, 8 of one sign  <- V1 can act
+                               utf_n1 ('feynman_I_9_18', 'test'): 9 columns, 9 of one sign  <- V1 can act
+                               utf_n1 ('feynman_test_1', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               utf_n1 ('feynman_test_20', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               utf_n1 ('feynman_test_6', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               utf_n10 ('feynman_II_36_38', 'test'): 8 columns, 8 of one sign  <- V1 can act
+                               utf_n10 ('feynman_I_9_18', 'test'): 9 columns, 9 of one sign  <- V1 can act
+                               utf_n10 ('feynman_test_1', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               utf_n10 ('feynman_test_20', 'test'): 7 columns, 7 of one sign  <- V1 can act
+                               utf_n10 ('feynman_test_6', 'test'): 7 columns, 7 of one sign  <- V1 can act
+TS14                         frozen test set: 14 Strogatz systems
+                             28 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 cannot act
+TR25                         frozen test set: 25 real datasets, standardised and in their units
+                             300 tables, 1 to 10 columns, at most 10 of one sign, 60 with more than six columns: V1 can act on 48 tables
+                               tr ('1028_SWD', 'fold0'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('1028_SWD', 'fold1'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('1028_SWD', 'fold2'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('1028_SWD', 'fold3'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('1028_SWD', 'fold4'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('1028_SWD', 'ood'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('229_pwLinear', 'fold0'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('229_pwLinear', 'fold1'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('229_pwLinear', 'fold2'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('229_pwLinear', 'fold3'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('229_pwLinear', 'fold4'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('229_pwLinear', 'ood'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('522_pm10', 'fold0'): 7 columns, 0 of one sign
+                               tr ('522_pm10', 'fold1'): 7 columns, 0 of one sign
+                               tr ('522_pm10', 'fold2'): 7 columns, 0 of one sign
+                               tr ('522_pm10', 'fold3'): 7 columns, 0 of one sign
+                               tr ('522_pm10', 'fold4'): 7 columns, 0 of one sign
+                               tr ('522_pm10', 'ood'): 7 columns, 0 of one sign
+                               tr ('666_rmftsa_ladata', 'fold0'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('666_rmftsa_ladata', 'fold1'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('666_rmftsa_ladata', 'fold2'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('666_rmftsa_ladata', 'fold3'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('666_rmftsa_ladata', 'fold4'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('666_rmftsa_ladata', 'ood'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('solar_flare', 'fold0'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('solar_flare', 'fold1'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('solar_flare', 'fold2'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('solar_flare', 'fold3'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('solar_flare', 'fold4'): 10 columns, 0 of one sign  <- V1 can act
+                               tr ('solar_flare', 'ood'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('1028_SWD', 'fold0'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('1028_SWD', 'fold1'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('1028_SWD', 'fold2'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('1028_SWD', 'fold3'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('1028_SWD', 'fold4'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('1028_SWD', 'ood'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('229_pwLinear', 'fold0'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('229_pwLinear', 'fold1'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('229_pwLinear', 'fold2'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('229_pwLinear', 'fold3'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('229_pwLinear', 'fold4'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('229_pwLinear', 'ood'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('522_pm10', 'fold0'): 7 columns, 5 of one sign
+                               trraw ('522_pm10', 'fold1'): 7 columns, 5 of one sign
+                               trraw ('522_pm10', 'fold2'): 7 columns, 5 of one sign
+                               trraw ('522_pm10', 'fold3'): 7 columns, 5 of one sign
+                               trraw ('522_pm10', 'fold4'): 7 columns, 5 of one sign
+                               trraw ('522_pm10', 'ood'): 7 columns, 5 of one sign
+                               trraw ('666_rmftsa_ladata', 'fold0'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('666_rmftsa_ladata', 'fold1'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('666_rmftsa_ladata', 'fold2'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('666_rmftsa_ladata', 'fold3'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('666_rmftsa_ladata', 'fold4'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('666_rmftsa_ladata', 'ood'): 10 columns, 10 of one sign  <- V1 can act
+                               trraw ('solar_flare', 'fold0'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('solar_flare', 'fold1'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('solar_flare', 'fold2'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('solar_flare', 'fold3'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('solar_flare', 'fold4'): 10 columns, 0 of one sign  <- V1 can act
+                               trraw ('solar_flare', 'ood'): 10 columns, 0 of one sign  <- V1 can act
+TP                           the TP diagnostic (benchmarks/tp_diagnostic.py)
+                             200 tables, 1 to 3 columns, at most 3 of one sign, 0 with more than six columns: V1 cannot act
+TPT10                        its frozen set TPT10
+                             200 tables, 1 to 3 columns, at most 3 of one sign, 0 with more than six columns: V1 cannot act
+SIZE_ROWS                    the size study of 1.5, rows: the 41 at 100, 1,000, 10,000 and 100,000 rows
+                             164 tables, 1 to 6 columns, at most 6 of one sign, 0 with more than six columns: V1 cannot act
+DVAR                         the 41 with 5, 10 and 20 added variables (the size study of 1.5, and var_bench.py k5, k10, k20)
+                             123 tables, 6 to 26 columns, at most 26 of one sign, 122 with more than six columns: V1 can act on 122 tables
+                               var ('I.10.7', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.10.7', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.10.7', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.11.19', 'k10'): 16 columns, 16 of one sign  <- V1 can act
+                               var ('I.11.19', 'k20'): 26 columns, 26 of one sign  <- V1 can act
+                               var ('I.11.19', 'k5'): 11 columns, 11 of one sign  <- V1 can act
+                               var ('I.12.1', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('I.12.1', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('I.12.1', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('I.12.2', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('I.12.2', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('I.12.2', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('I.12.5', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('I.12.5', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('I.12.5', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('I.14.4', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('I.14.4', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('I.14.4', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('I.15.10', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.15.10', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.15.10', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.16.6', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.16.6', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.16.6', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.18.12', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.18.12', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.18.12', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.25.13', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('I.25.13', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('I.25.13', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('I.26.2', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('I.26.2', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('I.26.2', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('I.27.6', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.27.6', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.27.6', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.29.4', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('I.29.4', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('I.29.4', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('I.30.5', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.30.5', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.30.5', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.32.5', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('I.32.5', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('I.32.5', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('I.34.1', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.34.1', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.34.1', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.34.8', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('I.34.8', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('I.34.8', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('I.37.4', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.37.4', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.37.4', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.39.1', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('I.39.1', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('I.39.1', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('I.40.1', 'k10'): 16 columns, 16 of one sign  <- V1 can act
+                               var ('I.40.1', 'k20'): 26 columns, 26 of one sign  <- V1 can act
+                               var ('I.40.1', 'k5'): 11 columns, 11 of one sign  <- V1 can act
+                               var ('I.43.16', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('I.43.16', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('I.43.16', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('I.44.4', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('I.44.4', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('I.44.4', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('I.50.26', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('I.50.26', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('I.50.26', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('I.6.20a', 'k10'): 11 columns, 0 of one sign  <- V1 can act
+                               var ('I.6.20a', 'k20'): 21 columns, 0 of one sign  <- V1 can act
+                               var ('I.8.14', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('I.8.14', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('I.8.14', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('II.11.27', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('II.11.27', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('II.11.27', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('II.11.3', 'k10'): 15 columns, 15 of one sign  <- V1 can act
+                               var ('II.11.3', 'k20'): 25 columns, 25 of one sign  <- V1 can act
+                               var ('II.11.3', 'k5'): 10 columns, 10 of one sign  <- V1 can act
+                               var ('II.13.23', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('II.13.23', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('II.13.23', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('II.15.4', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('II.15.4', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('II.15.4', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('II.2.42', 'k10'): 15 columns, 15 of one sign  <- V1 can act
+                               var ('II.2.42', 'k20'): 25 columns, 25 of one sign  <- V1 can act
+                               var ('II.2.42', 'k5'): 10 columns, 10 of one sign  <- V1 can act
+                               var ('II.24.17', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('II.24.17', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('II.24.17', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('II.3.24', 'k10'): 12 columns, 12 of one sign  <- V1 can act
+                               var ('II.3.24', 'k20'): 22 columns, 22 of one sign  <- V1 can act
+                               var ('II.3.24', 'k5'): 7 columns, 7 of one sign  <- V1 can act
+                               var ('II.34.2', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('II.34.2', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('II.34.2', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('II.35.18', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('II.35.18', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('II.35.18', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('II.38.3', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('II.38.3', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('II.38.3', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('II.6.15b', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('II.6.15b', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('II.6.15b', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('III.10.19', 'k10'): 14 columns, 14 of one sign  <- V1 can act
+                               var ('III.10.19', 'k20'): 24 columns, 24 of one sign  <- V1 can act
+                               var ('III.10.19', 'k5'): 9 columns, 9 of one sign  <- V1 can act
+                               var ('III.15.12', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('III.15.12', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('III.15.12', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('III.17.37', 'k10'): 13 columns, 13 of one sign  <- V1 can act
+                               var ('III.17.37', 'k20'): 23 columns, 23 of one sign  <- V1 can act
+                               var ('III.17.37', 'k5'): 8 columns, 8 of one sign  <- V1 can act
+                               var ('III.19.51', 'k10'): 15 columns, 15 of one sign  <- V1 can act
+                               var ('III.19.51', 'k20'): 25 columns, 25 of one sign  <- V1 can act
+                               var ('III.19.51', 'k5'): 10 columns, 10 of one sign  <- V1 can act
+                               var ('III.9.52', 'k10'): 15 columns, 15 of one sign  <- V1 can act
+                               var ('III.9.52', 'k20'): 25 columns, 25 of one sign  <- V1 can act
+                               var ('III.9.52', 'k5'): 10 columns, 10 of one sign  <- V1 can act
+code                         figures of the code or of the work (lines, modules, names, commits, versions, dates): no table
+none                         no figure measured on a table (a version, a date, a parameter, a threshold): no table
+author_note                  the author's note of the TP notebook (4 problems, 15 datasets): no record in the repository: tables unknown
+feynman15                    the command feynman15 of record_tables.sh
+                             60 tables, 1 to 4 columns, at most 4 of one sign, 0 with more than six columns: V1 never acted
+feynman15_none               the command feynman15_none of record_tables.sh
+                             12 tables, 3 to 3 columns, at most 3 of one sign, 0 with more than six columns: V1 never acted
+duel                         the command duel of record_tables.sh
+                             60 tables, 1 to 4 columns, at most 4 of one sign, 0 with more than six columns: V1 never acted
+mystery_constant             the command mystery_constant of record_tables.sh
+                             6 tables, 1 to 3 columns, at most 3 of one sign, 0 with more than six columns: V1 never acted
+robust_example               the command robust_example of record_tables.sh
+                             30 tables, 1 to 1 columns, at most 0 of one sign, 0 with more than six columns: V1 never acted
+kepler_demo                  the command kepler_demo of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+kepler_plot                  the command kepler_plot of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+kepler_gif                   the command kepler_gif of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+battery                      the command battery of record_tables.sh
+                             2 tables, 3 to 3 columns, at most 3 of one sign, 0 with more than six columns: V1 never acted
+readme_kepler                the command readme_kepler of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+readme_fr_kepler             the command readme_fr_kepler of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+usage_example                the command usage_example of record_tables.sh
+                             1 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+usage_fr_example             the command usage_fr_example of record_tables.sh
+                             1 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+console_hooke                the command console_hooke of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+formula_fuzz                 the command formula_fuzz of record_tables.sh: no fit recorded
+pools                        the command pools of record_tables.sh
+                             48 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+snippet_kepler30             the command snippet_kepler30 of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+snippet_hooke                the command snippet_hooke of record_tables.sh
+                             1 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+snippet_coulomb              the command snippet_coulomb of record_tables.sh
+                             3 tables, 4 to 4 columns, at most 4 of one sign, 0 with more than six columns: V1 never acted
+snippet_torque               the command snippet_torque of record_tables.sh
+                             6 tables, 3 to 3 columns, at most 3 of one sign, 0 with more than six columns: V1 never acted
+snippet_optionB              the command snippet_optionB of record_tables.sh
+                             4 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+snippet_tp                   the command snippet_tp of record_tables.sh
+                             4 tables, 1 to 1 columns, at most 0 of one sign, 0 with more than six columns: V1 never acted
+snippet_nikuradse            the command snippet_nikuradse of record_tables.sh
+                             2 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+robustness                   the command robustness of record_tables.sh
+                             16 tables, 1 to 20 columns, at most 20 of one sign, 1 with more than six columns: V1 acted 3 times
+                               run 12: 20 columns, 20 of one sign  <- V1 can act
+scale                        the command scale of record_tables.sh
+                             11 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+small_data                   the command small_data of record_tables.sh
+                             20 tables, 1 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+bad_inputs                   the command bad_inputs of record_tables.sh
+                             1 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+nikuradse_full               the command nikuradse_full of record_tables.sh
+                             8 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+ab_ood                       the command ab_ood of record_tables.sh
+                             15 tables, 5 to 5 columns, at most 5 of one sign, 0 with more than six columns: V1 never acted
+units15                      the command units15 of record_tables.sh
+                             60 tables, 1 to 4 columns, at most 4 of one sign, 0 with more than six columns: V1 never acted
+scaling                      the command scaling of record_tables.sh
+                             340 tables, 2 to 4 columns, at most 4 of one sign, 0 with more than six columns: V1 never acted
+time_limit                   the command time_limit of record_tables.sh
+                             13 tables, 5 to 5 columns, at most 5 of one sign, 0 with more than six columns: V1 never acted
+case_kepler                  the command case_kepler of record_tables.sh: no fit recorded
+case_hubble                  the command case_hubble of record_tables.sh: no fit recorded
+case_nikuradse               the command case_nikuradse of record_tables.sh: no fit recorded
+kepler_minmax                the command kepler_minmax of record_tables.sh
+                             40 tables, 1 to 1 columns, at most 0 of one sign, 0 with more than six columns: V1 never acted
+deduced_constant             the command deduced_constant of record_tables.sh
+                             7 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+nb_GP_ELITE_demo             the command nb_GP_ELITE_demo of record_tables.sh
+                             15 tables, 2 to 4 columns, at most 4 of one sign, 0 with more than six columns: V1 never acted
+nb_quickstart                the command nb_quickstart of record_tables.sh
+                             5 tables, 1 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+nb_quickstart_fr             the command nb_quickstart_fr of record_tables.sh
+                             5 tables, 1 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+nb_tp_six_lois               the command nb_tp_six_lois of record_tables.sh
+                             6 tables, 1 to 3 columns, at most 3 of one sign, 0 with more than six columns: V1 never acted
+nb_tp_regression_symbolique  the command nb_tp_regression_symbolique of record_tables.sh
+                             17 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+nb_kepler_units              the command nb_kepler_units of record_tables.sh
+                             3 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+nb_kepler_units_fr           the command nb_kepler_units_fr of record_tables.sh
+                             3 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+nb_hubble_1929               the command nb_hubble_1929 of record_tables.sh
+                             6 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+nb_hubble_1929_fr            the command nb_hubble_1929_fr of record_tables.sh
+                             6 tables, 1 to 1 columns, at most 1 of one sign, 0 with more than six columns: V1 never acted
+nb_nikuradse_full            the command nb_nikuradse_full of record_tables.sh
+                             8 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+nb_nikuradse_full_fr         the command nb_nikuradse_full_fr of record_tables.sh
+                             8 tables, 2 to 2 columns, at most 2 of one sign, 0 with more than six columns: V1 never acted
+
+== README.md
+  # GP_ELITE  [readme_kepler, readme_fr_kepler, kepler_demo, kepler_gif, kepler_plot]
+    18                 ![GP_ELITE rediscovers Kepler's third law from 8 data points (R² = 1.000000)](https://raw.githubusercontent.com/ariel95500-create/gp-elite/main/docs/i
+    20                 Given only the distance and the orbital period of the eight planets, it finds Kepler's third law, T = a^1.5 ([`examples/kepler_demo.py`](https://githu
+    28                 a = np.array([0.387, 0.723, 1.000, 1.524, 5.203, 9.537, 19.191, 30.069])   # AU
+    29                 T = np.array([0.241, 0.615, 1.000, 1.881, 11.862, 29.457, 84.011, 164.79])  # years
+    32                 print(result.expression)     # 0.00279171 + 0.999396 * a * sqrt(a)
+    35                 The formula is written in your variables and units: in astronomical units and years, Kepler's constant is 1, and that is what comes back.
+  ## Why GP_ELITE  [none]
+    44                 - **Pure Python and NumPy.** `pip install gp-elite`: no Julia, no compiler, no GPU, Python 3.9 to 3.14.
+  ## Quick start  [none]
+    64                 On a CSV file, without code: run `gp-elite`, choose mode 6 (generic CSV) and keep the defaults. In Python, with `X` a table of measurements and `y` th
+    74                 print(result.r2_validation)    # its score on rows held out (None below 30 rows)
+  ## What it finds, measured  [F41, F41N, U41, U41N, TF78U, TF78NU, duel]
+    90                 In the release measurement of 1.4.0, five seeds and 30 s per fit, against 1.3.0 measured beside it ([`benchmarks/results_1.4/release/`](https://github  <- V1: TF78U, TF78NU
+    94                 | | 1.3.0 | 1.4.0 |  <- V1: TF78U, TF78NU
+    96                 | 41 Feynman equations: exact law (of 205 fits) | 171 | 171 |  <- V1: TF78U, TF78NU
+    97                 | the same with 1 % noise: structure of the law (of 205) | 116 | 152 |  <- V1: TF78U, TF78NU
+    98                 | the same with 10 % noise: structure of the law (of 205) | 87 | 95 |  <- V1: TF78U, TF78NU
+    99                 | the 41 with their physical units: exact law (of 205) | 174 | 174 |  <- V1: TF78U, TF78NU
+    100                | models returned under units that pass the audit of units | 1,161 of 1,161 | 1,161 of 1,161 |  <- V1: TF78U, TF78NU
+    102                1.4 places more noise-tolerant seeds at the start of the search, forms its finders fit to the data: hence the gains under noise ([what's new](https://  <- V1: TF78U, TF78NU
+    112                The structure of the law is retrieved when the returned model, its constants refitted on the noiseless data, reproduces the law. On 15 Feynman equatio  <- V1: TF78U, TF78NU
+  ## How the results are measured  [code]
+    120                The hypothesis and the criteria of each change meant to improve the search are committed before its first measurement. The change is adopted only if i
+
+== LIMITATIONS.md
+  # What GP_ELITE does not do  [F41, F41N, U41, R7, TF78, TS14, TR25, SIZE_ROWS, DVAR]
+    5                  This page lists what the engine does not do, or does badly, each point with the measurement behind it. Unless a point says otherwise, the figures were  <- V1: TF78, TR25, DVAR
+    23                 With a budget set and `patience=` left alone, version 1.2 leaves the models alone without units; under units, it changes only the fits whose typed sta  <- V1: TF78, TR25, DVAR
+    37                 Version 1.3 adds the arcsine to the pools `trig` and `full`, and leaves the pool `physical`, the default, as it was: with it, the models of 1.2 at equ  <- V1: TF78, TR25, DVAR
+    42                 - 171 exact laws of 205 on the decision bench against 163, with five equations never recovered against seven (point 1);  <- V1: TF78, TR25, DVAR
+    44                 - 116 and 87 structures under noise against 108 and 85;  <- V1: TF78, TR25, DVAR
+    45                 - under units, 174 exact laws of 205 against 166, with four equations never recovered against six.  <- V1: TF78, TR25, DVAR
+    48                 Elsewhere the two versions give the same figures, or figures that move as they do from one campaign to the next. The figures of 1.3.0 are given first:  <- V1: TF78, TR25, DVAR
+    50                 - on the test set, 214 exact laws of 390 against 213 (204 and 203 of 290, 10 and 10 of 100), with 33 of its equations never recovered against 34;  <- V1: TF78, TR25, DVAR
+    52                 - 8 exact Strogatz fits of 70 with both;  <- V1: TF78, TR25, DVAR
+    53                 - 10 collapses of 65 with both (the worst to −1,946), and 65 of 250 on the test set with both (37 standardised, 28 in their own units);  <- V1: TF78, TR25, DVAR
+    55                 - 11 departing formulas of 130 with both, and 65 of 500 against 64.  <- V1: TF78, TR25, DVAR
+    57                 Version 1.4 gives the noise-tolerant seeds more forms. Where those seeds are the same in both versions and neither reaches its time budget, the record  <- V1: TF78, TR25, DVAR
+    64                 - 152 and 95 structures under noise against 116 and 87 (point 3);  <- V1: TF78, TR25, DVAR
+    65                 - on the test set, 31 of its equations never recovered against 33, 203 and 11 exact laws on its main and bonus parts against 204 and 10 (214 of 390 wi  <- V1: TF78, TR25, DVAR
+    70                 Elsewhere the two versions give the same figures, or figures that move as they do from one campaign to the next. The figures of 1.4.0 are given first:  <- V1: TF78, TR25, DVAR
+    72                 - 171 exact laws of 205 on the decision bench with both, and the same five equations never recovered; under units, 174 with both, and four equations n  <- V1: TF78, TR25, DVAR
+    75                 - 10 collapses of 65 with both (the worst to −1,946), and 66 of 250 on the test set with both (38 standardised, 28 in their own units);  <- V1: TF78, TR25, DVAR
+    77                 - 11 departing formulas of 130 against 12, and 65 of 500 against 68.  <- V1: TF78, TR25, DVAR
+    79                 Version 1.5 changes the organisation of the code only: at equal seed and equal work it returns the models of 1.4.0, bit for bit (`benchmarks/results_1  <- V1: TF78, TR25, DVAR
+  ## 1. Laws it still misses  [F41, TF78, TP]
+    85                 ## 1. Laws it still misses  <- V1: TF78
+    87                 On the 41 equations, the engine returns the exact law in 163 fits of 205 (0.9.0: 88). Seven equations are never recovered:  <- V1: TF78
+    90                 - **an arcsine**, `I.26.2` arcsin(n·sin θ) and `I.30.5` arcsin(λ/(n·d)): no operator pool of 1.0 had the arcsine. Since 1.3, both come back (below);  <- V1: TF78
+    92                 - **a sum of terms, one of them trigonometric**, `I.37.4` I1 + I2 + 2·√(I1·I2)·cos δ and `III.17.37` B·(1 + α·cos θ);  <- V1: TF78
+    94                 - **nested or shifted arguments**, `I.50.26` x1·(cos ωt + α·cos² ωt) and `III.9.52`, a sine of (ω − ω0)·t/2;  <- V1: TF78
+    96                 - **the root of a sum of three squares**, `III.10.19` m·√(Bx² + By² + Bz²).  <- V1: TF78
+    98                 A sum of three products, `I.11.19`, comes back once in five fits. On the 78 equations of the test set, 34 are never recovered.  <- V1: TF78
+    101                **Since 1.3, the arcsine.** The pools `trig` and `full` have the operator, and the seeds hold the arcsine of a monomial. In the release measurement of  <- V1: TF78
+    106                - **an arcsine whose argument is not a monomial,** such as the n·sin θ of `I.26.2`. No seed holds it, so the search must build it: at 30 s it did so i  <- V1: TF78
+    109                - **Snell's law on a few noisy points,** i2 = arcsin(sin(i1)/n). With 10 or 20 points at 2 % or 5 % noise, the curves returned stand closer to the law  <- V1: TF78
+  ## 2. The gains are smaller away from the bench they were built for  [F41, TF78, TS14]
+    115                ## 2. The gains are smaller away from the bench they were built for  <- V1: TF78
+    117                The changes of 1.0 (B1, E1, and N1 for noisy data) fit families of forms directly; each family was chosen from a prototype run on the training rows of  <- V1: TF78
+  ## 3. Noise  [F41N, U41N, TP]
+    126                ## 3. Noise
+    128                With Gaussian noise on the training target, the structure of the law (the model returned, its constants refitted on clean data, reproduces the clean t
+    137                Since 1.4 the noise-tolerant seeds hold more forms. Two things they do not settle:
+    139                - **at 10 % noise, two equations lose fits with the structure of the law:** I.27.6 goes from 2 fits of 5 to none without units and from 5 to 1 with th
+    145                - **on a few noisy points, a seed with the structure of the law does not make the search keep it.** On the TP diagnostic (10 or 20 points with 2 % or 
+  ## 4. Real data, out of the training range  [R7, TR25]
+    154                ## 4. Real data, out of the training range  <- V1: TR25
+    156                A formula that fits is not a law. On the 7 real datasets of the bench (each in its own units, six of them standardised too), predicting the 20 % of ro  <- V1: TR25
+  ## 5. Exact data that no seed covers  [kepler_minmax, F41, time_limit, scaling, robustness, small_data, TF78, TS14]
+    166                ## 5. Exact data that no seed covers  <- V1: robustness, TF78
+    168                When data follow a law exactly but no exact seed covers it, a seed that only approximates the data can draw the search away from the law. Seen on Kepl  <- V1: robustness, TF78
+    178                Since 1.4 the noise-tolerant stage places more forms on exact data too, where no exact seed covers it. Among the public figures measured again for the  <- V1: robustness, TF78
+  ## 6. A formula that departs from its predictions  [R7, TR25, F41, F41N, U41, TF78, nb_tp_regression_symbolique]
+    193                ## 6. A formula that departs from its predictions  <- V1: TR25, TF78
+    195                Protected operations (a division by almost zero, a power capped at a million) keep the predictions finite; when one of them acts on your data, the pri  <- V1: TR25, TF78
+    201                Since 1.3, the arcsine is one of these guards: in the model its argument is clipped to [−1, 1], and in the printed formula it is not. In the pool `tri  <- V1: TR25, TF78
+  ## 7. The same seed on another machine  [none]
+    214                ## 7. The same seed on another machine
+  ## 8. Physical units  [ab_ood, U41, nb_tp_six_lois]
+    222                ## 8. Physical units
+    224                Under `units=`, the population is typed, and a typed generation costs about 1.4 times an untyped one (measured in phase 3, `PLAN_PHASE3.md`). Since 1.
+    231                - **noisy data run the whole budget the call sets.** With `generations=` or `time_limit=`, a search stops early only on an exact law, and with noise t
+    238                - **fitted exponents.** Under units, a seed with exponents fitted to the data is placed only if each exponent that is not a half-integer falls on a di
+  ## 9. Size and kind of data  [SIZE_ROWS, DVAR]
+    246                ## 9. Size and kind of data  <- V1: DVAR
+    248                GP_ELITE is plain Python and NumPy. It is meant for a hundred to a few thousand rows and up to about ten variables. The size study of 1.5 measured 1.4  <- V1: DVAR
+    252                - **rows:** 165 exact laws of 205 at 100 rows, 168 at 1,000, 161 at 10,000 and 154 at 100,000. The seeds find the same laws at every size; the search   <- V1: DVAR
+    257                - **variables that play no part in the law:** with 5, 10 and 20 of them added to 1,000 rows, 144, 139 and 108 exact laws against 168, and ten times th  <- V1: DVAR
+  ## 10. The stop under the defaults  [F41, F41N, U41, U41N, R7]
+    268                ## 10. The stop under the defaults
+    270                Since 1.2, a call that sets neither `generations` nor `time_limit` stops its search once the error on the hold-out rows (on the training rows when the
+  ## 11. What 1.4 measured and left out  [TP, F41]
+    286                ## 11. What 1.4 measured and left out
+    288                Three changes were measured for 1.4 and not adopted (`benchmarks/results_1.4/PLAN.md`). Their code stays in the engine, switched off:
+    291                - **a cross-validation on tables below 30 rows (S1).** It chose structures the search had found on the same few points, whose error it underestimated:
+    295                - **a seed for a constant plus an exponential (E2),** as in Newton's cooling. The seed had the structure of the law in 18 fits of 20, but in 11 of the
+    300                - **the fit of the constants of each noise-tolerant candidate,** a part of the first version of the change of 1.4. It lost exact laws without noise (I
+    304                S1 and E2 are postponed to the next version: both meet the same cause, the final choice among the forms of the search on a few noisy points.
+  ## 12. The tables of the teaching results are simulated  [TP, TPT10, TF78N]
+    307                ## 12. The tables of the teaching results are simulated  <- V1: TF78N
+    309                Every result on teaching comes from simulated tables: the TP diagnostic, its frozen set TPT10 and the noisy frozen set TF78N draw a Gaussian noise on   <- V1: TF78N
+
+== docs/architecture.md
+  # How the engine is organised  [F41, code]
+    5                  Until 1.4.0, the engine of GP_ELITE was one file, `gp_elite/core.py`, of 12,999 lines. Since 1.5 it is a package of modules, each with one role. The s
+  ## The modules  [code]
+    17                 From the lowest to the highest. A module imports only the modules above it in this table, never one below it, and none imports `core.py`. A few functi
+    26                 | `state` | the shared state: the names that change while a fit runs | 72 |
+    27                 | `numeric` | the protected operators, scalar and vectorised: the safe forms of the operations formulas use | 242 |
+    28                 | `config` | the run trace (`TRACE`), `Config`, the pools of operators, the configurations the console makes | 621 |
+    29                 | `tree` | the tree of a formula: `Node`, its hashes, its text and sympy form, its size, depth, complexity and constants | 475 |
+    30                 | `simplification` | the simplification of a tree, and its caches | 217 |
+    31                 | `evaluation` | the NumPy code a tree compiles to, the plans of the Jacobian, the compiled functions and their caches, Pearson's r, the cache of pred
+    32                 | `datasets` | the datasets the console builds: Collatz (Syracuse), the decoy features, `build_dataset` | 449 |
+    33                 | `scoring` | linear and robust scaling, the errors, the scale of the target, the usage of the variables, `fitness` | 477 |
+    34                 | `fitting` | the fitting of constants: Levenberg-Marquardt and Adam | 295 |
+    35                 | `genetic` | random trees, deduplication, ε-lexicase and tournament selection, crossover, mutations, Pareto ranks, stigmergic trees | 899 |
+    36                 | `memory` | the fragment library, the probe set and semantic signatures, the co-graph, the sequence memory, `warm_transfer` | 1,383 |
+    37                 | `final_choice` | early stop, patience, the hold-out, the finalists and their polish, the near domain, the rule of one standard error, the small tabl
+    38                 | `seeds` | the seeds placed before the first generation: motifs, power laws, binomial, elementary and noise-tolerant forms | 1,624 |
+    39                 | `islands` | `Island`, migration, one generation of an island (`evolve_island`), the reset of the explorer islands | 778 |
+    40                 | `parallel` | the islands in parallel: the workers, the pools of processes, the guard of the main module | 409 |
+    41                 | `search` | the hold-out split, the linear candidate, and `evolve`, which runs a fit from the seeds to the final choice | 922 |
+    42                 | `data` | the scalers, the loading of CSV files and their optional dependencies, the problems of the console | 581 |
+    43                 | `console` | the printed result, the decoy report, the plot, `run`, the benchmark and the interactive menu | 1,450 |
+    44                 | `core` | the door: every name `gp_elite.core` had in 1.4.0 (below) | 856 |
+    46                 Around the engine, the modules that 1.4.0 already had do not change: `api` (`symbolic_regression`, the entry point), `sklearn_api` (`GPEliteRegressor`
+  ## The shared state  [code]
+    57                 61 names hold data that can change once the engine is imported: 52 change while a fit runs (the hold-out rows, the caches, the custom loss, the pools 
+  ## gp_elite.core, the door  [code]
+    79                 Scripts, benches and tests written for 1.4.0 read and set names on `gp_elite.core`. The tests of 1.4.0 pass unchanged, and the door keeps what they re
+    82                 - every name `gp_elite.core` had in 1.4.0 can still be read on it;
+    87                 - any other name set or deleted on `gp_elite.core`, a function a test replaces or a wrap a bench puts on `evolve_island`, is also set or deleted in ev
+    93                 `tests/test_door.py` checks the 421 names of 1.4.0 and each of these rules.
+    95                 What the door does not keep, for code that reaches inside the engine: `vars(gp_elite.core)` no longer holds the names of the state, and a value writte
+  ## For contributors  [code]
+    121                How the split was made and checked, move by move, is in `benchmarks/results_1.5/PLAN.md` and `benchmarks/results_1.5/split/`.
+
+== docs/examples.md
+  ## Example on simulated battery-ageing data  [battery]
+    11                 The file [`examples/nasa_battery_simulation.csv`](https://github.com/ariel95500-create/gp-elite/blob/main/examples/nasa_battery_simulation.csv) holds 
+    31                 A random split of sequential data is interpolation and flatters every method. On the forward split, the tree ensembles can only repeat values seen in 
+  ## Case studies on public data  [case_kepler, case_hubble, case_nikuradse]
+    46                 Three [case studies on public data](https://github.com/ariel95500-create/gp-elite/tree/main/examples/case_studies) (Kepler's law with units, Hubble's 
+
+== docs/features.md
+  ## Technical features  [none]
+    7                  - **More noise-tolerant seeds** (v1.4): a second pass that weights the rows by y² and does not need the target to keep one sign, scans of the logarith
+    13                 - **The arcsine** (v1.3): `arcsin` in the pools `'trig'` and `'full'`, its argument clipped to [−1, 1] and given a constant factor that the fit of con
+    17                 - **Stop on patience** (v1.2): when the call sets neither `generations` nor `time_limit`, the search stops once its hold-out error (its training error
+    21                 - **Exponentials written as such** (v1.2): a power of a number is printed as an exponential, and an exponential of one variable with its scale, `exp(-
+    24                 - **Forms fitted directly** (v1.0): a monomial times a power of a binomial, b·f·(1 + c·g)^p with p one of −1, −½, ½, 1 (rational laws, 1/√(1 − v²/c²),
+    31                 - **Noise-tolerant seeds** (v1.0): when no form holds exactly, the power law and the forms above are sought again with their thresholds lifted, and pl
+    34                 - **Power-law seeds** (v0.8): when the data follow a power law, the monomial fitted on the logarithms starts in the population
+    35                 - **Exact-law polish** (v0.8): finalists get converged constants and a coefficient per term of each sum; a variant is admitted only if it is exact
+    36                 - **Constants fitted for the judged form** (v0.8): Levenberg–Marquardt in variable projection (the scale and offset of the linear scaling solved insid
+    37                 - **Scale-free data** (v0.8): a target of any magnitude is divided internally by a power of ten, and the default normalisation divides each column by 
+    38                 - **Formula in your variables, checked** (v0.7): the internal rescaling is folded back into the constants; `formula_exact` reports whether the formula
+    39                 - **Time budget** (v0.7): `time_limit=` stops cleanly and returns the best model found; under `units=`, the typed start respects it too since v1.2
+    40                 - **Mystery-constant deduction** (v0.5): the leading constant may carry a dimension, inferred by homogeneity; units and raw value exposed on the estim
+    41                 - **Dimensionally-constrained search** (v0.4): constructive typed generation, dimension-preserving mutation and crossover, validity gate in `fitness()
+    42                 - **Scale-only linear scaling under `units=`** (v0.4.1): regression through the origin, so the form that is *scored* is the form that is *delivered*
+    43                 - **Numerical guard in the LM optimizer** (v0.4): no more float64 overflow on unbounded `sq`/`cube`/`*` chains
+    44                 - **Post-hoc dimensional audit** (v0.3): `dimensions.py`
+    45                 - **Levenberg–Marquardt constant optimization** (v0.2): deterministic, LM/Adam switchable
+    46                 - **Multi-restart + merged candidate archives** (v0.2): seed variance turned into reliability
+    47                 - **Pareto front API** (v0.2): non-dominated complexity/accuracy staircase
+    48                 - **Guarded extrapolation / forecasting mode** (v0.2): beyond-domain probes, linear floor, frontier selection
+    49                 - **Composition motif seeding** (v0.2): Pythagorean, reciprocal-sum, Gaussian templates for nested structures
+    51                 - **Linear scaling** (Keijzer 2003): the engine searches for the *shape*; scale and offset are solved in closed form
+    52                 - **ε-lexicase selection** (La Cava 2016) to preserve behavioral diversity
+    54                 - **Shift-free normalization** preserving multiplicative structure (x·y stays a clean product), for all data since 0.7
+    55                 - **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage. In 1.5.1 and befo
+  ## What's new  [F41, F41N, U41, U41N, SIZE_ROWS, DVAR, nb_tp_six_lois, TF78, TS14, TR25, R7, TF78U, ab_ood, code]
+    60                 **1.5 "Mosaic"** — the engine in modules: `gp_elite/core.py`, one file of 12,999 lines, becomes 17 modules by role and the module of the shared state   <- V1: DVAR, TF78, TR25, TF78U
+
+== docs/how-it-is-made.md
+  # How GP_ELITE is made  [code]
+    5                  GP_ELITE has been developed with an AI assistant, Claude (Anthropic), since May 2026, across several successive versions. The author, Sabri Hakou, dec
+  ## Who does what  [code]
+    22                 - which leads to try, by validating the plan of the next version before any measurement (for 1.4, on 11 November 2026);
+    24                 - whether a version is released, its name and its date (1.4.0 "Signal", on 23 November 2026);
+    27                 - the publication: the author uploads the files to PyPI; for 1.4.0, after checking their SHA-256.
+  ## What the history shows  [code]
+    43                 As of 23 November 2026:
+    45                 - Since 27 September 2026, every commit written with the assistant carries the line `Co-Authored-By: Claude`. That is the case of 481 of the 547 commi
+    48                 - None of these commits was written directly to `main`. All of them entered it through one of the eleven pull requests the author merged, from 5 Octob
+    51                 - Before 27 September, the files were committed by the author, and the history does not tell what came from the assistant.
+  ## How it is checked  [code]
+    56                 - **The plan before the measurement.** Since 0.8, the hypothesis and the criteria of a change to the search are committed before its first measurement
+    59                 - **The results published, whatever they are.** For 1.4, four changes were measured; three were not adopted, and their results are published all the s
+    63                 - **Frozen test sets.** Since 0.9, each version is also measured on sets fixed before any decision, which are never used to make one.
+    65                 - **Two independent reviews before each version, since 0.9.** They are two other sessions of the assistant, which have not seen the work. They check t
+
+== docs/measurements.md
+  ## The size of the data  [scaling]
+    7                  On five Feynman equations (without normalisation), the returned model recovers the exact law of four of them at every size from 25 to 10,000 points, i
+  ## Is it solid?  [F41, R7, TF78, TS14, TR25, TF78U, TF78N, TF78NU]
+    19                 | Held-out validation | **built in** from 30 rows (used for model selection) | do it yourself | do it yourself |  <- V1: TF78, TR25, TF78U, TF78N, TF78NU
+    27                 **How changes are decided.** Since 0.8, a change meant to improve the search or the final selection becomes part of the default behaviour only if it p  <- V1: TF78, TR25, TF78U, TF78N, TF78NU
+  ## What is GP_ELITE good (and less good) at?  [feynman15, feynman15_none, duel, F41, R7, units15]
+    87                 On the frozen **Feynman benchmark** (15 physics equations, `restarts=4`, one seed), judged on the model it returns: **15/15 exact symbolic recoveries*
+    116                **Less good at**: chaotic sequences (e.g. Collatz flight time — an intrinsically random component), >15–20 variables (the search space explodes — thou
+
+== docs/robust.md
+  ## 🛡️ Robust regression (outlier-resistant custom loss)  [robust_example]
+    15                 **Measured behaviour** (recovering `y = 2x + 1`; RMSE against the *true* law on the clean points, lower is better; five seeds, median and worst seed):
+    19                 |      0 % |   0.063 [0.063] |   0.063 [0.063] |
+    20                 |     10 % |   1.398 [1.398] | **0.237** [0.237] |
+    21                 |     20 % |   1.925 [1.925] |   1.925 [1.925] |
+    23                 On clean data the two modes return slightly different lines, equally close to the true law. With 10 % outliers, robust mode cuts the error six-fold. W
+
+== docs/units.md
+  ## ⚖️ Dimensional constraints (physical laws only)  [ab_ood, F41, U41, mystery_constant, deduced_constant]
+    15                 units=["kg", "m/s"],      # units of X0, X1
+    21                 Units accept plain strings — SI bases (`m kg s A K mol cd`), common derived units (`N J W Pa Hz C V ohm T`), and `* / ^ ( )`: `"m/s"`, `"kg*m/s^2"`, `
+    35                 **Measured effect** — Feynman II.11.3, `x = q·Ef/(m·(w0²−w²))`, 5 variables, 5 seeds, 40 generations, identical budget for the first two arms:
+    38                 | | no `units=` | `units=` | no `units=`, 4x generations |
+    40                 | dimensionally valid | 5 / 5 | 5 / 5 | 5 / 5 |
+    41                 | exact law recovered (holds out of domain) | 5 / 5 | 5 / 5 | 5 / 5 |
+    42                 | median test R² | 1.00000 | 1.00000 | 1.00000 |
+    43                 | median out-of-domain R² | 1.00000 | 1.00000 | 1.00000 |
+    44                 | median model size | 20 nodes | 20 nodes | 20 nodes |
+    45                 | median seconds / run | 0 | 1 | 0 |
+    47                 Since 1.0 this law is one of the forms the engine fits directly, a monomial times a power of a binomial, and the fitted form is placed in the starting
+    64                 **What it does *not* do.** On a test set drawn *outside* the training domain (w/w0 pushed from [0.20, 0.67] towards resonance at [0.70, 0.90]), the ex
+    71                 **When to use it.** To guarantee that whatever the engine returns is physically meaningful, and to deduce the units and value of a constant (below, an
+    94                 est.constant_units_string()   # '[kg / s^2]'
+    95                 est.constant_value_           # 250.0
+    103                | Hooke `F = k·x` | yes | `kg / s²` | 250 | 250 |
+    104                | Newton `F = G·m₁·m₂/r²` | yes | `m³ / kg s²` | 6.674e-11 | 6.674e-11 |
+    105                | ideal gas `P = nRT/V` | yes | `kg m² / K mol s²` | 8.314462618 | 8.314462618 |
+    107                The returned formula itself carries the physical constant: the benchmark prints `(249.99999999999997*X0)` for Hooke and `(8.314462617999999*((X0*X1)/X
+
+== docs/usage.md
+  ### One line, on your own data (console UI)  [console_hooke]
+    36                 Choose mode **6 (generic CSV)**, point to your file, and keep the defaults. GP_ELITE detects the columns, holds out a validation set, evolves, and pri
+    38                 Mode 6 also asks for the **physical units** of your columns. Declaring them is optional, and skipping is one keystroke — but if you do declare them, t
+  ### Programmatically (notebooks, pipelines)  [usage_example, usage_fr_example, time_limit, nb_tp_six_lois, bad_inputs, robustness, F41, F41N, U41, U41N, R7, TF78, TF78U, TF78N, TF78NU, TS14, TR25]
+    75                 print(result.expression)      # 2 + 3 * sqrt(a) - 0.5 * b  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    76                 print(result.r2_validation)   # 1.0  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    77                 print(result.size)            # 33 (nodes of the engine's tree)  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    81                 Here the search returns the law it was given, written in your variables: the engine's tree has 33 nodes, and the formula printed from it is 2 + 3·√a −  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    89                 - `speed`: `'ultrafast' | 'fast' (default) | 'normal' | 'thorough'`. `'thorough'` (population 400, four islands, 200 generations) is the regime for lo  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    94                 - `time_limit=` (seconds): the search stops cleanly at the deadline and returns the best model found so far, instead of being killed without a result;  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    103                - `patience=` (since 1.2): when the call sets neither `generations` nor `time_limit`, the search stops once its error on the hold-out rows (the traini  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    118                **Your data.** `X` can be a NumPy array, a list of rows or a pandas DataFrame, whose column names then become the variable names; `y` a 1-D array or a  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    130                **Reproducibility.** With the same `seed`, the same data and the same settings, a fit returns the same model, run after run, without setting `PYTHONHA  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    144                **Scripts and parallel islands.** On machines with four cores or more, islands run in parallel worker processes. Those workers are started with `spawn  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+  ### Reading the result  [F41, R7, feynman15, kepler_demo]
+    157                - **`expression` is written in your variables.** The engine searches on rescaled columns internally; the formula it returns has the rescaling folded b
+    186                - **`r2_validation` is a selection score.** The hold-out it is computed on is also used to choose the returned model among the candidates, so it is op
+    190                - **`result.pareto`** lists the other non-dominated candidates, simplest first, each with its own `expression`, `r2_validation` and `predict`.
+    192                - **Below 30 rows, nothing is held out:** `r2_validation` and `result.pareto` are then `None`, as on Kepler's eight planets or a lab table of 10 or 20
+    195                - **`predict()` checks what it is given.** It expects as many columns as the fit had (a single sample is `X.reshape(1, -1)`), and returns NaN for a ro
+  ## Tests  [none]
+    207                `tests/test_guarantees.py` pins down every defect found so far — each test was checked to fail on the code that had the defect. The suite runs on ever
+
+== paper/paper.md
+  (before the first heading)  [none]
+    11                 - name: Sabri Hakou orcid: 0009-0007-6229-5157 affiliation: 1 affiliations:
+    15                 - index: 1 name: Independent Researcher, France date: 23 November 2026 bibliography: paper.bib ---
+  # Summary  [F41, F41N, TF78]
+    29                 `gp-elite` is a symbolic-regression library written entirely in Python and NumPy [@harris2020numpy]. It evolves expressions by genetic programming [@k  <- V1: TF78
+    39                 Since version 0.4, users may declare the physical units of their input columns and of the target. The search is then restricted to dimensionally consi  <- V1: TF78
+    46                 Version 0.5 extends this to laws whose constant is itself dimensioned. The leading constant may carry a dimension, *deduced* by homogeneity rather tha  <- V1: TF78
+    52                 Version 1.0 fits whole families of laws directly — a monomial times a power of a binomial (rational forms, roots), or times an exponential, logarithm,  <- V1: TF78
+  # Statement of need  [none]
+    87                 The dimensional mode addresses a second, more specific problem. In scientific applications, an expression that is numerically excellent but dimensiona
+  # State of the field  [duel, feynman15, F41, TF78]
+    107                The strongest contemporary engines are backed by compiled code: `Operon` is implemented in C++ [@burlacu2020operon] and `PySR` drives a Julia backend   <- V1: TF78
+    117                `gp-elite` is positioned deliberately between the two: pure Python and `pip`-installable like `gplearn`, but with Levenberg–Marquardt constant refinem  <- V1: TF78
+    134                **Dimensionally-constrained search is not new.** `PhySO` [@tenachi2023physo] constrains equation generation to obey dimensional analysis by constructi  <- V1: TF78
+  # Software design  [ab_ood]
+    160                *Constraining rather than filtering.* v0.3 audited dimensions post hoc, which proved unsatisfying: on the tested problem it reported that none of the 
+    178                *Fitting known families before evolving.* Many laws are a monomial times a simple function of another monomial. Since version 1.0 such families are fi
+    191                *Reporting honestly by default.* The estimator holds out a validation split, selects a parsimonious champion within an $R^2$ tolerance, and exposes a 
+  # Research impact statement  [ab_ood, U41, U41N, TF78U, TF78NU, TF78, TS14, TR25, TF78N, mystery_constant, case_kepler, case_hubble, case_nikuradse]
+    208                The dimensional mode has been evaluated in a controlled A/B experiment on Feynman equation II.11.3, five seeds, identical budget for the unconstrained  <- V1: TF78U, TF78NU, TF78, TR25, TF78N
+    235                Each release is also measured once on a test set frozen before any decision of its development: 78 Feynman equations absent from the decision bench, 1  <- V1: TF78U, TF78NU, TF78, TR25, TF78N
+    265                The mystery-constant mode is validated on three reference laws whose answer is known in advance (`benchmarks/test_constante_mystere.py`, 25 generation  <- V1: TF78U, TF78NU, TF78, TR25, TF78N
+    272                GP_ELITE is part of the SRBench living benchmark [@lacava2021srbench]: its maintainers merged the integration in September 2026 (<https://github.com/c  <- V1: TF78U, TF78NU, TF78, TR25, TF78N
+  # AI usage disclosure  [code]
+    280                Generative AI was used extensively in the development of this software, and in the writing of its documentation and of this paper. The assistant was C
+    297                All AI-assisted output was reviewed and validated by the author before inclusion, and the direction of the work — which mechanisms to pursue, which re
+
+== examples/case_studies/README.md
+  # Case studies / Études de cas  [case_kepler, case_hubble, case_nikuradse]
+    3                  Three short notebooks on public data. Each says where the data come from, what GP_ELITE returns, what it does not find, and checks the result on data 
+    16                 | Hubble in 1929: a law in noisy measurements | [hubble_1929.ipynb](hubble_1929.ipynb) | [hubble_1929.fr.ipynb](hubble_1929.fr.ipynb) |
+
+== README.fr.md
+  # GP_ELITE  [readme_kepler, readme_fr_kepler, kepler_demo, kepler_gif, kepler_plot]
+    18                 ![GP_ELITE redécouvre la 3ᵉ loi de Kepler à partir de 8 points (R² = 1.000000)](docs/img/kepler.fr.gif)
+    20                 À partir des seules distances et périodes orbitales des huit planètes, il retrouve la 3ᵉ loi de Kepler, T = a^1,5 ([`examples/kepler_demo.py`](example
+    27                 a = np.array([0.387, 0.723, 1.000, 1.524, 5.203, 9.537, 19.191, 30.069])   # UA
+    28                 T = np.array([0.241, 0.615, 1.000, 1.881, 11.862, 29.457, 84.011, 164.79])  # années
+    31                 print(resultat.expression)   # 0.00279171 + 0.999396 * a * sqrt(a)
+    34                 La formule est écrite dans vos variables et vos unités : en unités astronomiques et en années, la constante de Kepler vaut 1, et c'est ce qui revient.
+  ## Pourquoi GP_ELITE  [none]
+    43                 - **Du Python et du NumPy, rien d'autre.** `pip install gp-elite` : pas de Julia, pas de compilation, pas de GPU, Python 3.9 à 3.14.
+  ## Démarrage rapide  [none]
+    63                 Sur un fichier CSV, sans code : lancez `gp-elite`, choisissez le mode 6 (CSV générique) et gardez les réglages par défaut. En Python, avec `X` un tabl
+    73                 print(resultat.r2_validation)  # son score sur des lignes tenues à l'écart (None sous 30 lignes)
+  ## Ce qu'il trouve, mesuré  [F41, F41N, U41, U41N, TF78U, TF78NU, duel]
+    89                 Dans la mesure de sortie de la 1.4.0, cinq seeds et 30 s par ajustement, contre la 1.3.0 mesurée à côté ([`benchmarks/results_1.4/release/`](benchmark  <- V1: TF78U, TF78NU
+    93                 | | 1.3.0 | 1.4.0 |  <- V1: TF78U, TF78NU
+    95                 | 41 équations de Feynman : loi exacte (sur 205 ajustements) | 171 | 171 |  <- V1: TF78U, TF78NU
+    96                 | les mêmes avec 1 % de bruit : structure de la loi (sur 205) | 116 | 152 |  <- V1: TF78U, TF78NU
+    97                 | les mêmes avec 10 % de bruit : structure de la loi (sur 205) | 87 | 95 |  <- V1: TF78U, TF78NU
+    98                 | les 41 avec leurs unités physiques : loi exacte (sur 205) | 174 | 174 |  <- V1: TF78U, TF78NU
+    99                 | modèles rendus sous unités qui passent l'audit des unités | 1 161 sur 1 161 | 1 161 sur 1 161 |  <- V1: TF78U, TF78NU
+    101                La 1.4 place plus de graines tolérantes au bruit au début de la recherche, des formes que ses chercheurs ajustent aux données : d'où les gains sous br  <- V1: TF78U, TF78NU
+    111                La structure de la loi est retrouvée quand le modèle rendu, ses constantes réajustées sur les données sans bruit, reproduit la loi. Sur 15 équations d  <- V1: TF78U, TF78NU
+  ## Comment les résultats sont mesurés  [code]
+    119                L'hypothèse et les critères de chaque changement destiné à améliorer la recherche sont enregistrés avant sa première mesure. Le changement n'est adopt
+
+== LIMITATIONS.fr.md
+  # Ce que GP_ELITE ne fait pas  [F41, F41N, U41, R7, TF78, TS14, TR25, SIZE_ROWS, DVAR]
+    5                  Cette page dit ce que le moteur ne fait pas, ou fait mal, chaque point avec la mesure qui le fonde. Sauf quand un point dit autre chose, les chiffres   <- V1: TF78, TR25, DVAR
+    25                 Avec un budget fixé et sans toucher à `patience=`, la version 1.2 ne change pas les modèles sans unités ; avec les unités, elle ne change que les ajus  <- V1: TF78, TR25, DVAR
+    40                 La version 1.3 ajoute l'arc sinus aux jeux d'opérateurs `trig` et `full`, et laisse le jeu `physical`, celui par défaut, tel qu'il était : avec lui, l  <- V1: TF78, TR25, DVAR
+    45                 - 171 lois exactes sur 205 sur le banc de décision contre 163, et cinq équations jamais retrouvées contre sept (point 1) ;  <- V1: TF78, TR25, DVAR
+    47                 - 116 et 87 structures sous bruit contre 108 et 85 ;  <- V1: TF78, TR25, DVAR
+    48                 - avec les unités, 174 lois exactes sur 205 contre 166, et quatre équations jamais retrouvées contre six.  <- V1: TF78, TR25, DVAR
+    51                 Ailleurs, les deux versions donnent les mêmes chiffres, ou des chiffres qui bougent comme d'une campagne à l'autre. Les chiffres de la 1.3.0 viennent   <- V1: TF78, TR25, DVAR
+    54                 - sur le jeu de test, 214 lois exactes sur 390 contre 213 (204 et 203 sur 290, 10 et 10 sur 100), et 33 de ses équations jamais retrouvées contre 34 ;  <- V1: TF78, TR25, DVAR
+    56                 - 8 ajustements de Strogatz exacts sur 70 avec les deux ;  <- V1: TF78, TR25, DVAR
+    57                 - 10 effondrements sur 65 avec les deux (le pire à −1 946), et 65 sur 250 sur le jeu de test avec les deux (37 standardisés, 28 dans leurs propres uni  <- V1: TF78, TR25, DVAR
+    60                 - 11 formules qui s'écartent sur 130 avec les deux, et 65 sur 500 contre 64.  <- V1: TF78, TR25, DVAR
+    62                 La version 1.4 donne plus de formes aux graines tolérantes au bruit. Là où ces graines sont les mêmes dans les deux versions et où aucune n'atteint so  <- V1: TF78, TR25, DVAR
+    69                 - 152 et 95 structures sous bruit contre 116 et 87 (point 3) ;  <- V1: TF78, TR25, DVAR
+    70                 - sur le jeu de test, 31 de ses équations jamais retrouvées contre 33, 203 et 11 lois exactes sur ses parties principale et bonus contre 204 et 10 (21  <- V1: TF78, TR25, DVAR
+    76                 Ailleurs, les deux versions donnent les mêmes chiffres, ou des chiffres qui bougent comme d'une campagne à l'autre. Les chiffres de la 1.4.0 viennent   <- V1: TF78, TR25, DVAR
+    79                 - 171 lois exactes sur 205 sur le banc de décision avec les deux, et les mêmes cinq équations jamais retrouvées ; avec les unités, 174 avec les deux,   <- V1: TF78, TR25, DVAR
+    82                 - 10 effondrements sur 65 avec les deux (le pire à −1 946), et 66 sur 250 sur le jeu de test avec les deux (38 standardisés, 28 dans leurs propres uni  <- V1: TF78, TR25, DVAR
+    85                 - 11 formules qui s'écartent sur 130 contre 12, et 65 sur 500 contre 68.  <- V1: TF78, TR25, DVAR
+    87                 La version 1.5 ne change que l'organisation du code : à graine égale et travail égal, elle rend les modèles de la 1.4.0, au bit près (`benchmarks/resu  <- V1: TF78, TR25, DVAR
+  ## 1. Les lois qu'il manque encore  [F41, TF78, TP]
+    94                 ## 1. Les lois qu'il manque encore  <- V1: TF78
+    96                 Sur les 41 équations, le moteur rend la loi exacte dans 163 ajustements sur 205 (0.9.0 : 88). Sept équations ne sont jamais retrouvées :  <- V1: TF78
+    99                 - **un arc sinus**, `I.26.2` arcsin(n·sin θ) et `I.30.5` arcsin(λ/(n·d)) : aucun jeu d'opérateurs de la 1.0 n'avait l'arc sinus. Depuis la 1.3, les de  <- V1: TF78
+    102                - **une somme de termes dont l'un est trigonométrique**, `I.37.4` I1 + I2 + 2·√(I1·I2)·cos δ et `III.17.37` B·(1 + α·cos θ) ;  <- V1: TF78
+    104                - **des arguments imbriqués ou décalés**, `I.50.26` x1·(cos ωt + α·cos² ωt) et `III.9.52`, un sinus de (ω − ω0)·t/2 ;  <- V1: TF78
+    106                - **la racine d'une somme de trois carrés**, `III.10.19` m·√(Bx² + By² + Bz²).  <- V1: TF78
+    108                Une somme de trois produits, `I.11.19`, revient une fois sur cinq. Sur les 78 équations du jeu de test, 34 ne sont jamais retrouvées.  <- V1: TF78
+    111                **Depuis la 1.3, l'arc sinus.** Les jeux `trig` et `full` ont l'opérateur, et les graines contiennent l'arc sinus d'un monôme. Dans la mesure de sorti  <- V1: TF78
+    114                5. Le moteur rend alors 171 lois exactes sur 205, et cinq équations ne sont jamais retrouvées. Deux choses que l'arc sinus ne règle pas :  <- V1: TF78
+    116                - **un arc sinus dont l'argument n'est pas un monôme,** comme le n·sin θ de `I.26.2`. Aucune graine ne le contient, donc la recherche doit le construi  <- V1: TF78
+    120                - **la loi de Snell sur quelques points bruités,** i2 = arcsin(sin(i1)/n). Avec 10 ou 20 points et 2 % ou 5 % de bruit, les courbes rendues sont plus   <- V1: TF78
+  ## 2. Les gains sont moindres loin du banc pour lequel ils ont été conçus  [F41, TF78, TS14]
+    127                ## 2. Les gains sont moindres loin du banc pour lequel ils ont été conçus  <- V1: TF78
+    129                Les changements de la 1.0 (B1, E1, et N1 pour les données bruitées) ajustent directement des familles de formes ; chaque famille a été choisie à parti  <- V1: TF78
+  ## 3. Le bruit  [F41N, U41N, TP]
+    139                ## 3. Le bruit
+    141                Avec un bruit gaussien sur la cible d'entraînement, la structure de la loi (le modèle rendu, ses constantes réajustées sur des données propres, reprod
+    151                Depuis la 1.4, les graines tolérantes au bruit portent plus de formes. Deux choses qu'elles ne règlent pas :
+    153                - **à 10 % de bruit, deux équations perdent des ajustements qui ont la structure de la loi :** I.27.6 passe de 2 ajustements sur 5 à aucun sans les un
+    159                - **sur quelques points bruités, une graine qui a la structure de la loi ne suffit pas à ce que la recherche la garde.** Sur le diagnostic des TP (10 
+  ## 4. Des données réelles, hors du domaine d'entraînement  [R7, TR25]
+    169                ## 4. Des données réelles, hors du domaine d'entraînement  <- V1: TR25
+    171                Une formule qui ajuste n'est pas une loi. Sur les 7 jeux réels du banc (chacun dans ses propres unités, six d'entre eux standardisés aussi), pour préd  <- V1: TR25
+  ## 5. Des données exactes qu'aucune graine ne couvre  [kepler_minmax, F41, time_limit, scaling, robustness, small_data, TF78, TS14]
+    182                ## 5. Des données exactes qu'aucune graine ne couvre  <- V1: robustness, TF78
+    184                Quand des données suivent exactement une loi qu'aucune graine exacte ne couvre, une graine qui ne fait qu'approcher les données peut détourner la rech  <- V1: robustness, TF78
+    196                Depuis la 1.4, l'étage tolérant au bruit place aussi plus de formes sur des données exactes, là où aucune graine exacte ne les couvre. Parmi les chiff  <- V1: robustness, TF78
+  ## 6. Une formule qui s'écarte de ses prédictions  [R7, TR25, F41, F41N, U41, TF78, nb_tp_regression_symbolique]
+    212                ## 6. Une formule qui s'écarte de ses prédictions  <- V1: TR25, TF78
+    214                Des opérations protégées (une division par presque zéro, une puissance plafonnée à un million) gardent les prédictions finies ; quand l'une d'elles ag  <- V1: TR25, TF78
+    221                Depuis la 1.3, l'arc sinus est l'une de ces protections : dans le modèle, son argument est ramené dans [−1, 1], et dans la formule imprimée il ne l'es  <- V1: TR25, TF78
+  ## 7. La même graine sur une autre machine  [none]
+    234                ## 7. La même graine sur une autre machine
+  ## 8. Les unités physiques  [ab_ood, U41, nb_tp_six_lois]
+    243                ## 8. Les unités physiques
+    245                Sous `units=`, la population est typée, et une génération typée coûte environ 1,4 fois une génération non typée (mesuré en phase 3, `PLAN_PHASE3.md`).
+    253                - **les données bruitées parcourent tout le budget que l'appel fixe.** Avec `generations=` ou `time_limit=`, une recherche ne s'arrête plus tôt que su
+    261                - **les exposants ajustés.** Avec les unités, une graine aux exposants ajustés sur les données n'est placée que si chaque exposant qui n'est pas un de
+  ## 9. La taille et la nature des données  [SIZE_ROWS, DVAR]
+    270                ## 9. La taille et la nature des données  <- V1: DVAR
+    272                GP_ELITE est écrit en Python et NumPy seulement. Il est fait pour une centaine à quelques milliers de lignes et jusqu'à une dizaine de variables. L'ét  <- V1: DVAR
+    277                - **les lignes :** 165 lois exactes sur 205 à 100 lignes, 168 à 1 000, 161 à 10 000 et 154 à 100 000. Les graines trouvent les mêmes lois à chaque tai  <- V1: DVAR
+    283                - **les variables qui ne jouent aucun rôle dans la loi :** avec 5, 10 et 20 ajoutées à 1 000 lignes, 144, 139 et 108 lois exactes contre 168, et dix f  <- V1: DVAR
+  ## 10. L'arrêt avec les réglages par défaut  [F41, F41N, U41, U41N, R7]
+    296                ## 10. L'arrêt avec les réglages par défaut
+    298                Depuis la 1.2, un appel qui ne fixe ni `generations` ni `time_limit` arrête sa recherche dès que l'erreur sur les lignes mises de côté (sur les lignes
+  ## 11. Ce que la 1.4 a mesuré et laissé de côté  [TP, F41]
+    315                ## 11. Ce que la 1.4 a mesuré et laissé de côté
+    317                Trois changements ont été mesurés pour la 1.4 et non adoptés (`benchmarks/results_1.4/PLAN.md`). Leur code reste dans le moteur, éteint :
+    319                - **une validation croisée sur les tableaux de moins de 30 lignes (S1).** Elle choisissait des structures que la recherche avait trouvées sur les même
+    324                - **une graine pour une constante plus une exponentielle (E2),** comme dans le refroidissement de Newton. La graine avait la structure de la loi dans 
+    328                3. Sa forme, proche de beaucoup de lois sur quelques points bruités, éloignait aussi la recherche de la source ponctuelle (18 ajustements sur 20 à 15)
+    330                - **l'ajustement des constantes de chaque candidat tolérant au bruit,** une partie de la première version du changement de la 1.4. Il faisait perdre d
+    335                S1 et E2 sont reportés à la version suivante : tous deux butent sur la même cause, le choix final parmi les formes de la recherche sur quelques points
+  ## 12. Les tableaux des résultats d'enseignement sont simulés  [TP, TPT10, TF78N]
+    339                ## 12. Les tableaux des résultats d'enseignement sont simulés  <- V1: TF78N
+    341                Tous les résultats sur l'enseignement viennent de tableaux simulés : le diagnostic des TP, son jeu figé TPT10 et le jeu figé bruité TF78N tirent un br  <- V1: TF78N
+
+== docs/fr/architecture.md
+  # Comment le moteur est organisé  [F41, code]
+    5                  Jusqu'à la 1.4.0, le moteur de GP_ELITE tenait dans un seul fichier, `gp_elite/core.py`, de 12 999 lignes. Depuis la 1.5, c'est un ensemble de modules
+  ## Les modules  [code]
+    17                 Du plus bas au plus haut. Un module n'importe que les modules placés au-dessus de lui dans ce tableau, jamais un module placé en dessous, et aucun n'i
+    26                 | `state` | l'état partagé : les noms qui changent pendant un ajustement | 72 |
+    27                 | `numeric` | les opérateurs protégés, scalaires et vectoriels : les formes sûres des opérations qu'utilisent les formules | 242 |
+    28                 | `config` | la trace d'un ajustement (`TRACE`), `Config`, les réserves d'opérateurs, les configurations de la console | 621 |
+    29                 | `tree` | l'arbre d'une formule : `Node`, ses empreintes, son texte et sa forme sympy, sa taille, sa profondeur, sa complexité et ses constantes | 47
+    30                 | `simplification` | la simplification d'un arbre, et ses mémoires cache | 217 |
+    31                 | `evaluation` | le code NumPy produit à partir d'un arbre, les plans du jacobien, les fonctions compilées et leurs caches, le r de Pearson, le cache 
+    32                 | `datasets` | les jeux de données de la console : Collatz (Syracuse), les variables leurres, `build_dataset` | 449 |
+    33                 | `scoring` | la mise à l'échelle linéaire et robuste, les erreurs, l'échelle de la cible, l'usage des variables, `fitness` | 477 |
+    34                 | `fitting` | l'ajustement des constantes : Levenberg-Marquardt et Adam | 295 |
+    35                 | `genetic` | les arbres aléatoires, la déduplication, la sélection ε-lexicase et par tournoi, le croisement, les mutations, les rangs de Pareto, les 
+    36                 | `memory` | la bibliothèque de fragments, les points sondes et les signatures sémantiques, le co-graphe, la mémoire de séquences, `warm_transfer` | 1
+    37                 | `final_choice` | l'arrêt anticipé, la patience, la validation, les finalistes et leur polissage, le domaine proche, la règle d'un écart-type, les pe
+    38                 | `seeds` | les graines placées avant la première génération : motifs, lois de puissance, formes binomiales, élémentaires et tolérantes au bruit | 1 6
+    39                 | `islands` | `Island`, la migration, une génération d'une île (`evolve_island`), la remise à zéro des îles exploratrices | 778 |
+    40                 | `parallel` | les îles en parallèle : les processus, leurs réserves, la garde du module principal | 409 |
+    41                 | `search` | la séparation de la validation, le candidat linéaire, et `evolve`, qui mène un ajustement des graines au choix final | 922 |
+    42                 | `data` | les mises à l'échelle, le chargement des fichiers CSV et leurs dépendances facultatives, les problèmes de la console | 581 |
+    43                 | `console` | le résultat affiché, le rapport des leurres, le graphique, `run`, le banc d'essai et le menu interactif | 1 450 |
+    44                 | `core` | la porte : tous les noms qu'avait `gp_elite.core` dans la 1.4.0 (plus bas) | 856 |
+    46                 Autour du moteur, les modules que la 1.4.0 avait déjà ne changent pas : `api` (`symbolic_regression`, le point d'entrée), `sklearn_api` (`GPEliteRegre
+  ## L'état partagé  [code]
+    57                 61 noms tiennent des données qui peuvent changer une fois le moteur importé : 52 changent pendant un ajustement (les lignes de validation, les mémoire
+  ## gp_elite.core, la porte  [code]
+    79                 Les scripts, les bancs d'essai et les tests écrits pour la 1.4.0 lisent et modifient des noms sur `gp_elite.core`. Les tests de la 1.4.0 passent sans 
+    82                 - chaque nom qu'avait `gp_elite.core` dans la 1.4.0 peut encore y être lu ;
+    87                 - tout autre nom modifié ou supprimé sur `gp_elite.core`, une fonction qu'un test remplace ou une enveloppe qu'un banc d'essai pose sur `evolve_island
+    94                 `tests/test_door.py` vérifie les 421 noms de la 1.4.0 et chacune de ces règles.
+    96                 Ce que la porte ne garde pas, pour le code qui va chercher à l'intérieur du moteur : `vars(gp_elite.core)` ne contient plus les noms de l'état, et une
+  ## Pour les contributeurs  [code]
+    122                Comment le découpage a été fait et vérifié, déplacement par déplacement : voir `benchmarks/results_1.5/PLAN.md` et `benchmarks/results_1.5/split/`.
+
+== docs/fr/exemples.md
+  ## Exemple sur des données de vieillissement de batterie simulées  [battery]
+    11                 Le fichier [`examples/nasa_battery_simulation.csv`](../../examples/nasa_battery_simulation.csv) contient 168 cycles de charge **simulés** (numéro de c
+    31                 Un découpage aléatoire de données séquentielles est de l'interpolation, qui flatte toutes les méthodes. Sur le découpage chronologique, les forêts d'a
+  ## Études de cas sur données publiques  [case_kepler, case_hubble, case_nikuradse]
+    48                 Trois [études de cas sur données publiques](https://github.com/ariel95500-create/gp-elite/tree/main/examples/case_studies) (la loi de Kepler avec les 
+
+== docs/fr/caracteristiques.md
+  ## Caractéristiques techniques  [none]
+    7                  - **Plus de graines tolérantes au bruit** (v1.4) : une seconde passe qui pondère les lignes par y² et n'exige plus que la cible garde un signe, des ba
+    14                 - **L'arc sinus** (v1.3) : `arcsin` dans les jeux `'trig'` et `'full'`, son argument ramené dans [−1, 1] et doté d'un facteur constant que l'ajustemen
+    18                 - **Arrêt sur patience** (v1.2) : quand l'appel ne fixe ni `generations` ni `time_limit`, la recherche s'arrête dès que son erreur sur les lignes mise
+    22                 - **Exponentielles écrites comme telles** (v1.2) : une puissance d'un nombre s'imprime comme une exponentielle, et une exponentielle d'une seule varia
+    26                 - **Formes ajustées directement** (v1.0) : un monôme multiplié par une puissance d'un binôme, b·f·(1 + c·g)^p avec p parmi −1, −½, ½, 1 (lois rationne
+    33                 - **Graines tolérantes au bruit** (v1.0) : quand aucune forme ne tient exactement, la loi de puissance et les formes ci-dessus sont recherchées de nou
+    36                 - **Lois de puissance amorcées** (v0.8) : quand les données suivent une loi de puissance, le monôme ajusté sur les logarithmes entre dans la populatio
+    37                 - **Polissage vers la loi exacte** (v0.8) : les finalistes reçoivent des constantes ajustées jusqu'à convergence et un coefficient par terme de chaque
+    38                 - **Constantes ajustées pour la forme jugée** (v0.8) : Levenberg–Marquardt en projection variable (l'échelle et le décalage de la mise à l'échelle lin
+    39                 - **Données de toute échelle** (v0.8) : une cible de n'importe quel ordre de grandeur est divisée en interne par une puissance de dix, et la normalisa
+    40                 - **Formule dans vos variables, vérifiée** (v0.7) : la mise à l'échelle interne est repliée dans les constantes ; `formula_exact` indique si la formul
+    41                 - **Budget de temps** (v0.7) : `time_limit=` arrête proprement et rend le meilleur modèle trouvé ; avec `units=`, le départ typé le respecte aussi dep
+    42                 - **Déduction de la constante mystère** (v0.5) : la constante de tête peut porter une dimension, inférée par homogénéité ; unités et valeur brute expo
+    43                 - **Recherche sous contrainte dimensionnelle** (v0.4) : génération typée constructive, mutation et croisement préservant les dimensions, filtre de val
+    44                 - **Mise à l'échelle purement multiplicative sous `units=`** (v0.4.1) : régression par l'origine, pour que la forme *notée* soit la forme *livrée*
+    45                 - **Garde numérique de l'optimiseur LM** (v0.4) : plus d'overflow float64 sur les chaînes `sq`/`cube`/`*` non bornées
+    46                 - **Audit dimensionnel post-hoc** (v0.3) : `dimensions.py`
+    47                 - **Optimisation des constantes par Levenberg–Marquardt** (v0.2) : déterministe, LM/Adam commutables
+    48                 - **Multi-restart + fusion des archives de candidats** (v0.2) : la variance de seed transformée en fiabilité
+    49                 - **API front de Pareto** (v0.2) : escalier non dominé complexité/précision
+    50                 - **Mode extrapolation / prévision protégé** (v0.2) : sondes hors-domaine, plancher linéaire, sélection-frontière
+    51                 - **Amorçage par motifs de composition** (v0.2) : gabarits pythagoricien, somme d'inverses, gaussienne pour les structures imbriquées
+    53                 - **Linear scaling** (Keijzer 2003) : le moteur cherche la *forme*, échelle et décalage sont résolus en forme fermée
+    54                 - **Sélection ε-lexicase** (La Cava 2016) pour préserver la diversité comportementale
+    56                 - **Normalisation sans décalage** préservant la structure multiplicative (x·y reste un produit propre), pour toutes les données depuis la 0.7
+    57                 - **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance m
+  ## Nouveautés  [F41, F41N, U41, U41N, SIZE_ROWS, DVAR, nb_tp_six_lois, TF78, TS14, TR25, R7, TF78U, ab_ood, code]
+    62                 **1.5 « Mosaic »** — le moteur en modules : `gp_elite/core.py`, un seul fichier de 12 999 lignes, devient 17 modules, un par rôle, et le module de l'é  <- V1: DVAR, TF78, TR25, TF78U
+
+== docs/fr/comment-il-est-fait.md
+  # Comment GP_ELITE est fait  [code]
+    5                  GP_ELITE est développé avec un assistant d'IA, Claude (Anthropic), depuis mai 2026, dans plusieurs versions successives. L'auteur, Sabri Hakou, décide
+  ## Qui fait quoi  [code]
+    22                 - les pistes à essayer : il valide le plan de la version suivante avant toute mesure (pour la 1.4, le 11 novembre 2026) ;
+    24                 - si une version sort, son nom et sa date (la 1.4.0 « Signal », le 23 novembre 2026) ;
+    28                 - la publication : il envoie lui-même les fichiers sur PyPI ; pour la 1.4.0, après avoir vérifié leur empreinte SHA-256.
+  ## Ce que montre l'historique  [code]
+    44                 Au 23 novembre 2026 :
+    46                 - Depuis le 27 septembre 2026, chaque commit écrit avec l'assistant porte la ligne `Co-Authored-By: Claude`. C'est le cas de 481 des 547 commits de `m
+    49                 - Aucun de ces commits n'a été écrit directement dans `main`. Tous y sont entrés par l'une des onze demandes de fusion que l'auteur a fusionnées, du 5
+    52                 - Avant le 27 septembre, l'auteur déposait lui-même les fichiers, et l'historique ne distingue pas ce qui venait de l'assistant.
+  ## Comment c'est contrôlé  [code]
+    57                 - **Le plan avant la mesure.** Depuis la 0.8, l'hypothèse et les critères d'un changement de la recherche sont enregistrés avant sa première mesure ; 
+    60                 - **Les résultats publiés, quels qu'ils soient.** Pour la 1.4, quatre changements ont été mesurés ; trois n'ont pas été adoptés, et leurs résultats so
+    64                 - **Des jeux de test gelés.** Depuis la 0.9, chaque version est aussi mesurée sur des jeux fixés avant toute décision, qui ne servent jamais à en pren
+    67                 - **Deux relectures indépendantes avant chaque version, depuis la 0.9.** Ce sont deux autres sessions de l'assistant, qui n'ont pas vu le travail. Ell
+
+== docs/fr/mesures.md
+  ## La taille des données  [scaling]
+    7                  Sur cinq équations de Feynman (sans normalisation), le modèle rendu retrouve la loi exacte de quatre d'entre elles à chaque taille de 25 à 10 000 poin
+  ## Est-ce solide ?  [F41, R7, TF78, TS14, TR25, TF78U, TF78N, TF78NU]
+    19                 | Validation hors échantillon | **intégrée** dès 30 lignes (sert à choisir le modèle) | à faire soi-même | à faire soi-même |  <- V1: TF78, TR25, TF78U, TF78N, TF78NU
+    27                 **Comment les changements sont décidés.** Depuis la 0.8, un changement destiné à améliorer la recherche ou la sélection finale n'entre dans le comport  <- V1: TF78, TR25, TF78U, TF78N, TF78NU
+  ## Sur quoi GP_ELITE est-il bon (et moins bon) ?  [feynman15, feynman15_none, duel, F41, R7, units15]
+    91                 Sur le **banc Feynman gelé** (15 équations de physique, `restarts=4`, une seed), jugé sur le modèle qu'il rend : **15/15 récupérations symboliques exa
+    122                **Moins bon** : suites chaotiques (ex. temps de vol de Collatz — composante intrinsèquement aléatoire), >15-20 variables (l'espace de recherche explos
+
+== docs/fr/robuste.md
+  ## 🛡️ Régression robuste (loss résistante aux valeurs aberrantes)  [robust_example]
+    15                 **Comportement mesuré** (récupération de `y = 2x + 1` ; RMSE contre la *vraie* loi sur les points propres, plus bas = meilleur ; cinq seeds, médiane e
+    19                 |                0 % | 0.063 [0.063] | 0.063 [0.063] |
+    20                 |               10 % | 1.398 [1.398] | **0.237** [0.237] |
+    21                 |               20 % | 1.925 [1.925] | 1.925 [1.925] |
+    23                 Sur données propres, les deux modes rendent des droites légèrement différentes, aussi proches l'une que l'autre de la vraie loi. Avec 10 % de valeurs 
+
+== docs/fr/unites.md
+  ## ⚖️ Contraintes dimensionnelles (pour les lois physiques)  [ab_ood, F41, U41, mystery_constant, deduced_constant]
+    15                 units=["kg", "m/s"],      # unités de X0, X1
+    21                 Les unités s'écrivent en texte simple — bases SI (`m kg s A K mol cd`), unités dérivées courantes (`N J W Pa Hz C V ohm T`), et les opérateurs `* / ^ 
+    36                 **Effet mesuré** — Feynman II.11.3, `x = q·Ef/(m·(w0²−w²))`, 5 variables, 5 seeds, 40 générations, budget identique pour les deux premiers bras :
+    39                 | | sans `units=` | `units=` | sans `units=`, 4× générations |
+    41                 | dimensionnellement valides | 5 / 5 | 5 / 5 | 5 / 5 |
+    42                 | loi exacte retrouvée (tient hors domaine) | 5 / 5 | 5 / 5 | 5 / 5 |
+    43                 | R² test médian | 1.00000 | 1.00000 | 1.00000 |
+    44                 | R² hors domaine médian | 1.00000 | 1.00000 | 1.00000 |
+    45                 | taille médiane du modèle | 20 nœuds | 20 nœuds | 20 nœuds |
+    46                 | secondes / run (médiane) | 0 | 1 | 0 |
+    48                 Depuis la 1.0, cette loi fait partie des formes que le moteur ajuste directement, un monôme multiplié par une puissance d'un binôme, et la forme ajust
+    68                 **Ce que ça ne fait *pas*.** Sur un jeu de test tiré *hors* du domaine d'entraînement (w/w0 poussé de [0.20, 0.67] vers la résonance, [0.70, 0.90]), l
+    76                 **Quand s'en servir.** Pour garantir que ce que le moteur rend a un sens physique, et pour déduire les unités et la valeur d'une constante (ci-dessous
+    101                est.constant_units_string()   # '[kg / s^2]'
+    102                est.constant_value_           # 250.0
+    111                | Hooke `F = k·x` | oui | `kg / s²` | 250 | 250 |
+    112                | Newton `F = G·m₁·m₂/r²` | oui | `m³ / kg s²` | 6,674e-11 | 6,674e-11 |
+    113                | gaz parfaits `P = nRT/V` | oui | `kg m² / K mol s²` | 8,314462618 | 8,314462618 |
+    115                La formule rendue porte elle-même la constante physique : le banc imprime `(249.99999999999997*X0)` pour Hooke et `(8.314462617999999*((X0*X1)/X2))` p
+
+== docs/fr/utilisation.md
+  ### En une ligne, sur vos données (interface console)  [console_hooke]
+    40                 Choisissez le mode **6 (CSV générique)**, indiquez votre fichier, et laissez les valeurs par défaut. GP_ELITE détecte les colonnes, sépare un jeu de v
+    42                 Le mode 6 demande aussi les **unités physiques** de vos colonnes. Les déclarer est facultatif — passer prend une touche — mais si vous le faites, la r
+  ### Par programmation (notebooks, pipelines)  [usage_example, usage_fr_example, time_limit, nb_tp_six_lois, bad_inputs, robustness, F41, F41N, U41, U41N, R7, TF78, TF78U, TF78N, TF78NU, TS14, TR25]
+    79                 print(resultat.expression)      # 2 + 3 * sqrt(a) - 0.5 * b  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    80                 print(resultat.r2_validation)   # 1.0  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    81                 print(resultat.size)            # 33 (nœuds de l'arbre du moteur)  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    85                 Ici, la recherche rend la loi qu'on lui a donnée, écrite dans vos variables : l'arbre du moteur a 33 nœuds, et la formule qui en est imprimée est 2 +   <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    93                 - `speed` : `'ultrafast' | 'fast' (défaut) | 'normal' | 'thorough'`. `'thorough'` (population 400, quatre îles, 200 générations) est le régime pour ch  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    99                 - `time_limit=` (secondes) : la recherche s'arrête proprement à l'échéance et rend le meilleur modèle trouvé, au lieu d'être interrompue sans résultat  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    109                - `patience=` (depuis la 1.2) : quand l'appel ne fixe ni `generations` ni `time_limit`, la recherche s'arrête dès que son erreur sur les lignes mises   <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    128                **Vos données.** `X` peut être un tableau NumPy, une liste de lignes ou un DataFrame pandas, dont les noms de colonnes deviennent alors les noms de va  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    142                **Reproductibilité.** Avec le même `seed`, les mêmes données et les mêmes réglages, un ajustement rend le même modèle d'un lancement à l'autre, sans f  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+    158                **Scripts et îles parallèles.** Sur une machine à quatre cœurs ou plus, les îles tournent dans des processus parallèles. Ces processus sont démarrés e  <- V1: robustness, TF78, TF78U, TF78N, TF78NU, TR25
+  ### Lire le résultat  [F41, R7, feynman15, kepler_demo]
+    173                - **`expression` est écrite dans vos variables.** Le moteur cherche sur des colonnes remises à l'échelle en interne ; la formule rendue replie cette m
+    208                - **`r2_validation` est un score de sélection.** Le hold-out sur lequel il est calculé sert aussi à choisir le modèle rendu parmi les candidats : il e
+    212                - **`resultat.pareto`** liste les autres candidats non dominés, du plus simple au plus complexe, chacun avec son `expression`, son `r2_validation` et 
+    214                - **Sous 30 lignes, rien n'est tenu à l'écart :** `r2_validation` et `resultat.pareto` valent alors `None`, comme sur les huit planètes de Kepler ou u
+    218                - **`predict()` vérifie ce qu'on lui donne.** Il attend autant de colonnes qu'à l'ajustement (un seul échantillon s'écrit `X.reshape(1, -1)`), et rend
+  ## Tests  [none]
+    230                `tests/test_guarantees.py` fige chaque défaut trouvé jusqu'ici — chaque test a été vérifié en échec sur le code qui portait le défaut. La suite tourne
+
+== GP_ELITE_demo.ipynb
+  # GP_ELITE — try it in your browser  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 0, line 11    1. Recover a law of physics from raw numbers (under a minute)
+    cell 0, line 12    2. See what declaring units actually buys you (under a minute)
+    cell 0, line 13    3. Put it to the test on real measurements from 1933 (a minute or two)
+    cell 0, line 14    4. **Run it on your own data**
+  ## 1. Recover Coulomb's law from numbers alone  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 2, line 1     ## 1. Recover Coulomb's law from numbers alone
+    cell 2, line 3     We generate 200 measurements of the force between two charges and hand GP_ELITE **only the numbers** — four input columns and one output column. No fo
+    cell 2, line 6     The law it has to find is $F = \dfrac{q_1 q_2}{4\pi\varepsilon r^2}$.
+  (before the first heading)  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 4, line 1     GP_ELITE was never told about $\pi$. It recovered `0.0795775` — which is $1/(4\pi)$ — from 200 noise-free measurements, together with the exact struct
+  ## 2. What declaring units buys you  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 4, line 7     ## 2. What declaring units buys you
+  ## 3. Real data: Nikuradse's 1933 pipe-friction measurements  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 6, line 3     ## 3. Real data: Nikuradse's 1933 pipe-friction measurements
+    cell 6, line 7     In the early 1930s Johann Nikuradse glued sand grains of a known size inside pipes and measured the friction of turbulent flow: **362 real measurement
+    cell 6, line 12    GP_ELITE gets the raw numbers and nothing else: relative roughness `r_k`, the base-10 log of the Reynolds number, and the friction as `log10(100*lambd
+    cell 6, line 15    The reference to beat is the textbook **Prandtl–von Kármán** relation, which in this target space reads `2 - 2*log10(2*log10(r/k) + 1.74)` — with **no
+  (before the first heading)  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 8, line 4     With the full protocol (`benchmarks/real_nikuradse.py`: `generations=30, restarts=4`, held-out rows) the Pareto front starts with a six-node expressio
+  ### What this does and does not show  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 10, line 3    GP_ELITE does not beat the known law here. On a roughness ratio removed from training entirely (`r_k = 126`), the textbook relation predicts the level
+  (before the first heading)  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 11, line 1    Declaring units is a few short dictionaries. In exchange the search space collapses to the physically possible: on this run the constrained search fin
+  ## 4. Your turn — run it on your own data  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 11, line 16   ## 4. Your turn — run it on your own data
+  ### If the result was poor, three things usually help  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 15, line 21   | equation is huge and unreadable | raise `restarts` to 8, or use `units=` |
+  ### Known limits, measured rather than guessed  [nb_GP_ELITE_demo, snippet_coulomb, snippet_optionB, snippet_nikuradse, units15, robust_example]
+    cell 15, line 28   * nested rational forms such as $(u+v)/(1+uv/c^2)$ are the hardest case and often fail
+    cell 15, line 29   * a handful of wildly wrong points (outliers) can drag the fit away: on our example, `robust=True` cut the error six-fold with 10 % outliers, and did 
+
+== examples/quickstart.ipynb
+  ## 1. Install  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 1, line 1     ## 1. Install
+  ## 2. Your first law: Kepler, from eight points  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 3, line 1     ## 2. Your first law: Kepler, from eight points
+  (before the first heading)  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 5, line 1     You should read `0.00279171 + 0.999396 * distance * sqrt(distance)`, that is **distance^1.5** — Kepler's third law.
+    cell 5, line 4     The formula is written in your own units: in astronomical units and years, Kepler's constant is 1, and 0.9994 is what comes back.
+  ## 3. Physical units: what the others do not do  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 6, line 1     ## 3. Physical units: what the others do not do
+  (before the first heading)  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 8, line 1     `[kg / s^2]` and `250.0` — exactly newtons per metre, and the exact stiffness of the spring.
+  ## 4. Real data: what measurements from 1933 say  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 9, line 3     ## 4. Real data: what measurements from 1933 say
+    cell 9, line 7     In the early 1930s Johann Nikuradse glued sand grains of a known size inside pipes and measured the friction of turbulent flow: **362 real measurement
+    cell 9, line 12    The engine gets the raw numbers and nothing else: the roughness ratio `r_k`, the base-10 log of the Reynolds number, and the friction as `log10(100*la
+    cell 9, line 15    The bar to clear is the textbook **Prandtl–von Kármán** relation, which in this target space reads `2 - 2*log10(2*log10(r/k) + 1.74)` — with no fitted
+  (before the first heading)  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 11, line 4    Under the full protocol (`benchmarks/real_nikuradse.py`: `generations=30, restarts=4`, held-out rows) the Pareto front starts with a six-node expressi
+    cell 13, line 1    **What this shows, and what it does not.** GP_ELITE does not beat the known law here. On a roughness ratio removed from training entirely (`r_k = 126`
+  ## 5. Your turn  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 14, line 1    ## 5. Your turn
+  (before the first heading)  [nb_quickstart, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 17, line 5    > as `cos(6.28 * theta')`. On the Feynman showcase of 0.9 (one run per
+    cell 17, line 7    > and `normalize='none'` all three; since 1.0 the engine fits such laws directly
+
+== examples/quickstart.fr.ipynb
+  ## 1. Installation  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 1, line 1     ## 1. Installation
+  ## 2. Votre première loi : Kepler, en huit points  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 3, line 1     ## 2. Votre première loi : Kepler, en huit points
+  (before the first heading)  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 5, line 1     Vous devriez lire `0.00279171 + 0.999396 * distance * sqrt(distance)`, c'est-à-dire **distance^1.5** — la troisième loi de Kepler.
+    cell 5, line 4     La formule est écrite dans vos unités : en unités astronomiques et en années, la constante de Kepler vaut 1, et c'est 0.9994 qui revient.
+  ## 3. Les unités physiques : ce que les autres ne font pas  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 6, line 1     ## 3. Les unités physiques : ce que les autres ne font pas
+  (before the first heading)  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 8, line 1     `[kg / s^2]` et `250.0` — soit exactement des newtons par mètre, et la raideur exacte du ressort.
+  ## 4. Des données réelles : ce que disent des mesures de 1933  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 9, line 3     ## 4. Des données réelles : ce que disent des mesures de 1933
+    cell 9, line 7     Au début des années 1930, Johann Nikuradse a collé des grains de sable de taille connue à l'intérieur de tuyaux et mesuré le frottement de l'écoulemen
+    cell 9, line 13    Le moteur reçoit les nombres bruts et rien d'autre : le rapport de rugosité `r_k`, le logarithme décimal du nombre de Reynolds, et le frottement sous 
+    cell 9, line 16    La référence à battre est la relation de manuel de **Prandtl–von Kármán**, qui s'écrit dans cet espace `2 - 2*log10(2*log10(r/k) + 1.74)`, sans aucun 
+  (before the first heading)  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 11, line 4    Avec le protocole complet (`benchmarks/real_nikuradse.py` : `generations=30, restarts=4`, lignes tenues à l'écart), le front de Pareto commence par un
+    cell 13, line 1    **Ce que cela montre, et ce que cela ne montre pas.** GP_ELITE ne bat pas ici la loi connue. Sur un rapport de rugosité retiré entièrement de l'entraî
+  ## 5. À votre tour  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 14, line 1    ## 5. À votre tour
+  (before the first heading)  [nb_quickstart_fr, snippet_kepler30, snippet_hooke, snippet_nikuradse, feynman15_none]
+    cell 17, line 5    > alors être trouvé sous la forme `cos(6.28 * theta')`. Sur la vitrine Feynman
+    cell 17, line 6    > de la 0.9 (un essai par équation), le réglage par défaut ne rendait exacte
+    cell 17, line 8    > `normalize='none'` les trois ; depuis la 1.0, le moteur ajuste directement ces
+
+== examples/tp_six_lois.ipynb
+  # Six lois de TP retrouvées à partir de dix mesures  [nb_tp_six_lois, snippet_tp, TP]
+    cell 0, line 14    Les mesures sont simulées : la loi du manuel, plus une erreur aléatoire de 2 %, comme celle d'un instrument de TP. On connaît ainsi la bonne réponse. 
+    cell 0, line 18    **Ce qui a été mesuré.** Dans notre diagnostic, 400 recherches au total, ces six lois reviennent avec les unités 120 fois sur 120. Il y avait 5 tirage
+    cell 0, line 29    Exécutez les cellules dans l'ordre avec **Maj + Entrée**. Chaque recherche prend quelques secondes (de 7 à 10 s sur notre machine) : depuis la version
+  ## 1. Installation  [nb_tp_six_lois, snippet_tp, TP]
+    cell 1, line 1     ## 1. Installation
+  ## 2. Deux outils pour la suite  [nb_tp_six_lois, snippet_tp, TP]
+    cell 3, line 1     ## 2. Deux outils pour la suite
+    cell 3, line 3     `mesures` simule un tableau de mesures. Pour une seule grandeur variée, les points sont régulièrement espacés, comme en TP ; pour plusieurs, ils sont 
+  ## 3. Le pendule simple : T = 2π·√(L/g)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 5, line 1     ## 3. Le pendule simple : T = 2π·√(L/g)
+    cell 5, line 3     On fait varier la longueur L du fil, de 10 cm à 1 m, et on mesure la période T. g n'est pas dans le tableau : `constante_inconnue=True` laisse GP_ELIT
+  (before the first heading)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 7, line 1     Sur notre exécution (GP_ELITE 1.2.0) : `2.00564 * sqrt(L)` en 8 s, la forme de la loi du manuel. On en déduit g = 9,81 m/s², à moins de 0,1 % de la va
+  ## 4. La masse au bout d'un ressort : T = 2π·√(m/k)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 8, line 1     ## 4. La masse au bout d'un ressort : T = 2π·√(m/k)
+    cell 8, line 3     Deux grandeurs varient : la masse m (kg) et la raideur k (N/m, soit kg/s²). Aucune constante physique ne manque, seulement le facteur 2π, sans unité.
+  (before the first heading)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 10, line 1    Sur notre exécution : `6.30042 * sqrt(m / k)` en 10 s. Le facteur vaut 6,300, pour 2π = 6,283 : 0,3 % d'écart, dû à l'erreur des mesures.
+  ## 5. La chute libre : d = ½·g·t²  [nb_tp_six_lois, snippet_tp, TP]
+    cell 11, line 1    ## 5. La chute libre : d = ½·g·t²
+    cell 11, line 3    On mesure la distance parcourue d après une durée t, de 0,1 à 0,6 s.
+  (before the first heading)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 13, line 1    Sur notre exécution : `4.87056 * t²` en 8 s, d'où g = 9,74 m/s², 0,7 % sous 9,81.
+  ## 6. La puissance électrique : P = U²/R  [nb_tp_six_lois, snippet_tp, TP]
+    cell 14, line 1    ## 6. La puissance électrique : P = U²/R
+  (before the first heading)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 16, line 1    Sur notre exécution : `1.00285 * U² / R` en 8 s : la loi P = U²/R, avec un facteur 1,003 qui vient de l'erreur des mesures.
+  ## 7. Le gaz parfait : P = n·R·T/V  [nb_tp_six_lois, snippet_tp, TP]
+    cell 17, line 1    ## 7. Le gaz parfait : P = n·R·T/V
+  (before the first heading)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 19, line 1    Sur notre exécution : `8.24992 * n * T / V` en 8 s, d'où R = 8,25 J/(mol·K), 0,8 % sous 8,314.
+  ## 8. L'éclairement d'une source ponctuelle : E = P/(4π·d²)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 20, line 1    ## 8. L'éclairement d'une source ponctuelle : E = P/(4π·d²)
+    cell 20, line 3    On mesure l'éclairement E (W/m², soit kg/s³) à une distance d de la source, de 20 cm à 2 m. La puissance P de la source n'est pas dans le tableau.
+  (before the first heading)  [nb_tp_six_lois, snippet_tp, TP]
+    cell 22, line 1    Sur notre exécution : `0.797624 * (d / d²)²` en 7 s. C'est bien 0,7976/d², mais écrit maladroitement : (d/d²)² vaut 1/d². On en déduit P = 10,02 W pou
+  ## 9. Avec vos propres mesures  [nb_tp_six_lois, snippet_tp, TP]
+    cell 23, line 1    ## 9. Avec vos propres mesures
+    cell 23, line 3    Remplacez les listes par vos valeurs, et les unités par celles de vos colonnes. Les unités s'écrivent en unités de base du Système international (kg, 
+    cell 23, line 10   L = [0.20, 0.35, 0.50, 0.65, 0.80]          # longueur du fil, en m
+    cell 23, line 11   T = [0.90, 1.19, 1.42, 1.62, 1.80]          # période mesurée, en s
+  ## 10. Ce que GP_ELITE ne sait pas encore faire en TP  [nb_tp_six_lois, snippet_tp, TP]
+    cell 24, line 1    ## 10. Ce que GP_ELITE ne sait pas encore faire en TP
+    cell 24, line 5    - **Une constante avec unités à l'intérieur d'une fonction ou d'une somme.** Avec les unités, la décharge d'un condensateur u = E·exp(−t/τ), le refroi
+    cell 24, line 15   - **La loi de Snell-Descartes**, qui demande un arc sinus. GP_ELITE le propose depuis la version 1.3 (`operators='trig'` ou `'full'`), mais la loi ne 
+    cell 24, line 21   - **Plusieurs formules au choix.** En dessous de 30 mesures, GP_ELITE rend une seule formule, sans liste de formules candidates.
+    cell 24, line 24   La version 1.2 a réglé deux défauts que notre diagnostic signalait aussi : la durée d'une recherche, qui s'arrête dès qu'elle ne progresse plus, et l'
+
+== examples/tp_regression_symbolique.ipynb
+  # TP — Régression symbolique et méthode expérimentale  [nb_tp_regression_symbolique, author_note]
+    cell 0, line 3     **Durée** : 2 h · **Prérequis** : Python de base · **Rien à installer**
+  ### Ce que vous allez faire  [nb_tp_regression_symbolique, author_note]
+    cell 0, line 7     1. Retrouver une loi physique à partir de données brutes
+    cell 0, line 8     2. Mesurer l'effet du budget de calcul sur la qualité du résultat
+    cell 0, line 9     3. **Tester si un mécanisme du moteur sert réellement à quelque chose**
+    cell 0, line 10    4. Contraindre la recherche par l'analyse dimensionnelle
+    cell 0, line 12    La partie 3 est le cœur du TP. Elle ne porte pas sur la régression symbolique mais sur une compétence plus générale : **savoir si un résultat que l'on
+  ## 0. Mise en route  [nb_tp_regression_symbolique, author_note]
+    cell 1, line 1     ## 0. Mise en route
+  ## 1. Retrouver une loi  [nb_tp_regression_symbolique, author_note]
+    cell 3, line 1     ## 1. Retrouver une loi
+    cell 3, line 3     On se donne 200 mesures d'une grandeur qui dépend d'une seule variable. La loi qui les a produites vous est cachée pour l'instant.
+  (before the first heading)  [nb_tp_regression_symbolique, author_note]
+    cell 5, line 1     **Question 1.** La vraie loi est `x · sin(x²) · cos(x/2)`. L'expression trouvée lui ressemble-t-elle ? Si non, comment expliquez-vous que le modèle aj
+  ## 2. L'effet du budget  [nb_tp_regression_symbolique, author_note]
+    cell 6, line 1     ## 2. L'effet du budget
+  (before the first heading)  [nb_tp_regression_symbolique, author_note]
+    cell 8, line 1     **Question 2.** De 10 à 60 générations, le MSE diminue ; la taille du modèle augmente d'abord, puis baisse un peu. Que se passerait-il avec 500 généra
+  ## 3. Un mécanisme sert-il vraiment ? (le cœur du TP)  [nb_tp_regression_symbolique, author_note]
+    cell 9, line 3     ## 3. Un mécanisme sert-il vraiment ? (le cœur du TP)
+  ### 3a. Une seule mesure  [nb_tp_regression_symbolique, author_note]
+    cell 11, line 1    ### 3a. Une seule mesure
+  (before the first heading)  [nb_tp_regression_symbolique, author_note]
+    cell 13, line 1    **Question 3.** Au vu de ce seul résultat, que concluriez-vous ? Écrivez votre conclusion **avant** de continuer.
+  ### 3b. Cinq mesures  [nb_tp_regression_symbolique, author_note]
+    cell 14, line 1    ### 3b. Cinq mesures
+  ### 3c. Est-ce du hasard ?  [nb_tp_regression_symbolique, author_note]
+    cell 16, line 1    ### 3c. Est-ce du hasard ?
+  (before the first heading)  [nb_tp_regression_symbolique, author_note]
+    cell 18, line 1    **Question 4.** Avec cinq jeux, quelle est la plus petite valeur de p atteignable ? Combien de jeux faudrait-il au minimum pour espérer descendre sous
+    cell 18, line 5    **Question 5.** Votre conclusion de la question 3 tient-elle toujours ?
+    cell 18, line 7    > *Note.* L'auteur de GP_ELITE a mené cette mesure sur 4 problèmes et
+    cell 18, line 8    > 15 jeux, soit 60 comparaisons appariées. Résultat : effet non démontrable,
+    cell 18, line 9    > p ≈ 0,24. Le mécanisme est resté dans le code, documenté comme une
+  ## 4. Contraindre par la physique  [nb_tp_regression_symbolique, author_note]
+    cell 19, line 3    ## 4. Contraindre par la physique
+  (before the first heading)  [nb_tp_regression_symbolique, author_note]
+    cell 21, line 1    **Question 6.** La raideur d'un ressort s'exprime en N/m. Vérifiez que `[kg / s^2]` en est bien l'écriture en unités de base.
+    cell 21, line 4    **Question 7.** Pourquoi ce problème serait-il **impossible** si la constante était forcée à être sans dimension ?
+  ### Pour aller plus loin  [nb_tp_regression_symbolique, author_note]
+    cell 22, line 12   - Le code du moteur est du Python lisible : [github.com/ariel95500-create/gp-elite](https://github.com/ariel95500-create/gp-elite)
+    cell 22, line 14   - Les scripts de mesure du dépôt, dans `benchmarks/`, appliquent la même méthode que la partie 3, à plus grande échelle
+
+== examples/case_studies/kepler_units.ipynb
+  # Case study: Kepler's third law, with units  [nb_kepler_units, case_kepler]
+    cell 0, line 3     You give GP_ELITE the semi-major axis and the period of the eight planets, in metres and in seconds, and you tell it those two units, nothing else. It
+    cell 0, line 11    This notebook says where the data come from, what the engine returns, what it does not find, and checks the law on planets kept out of the fit. Every 
+  ## 1. Install  [nb_kepler_units, case_kepler]
+    cell 1, line 1     ## 1. Install
+  ## 2. The data and their source  [nb_kepler_units, case_kepler]
+    cell 3, line 1     ## 2. The data and their source
+    cell 3, line 3     The table is not typed from a textbook. It is the table of mean orbital elements of Simon and colleagues (1994, *Astronomy and Astrophysics* 282, 663)
+  (before the first heading)  [nb_kepler_units, case_kepler]
+    cell 5, line 1     **Read this before the results.** These are not raw observations. Mean elements come out of a theory of planetary motion fitted to centuries of observ
+  ## 3. With units: the law and its constant  [nb_kepler_units, case_kepler]
+    cell 6, line 1     ## 3. With units: the law and its constant
+    cell 6, line 3     The engine is told that *a* is in metres and *T* in seconds (`units=['m'], target_units='s'`), and that the law holds a constant whose units it must f
+  (before the first heading)  [nb_kepler_units, case_kepler]
+    cell 8, line 1     You should read `5.43909e-10 * X0 * sqrt(X0)`, that is c·a^1.5, with c in s/m^1.5: the engine found the units of the constant from those of the data. 
+    cell 8, line 5     Under units, a number added to c·a^1.5 would be added to a time without being one, so the engine cannot write it (compare section 5).
+    cell 8, line 8     From c, G·M☉ = 1.33447e20 m³/s², 0.55 % above the value of the IAU, 1.3271244e20. The gap comes from the table, not from the search: fitted on all eig
+  ## 4. A held-out check: the inner planets predict the outer ones  [nb_kepler_units, case_kepler]
+    cell 9, line 1     ## 4. A held-out check: the inner planets predict the outer ones
+  (before the first heading)  [nb_kepler_units, case_kepler]
+    cell 11, line 1    The five seeds return the same law, `5.45416e-10 * X0 * sqrt(X0)`, with c = 5.45416e-10 s/m^1.5. Version 1.0 returned the same constant, and the same 
+    cell 11, line 9    G·M☉ = 1.327103e20 m³/s², 0.0016 % below the IAU value. The periods of the outer planets come out 0.043 % too long for Jupiter, and 0.27 % to 0.28 % t
+  ## 5. Without units  [nb_kepler_units, case_kepler]
+    cell 12, line 1    ## 5. Without units
+  (before the first heading)  [nb_kepler_units, case_kepler]
+    cell 14, line 1    Without units, the engine returns `0.00684983 + 0.997207 * X0 * sqrt(X0)`: the same power, plus 0.0068 years (2.5 days) that nothing in physics suppor
+    cell 14, line 8    Fitted on the four inner planets only, without units, the engine returns `-7.16378e-06 + 1.00003 * X0 * sqrt(X0)`, and misses the outer periods by the
+  ## 6. What the engine does not find  [nb_kepler_units, case_kepler]
+    cell 15, line 1    ## 6. What the engine does not find
+    cell 15, line 3    - **Why a³/T² changes from planet to planet.** In this table it varies by up to 0.56 %. For Jupiter, whose mass is a thousandth of the Sun's (1/1047.3
+    cell 15, line 11   - **The 2π.** The engine returns c; that c = 2π/√(G·M☉) is physics we bring.
+  ## 7. The five seeds  [nb_kepler_units, case_kepler]
+    cell 16, line 1    ## 7. The five seeds
+    cell 16, line 3    The seeds 0 to 4 return the same constants, to the last printed digit, in every fit of this notebook, and since version 1.1 the same formulas. The fig
+    cell 16, line 10   The full output: `benchmarks/results_1.1/release/m3/case_kepler.txt` (version 1.1.0), and `benchmarks/results_0.9/case_studies/kepler.txt` for the fir
+
+== examples/case_studies/kepler_units.fr.ipynb
+  # Étude de cas : la troisième loi de Kepler, avec les unités  [nb_kepler_units_fr, case_kepler]
+    cell 0, line 3     Vous donnez à GP_ELITE le demi-grand axe et la période des huit planètes, en mètres et en secondes, et vous lui dites ces deux unités, rien d'autre. I
+    cell 0, line 11    Ce notebook dit d'où viennent les données, ce que le moteur rend, ce qu'il ne trouve pas, et vérifie la loi sur des planètes tenues à l'écart de l'aju
+  ## 1. Installation  [nb_kepler_units_fr, case_kepler]
+    cell 1, line 1     ## 1. Installation
+  ## 2. Les données et leur source  [nb_kepler_units_fr, case_kepler]
+    cell 3, line 1     ## 2. Les données et leur source
+    cell 3, line 3     Le tableau n'est pas recopié d'un manuel. C'est la table des éléments orbitaux moyens de Simon et de ses collègues (1994, *Astronomy and Astrophysics*
+  (before the first heading)  [nb_kepler_units_fr, case_kepler]
+    cell 5, line 1     **À lire avant les résultats.** Ce ne sont pas des observations brutes. Les éléments moyens sortent d'une théorie du mouvement des planètes ajustée su
+  ## 3. Avec les unités : la loi et sa constante  [nb_kepler_units_fr, case_kepler]
+    cell 6, line 1     ## 3. Avec les unités : la loi et sa constante
+    cell 6, line 3     On dit au moteur que *a* est en mètres et *T* en secondes (`units=['m'], target_units='s'`), et que la loi contient une constante dont il doit trouver
+  (before the first heading)  [nb_kepler_units_fr, case_kepler]
+    cell 8, line 1     Vous devriez lire `5.43909e-10 * X0 * sqrt(X0)`, c'est-à-dire c·a^1,5, avec c en s/m^1,5 : le moteur a trouvé les unités de la constante à partir de c
+    cell 8, line 5     Avec les unités, un nombre ajouté à c·a^1,5 serait ajouté à une durée sans en être une : le moteur ne peut pas l'écrire (comparez avec la section 5).
+    cell 8, line 8     De c, G·M☉ = 1,33447e20 m³/s², 0,55 % au-dessus de la valeur de l'UAI, 1,3271244e20. L'écart vient du tableau, pas de la recherche : ajustée sur les h
+  ## 4. Une vérification tenue à l'écart : les planètes intérieures prédisent les extérieures  [nb_kepler_units_fr, case_kepler]
+    cell 9, line 1     ## 4. Une vérification tenue à l'écart : les planètes intérieures prédisent les extérieures
+  (before the first heading)  [nb_kepler_units_fr, case_kepler]
+    cell 11, line 1    Les cinq graines rendent la même loi, `5.45416e-10 * X0 * sqrt(X0)`, avec c = 5,45416e-10 s/m^1,5. La version 1.0 rendait la même constante, et la mêm
+    cell 11, line 9    G·M☉ = 1,327103e20 m³/s², 0,0016 % sous la valeur de l'UAI. Les périodes des planètes extérieures sortent trop longues de 0,043 % pour Jupiter, et de 
+  ## 5. Sans les unités  [nb_kepler_units_fr, case_kepler]
+    cell 12, line 1    ## 5. Sans les unités
+  (before the first heading)  [nb_kepler_units_fr, case_kepler]
+    cell 14, line 1    Sans les unités, le moteur rend `0.00684983 + 0.997207 * X0 * sqrt(X0)` : la même puissance, plus 0,0068 an (2,5 jours) que rien en physique ne justif
+    cell 14, line 8    Ajusté sur les quatre planètes intérieures seulement, sans les unités, le moteur rend `-7.16378e-06 + 1.00003 * X0 * sqrt(X0)`, et manque les périodes
+  ## 6. Ce que le moteur ne trouve pas  [nb_kepler_units_fr, case_kepler]
+    cell 15, line 1    ## 6. Ce que le moteur ne trouve pas
+    cell 15, line 3    - **Pourquoi a³/T² change d'une planète à l'autre.** Dans ce tableau, il varie jusqu'à 0,56 %. Pour Jupiter, dont la masse est un millième de celle du
+    cell 15, line 15   - **Le 2π.** Le moteur rend c ; que c = 2π/√(G·M☉), c'est la physique que nous apportons.
+  ## 7. Les cinq graines  [nb_kepler_units_fr, case_kepler]
+    cell 16, line 1    ## 7. Les cinq graines
+    cell 16, line 3    Les graines 0 à 4 rendent les mêmes constantes, au dernier chiffre affiché près, dans chaque ajustement de ce notebook, et depuis la version 1.1 les m
+    cell 16, line 11   La sortie complète : `benchmarks/results_1.1/release/m3/case_kepler.txt` (version 1.1.0), et `benchmarks/results_0.9/case_studies/kepler.txt` pour la 
+
+== examples/case_studies/hubble_1929.ipynb
+  # Case study: Hubble in 1929, a law in noisy measurements  [nb_hubble_1929, case_hubble]
+    cell 0, line 1     # Case study: Hubble in 1929, a law in noisy measurements
+    cell 0, line 3     In 1929 Edwin Hubble published the distances and the recession velocities of 24 nebulae, and the proportion between the two. The measurements scatter 
+    cell 0, line 10    Every figure in the text was measured with `benchmarks/case_studies.py hubble`, for the seeds 0 to 4 (output in `benchmarks/results_0.9/case_studies/h
+  ## 1. Install  [nb_hubble_1929, case_hubble]
+    cell 1, line 1     ## 1. Install
+  ## 2. The data and their source  [nb_hubble_1929, case_hubble]
+    cell 3, line 1     ## 2. The data and their source
+    cell 3, line 3     The table comes from the R package Sleuth2 (dataset `case0701`; Ramsey and Schafer, *The Statistical Sleuth*, 2nd edition, case study 7.1), which tran
+  ## 3. The straight lines to beat  [nb_hubble_1929, case_hubble]
+    cell 5, line 1     ## 3. The straight lines to beat
+  (before the first heading)  [nb_hubble_1929, case_hubble]
+    cell 7, line 1     Through the origin, v = 423.94·d, R² 0.6194, root mean square error 224 km/s. With an intercept, v = −40.78 + 454.16·d, R² 0.6235, 223 km/s.
+  ## 4. GP_ELITE, with and without units  [nb_hubble_1929, case_hubble]
+    cell 8, line 1     ## 4. GP_ELITE, with and without units
+  (before the first heading)  [nb_hubble_1929, case_hubble]
+    cell 10, line 1    With units, the engine returns `423.937 * X0`: the line through the origin of least squares, and its constant in km/(Mpc·s), the units of Hubble's con
+    cell 10, line 9    The constant, 424 km/(Mpc·s), is Hubble's constant as these data give it. Hubble's distances were later found to be much too short, and the value meas
+    cell 10, line 13   **What the noise-tolerant seeds do here.** This version of the engine places, when it finds no exact form, a form that explains the data to within 1.5
+  ## 5. A held-out check: the six farthest nebulae  [nb_hubble_1929, case_hubble]
+    cell 11, line 1    ## 5. A held-out check: the six farthest nebulae
+    cell 11, line 3    Both fits again on the 18 nebulae up to 1.1 Mpc, predicting the 6 beyond (1.4 to 2.0 Mpc).
+  (before the first heading)  [nb_hubble_1929, case_hubble]
+    cell 13, line 1    With units, `427.063 * X0`, and an error of 203 km/s on the six far nebulae, the same as least squares through the origin. Without units, `-74.9921 + 
+  ## 6. The other transcription  [nb_hubble_1929, case_hubble]
+    cell 14, line 1    ## 6. The other transcription
+    cell 14, line 3    The same two fits with −200 km/s for the nebula at 0.63 Mpc.
+  (before the first heading)  [nb_hubble_1929, case_hubble]
+    cell 16, line 1    With units, `415.4 * X0`: one row out of 24 moves the constant by 2 %. Without units, `-68.1539 + 465.903 * X0`.
+  ## 7. What the engine does not find  [nb_hubble_1929, case_hubble]
+    cell 17, line 1    ## 7. What the engine does not find
+    cell 17, line 3    - **Anything beyond a straight line.** On these 24 rows the engine returns the line, with or without its intercept, and nothing more.
+  ## 8. The five seeds  [nb_hubble_1929, case_hubble]
+    cell 18, line 1    ## 8. The five seeds
+    cell 18, line 3    The seeds 0 to 4 return the same formulas, to the last printed digit, in every fit of this notebook. The figures were measured on the development bran
+    cell 18, line 9    The full output: `benchmarks/results_1.1/release/m3/case_hubble.txt` (version 1.1.0), and `benchmarks/results_0.9/case_studies/hubble.txt` for the fir
+
+== examples/case_studies/hubble_1929.fr.ipynb
+  # Étude de cas : Hubble en 1929, une loi dans des mesures bruitées  [nb_hubble_1929_fr, case_hubble]
+    cell 0, line 1     # Étude de cas : Hubble en 1929, une loi dans des mesures bruitées
+    cell 0, line 3     En 1929, Edwin Hubble a publié les distances et les vitesses d'éloignement de 24 nébuleuses, et la proportion entre les deux. Les mesures sont très di
+    cell 0, line 11    Chaque chiffre du texte a été mesuré avec `benchmarks/case_studies.py hubble`, pour les graines 0 à 4 (sortie dans `benchmarks/results_0.9/case_studie
+  ## 1. Installation  [nb_hubble_1929_fr, case_hubble]
+    cell 1, line 1     ## 1. Installation
+  ## 2. Les données et leur source  [nb_hubble_1929_fr, case_hubble]
+    cell 3, line 1     ## 2. Les données et leur source
+    cell 3, line 3     Le tableau vient du paquet R Sleuth2 (jeu `case0701` ; Ramsey et Schafer, *The Statistical Sleuth*, 2e édition, étude de cas 7.1), qui transcrit celui
+  ## 3. Les droites à battre  [nb_hubble_1929_fr, case_hubble]
+    cell 5, line 1     ## 3. Les droites à battre
+  (before the first heading)  [nb_hubble_1929_fr, case_hubble]
+    cell 7, line 1     Par l'origine, v = 423,94·d, R² 0,6194, erreur quadratique moyenne 224 km/s. Avec une ordonnée à l'origine, v = −40,78 + 454,16·d, R² 0,6235, 223 km/s
+  ## 4. GP_ELITE, avec et sans les unités  [nb_hubble_1929_fr, case_hubble]
+    cell 8, line 1     ## 4. GP_ELITE, avec et sans les unités
+  (before the first heading)  [nb_hubble_1929_fr, case_hubble]
+    cell 10, line 1    Avec les unités, le moteur rend `423.937 * X0` : la droite par l'origine des moindres carrés, et sa constante en km/(Mpc·s), les unités de la constant
+    cell 10, line 9    La constante, 424 km/(Mpc·s), est la constante de Hubble telle que ces données la donnent. On a découvert plus tard que les distances de Hubble étaien
+    cell 10, line 14   **Ce que font ici les graines tolérantes au bruit.** Cette version du moteur place, quand elle ne trouve aucune forme exacte, une forme qui explique l
+  ## 5. Une vérification tenue à l'écart : les six nébuleuses les plus lointaines  [nb_hubble_1929_fr, case_hubble]
+    cell 11, line 1    ## 5. Une vérification tenue à l'écart : les six nébuleuses les plus lointaines
+    cell 11, line 3    Les deux ajustements de nouveau, sur les 18 nébuleuses jusqu'à 1,1 Mpc, pour prédire les 6 au-delà (de 1,4 à 2,0 Mpc).
+  (before the first heading)  [nb_hubble_1929_fr, case_hubble]
+    cell 13, line 1    Avec les unités, `427.063 * X0`, et une erreur de 203 km/s sur les six nébuleuses lointaines, la même que les moindres carrés par l'origine. Sans les 
+  ## 6. L'autre transcription  [nb_hubble_1929_fr, case_hubble]
+    cell 14, line 1    ## 6. L'autre transcription
+    cell 14, line 3    Les deux mêmes ajustements, avec −200 km/s pour la nébuleuse à 0,63 Mpc.
+  (before the first heading)  [nb_hubble_1929_fr, case_hubble]
+    cell 16, line 1    Avec les unités, `415.4 * X0` : une ligne sur 24 déplace la constante de 2 %. Sans les unités, `-68.1539 + 465.903 * X0`.
+  ## 7. Ce que le moteur ne trouve pas  [nb_hubble_1929_fr, case_hubble]
+    cell 17, line 1    ## 7. Ce que le moteur ne trouve pas
+    cell 17, line 3    - **Quoi que ce soit au-delà d'une droite.** Sur ces 24 lignes, le moteur rend la droite, avec ou sans ordonnée à l'origine, et rien de plus.
+  ## 8. Les cinq graines  [nb_hubble_1929_fr, case_hubble]
+    cell 18, line 1    ## 8. Les cinq graines
+    cell 18, line 3    Les graines 0 à 4 rendent les mêmes formules, au dernier chiffre affiché près, dans chaque ajustement de ce notebook. Les chiffres ont été mesurés sur
+    cell 18, line 10   La sortie complète : `benchmarks/results_1.1/release/m3/case_hubble.txt` (version 1.1.0), et `benchmarks/results_0.9/case_studies/hubble.txt` pour la 
+
+== examples/case_studies/nikuradse_full.ipynb
+  # Case study: Nikuradse's pipes, in full  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 0, line 3     In 1933 Johann Nikuradse glued sand grains of known size inside pipes and measured the friction of the flow: 362 measurements, six roughness ratios, R
+    cell 0, line 16    Every figure in the text was measured by running that script for the seeds 0 to 4 (output in `benchmarks/results_0.9/case_studies/nikuradse_seed*.txt`
+  ## 1. Install  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 1, line 1     ## 1. Install
+  ## 2. The data and their source  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 3, line 1     ## 2. The data and their source
+    cell 3, line 3     The measurements come from PMLB, the Penn Machine Learning Benchmarks collection (dataset `nikuradse_1`), as in the quickstart notebook: the roughness
+  ## 3. The references  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 5, line 1     ## 3. The references
+    cell 5, line 3     The rows are split at random, 70 % to fit and 30 % to test, always the same way. Three references are scored on the test rows: a straight line in `r_k
+  (before the first heading)  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 7, line 1     On the 109 test rows: the straight line R² 0.6778, the line in `log10(r_k)` 0.9346, the Prandtl–von Kármán relation 0.9456 (0.9434 on all 362 rows). T
+  ## 4. The search, and its front  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 8, line 1     ## 4. The search, and its front
+    cell 8, line 3     `generations=30`, four restarts, 15 % of the fitting rows held for the engine's own validation. The table lists the Pareto front, the best formula for
+  (before the first heading)  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 10, line 1    **What the five seeds return.** All five start the front with the same six-node form, `1.10108 - 0.133625 * log(r_k)`, R² 0.9357 on the test rows. See
+    cell 10, line 10   The returned champion, 48 to 70 nodes, scores R² 0.980 to 0.995 on the test rows. It follows the dependence on the Reynolds number, which the textbook
+  ## 5. The real test: a roughness never seen  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 11, line 1    ## 5. The real test: a roughness never seen
+    cell 11, line 3    `r_k` takes only six values: the data are six curves. A random split tests points inside curves the engine has already seen. Here the roughness 126 is
+  (before the first heading)  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 13, line 1    The textbook relation misses the level of the removed curve by 0.042 standard deviations, with no choice to make. The six-node form misses it by 0.225
+  ## 6. What the engine does not find  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 14, line 1    ## 6. What the engine does not find
+    cell 14, line 3    - **The textbook relation itself.** A logarithm whose argument holds a logarithm of an expression in `r_k`, the family of Prandtl and von Kármán, appe
+    cell 14, line 13   - **What generalises.** Only a held-out test, as in section 5, says how far a form carries. The engine cannot say it from the fitted rows alone.
+  ## 7. The five seeds  [nb_nikuradse_full, case_nikuradse, nikuradse_full]
+    cell 15, line 1    ## 7. The five seeds
+    cell 15, line 3    Sections 4 and 5 give the range over the seeds 0 to 4; the notebook runs seed 0. The figures were measured on the development branch that follows vers
+    cell 15, line 9    The full output, one file per seed: `benchmarks/results_0.9/case_studies/`. The protocol, written before the measurements: `benchmarks/results_0.9/PLA
+
+== examples/case_studies/nikuradse_full.fr.ipynb
+  # Étude de cas : les tuyaux de Nikuradse, en entier  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 0, line 3     En 1933, Johann Nikuradse a collé des grains de sable de taille connue à l'intérieur de tuyaux et mesuré le frottement de l'écoulement : 362 mesures, 
+    cell 0, line 17    Chaque chiffre du texte a été mesuré en lançant ce script pour les graines 0 à 4 (sortie dans `benchmarks/results_0.9/case_studies/nikuradse_seed*.txt
+  ## 1. Installation  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 1, line 1     ## 1. Installation
+  ## 2. Les données et leur source  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 3, line 1     ## 2. Les données et leur source
+    cell 3, line 3     Les mesures viennent de PMLB, la collection Penn Machine Learning Benchmarks (jeu `nikuradse_1`), comme dans le notebook de prise en main : le rapport
+  ## 3. Les références  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 5, line 1     ## 3. Les références
+    cell 5, line 3     Les lignes sont partagées au hasard, 70 % pour ajuster et 30 % pour tester, toujours de la même façon. Trois références sont notées sur les lignes de 
+  (before the first heading)  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 7, line 1     Sur les 109 lignes de test : la droite R² 0,6778, la droite en `log10(r_k)` 0,9346, la relation de Prandtl et von Kármán 0,9456 (0,9434 sur les 362 li
+  ## 4. La recherche, et son front  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 8, line 1     ## 4. La recherche, et son front
+    cell 8, line 3     `generations=30`, quatre relances, 15 % des lignes d'ajustement gardées pour la validation interne du moteur. Le tableau donne le front de Pareto, la 
+  (before the first heading)  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 10, line 1    **Ce que rendent les cinq graines.** Les cinq commencent le front par la même forme à six nœuds, `1.10108 - 0.133625 * log(r_k)`, R² 0,9357 sur les li
+    cell 10, line 10   Le champion rendu, de 48 à 70 nœuds, atteint un R² de 0,980 à 0,995 sur les lignes de test. Il suit la dépendance au nombre de Reynolds, que la relati
+  ## 5. Le vrai test : une rugosité jamais vue  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 11, line 1    ## 5. Le vrai test : une rugosité jamais vue
+    cell 11, line 3    `r_k` ne prend que six valeurs : les données sont six courbes. Un partage au hasard teste des points à l'intérieur de courbes que le moteur a déjà vue
+  (before the first heading)  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 13, line 1    La relation des manuels manque le niveau de la courbe retirée de 0,042 écart-type, sans aucun choix à faire. La forme à six nœuds le manque de 0,225 d
+  ## 6. Ce que le moteur ne trouve pas  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 14, line 1    ## 6. Ce que le moteur ne trouve pas
+    cell 14, line 3    - **La relation des manuels elle-même.** Un logarithme dont l'argument contient un logarithme d'une expression en `r_k`, la famille de Prandtl et von 
+    cell 14, line 15   - **Ce qui se généralise.** Seul un test tenu à l'écart, comme à la section 5, dit jusqu'où une forme porte. Le moteur ne peut pas le dire à partir de
+  ## 7. Les cinq graines  [nb_nikuradse_full_fr, case_nikuradse, nikuradse_full]
+    cell 15, line 1    ## 7. Les cinq graines
+    cell 15, line 3    Les sections 4 et 5 donnent l'étendue sur les graines 0 à 4 ; le notebook lance la graine 0. Les chiffres ont été mesurés sur la branche de développem
+    cell 15, line 10   La sortie complète, un fichier par graine : `benchmarks/results_0.9/case_studies/`. Le protocole, écrit avant les mesures : `benchmarks/results_0.9/PL
+
+== The blocks of figures whose sources hold a table where V1 can act, or where it acted
+
+-- DVAR: 8 blocks
+   LIMITATIONS.md 246: ## 9. Size and kind of data
+   LIMITATIONS.md 248: GP_ELITE is plain Python and NumPy. It is meant for a hundred to a few thousand rows and up to about ten variables. The size study of 1.5 measured 1.4.0 beyond (`benchmarks/results_1.5/size/`), on the
+   LIMITATIONS.md 252: - **rows:** 165 exact laws of 205 at 100 rows, 168 at 1,000, 161 at 10,000 and 154 at 100,000. The seeds find the same laws at every size; the search loses the others: the fits that run to their budge
+   LIMITATIONS.md 257: - **variables that play no part in the law:** with 5, 10 and 20 of them added to 1,000 rows, 144, 139 and 108 exact laws against 168, and ten times the time gives 120: of the 61 fits lost with 20 adde
+   LIMITATIONS.fr.md 270: ## 9. La taille et la nature des données
+   LIMITATIONS.fr.md 272: GP_ELITE est écrit en Python et NumPy seulement. Il est fait pour une centaine à quelques milliers de lignes et jusqu'à une dizaine de variables. L'étude de taille de la 1.5 a mesuré la 1.4.0 au-delà 
+   LIMITATIONS.fr.md 277: - **les lignes :** 165 lois exactes sur 205 à 100 lignes, 168 à 1 000, 161 à 10 000 et 154 à 100 000. Les graines trouvent les mêmes lois à chaque taille ; la recherche perd les autres : les ajustemen
+   LIMITATIONS.fr.md 283: - **les variables qui ne jouent aucun rôle dans la loi :** avec 5, 10 et 20 ajoutées à 1 000 lignes, 144, 139 et 108 lois exactes contre 168, et dix fois plus de temps donne 120 : des 61 ajustements p
+
+-- DVAR, TF78, TR25, TF78U: 2 blocks
+   docs/features.md 60: **1.5 "Mosaic"** — the engine in modules: `gp_elite/core.py`, one file of 12,999 lines, becomes 17 modules by role and the module of the shared state ([how the engine is organised](architecture.md)). 
+   docs/fr/caracteristiques.md 62: **1.5 « Mosaic »** — le moteur en modules : `gp_elite/core.py`, un seul fichier de 12 999 lignes, devient 17 modules, un par rôle, et le module de l'état partagé ([comment le moteur est organisé](arch
+
+-- TF78: 32 blocks
+   LIMITATIONS.md 85: ## 1. Laws it still misses
+   LIMITATIONS.md 87: On the 41 equations, the engine returns the exact law in 163 fits of 205 (0.9.0: 88). Seven equations are never recovered:
+   LIMITATIONS.md 90: - **an arcsine**, `I.26.2` arcsin(n·sin θ) and `I.30.5` arcsin(λ/(n·d)): no operator pool of 1.0 had the arcsine. Since 1.3, both come back (below);
+   LIMITATIONS.md 92: - **a sum of terms, one of them trigonometric**, `I.37.4` I1 + I2 + 2·√(I1·I2)·cos δ and `III.17.37` B·(1 + α·cos θ);
+   LIMITATIONS.md 94: - **nested or shifted arguments**, `I.50.26` x1·(cos ωt + α·cos² ωt) and `III.9.52`, a sine of (ω − ω0)·t/2;
+   LIMITATIONS.md 96: - **the root of a sum of three squares**, `III.10.19` m·√(Bx² + By² + Bz²).
+   LIMITATIONS.md 98: A sum of three products, `I.11.19`, comes back once in five fits. On the 78 equations of the test set, 34 are never recovered.
+   LIMITATIONS.md 101: **Since 1.3, the arcsine.** The pools `trig` and `full` have the operator, and the seeds hold the arcsine of a monomial. In the release measurement of 1.3, `I.30.5` comes back exact in 5 fits of 5, an
+   LIMITATIONS.md 106: - **an arcsine whose argument is not a monomial,** such as the n·sin θ of `I.26.2`. No seed holds it, so the search must build it: at 30 s it did so in 3 fits of 5 at seeds 0 to 4, and in 2 of 5 at se
+   LIMITATIONS.md 109: - **Snell's law on a few noisy points,** i2 = arcsin(sin(i1)/n). With 10 or 20 points at 2 % or 5 % noise, the curves returned stand closer to the law than the noise added (measured on a first version
+   LIMITATIONS.md 115: ## 2. The gains are smaller away from the bench they were built for
+   LIMITATIONS.md 117: The changes of 1.0 (B1, E1, and N1 for noisy data) fit families of forms directly; each family was chosen from a prototype run on the training rows of the 41 equations of the bench, where they take th
+   paper/paper.md 29: `gp-elite` is a symbolic-regression library written entirely in Python and NumPy [@harris2020numpy]. It evolves expressions by genetic programming [@koza1992gp] and refines each candidate's numerical 
+   paper/paper.md 39: Since version 0.4, users may declare the physical units of their input columns and of the target. The search is then restricted to dimensionally consistent expressions: generation, mutation and crosso
+   paper/paper.md 46: Version 0.5 extends this to laws whose constant is itself dimensioned. The leading constant may carry a dimension, *deduced* by homogeneity rather than declared, so the engine reports not only the sha
+   paper/paper.md 52: Version 1.0 fits whole families of laws directly — a monomial times a power of a binomial (rational forms, roots), or times an exponential, logarithm, hyperbolic or trigonometric function of a monomia
+   paper/paper.md 107: The strongest contemporary engines are backed by compiled code: `Operon` is implemented in C++ [@burlacu2020operon] and `PySR` drives a Julia backend [@cranmer2023pysr]. Both are faster and, on large 
+   paper/paper.md 117: `gp-elite` is positioned deliberately between the two: pure Python and `pip`-installable like `gplearn`, but with Levenberg–Marquardt constant refinement, linear scaling [@keijzer2003scaling], and $\e
+   paper/paper.md 134: **Dimensionally-constrained search is not new.** `PhySO` [@tenachi2023physo] constrains equation generation to obey dimensional analysis by construction, using deep reinforcement learning with an in-s
+   LIMITATIONS.fr.md 94: ## 1. Les lois qu'il manque encore
+   LIMITATIONS.fr.md 96: Sur les 41 équations, le moteur rend la loi exacte dans 163 ajustements sur 205 (0.9.0 : 88). Sept équations ne sont jamais retrouvées :
+   LIMITATIONS.fr.md 99: - **un arc sinus**, `I.26.2` arcsin(n·sin θ) et `I.30.5` arcsin(λ/(n·d)) : aucun jeu d'opérateurs de la 1.0 n'avait l'arc sinus. Depuis la 1.3, les deux reviennent (plus bas) ;
+   LIMITATIONS.fr.md 102: - **une somme de termes dont l'un est trigonométrique**, `I.37.4` I1 + I2 + 2·√(I1·I2)·cos δ et `III.17.37` B·(1 + α·cos θ) ;
+   LIMITATIONS.fr.md 104: - **des arguments imbriqués ou décalés**, `I.50.26` x1·(cos ωt + α·cos² ωt) et `III.9.52`, un sinus de (ω − ω0)·t/2 ;
+   LIMITATIONS.fr.md 106: - **la racine d'une somme de trois carrés**, `III.10.19` m·√(Bx² + By² + Bz²).
+   LIMITATIONS.fr.md 108: Une somme de trois produits, `I.11.19`, revient une fois sur cinq. Sur les 78 équations du jeu de test, 34 ne sont jamais retrouvées.
+   LIMITATIONS.fr.md 111: **Depuis la 1.3, l'arc sinus.** Les jeux `trig` et `full` ont l'opérateur, et les graines contiennent l'arc sinus d'un monôme. Dans la mesure de sortie de la 1.3, `I.30.5` revient exacte dans 5 ajuste
+   LIMITATIONS.fr.md 114: 5. Le moteur rend alors 171 lois exactes sur 205, et cinq équations ne sont jamais retrouvées. Deux choses que l'arc sinus ne règle pas :
+   LIMITATIONS.fr.md 116: - **un arc sinus dont l'argument n'est pas un monôme,** comme le n·sin θ de `I.26.2`. Aucune graine ne le contient, donc la recherche doit le construire : à 30 s, elle l'a fait dans 3 ajustements sur 
+   LIMITATIONS.fr.md 120: - **la loi de Snell sur quelques points bruités,** i2 = arcsin(sin(i1)/n). Avec 10 ou 20 points et 2 % ou 5 % de bruit, les courbes rendues sont plus proches de la loi que le bruit ajouté (mesuré sur 
+   LIMITATIONS.fr.md 127: ## 2. Les gains sont moindres loin du banc pour lequel ils ont été conçus
+   LIMITATIONS.fr.md 129: Les changements de la 1.0 (B1, E1, et N1 pour les données bruitées) ajustent directement des familles de formes ; chaque famille a été choisie à partir d'un prototype essayé sur les lignes d'entraînem
+
+-- TF78, TR25, DVAR: 38 blocks
+   LIMITATIONS.md 5: This page lists what the engine does not do, or does badly, each point with the measurement behind it. Unless a point says otherwise, the figures were measured on the package of version 1.0.0, side by
+   LIMITATIONS.md 23: With a budget set and `patience=` left alone, version 1.2 leaves the models alone without units; under units, it changes only the fits whose typed start needs a product of 9 to 12 factors or reaches i
+   LIMITATIONS.md 37: Version 1.3 adds the arcsine to the pools `trig` and `full`, and leaves the pool `physical`, the default, as it was: with it, the models of 1.2 at equal work. Measured beside 1.2.0 for the release of 
+   LIMITATIONS.md 42: - 171 exact laws of 205 on the decision bench against 163, with five equations never recovered against seven (point 1);
+   LIMITATIONS.md 44: - 116 and 87 structures under noise against 108 and 85;
+   LIMITATIONS.md 45: - under units, 174 exact laws of 205 against 166, with four equations never recovered against six.
+   LIMITATIONS.md 48: Elsewhere the two versions give the same figures, or figures that move as they do from one campaign to the next. The figures of 1.3.0 are given first:
+   LIMITATIONS.md 50: - on the test set, 214 exact laws of 390 against 213 (204 and 203 of 290, 10 and 10 of 100), with 33 of its equations never recovered against 34;
+   LIMITATIONS.md 52: - 8 exact Strogatz fits of 70 with both;
+   LIMITATIONS.md 53: - 10 collapses of 65 with both (the worst to −1,946), and 65 of 250 on the test set with both (37 standardised, 28 in their own units);
+   LIMITATIONS.md 55: - 11 departing formulas of 130 with both, and 65 of 500 against 64.
+   LIMITATIONS.md 57: Version 1.4 gives the noise-tolerant seeds more forms. Where those seeds are the same in both versions and neither reaches its time budget, the recorded formula (its first 160 characters), the error o
+   LIMITATIONS.md 64: - 152 and 95 structures under noise against 116 and 87 (point 3);
+   LIMITATIONS.md 65: - on the test set, 31 of its equations never recovered against 33, 203 and 11 exact laws on its main and bonus parts against 204 and 10 (214 of 390 with both), and 10 exact Strogatz fits of 70 against
+   LIMITATIONS.md 70: Elsewhere the two versions give the same figures, or figures that move as they do from one campaign to the next. The figures of 1.4.0 are given first:
+   LIMITATIONS.md 72: - 171 exact laws of 205 on the decision bench with both, and the same five equations never recovered; under units, 174 with both, and four equations never recovered;
+   LIMITATIONS.md 75: - 10 collapses of 65 with both (the worst to −1,946), and 66 of 250 on the test set with both (38 standardised, 28 in their own units);
+   LIMITATIONS.md 77: - 11 departing formulas of 130 against 12, and 65 of 500 against 68.
+   LIMITATIONS.md 79: Version 1.5 changes the organisation of the code only: at equal seed and equal work it returns the models of 1.4.0, bit for bit (`benchmarks/results_1.5/split/`), so the figures of 1.4.0 hold for it, 
+   LIMITATIONS.fr.md 5: Cette page dit ce que le moteur ne fait pas, ou fait mal, chaque point avec la mesure qui le fonde. Sauf quand un point dit autre chose, les chiffres ont été mesurés sur le paquet de la version 1.0.0,
+   LIMITATIONS.fr.md 25: Avec un budget fixé et sans toucher à `patience=`, la version 1.2 ne change pas les modèles sans unités ; avec les unités, elle ne change que les ajustements dont le départ typé demande un produit de 
+   LIMITATIONS.fr.md 40: La version 1.3 ajoute l'arc sinus aux jeux d'opérateurs `trig` et `full`, et laisse le jeu `physical`, celui par défaut, tel qu'il était : avec lui, les modèles de la 1.2 à travail égal. Mesurée à côt
+   LIMITATIONS.fr.md 45: - 171 lois exactes sur 205 sur le banc de décision contre 163, et cinq équations jamais retrouvées contre sept (point 1) ;
+   LIMITATIONS.fr.md 47: - 116 et 87 structures sous bruit contre 108 et 85 ;
+   LIMITATIONS.fr.md 48: - avec les unités, 174 lois exactes sur 205 contre 166, et quatre équations jamais retrouvées contre six.
+   LIMITATIONS.fr.md 51: Ailleurs, les deux versions donnent les mêmes chiffres, ou des chiffres qui bougent comme d'une campagne à l'autre. Les chiffres de la 1.3.0 viennent en premier :
+   LIMITATIONS.fr.md 54: - sur le jeu de test, 214 lois exactes sur 390 contre 213 (204 et 203 sur 290, 10 et 10 sur 100), et 33 de ses équations jamais retrouvées contre 34 ;
+   LIMITATIONS.fr.md 56: - 8 ajustements de Strogatz exacts sur 70 avec les deux ;
+   LIMITATIONS.fr.md 57: - 10 effondrements sur 65 avec les deux (le pire à −1 946), et 65 sur 250 sur le jeu de test avec les deux (37 standardisés, 28 dans leurs propres unités) ;
+   LIMITATIONS.fr.md 60: - 11 formules qui s'écartent sur 130 avec les deux, et 65 sur 500 contre 64.
+   LIMITATIONS.fr.md 62: La version 1.4 donne plus de formes aux graines tolérantes au bruit. Là où ces graines sont les mêmes dans les deux versions et où aucune n'atteint son budget de temps, la formule enregistrée (ses 160
+   LIMITATIONS.fr.md 69: - 152 et 95 structures sous bruit contre 116 et 87 (point 3) ;
+   LIMITATIONS.fr.md 70: - sur le jeu de test, 31 de ses équations jamais retrouvées contre 33, 203 et 11 lois exactes sur ses parties principale et bonus contre 204 et 10 (214 sur 390 avec les deux), et 10 ajustements de Str
+   LIMITATIONS.fr.md 76: Ailleurs, les deux versions donnent les mêmes chiffres, ou des chiffres qui bougent comme d'une campagne à l'autre. Les chiffres de la 1.4.0 viennent en premier :
+   LIMITATIONS.fr.md 79: - 171 lois exactes sur 205 sur le banc de décision avec les deux, et les mêmes cinq équations jamais retrouvées ; avec les unités, 174 avec les deux, et quatre équations jamais retrouvées ;
+   LIMITATIONS.fr.md 82: - 10 effondrements sur 65 avec les deux (le pire à −1 946), et 66 sur 250 sur le jeu de test avec les deux (38 standardisés, 28 dans leurs propres unités) ;
+   LIMITATIONS.fr.md 85: - 11 formules qui s'écartent sur 130 contre 12, et 65 sur 500 contre 68.
+   LIMITATIONS.fr.md 87: La version 1.5 ne change que l'organisation du code : à graine égale et travail égal, elle rend les modèles de la 1.4.0, au bit près (`benchmarks/results_1.5/split/`), et les chiffres de la 1.4.0 vale
+
+-- TF78, TR25, TF78U, TF78N, TF78NU: 4 blocks
+   docs/measurements.md 19: | Held-out validation | **built in** from 30 rows (used for model selection) | do it yourself | do it yourself |
+   docs/measurements.md 27: **How changes are decided.** Since 0.8, a change meant to improve the search or the final selection becomes part of the default behaviour only if it passes a comparison written in advance: the hypothe
+   docs/fr/mesures.md 19: | Validation hors échantillon | **intégrée** dès 30 lignes (sert à choisir le modèle) | à faire soi-même | à faire soi-même |
+   docs/fr/mesures.md 27: **Comment les changements sont décidés.** Depuis la 0.8, un changement destiné à améliorer la recherche ou la sélection finale n'entre dans le comportement par défaut que s'il passe une comparaison éc
+
+-- TF78N: 4 blocks
+   LIMITATIONS.md 307: ## 12. The tables of the teaching results are simulated
+   LIMITATIONS.md 309: Every result on teaching comes from simulated tables: the TP diagnostic, its frozen set TPT10 and the noisy frozen set TF78N draw a Gaussian noise on exact laws, as the decision bench does with the Fe
+   LIMITATIONS.fr.md 339: ## 12. Les tableaux des résultats d'enseignement sont simulés
+   LIMITATIONS.fr.md 341: Tous les résultats sur l'enseignement viennent de tableaux simulés : le diagnostic des TP, son jeu figé TPT10 et le jeu figé bruité TF78N tirent un bruit gaussien sur des lois exactes, comme le banc d
+
+-- TF78U, TF78NU: 18 blocks
+   README.md 90: In the release measurement of 1.4.0, five seeds and 30 s per fit, against 1.3.0 measured beside it ([`benchmarks/results_1.4/release/`](https://github.com/ariel95500-create/gp-elite/tree/main/benchmar
+   README.md 94: | | 1.3.0 | 1.4.0 |
+   README.md 96: | 41 Feynman equations: exact law (of 205 fits) | 171 | 171 |
+   README.md 97: | the same with 1 % noise: structure of the law (of 205) | 116 | 152 |
+   README.md 98: | the same with 10 % noise: structure of the law (of 205) | 87 | 95 |
+   README.md 99: | the 41 with their physical units: exact law (of 205) | 174 | 174 |
+   README.md 100: | models returned under units that pass the audit of units | 1,161 of 1,161 | 1,161 of 1,161 |
+   README.md 102: 1.4 places more noise-tolerant seeds at the start of the search, forms its finders fit to the data: hence the gains under noise ([what's new](https://github.com/ariel95500-create/gp-elite/blob/main/do
+   README.md 112: The structure of the law is retrieved when the returned model, its constants refitted on the noiseless data, reproduces the law. On 15 Feynman equations, head to head with gplearn on the same data, GP
+   README.fr.md 89: Dans la mesure de sortie de la 1.4.0, cinq seeds et 30 s par ajustement, contre la 1.3.0 mesurée à côté ([`benchmarks/results_1.4/release/`](benchmarks/results_1.4/release/)) :
+   README.fr.md 93: | | 1.3.0 | 1.4.0 |
+   README.fr.md 95: | 41 équations de Feynman : loi exacte (sur 205 ajustements) | 171 | 171 |
+   README.fr.md 96: | les mêmes avec 1 % de bruit : structure de la loi (sur 205) | 116 | 152 |
+   README.fr.md 97: | les mêmes avec 10 % de bruit : structure de la loi (sur 205) | 87 | 95 |
+   README.fr.md 98: | les 41 avec leurs unités physiques : loi exacte (sur 205) | 174 | 174 |
+   README.fr.md 99: | modèles rendus sous unités qui passent l'audit des unités | 1 161 sur 1 161 | 1 161 sur 1 161 |
+   README.fr.md 101: La 1.4 place plus de graines tolérantes au bruit au début de la recherche, des formes que ses chercheurs ajustent aux données : d'où les gains sous bruit ([nouveautés](docs/fr/caracteristiques.md#nouv
+   README.fr.md 111: La structure de la loi est retrouvée quand le modèle rendu, ses constantes réajustées sur les données sans bruit, reproduit la loi. Sur 15 équations de Feynman, en duel avec gplearn sur les mêmes donn
+
+-- TF78U, TF78NU, TF78, TR25, TF78N: 4 blocks
+   paper/paper.md 208: The dimensional mode has been evaluated in a controlled A/B experiment on Feynman equation II.11.3, five seeds, identical budget for the unconstrained and constrained arms (`benchmarks/ab_ood.py`). Wi
+   paper/paper.md 235: Each release is also measured once on a test set frozen before any decision of its development: 78 Feynman equations absent from the decision bench, 14 Strogatz systems and 25 real datasets from PMLB 
+   paper/paper.md 265: The mystery-constant mode is validated on three reference laws whose answer is known in advance (`benchmarks/test_constante_mystere.py`, 25 generations, two restarts). Hooke's law returns `kg·s⁻²` and
+   paper/paper.md 272: GP_ELITE is part of the SRBench living benchmark [@lacava2021srbench]: its maintainers merged the integration in September 2026 (<https://github.com/cavalab/srbench/pull/212>) and its update for versi
+
+-- TR25: 4 blocks
+   LIMITATIONS.md 154: ## 4. Real data, out of the training range
+   LIMITATIONS.md 156: A formula that fits is not a law. On the 7 real datasets of the bench (each in its own units, six of them standardised too), predicting the 20 % of rows farthest from the centre of the data, 11 models
+   LIMITATIONS.fr.md 169: ## 4. Des données réelles, hors du domaine d'entraînement
+   LIMITATIONS.fr.md 171: Une formule qui ajuste n'est pas une loi. Sur les 7 jeux réels du banc (chacun dans ses propres unités, six d'entre eux standardisés aussi), pour prédire les 20 % de lignes les plus éloignées du centr
+
+-- TR25, TF78: 6 blocks
+   LIMITATIONS.md 193: ## 6. A formula that departs from its predictions
+   LIMITATIONS.md 195: Protected operations (a division by almost zero, a power capped at a million) keep the predictions finite; when one of them acts on your data, the printed formula departs from `predict()`. The engine 
+   LIMITATIONS.md 201: Since 1.3, the arcsine is one of these guards: in the model its argument is clipped to [−1, 1], and in the printed formula it is not. In the pool `trig`, in the release measurement of 1.3, the formula
+   LIMITATIONS.fr.md 212: ## 6. Une formule qui s'écarte de ses prédictions
+   LIMITATIONS.fr.md 214: Des opérations protégées (une division par presque zéro, une puissance plafonnée à un million) gardent les prédictions finies ; quand l'une d'elles agit sur vos données, la formule imprimée s'écarte d
+   LIMITATIONS.fr.md 221: Depuis la 1.3, l'arc sinus est l'une de ces protections : dans le modèle, son argument est ramené dans [−1, 1], et dans la formule imprimée il ne l'est pas. Dans le jeu `trig`, dans la mesure de sorti
+
+-- robustness, TF78: 6 blocks
+   LIMITATIONS.md 166: ## 5. Exact data that no seed covers
+   LIMITATIONS.md 168: When data follow a law exactly but no exact seed covers it, a seed that only approximates the data can draw the search away from the law. Seen on Kepler's law normalised by min-max (`normalize="minmax
+   LIMITATIONS.md 178: Since 1.4 the noise-tolerant stage places more forms on exact data too, where no exact seed covers it. Among the public figures measured again for the release of 1.4.0 (M3), one loses its law that way
+   LIMITATIONS.fr.md 182: ## 5. Des données exactes qu'aucune graine ne couvre
+   LIMITATIONS.fr.md 184: Quand des données suivent exactement une loi qu'aucune graine exacte ne couvre, une graine qui ne fait qu'approcher les données peut détourner la recherche de la loi. Vu sur la loi de Kepler normalisé
+   LIMITATIONS.fr.md 196: Depuis la 1.4, l'étage tolérant au bruit place aussi plus de formes sur des données exactes, là où aucune graine exacte ne les couvre. Parmi les chiffres publics mesurés de nouveau pour la sortie de l
+
+-- robustness, TF78, TF78U, TF78N, TF78NU, TR25: 20 blocks
+   docs/usage.md 75: print(result.expression)      # 2 + 3 * sqrt(a) - 0.5 * b
+   docs/usage.md 76: print(result.r2_validation)   # 1.0
+   docs/usage.md 77: print(result.size)            # 33 (nodes of the engine's tree)
+   docs/usage.md 81: Here the search returns the law it was given, written in your variables: the engine's tree has 33 nodes, and the formula printed from it is 2 + 3·√a − 0.5·b; the fit checks that this formula reproduce
+   docs/usage.md 89: - `speed`: `'ultrafast' | 'fast' (default) | 'normal' | 'thorough'`. `'thorough'` (population 400, four islands, 200 generations) is the regime for looking for an exact law; with twice the default num
+   docs/usage.md 94: - `time_limit=` (seconds): the search stops cleanly at the deadline and returns the best model found so far, instead of being killed without a result; the generation under way and the final selection 
+   docs/usage.md 103: - `patience=` (since 1.2): when the call sets neither `generations` nor `time_limit`, the search stops once its error on the hold-out rows (the training rows when there are none) has not improved by 1
+   docs/usage.md 118: **Your data.** `X` can be a NumPy array, a list of rows or a pandas DataFrame, whose column names then become the variable names; `y` a 1-D array or a single column. A missing or infinite value is ref
+   docs/usage.md 130: **Reproducibility.** With the same `seed`, the same data and the same settings, a fit returns the same model, run after run, without setting `PYTHONHASHSEED` (required up to 0.7). Parallel islands fol
+   docs/usage.md 144: **Scripts and parallel islands.** On machines with four cores or more, islands run in parallel worker processes. Those workers are started with `spawn` on every system (Linux included) and re-import y
+   docs/fr/utilisation.md 79: print(resultat.expression)      # 2 + 3 * sqrt(a) - 0.5 * b
+   docs/fr/utilisation.md 80: print(resultat.r2_validation)   # 1.0
+   docs/fr/utilisation.md 81: print(resultat.size)            # 33 (nœuds de l'arbre du moteur)
+   docs/fr/utilisation.md 85: Ici, la recherche rend la loi qu'on lui a donnée, écrite dans vos variables : l'arbre du moteur a 33 nœuds, et la formule qui en est imprimée est 2 + 3·√a − 0.5·b ; l'ajustement vérifie que cette form
+   docs/fr/utilisation.md 93: - `speed` : `'ultrafast' | 'fast' (défaut) | 'normal' | 'thorough'`. `'thorough'` (population 400, quatre îles, 200 générations) est le régime pour chercher une loi exacte ; avec deux fois plus de gén
+   docs/fr/utilisation.md 99: - `time_limit=` (secondes) : la recherche s'arrête proprement à l'échéance et rend le meilleur modèle trouvé, au lieu d'être interrompue sans résultat ; la génération en cours et la sélection finale a
+   docs/fr/utilisation.md 109: - `patience=` (depuis la 1.2) : quand l'appel ne fixe ni `generations` ni `time_limit`, la recherche s'arrête dès que son erreur sur les lignes mises de côté (sur les lignes d'entraînement s'il n'y en
+   docs/fr/utilisation.md 128: **Vos données.** `X` peut être un tableau NumPy, une liste de lignes ou un DataFrame pandas, dont les noms de colonnes deviennent alors les noms de variables ; `y` un tableau 1-D ou une seule colonne.
+   docs/fr/utilisation.md 142: **Reproductibilité.** Avec le même `seed`, les mêmes données et les mêmes réglages, un ajustement rend le même modèle d'un lancement à l'autre, sans fixer `PYTHONHASHSEED` (nécessaire jusqu'à la 0.7).
+   docs/fr/utilisation.md 158: **Scripts et îles parallèles.** Sur une machine à quatre cœurs ou plus, les îles tournent dans des processus parallèles. Ces processus sont démarrés en mode `spawn` sur tous les systèmes (Linux compri
+
+666 blocks of figures in 33 documents; 146 of them from a source where V1 can act or acted

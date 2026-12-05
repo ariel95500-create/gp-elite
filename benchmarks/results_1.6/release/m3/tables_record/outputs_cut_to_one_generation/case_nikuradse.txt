@@ -1,0 +1,5 @@
+seed 0: /home/user/rel16_m3_tables/out/run/case_nikuradse/out/nikuradse_seed0.txt
+seed 1: /home/user/rel16_m3_tables/out/run/case_nikuradse/out/nikuradse_seed1.txt
+seed 2: /home/user/rel16_m3_tables/out/run/case_nikuradse/out/nikuradse_seed2.txt
+seed 3: /home/user/rel16_m3_tables/out/run/case_nikuradse/out/nikuradse_seed3.txt
+seed 4: /home/user/rel16_m3_tables/out/run/case_nikuradse/out/nikuradse_seed4.txt

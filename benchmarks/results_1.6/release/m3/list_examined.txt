@@ -1,0 +1,38 @@
+M3 of ../../PLAN_RELEASE_1.6.md: the list of the public figures, examined
+before any figure is measured again (5 December 2026, after prepare.sh ran
+from 286b59f at 02:17 to 02:42 UTC).
+
+The list (public_figures.txt): 666 blocks of figures in 33 documents, the
+scope of the plan: the two READMEs, LIMITATIONS.md and its French version,
+the 16 pages of docs/ (8 in English, 8 in French), the README of the case
+studies, the paper, and the 11 notebooks. The other pages of the repository
+(CHANGELOG.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md,
+DOSSIER_BUG_ROBUST.md and the two RELEASE_v0.x_INSTRUCTIONS.md) are records
+or rules, not public figures of the release.
+
+The sources where V1 can act on a table, and where their figures are
+measured again:
+- TF78 and TF78 under units (5 tables of more than six columns of one sign
+  each), TF78N and TF78N under units (10 each), TR25 (48 tables of 300 past
+  the limits): measured with 1.5.1 beside 1.6.0 in M2 (../m2/compare.txt);
+- Dvar, k20u and TF78 with added variables (122 tables of 123): measured in
+  M2 the same way;
+- point 9 of LIMITATIONS.md, the cell of 20 added variables at ten times
+  the time: run_cell_10T.sh, after this list is committed.
+
+Where V1 acted in the commands of the pages (tables_record/tables.jsonl):
+only in benchmarks/robustness_check.py, 3 times, all on its case
+twenty_columns_two_used (96 training rows, 20 columns of one sign, the
+binomial finder past its limit of 6). No document quotes that case: the
+robustness check is quoted in point 5 of the limits (both languages) for
+its case wide_dynamic_range, and its cases behind the usage pages have one
+or two columns; on all of these V1 never acted. Nothing is measured again
+for it.
+
+The commands: 48, all exit 0 but time_limit (benchmarks/
+time_limit_check.py, exit 1): 13 of its 16 checks pass with every fit cut
+to one generation; the three that fail (time_limit_reached in sequence and
+in parallel, and the diagnostic GPEliteRegressor exposes) need a fit that
+reaches its budget, which a fit of one generation does not. Its tables are
+recorded (4 columns at most, V1 never acted); no figure is read from these
+runs.

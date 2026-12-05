@@ -1,0 +1,20 @@
+GP_ELITE 1.6.0
+1.00009e-12
+ 10 générations : MSE = 3.631e-01   taille = 1   (0 s)
+ 30 générations : MSE = 3.631e-01   taille = 1   (0 s)
+ 60 générations : MSE = 3.631e-01   taille = 1   (0 s)
+outillage prêt
+sans stigmergie : 3.631e-01
+avec            : 3.631e-01
+rapport         : x1.00
+seed 0 : sans=3.631e-01  avec=3.631e-01  SANS gagne
+seed 1 : sans=3.613e-01  avec=3.613e-01  SANS gagne
+seed 2 : sans=3.044e-01  avec=3.044e-01  SANS gagne
+seed 3 : sans=4.069e-01  avec=4.069e-01  SANS gagne
+seed 4 : sans=3.212e-01  avec=3.212e-01  SANS gagne
+
+la stigmergie gagne sur 0 jeux sur 5
+p = 0.062
+on ne peut rien conclure
+unités de la constante : [kg / s^2]
+valeur                 : 250.0
