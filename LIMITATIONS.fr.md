@@ -91,6 +91,33 @@ elle, aux variations près que le budget de 30 s produit d'une campagne à l'aut
 (plus haut). Le point 9 ajoute ce que l'étude de taille de la 1.5 a mesuré sur la
 1.4.0.
 
+La version 1.6 laisse les chercheurs de graines choisir leurs colonnes sur une
+table de plus de six colonnes d'un même signe ou de plus de huit colonnes. Sur
+les autres, les chercheurs sont ceux de la 1.5.1, opération pour opération, et
+là où aucune version n'atteint son budget de temps, la formule enregistrée,
+l'erreur sur les lignes de test et `formula_exact` sont ceux de la 1.5.1, au bit
+près (780 ajustements de la mesure de sortie). Mesurée à côté de la 1.5.1 pour
+la sortie de la 1.6 (`benchmarks/results_1.6/release/`, les chiffres dans
+`m2/limits_figures.txt`), sur une machine plus lente que celle des sorties
+précédentes, où un ajustement qui va jusqu'à son budget fait moins de
+générations, les deux versions donnent les mêmes chiffres, ou des chiffres qui
+bougent comme d'une campagne à l'autre. Les chiffres de la 1.6.0 viennent en
+premier :
+- 168 lois exactes sur 205 sur le banc de décision contre 170 (les deux
+  ajustements qui changent de statut sont allés jusqu'à leur budget avec les
+  deux versions), et les mêmes cinq équations jamais retrouvées ; avec les
+  unités, 174 avec les deux, et quatre équations jamais retrouvées ;
+- 150 et 94 structures sous bruit avec les deux ;
+- sur le jeu de test, 212 lois exactes sur 390 avec les deux (202 et 10 sur ses
+  parties principale et bonus), 33 de ses équations jamais retrouvées, et 8
+  ajustements de Strogatz exacts sur 70 avec les deux ;
+- 11 effondrements sur 65 avec les deux (le pire à −233), et 64 sur 250 sur le
+  jeu de test avec les deux (37 standardisés, 27 dans leurs propres unités) ;
+- 8 formules qui s'écartent sur 130 avec les deux, et 63 sur 500 avec les deux.
+
+Ce que la 1.6 change, c'est le point 9 : les variables qui ne jouent aucun rôle
+dans la loi.
+
 ## 1. Les lois qu'il manque encore
 
 Sur les 41 équations, le moteur rend la loi exacte dans 163 ajustements sur 205
@@ -283,10 +310,19 @@ sur les 41 équations de Feynman du banc de décision sans bruit, cinq graines,
 - **les variables qui ne jouent aucun rôle dans la loi :** avec 5, 10 et 20
   ajoutées à 1 000 lignes, 144, 139 et 108 lois exactes contre 168, et dix fois
   plus de temps donne 120 : des 61 ajustements perdus avec 20 ajoutées, 10
-  reviennent, 4 autres deviennent exacts et 2 sont perdus. Les chercheurs de graines limitent leurs
-  combinaisons de colonnes quand les colonnes augmentent, et perdent un tiers de
-  leurs lois avec 20 ajoutées ; 26 formules rendues utilisent une variable
-  ajoutée.
+  reviennent, 4 autres deviennent exacts et 2 sont perdus. Les chercheurs de
+  graines de la 1.4 limitent leurs combinaisons de colonnes quand les colonnes
+  augmentent, et perdent un tiers de leurs lois avec 20 ajoutées ; 26 formules
+  rendues utilisent une variable ajoutée. Depuis la 1.6, ils classent les
+  colonnes au-delà de leurs limites : dans la mesure de sortie de la 1.6.0, à
+  côté de la 1.5.1, 157, 160 et 154 lois exactes contre 141, 139 et 105, les
+  graines trouvant dès la première génération, dans chaque cellule, les 150
+  lois qu'elles trouvent sans variables ajoutées (1.5.1 : 135, 130 et 100). Les
+  lois encore perdues sont certaines de celles que la recherche trouve après la
+  première génération ; dix fois plus de temps donne 157 avec 20 ajoutées, les
+  mêmes 150 dès la première génération et 7 après. Avec 20 ajoutées, 22 formules
+  rendues utilisent une variable ajoutée, contre 28 pour la 1.5.1, et 6 avec dix
+  fois plus de temps (`benchmarks/results_1.6/release/m3/point9.txt`).
 
 Au-delà de ces tailles, rien n'est mesuré. Il n'est pas fait pour les suites
 chaotiques, ni pour les grands jeux de données où la précision brute compte plus

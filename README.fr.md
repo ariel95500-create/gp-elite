@@ -90,27 +90,32 @@ résultat et la reproductibilité.
 
 ## Ce qu'il trouve, mesuré
 
-Dans la mesure de sortie de la 1.4.0, cinq seeds et 30 s par ajustement, contre
-la 1.3.0 mesurée à côté
-([`benchmarks/results_1.4/release/`](benchmarks/results_1.4/release/)) :
+Dans la mesure de sortie de la 1.6.0, cinq seeds et 30 s par ajustement, contre
+la 1.5.1 mesurée à côté
+([`benchmarks/results_1.6/release/`](benchmarks/results_1.6/release/)) :
 
-| | 1.3.0 | 1.4.0 |
+| | 1.5.1 | 1.6.0 |
 |---|---|---|
-| 41 équations de Feynman : loi exacte (sur 205 ajustements) | 171 | 171 |
-| les mêmes avec 1 % de bruit : structure de la loi (sur 205) | 116 | 152 |
-| les mêmes avec 10 % de bruit : structure de la loi (sur 205) | 87 | 95 |
+| 41 équations de Feynman : loi exacte (sur 205 ajustements) | 170 | 168 |
+| les mêmes avec 1 % de bruit : structure de la loi (sur 205) | 150 | 150 |
+| les mêmes avec 10 % de bruit : structure de la loi (sur 205) | 94 | 94 |
 | les 41 avec leurs unités physiques : loi exacte (sur 205) | 174 | 174 |
-| modèles rendus sous unités qui passent l'audit des unités | 1 161 sur 1 161 | 1 161 sur 1 161 |
+| les 41 avec 20 variables ajoutées qui ne jouent aucun rôle dans la loi : loi exacte (sur 205) | 105 | 154 |
+| modèles rendus sous unités qui passent l'audit des unités | 1 366 sur 1 366 | 1 366 sur 1 366 |
 
-La 1.4 place plus de graines tolérantes au bruit au début de la recherche, des
-formes que ses chercheurs ajustent aux données : d'où les gains sous bruit
-([nouveautés](docs/fr/caracteristiques.md#nouveautés), [CHANGELOG](CHANGELOG.md)).
-La 1.5 ne change aucun modèle : elle organise le moteur en modules et, à graine
-égale et travail égal, rend les modèles de la 1.4.0, au bit près, à la même
-vitesse ; ces chiffres valent donc pour elle, aux variations près qu'un budget
-de 30 s par ajustement produit entre deux campagnes d'une même version (jusqu'à
-trois ajustements sur ces suites)
-([comment le moteur est organisé](docs/fr/architecture.md)).
+La 1.6 laisse les chercheurs de graines choisir leurs colonnes : sur une table
+de nombreuses colonnes, ils classent les colonnes selon la part de la cible que
+chacune explique, et les graines placées avant la recherche retrouvent
+désormais les lois qu'elles trouvent sans les variables ajoutées, toutes les 150
+avec 20 ajoutées contre 100 pour la 1.5.1
+([nouveautés](docs/fr/caracteristiques.md#nouveautés),
+[limites, point 9](LIMITATIONS.fr.md#9-la-taille-et-la-nature-des-données)).
+Jusqu'à six colonnes, les chercheurs sont ceux de la 1.5.1, opération pour
+opération : les autres lignes ne diffèrent que là où un ajustement va jusqu'à
+son budget de 30 s, comme deux ajustements de F41. La mesure a tourné sur une
+machine plus lente que celle des sorties précédentes, où un tel ajustement fait
+moins de générations : sur l'ancienne machine, la 1.4.0 trouvait 171 lois
+exactes de F41 ([CHANGELOG](CHANGELOG.md)).
 
 La structure de la loi est retrouvée quand le modèle rendu, ses constantes
 réajustées sur les données sans bruit, reproduit la loi. Sur 15 équations de

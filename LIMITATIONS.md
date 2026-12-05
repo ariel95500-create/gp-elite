@@ -82,6 +82,31 @@ equal work it returns the models of 1.4.0, bit for bit
 within what the budget of 30 s moves from one campaign to the next (above).
 Point 9 adds what the size study of 1.5 measured on 1.4.0.
 
+Version 1.6 lets the seed finders choose their columns on a table of more
+than six columns of one sign or more than eight columns. On the others the
+finders are those of 1.5.1, operation for operation, and where neither
+version reaches its time budget the recorded formula, the error on the test
+rows and `formula_exact` are those of 1.5.1, to the bit (780 fits of the
+release measurement). Measured beside 1.5.1 for the release of 1.6
+(`benchmarks/results_1.6/release/`, the figures in `m2/limits_figures.txt`),
+on a machine slower than that of the earlier releases, where a fit that runs
+to its budget makes fewer generations, the two versions give the same
+figures, or figures that move as they do from one campaign to the next. The
+figures of 1.6.0 are given first:
+- 168 exact laws of 205 on the decision bench against 170 (the two fits that
+  change status ran to their budget with both versions), and the same five
+  equations never recovered; under units, 174 with both, and four equations
+  never recovered;
+- 150 and 94 structures under noise with both;
+- on the test set, 212 exact laws of 390 with both (202 and 10 on its main
+  and bonus parts), 33 of its equations never recovered, and 8 exact
+  Strogatz fits of 70 with both;
+- 11 collapses of 65 with both (the worst to −233), and 64 of 250 on the
+  test set with both (37 standardised, 27 in their own units);
+- 8 departing formulas of 130 with both, and 63 of 500 with both.
+
+What 1.6 changes is point 9, the variables that play no part in the law.
+
 ## 1. Laws it still misses
 
 On the 41 equations, the engine returns the exact law in 163 fits of 205 (0.9.0:
@@ -257,9 +282,18 @@ bench without noise, five seeds, 30 s per fit:
 - **variables that play no part in the law:** with 5, 10 and 20 of them added to
   1,000 rows, 144, 139 and 108 exact laws against 168, and ten times the time
   gives 120: of the 61 fits lost with 20 added, 10 come back, 4 others become
-  exact and 2 are lost. The seed finders limit their combinations of columns
-  as the columns grow, and lose a third of their laws with 20 added; 26
-  returned formulas take in an added variable.
+  exact and 2 are lost. The seed finders of 1.4 limit their combinations of
+  columns as the columns grow, and lose a third of their laws with 20 added;
+  26 returned formulas take in an added variable. Since 1.6 they rank the
+  columns past their limits: in the release measurement of 1.6.0, beside
+  1.5.1, 157, 160 and 154 exact laws against 141, 139 and 105, the seeds
+  finding at the first generation, in every cell, the 150 laws they find
+  without added variables (1.5.1: 135, 130 and 100). The laws still lost are
+  some of those the search finds after the first generation; ten times the
+  time gives 157 with 20 added, the same 150 at the first generation and 7
+  after it. With 20 added, 22 returned formulas take in an added variable,
+  against 28 for 1.5.1, and 6 at ten times the time
+  (`benchmarks/results_1.6/release/m3/point9.txt`).
 
 Beyond these sizes nothing is measured. It is not meant for chaotic sequences,
 nor for large datasets where raw accuracy matters more than a formula you can
