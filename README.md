@@ -104,16 +104,18 @@ In the release measurement of 1.6.0, five seeds and 30 s per fit, against
 | the 41 with 20 added variables that play no part in the law: exact law (of 205) | 105 | 154 |
 | models returned under units that pass the audit of units | 1,366 of 1,366 | 1,366 of 1,366 |
 
-1.6 lets the seed finders choose their columns: on a table of many columns,
-they rank the columns by how much of the target each one explains, and the
+1.6 lets the seed finders choose their columns: on a table of many columns
+of one sign, they rank them by how much of the target each one explains, and the
 seeds placed before the search now find the laws they find without the added
 variables, all 150 of them with 20 added against 100 for 1.5.1
 ([what's new](https://github.com/ariel95500-create/gp-elite/blob/main/docs/features.md#whats-new),
 [limits, point 9](https://github.com/ariel95500-create/gp-elite/blob/main/LIMITATIONS.md#9-size-and-kind-of-data)).
-Up to six columns the finders are those of 1.5.1, operation for operation:
+Up to six columns of one sign the finders are those of 1.5.1, operation for
+operation:
 the other rows differ only where a fit runs to its budget of 30 s, as two
 fits of F41 do. The measurement ran on a machine slower than that of the
-earlier releases, where such a fit makes fewer generations: on the earlier
+earlier releases, where such a fit makes fewer generations (a median of 72.5
+against 112 on F41, [`machines.txt`](https://github.com/ariel95500-create/gp-elite/blob/main/benchmarks/results_1.6/release/m2/machines.txt)): on the earlier
 machine, 1.4.0 found 171 exact laws of F41
 ([CHANGELOG](https://github.com/ariel95500-create/gp-elite/blob/main/CHANGELOG.md)).
 

@@ -79,7 +79,8 @@ and with units in 37 and 33 against 35 and 32.
 The change of 1.6 was decided the same way
 ([`benchmarks/results_1.6/`](https://github.com/ariel95500-create/gp-elite/tree/main/benchmarks/results_1.6)).
 Measured beside 1.5.1 for the release of 1.6, on a machine slower than that of
-the earlier releases, where a fit run to its budget makes fewer generations,
+the earlier releases, where a fit run to its budget makes fewer generations
+([`machines.txt`](https://github.com/ariel95500-create/gp-elite/blob/main/benchmarks/results_1.6/release/m2/machines.txt)),
 both versions recover on the frozen set 212 exact laws of 390 on its Feynman
 equations and 224 with units, 8 exact fits of 70 on its Strogatz systems, and
 under noise the structure in 37 and 28 fits of 78, and with units in 37 and

@@ -104,17 +104,19 @@ la 1.5.1 mesurée à côté
 | modèles rendus sous unités qui passent l'audit des unités | 1 366 sur 1 366 | 1 366 sur 1 366 |
 
 La 1.6 laisse les chercheurs de graines choisir leurs colonnes : sur une table
-de nombreuses colonnes, ils classent les colonnes selon la part de la cible que
-chacune explique, et les graines placées avant la recherche retrouvent
+de nombreuses colonnes d'un même signe, ils les classent selon la part de la
+cible que chacune explique, et les graines placées avant la recherche retrouvent
 désormais les lois qu'elles trouvent sans les variables ajoutées, toutes les 150
 avec 20 ajoutées contre 100 pour la 1.5.1
 ([nouveautés](docs/fr/caracteristiques.md#nouveautés),
 [limites, point 9](LIMITATIONS.fr.md#9-la-taille-et-la-nature-des-données)).
-Jusqu'à six colonnes, les chercheurs sont ceux de la 1.5.1, opération pour
-opération : les autres lignes ne diffèrent que là où un ajustement va jusqu'à
+Jusqu'à six colonnes d'un même signe, les chercheurs sont ceux de la 1.5.1,
+opération pour opération : les autres lignes ne diffèrent que là où un ajustement va jusqu'à
 son budget de 30 s, comme deux ajustements de F41. La mesure a tourné sur une
 machine plus lente que celle des sorties précédentes, où un tel ajustement fait
-moins de générations : sur l'ancienne machine, la 1.4.0 trouvait 171 lois
+moins de générations (une médiane de 72,5 contre 112 sur F41,
+[`machines.txt`](benchmarks/results_1.6/release/m2/machines.txt)) : sur
+l'ancienne machine, la 1.4.0 trouvait 171 lois
 exactes de F41 ([CHANGELOG](CHANGELOG.md)).
 
 La structure de la loi est retrouvée quand le modèle rendu, ses constantes

@@ -57,24 +57,35 @@ release commit at the end, as for the earlier releases.
 
 The machine of the restart is slower than the earlier one. It reports an
 "Intel(R) Xeon(R) Processor @ 2.10GHz" (BogoMIPS 4200, L3 260 MiB,
-`rebuild/machine_20261204T1110.txt`), where the machine of M1 and of the
-campaigns of 1.5 and 1.6 reported an "Intel(R) Xeon(R) Processor" (BogoMIPS
-5400, L3 480 MiB, `../../results_1.5/size/machine_20261123T2111.txt`), both
-with AVX2 and AVX-512 and 4 cores. TP took 47 minutes on it, against 30 in
-the run that was lost. A fit that runs to its budget of 30 s makes fewer
-generations there, for both versions alike, since M2 runs them side by side.
+`rebuild/machine_20261204T1110.txt`). M1 and the campaign of V1 recorded the
+model name of theirs only, "Intel(R) Xeon(R) Processor" (`M1.log`,
+`../v1/campaign/campaign.log`), the name under which the size study of 1.5
+and the releases of 1.3 and 1.4 recorded BogoMIPS 5400 and L3 480 MiB
+(`../../results_1.5/size/machine_20261123T2111.txt`); all with AVX2 and
+AVX-512 and 4 cores. TP took 47 minutes on it, against 30 in the run that
+was lost. On the same jobs and the same engines, a fit that runs to its
+budget of 30 s makes fewer generations there, never more: a median of 72.5
+against 112 on F41, and of 65 against 87 in Dvar with 20 added variables
+(`m2/machines.txt`, from the release of 1.4 and the campaign of V1); the
+counts of the same suites are lower there by 0 to 4 fits. M2 runs both
+versions side by side on it.
 
 The container stopped twice more while a measurement ran, its disk kept:
-about 13:18 UTC on 4 December (back at 13:49) and about 03:16 UTC on 5
-December (back at 03:54); and it was resumed with its disk at 02:17 and
-14:52 UTC on 5 December, with nothing running. Each time the measurement was
+about 13:18 UTC on 4 December (back at 13:49:31, `m2/driver.log`) and after
+03:17 UTC on 5 December (the cell wrote a record at 03:17:13; back at
+03:54:55, read with `uptime -s` at the time). It also came back with its
+disk at 02:17 and 14:52 UTC on 5 December with nothing running (read with
+`uptime -s` at the time; the second is in `m5/after/uptime.txt`). Each time the measurement was
 started again where its records stop (`m2/resume.sh`, `m3/resume_cell.sh`):
 the jobs under way at a stop were run again from their start, and M2 held
 the same 244 jobs with both engines when it stopped. Its records were copied
-into the repository about every 45 minutes, whole lines and unread
-(`m2/save_partial.py`, `m3/save_partial.py`). Why the container stopped is
-not known; from 13:50 on, a task waiting in the background was kept running,
-renewed every 30 minutes.
+into the repository about every 45 minutes during M2, and at 03:55 and 04:25
+during the cell of M3, whole lines and unread (`m2/save_partial.py`,
+`m3/save_partial.py`). Why the container stopped is not known. The
+explanation given in 8be2ddb, a task waiting in the background, is not
+established: such a task was kept from 13:50 on, renewed every 30 minutes,
+and the container still stopped on 5 December, a few minutes after one of
+them had expired (at 03:14) and before the next was started.
 
 ## M2, campaign R paired with 1.5.1 (4 December 11:13 to 5 December 02:10 UTC)
 
@@ -119,6 +130,26 @@ started 1.2 s later and ended at its budget on the form of that seed.
 `m2/limits_figures.txt` gives the figures of the pages of the limits, read
 by `../../results_1.3/release/m2/limits_figures.py`.
 
+`compare.txt` leaves out two things the plan asks to report beside the
+criteria (M5, review 1, finding 3): the binomial seeds, and the exact laws
+by equation for every equation. `m2/added_by_equation.txt` gives them for
+the added variables: the binomial seeds, read from the trace of each record,
+go from 0 to 40 fits of 205 with 20 added variables (k20 and k20u), from 30
+to 40 with 5 and with 10, and in TF78 with 10 and 20 added from 12 to 12 and
+from 1 to 12; and it lists every returned formula that takes in an added
+variable (90 for 1.5.1, 70 for 1.6.0). The records of the benches of 1.4
+hold no binomial seed, so it cannot be reported there.
+
+The rule that `table_columns.py` and the list of M3 use for "V1 can act",
+more than six columns of one sign or more than eight columns, is wider than
+the code (review 1, finding 1): the elementary finders, as the binomial one,
+use only the columns of one sign, the one call on every column belonging to
+E2, off by default (`gp_elite/seeds.py`, `gp_elite/state.py`), so V1 acts
+only past six columns of one sign. Of the 45 tables of more than six columns
+in `compare.txt`, it can act on 32, not 38. The lists were wider than
+needed, which changes no criterion: the identity of M2 is checked on the
+tables of at most six columns.
+
 ## M3, the public figures V1 can move (5 December)
 
 - **The list, before any figure was measured again** (`m3/prepare.sh` from
@@ -157,6 +188,26 @@ listed by the plan; its counts would otherwise be wrong for 1.6.0. No page
 described mode 5 of the console, so C11 and C12 are in the part of the
 usage that describes the console.
 
-## M4, M5 and gate 18
+## M4, tests (5 December, 15:00 to 15:21 UTC)
 
-To come.
+`m4/run.sh`: the 353 tests of 01a4849, those of the candidate, against the
+wheel 393d7f68... installed alone in a fresh environment for each Python,
+with the pins of the M4 of 1.4: 353 passed under 3.9.25, 3.11.18 and 3.14.6
+(`m4/summary.txt`, `m4/pytest_*.txt`, the packages in
+`m4/requirements_*.txt`); `twine check --strict` passes on the wheel and the
+source archive (`m4/twine_check.txt`). The Tests workflow passed on 3353b2b
+(run 596, read from GitHub); on the commit of the release it is checked at
+the end.
+
+## M5, two independent reviews
+
+Review 1, the claims of the documents against the records
+(`m5/review1_report.md`, its scripts and ledger in `m5/review1/`): 179
+claims checked, 403 quotations of figures recomputed, every figure equal to
+its record; 12 findings, each corrected or answered in `M5_review1.md`.
+Review 2 comes after the corrections.
+
+## Gate 18
+
+To come. `CITATION.cff` keeps the date of 1.5.1, and the paper its date of 23
+November, until gate 18 sets the date of 1.6.0.

@@ -83,14 +83,15 @@ within what the budget of 30 s moves from one campaign to the next (above).
 Point 9 adds what the size study of 1.5 measured on 1.4.0.
 
 Version 1.6 lets the seed finders choose their columns on a table of more
-than six columns of one sign or more than eight columns. On the others the
-finders are those of 1.5.1, operation for operation, and where neither
+than six columns of one sign; they use only the columns that keep one sign,
+so it does nothing on columns that change sign, standardised data for
+instance. On the others the finders are those of 1.5.1, operation for operation, and where neither
 version reaches its time budget the recorded formula, the error on the test
 rows and `formula_exact` are those of 1.5.1, to the bit (780 fits of the
 release measurement). Measured beside 1.5.1 for the release of 1.6
 (`benchmarks/results_1.6/release/`, the figures in `m2/limits_figures.txt`),
 on a machine slower than that of the earlier releases, where a fit that runs
-to its budget makes fewer generations, the two versions give the same
+to its budget makes fewer generations (`m2/machines.txt`), the two versions give the same
 figures, or figures that move as they do from one campaign to the next. The
 figures of 1.6.0 are given first:
 - 168 exact laws of 205 on the decision bench against 170 (the two fits that
@@ -285,8 +286,8 @@ bench without noise, five seeds, 30 s per fit:
   exact and 2 are lost. The seed finders of 1.4 limit their combinations of
   columns as the columns grow, and lose a third of their laws with 20 added;
   26 returned formulas take in an added variable. Since 1.6 they rank the
-  columns past their limits: in the release measurement of 1.6.0, beside
-  1.5.1, 157, 160 and 154 exact laws against 141, 139 and 105, the seeds
+  columns past their limits: in the release measurement of 1.6.0, on a
+  machine slower than that of the size study, beside 1.5.1, 157, 160 and 154 exact laws against 141, 139 and 105, the seeds
   finding at the first generation, in every cell, the 150 laws they find
   without added variables (1.5.1: 135, 130 and 100). The laws still lost are
   some of those the search finds after the first generation; ten times the

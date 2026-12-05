@@ -1,0 +1,214 @@
+Claims ledger of review 1 of M5, release 1.6.0, HEAD 3353b2b047279cde9fe6ed4f3cc322c7c06536e3
+One claim per line: id | where (file:lines at HEAD) | the claim, quoted or summarised | verdict | evidence.
+Verdicts: OK-R (recomputed from the raw records by the scripts of this folder, equal), OK (checked against a
+record, a log, the code or git, equal), WRONG, UNBACKED (no committed record says it), IMPRECISE (says more
+or other than the records or the code), MISLEADING (true figures, wording a reader can misread), STALE, GAP
+(the plan asks for it, the records do not show it). Script outputs: recompute_m2.txt, recompute_point9.txt,
+recompute_other.txt, machines.txt, timeline.txt, v1_trigger.txt, en_fr_numbers.txt, ci_runs.txt.
+
+== README.md
+RM01 | README.md:77-79 | "Without seed=, a fit is seeded with 0: on the same machine, the same call on the same data returns the same formula" | OK | gp_elite/api.py:696, 789 (_base_seed = 0), 823-825 (cfg.SEED and the generators seeded with 0 before each restart); without time_limit no deadline enters the fit (final_choice.py:445-446); results_1.5/release/audit/check_api.txt C2 (seed=None twice, same model); M1_A1.txt M_twice same
+RM02 | README.md:94-96 | "release measurement of 1.6.0, five seeds and 30 s per fit, against 1.5.1 measured beside it" | OK | m2/driver.log, m2/compare.txt; seeds 0-4 in the records
+RM03 | README.md:100 | F41 exact 170 (1.5.1), 168 (1.6.0) of 205 | OK-R | recompute_m2.txt
+RM04 | README.md:101 | F41N1 structure 150, 150 | OK-R | recompute_m2.txt
+RM05 | README.md:102 | F41N10 structure 94, 94 | OK-R | recompute_m2.txt
+RM06 | README.md:103 | U41 exact 174, 174 | OK-R | recompute_m2.txt
+RM07 | README.md:104 | 20 added variables, exact 105, 154 of 205 | OK-R | recompute_m2.txt (k20)
+RM08 | README.md:105 | units audit 1,366 of 1,366 with both | OK-R | recompute_m2.txt (1,161 of the benches + 205 of k20u, units_ok)
+RM09 | README.md:107-109 | "they rank the columns by how much of the target each one explains" | OK | gp_elite/seeds.py:382-438
+RM10 | README.md:109-110 | seeds find the laws they find without added variables, "all 150 of them with 20 added against 100 for 1.5.1" | OK-R | recompute_point9.txt (k20 first 150 = the 150 of r1000; 1.5.1 100)
+RM11 | README.md:113 | "Up to six columns the finders are those of 1.5.1, operation for operation" | OK | seeds.py:441-446, 1152, 1284 (no ranking at or below the limits); tests/test_v1_columns.py:145-160
+RM12 | README.md:113-115 | "the other rows differ only where a fit runs to its budget of 30 s, as two fits of F41 do" | OK-R | recompute_m2.txt (I.16.6 s1, II.2.42 s2, budget True/True); other rows equal
+RM13 | README.md:115-116 | "a machine slower than that of the earlier releases" | OK | rebuild/machine_20261204T1110.txt (BogoMIPS 4200) against results_1.4/release/m2/machine_*.txt and results_1.3 (5400); TP 46.5 min against 30 (timeline.txt, m2/driver_first_run.log)
+RM14 | README.md:116-117 | "where such a fit makes fewer generations" | UNBACKED (true when recomputed) | no committed record compares generations across machines; machines.txt: same jobs of 1.5.1, median generations at budget 86.5->65.5, 89.5->66, 87->65, 69->51; 1.4.0->1.5.1 F41 112->72.5 | finding 2
+RM15 | README.md:117-118 | "on the earlier machine, 1.4.0 found 171 exact laws of F41" | OK-R | recompute_other.txt (results_1.4/release/m2/campaignR_1.4.0.jsonl: 171)
+RM16 | README.md:122 | "GP_ELITE returns 15 exact laws against 6" | OK (not measured again) | old figure (paper.md:129-130: versions 1.0.0 to 1.4.0); m3/tables_record: duel tables at most 4 columns, V1 cannot act
+RM17 | README.md:18-33 | Kepler figures (8 points, R2 1.000000, 0.00279171 + 0.999396 * a * sqrt(a)) | OK (not measured again) | one column, V1 cannot act (m3/tables_record readme_kepler)
+RM18 | README.md:45 | "Python 3.9 to 3.14" | OK | m4/summary.txt (3.9.25, 3.11.18, 3.14.6, 353 passed)
+RM19 | README.md:130-131 | "for 1.4, four changes were measured and three were not adopted" | OK (old, unchanged) | results_1.4
+
+== README.fr.md (each line against README.md, sentence by sentence)
+RF01 | README.fr.md:76-78 | seed=None sentence | OK, same as RM01 | text equivalent
+RF02 | README.fr.md:93-95 | "Dans la mesure de sortie de la 1.6.0 ... contre la 1.5.1 mesurée à côté" | OK, same as RM02 |
+RF03 | README.fr.md:99-104 | the table, 170/168, 150/150, 94/94, 174/174, 105/154, 1 366 sur 1 366 | OK-R, same as RM03-RM08 | en_fr_numbers.txt (no number in one language only)
+RF04 | README.fr.md:106-110 | "toutes les 150 avec 20 ajoutées contre 100 pour la 1.5.1" | OK-R, same as RM10 |
+RF05 | README.fr.md:113-115 | "Jusqu'à six colonnes ... comme deux ajustements de F41" | OK-R, same as RM11-RM12 |
+RF06 | README.fr.md:115-117 | "machine plus lente ... où un tel ajustement fait moins de générations" | UNBACKED (true when recomputed), same as RM14 | finding 2
+RF07 | README.fr.md:117-118 | "la 1.4.0 trouvait 171 lois exactes de F41" | OK-R, same as RM15 |
+RF08 | README.fr.md:121-124 | "15 lois exactes contre 6" | OK (not measured again), same as RM16 |
+
+== CHANGELOG.md, ## 1.6.0
+CH01 | CHANGELOG.md:5-6 | "Most exact laws are found at the first generation, from the seeds placed before it" | OK-R | F41 150 of 168, TF78 205 of 212 exact with generations <= 1 (computed from campaignR_1.6.0.jsonl)
+CH02 | CHANGELOG.md:6-8 | "Past six columns of one sign for the binomial finder, and past eight columns for the elementary one, 1.5.1 limited the combinations" | IMPRECISE | the elementary finder limits at eight columns of one sign (seeds.py:1363-1376, 1388-1409); only the E2 exponential, off by default, counts every column (seeds.py:1284, 1440; state.py:47); v1_trigger.txt | finding 1
+CH03 | CHANGELOG.md:8-9 | "from 23 columns the binomial finder gave up" | OK | seeds.py:359-369, _BINOM_MAX_LIB 4096: 4n + 8n(n-1) is 3,784 at 22 columns and 4,140 at 23
+CH04 | CHANGELOG.md:9-11 | "1.6 ranks the columns by how much of the target each one explains alone among the others, and adds the forms of three columns among those ranked first" | OK | seeds.py:382-446, 496-501, 727-730
+CH05 | CHANGELOG.md:11-12 | "Below their limits the finders are those of 1.5.1, operation for operation" | OK | as RM11
+CH06 | CHANGELOG.md:12-18 | campaign: 108 -> 156 of 205, 283 -> 320 of 410, 199 -> 255 of 328 | OK-R | recompute_other.txt (v1/campaign/dvar_A, dvar_B, conf_A, conf_B)
+CH07 | CHANGELOG.md:18-22 | 3,092 fits of the benches, 976 with added variables, 800 of TP and TPT10 | OK-R | recompute_m2.txt (4,868 per version)
+CH08 | CHANGELOG.md:24-25 | 157, 160 and 154 of 205 against 141, 139 and 105 | OK-R | recompute_m2.txt
+CH09 | CHANGELOG.md:25-26 | 157 against 110 with 20 added and units | OK-R | recompute_m2.txt (k20u)
+CH10 | CHANGELOG.md:26-28 | "in every cell the seeds find at the first generation the 150 laws they find without added variables, where those of 1.5.1 find 135, 130 and 100" | OK-R | recompute_point9.txt (sets equal to r1000's 150 in k5, k10, k20, and in k20u)
+CH11 | CHANGELOG.md:28 | "the start of a fit takes 1.4 to 1.5 times as long" | IMPRECISE | true in k5, k10, k20 (1.394, 1.495, 1.368); 0.570 in k20u named in the same bullet, 1.671 in tfk10, 0.491 in tfk20 (recompute_m2.txt) | finding 5
+CH12 | CHANGELOG.md:29 | "At ten times the time, 1.6.0 gives 157 with 20 added" | OK-R | recompute_point9.txt
+CH13 | CHANGELOG.md:30-32 | tables of at most six columns, no budget reached: formula, test error, formula_exact to the bit (780 fits) | OK-R | recompute_m2.txt (780, 0 differ; 4 of the 780 have a formula recorded to its first 160 characters, their size, error, r2 and generations equal too)
+CH14 | CHANGELOG.md:32-33 | "the 400 models of the TP diagnostic are those of 1.5.1, at the same median time" | OK-R | recompute_m2.txt (400 same recorded formula; 11.065/11.105 s, 13.030/13.020 s)
+CH15 | CHANGELOG.md:34-36 | 168 of 205 against 170, two fits at their budget with both; 174 with units with both | OK-R | recompute_m2.txt
+CH16 | CHANGELOG.md:36-37 | structure 150 and 94, and 150 and 93 with units, with both | OK-R | recompute_m2.txt
+CH17 | CHANGELOG.md:37 | "the real data give the same figures" | OK-R | recompute_m2.txt (R6 0.809459, 11 collapses, worst -232.537, 8 of 130; TR25 0.746642, 64 of 250, 63 of 500, both versions)
+CH18 | CHANGELOG.md:38-39 | 1,366 models under units passed the audit | OK-R | recompute_m2.txt
+CH19 | CHANGELOG.md:40-41 | frozen: 212 of 390, 224 with units, 8 of 70 Strogatz, with both | OK-R | recompute_m2.txt
+CH20 | CHANGELOG.md:42-43 | TF78N 37 and 28 of 78, with units 37 and 31, with both | OK-R | recompute_m2.txt
+CH21 | CHANGELOG.md:43-44 | TPT10 the law in 107 and 103 fits of 200 with both | OK-R | recompute_m2.txt
+CH22 | CHANGELOG.md:44-46 | TF78 with added variables 40 vs 41 (10 added), 40 vs 29 (20 added) | OK-R | recompute_m2.txt
+CH23 | CHANGELOG.md:48-49 | "a machine slower than that of the earlier releases" | OK | as RM13
+CH24 | CHANGELOG.md:49-50 | "a fit that runs to its budget of 30 s makes fewer generations there" | UNBACKED (true when recomputed) | as RM14 | finding 2
+CH25 | CHANGELOG.md:50-51 | "so such fits find a little less with both versions" | UNBACKED | no committed record; machines.txt: same version, same jobs, earlier machine -> machine of the restart: 10 of 14 counts lower by 1 to 4, 4 equal, none higher | finding 2
+CH26 | CHANGELOG.md:51-52 | "on the earlier machine, 1.4.0 found 171 exact laws of the bench" | OK-R | recompute_other.txt
+CH27 | CHANGELOG.md:55-56 | Added: the ranking, forms of three columns past the limits | OK | seeds.py
+CH28 | CHANGELOG.md:59-61 | C6: max2, min2 take the dimension of their arguments | OK | dimensions.py:149-155; tests/test_corrections_1_6.py:24-38
+CH29 | CHANGELOG.md:62-64 | C8: evolve keeps "for its first generation" what the console imported | OK (wording narrow) | search.py:235-246 keeps the three memories for the whole of the next evolve, once; memory.py:1335, 1387 | finding 9
+CH30 | CHANGELOG.md:65-67 | C10: workers of the Syracuse mode count the usage | OK | parallel.py:73-79, 278-281
+CH31 | CHANGELOG.md:68-70 | C11: mode 5 checks its famous values, exports its grammar | OK | tests/test_corrections_1_6_console.py:78-104 (evolve replaced by a stand-in); c10/console_bugs.txt (1.5.1)
+CH32 | CHANGELOG.md:71-72 | C12: mode 5 loads the shared grammar, stopped before its search | OK | console.py:966-977; c10/console_bugs.txt
+CH33 | CHANGELOG.md:75 | "seed=None is the model of seed 0" | OK | as RM01
+
+== LIMITATIONS.md
+LM01 | LIMITATIONS.md:85-86 | "Version 1.6 lets the seed finders choose their columns on a table of more than six columns of one sign or more than eight columns" | WRONG | under the defaults no finder ranks columns on a table of more than eight columns with at most six of one sign: v1_trigger.txt; seeds.py:491-496, 1363-1376, 1388-1409, 774, 926, 1057, 1152; the only call on every column, seeds.py:1284, runs with E2 alone (seeds.py:1440, state.py:47 _E2_SEEDS = False); compare.txt "45 (V1 can act on 38)" includes 6 tables with no column of one sign, 32 by the code; same seeds placed on them (recompute_m2.txt, TR25 and TR25raw) | finding 1
+LM02 | LIMITATIONS.md:86-90 | on the others, finders of 1.5.1; no budget reached: formula, error, formula_exact to the bit (780 fits) | OK-R | recompute_m2.txt; the tables of more than six columns that V1 cannot act on all reach their budget (compare.txt)
+LM03 | LIMITATIONS.md:90-91 | measured beside 1.5.1, figures in m2/limits_figures.txt | OK | m2/limits_figures.txt, 6525880
+LM04 | LIMITATIONS.md:92-93 | "on a machine slower than that of the earlier releases, where a fit that runs to its budget makes fewer generations" | OK / UNBACKED (true when recomputed) | as RM13, RM14 | finding 2
+LM05 | LIMITATIONS.md:93-94 | the two versions give the same figures or figures that move from campaign to campaign | OK-R | recompute_m2.txt (only F41 differs, 170/168)
+LM06 | LIMITATIONS.md:96 | 168 of 205 against 170 | OK-R | recompute_m2.txt
+LM07 | LIMITATIONS.md:96-97 | "the two fits that change status ran to their budget with both versions" | OK-R | recompute_m2.txt
+LM08 | LIMITATIONS.md:97-98 | the same five equations never recovered | OK-R | recompute_m2.txt (I.37.4, I.50.26, III.10.19, III.17.37, III.9.52 in both)
+LM09 | LIMITATIONS.md:98-99 | under units 174 with both, four equations never recovered | OK-R | recompute_m2.txt
+LM10 | LIMITATIONS.md:100 | 150 and 94 structures under noise with both | OK-R | recompute_m2.txt
+LM11 | LIMITATIONS.md:101-102 | 212 of 390 with both, 202 and 10 on main and bonus | OK-R | recompute_m2.txt
+LM12 | LIMITATIONS.md:102 | 33 equations of the test set never recovered | OK-R | recompute_m2.txt
+LM13 | LIMITATIONS.md:102-103 | 8 exact Strogatz fits of 70 with both | OK-R | recompute_m2.txt
+LM14 | LIMITATIONS.md:104 | 11 collapses of 65 with both, the worst to -233 | OK-R | recompute_m2.txt (5 + 6, -232.537)
+LM15 | LIMITATIONS.md:104-105 | 64 of 250 on the test set with both (37 standardised, 27 own units) | OK-R | recompute_m2.txt
+LM16 | LIMITATIONS.md:106 | 8 departing formulas of 130, 63 of 500, with both | OK-R | recompute_m2.txt (formula_exact False, all splits)
+LM17 | LIMITATIONS.md:108 | "What 1.6 changes is point 9" | OK | the only figures that differ beyond campaign variation are those of the added variables
+LM18 | LIMITATIONS.md:285-287 | "The seed finders of 1.4 ... lose a third of their laws with 20 added; 26 returned formulas take in an added variable" | OK-R | recompute_point9.txt (size study: 150 -> 100 at the first generation; 26)
+LM19 | LIMITATIONS.md:287-288 | "Since 1.6 they rank the columns past their limits" | OK | seeds.py
+LM20 | LIMITATIONS.md:288-290 | 157, 160 and 154 against 141, 139 and 105 | OK-R | recompute_m2.txt
+LM21 | LIMITATIONS.md:290-291 | seeds find at the first generation, in every cell, the 150 laws of no added variable (1.5.1: 135, 130 and 100) | OK-R | recompute_point9.txt
+LM22 | LIMITATIONS.md:291-293 | "The laws still lost are some of those the search finds after the first generation" | OK-R | recompute_point9.txt (the 14 laws of r1000 lost at k20 are all among r1000's 18 found after the first generation)
+LM23 | LIMITATIONS.md:293-294 | ten times the time: 157, the same 150 at the first generation, 7 after | OK-R | recompute_point9.txt (the 150 equal r1000's)
+LM24 | LIMITATIONS.md:294-296 | with 20 added, 22 formulas take in an added variable against 28 for 1.5.1, 6 at ten times the time | OK-R | recompute_point9.txt
+LM25 | LIMITATIONS.md:282-296 | point 9 as a whole: 1.4.0 (144, 139, 108; 120 at ten times the time) beside 1.5.1 and 1.6.0 (141, 139, 105; 157 at ten times) | MISLEADING | the size study ran on the earlier machine, M2 and M3 on the machine of the restart (m3/point9.py docstring says so); point 9 does not; 1.5.1 returns the models of 1.4.0 at equal work, so 144/108 against 141/105 is the machine and the campaign | finding 4
+
+== LIMITATIONS.fr.md (each line against LIMITATIONS.md, sentence by sentence)
+LF01 | LIMITATIONS.fr.md:94-95 | "plus de six colonnes d'un même signe ou de plus de huit colonnes" | WRONG, same as LM01 | finding 1
+LF02 | LIMITATIONS.fr.md:95-99 | "Sur les autres ... (780 ajustements de la mesure de sortie)" | OK-R, same as LM02 |
+LF03 | LIMITATIONS.fr.md:99-104 | measured beside 1.5.1, slower machine, fewer generations, same figures | OK / UNBACKED, same as LM03-LM05 | finding 2
+LF04 | LIMITATIONS.fr.md:106-109 | 168 contre 170, deux ajustements au budget, cinq équations; 174, quatre | OK-R, same as LM06-LM09 |
+LF05 | LIMITATIONS.fr.md:110 | 150 et 94 | OK-R, same as LM10 |
+LF06 | LIMITATIONS.fr.md:111-113 | 212 sur 390 (202 et 10), 33, 8 sur 70 | OK-R, same as LM11-LM13 |
+LF07 | LIMITATIONS.fr.md:114-115 | 11 sur 65 (le pire à -233), 64 sur 250 (37, 27) | OK-R, same as LM14-LM15 |
+LF08 | LIMITATIONS.fr.md:116 | 8 sur 130, 63 sur 500 | OK-R, same as LM16 |
+LF09 | LIMITATIONS.fr.md:118-119 | "Ce que la 1.6 change, c'est le point 9" | OK, same as LM17 |
+LF10 | LIMITATIONS.fr.md:313-316 | "Les chercheurs de graines de la 1.4 ... un tiers ... 26 formules" | OK-R, same as LM18 |
+LF11 | LIMITATIONS.fr.md:316-320 | 157, 160 et 154 contre 141, 139 et 105; les 150 lois (1.5.1 : 135, 130 et 100) | OK-R, same as LM20-LM21 |
+LF12 | LIMITATIONS.fr.md:320-323 | lois encore perdues; dix fois plus de temps 157, les mêmes 150, 7 après | OK-R, same as LM22-LM23 |
+LF13 | LIMITATIONS.fr.md:323-325 | 22 formules contre 28, et 6 | OK-R, same as LM24 |
+LF14 | LIMITATIONS.fr.md:310-325 | point 9 mixes two machines without saying so | MISLEADING, same as LM25 | finding 4
+
+== docs/features.md and docs/fr/caracteristiques.md
+FE01 | docs/features.md:7-9 | "past six columns of one sign for the binomial finder, and past eight columns for the elementary ones" | IMPRECISE | as CH02 (eight columns of one sign) | finding 1
+FE02 | docs/features.md:9-11 | columns ranked by how much of the target each explains alone; forms of three columns tried | OK | seeds.py
+FE03 | docs/features.md:11-13 | "so on a table of up to six columns a fit returns the models of 1.5.1 at equal seed and equal work" | IMPRECISE | true of the API; C8 changes the models of console runs after an import or a transfer at any number of columns (search.py:240-246; console.py:674-676 imports grammar_shared_base.json before each run of mode 1) | finding 9
+FE04 | docs/features.md:62 | Stigmergic memory: since 1.6 the search after an import or a transfer starts from these memories | OK | search.py:240-246, memory.py:1335, 1387; tests/test_corrections_1_6.py:90-112
+FE05 | docs/features.md:67-72 | 157, 160 and 154 of 205 against 141, 139 and 105; seeds find at the first generation all the laws they find without them | OK-R | recompute_m2.txt, recompute_point9.txt
+FE06 | docs/features.md:73 | "Up to six columns, the models of 1.5.1 at equal seed and equal work" | IMPRECISE | as FE03 | finding 9
+FE07 | docs/features.md:73-76 | five corrections; mode 5 "now runs to its end" | UNBACKED (end to end) | no record of mode 5 run with the search on 1.6.0; the tests replace evolve (tests/test_corrections_1_6_console.py:9-10) | finding 10
+FC01 | docs/fr/caracteristiques.md:8-10 | "au-delà de six colonnes d'un même signe pour le chercheur binomial, et de huit colonnes pour les chercheurs élémentaires" | IMPRECISE, same as FE01 | finding 1
+FC02 | docs/fr/caracteristiques.md:10-14 | classées selon la part de la cible...; "un ajustement rend les modèles de la 1.5.1" | OK / IMPRECISE, same as FE02-FE03 | finding 9
+FC03 | docs/fr/caracteristiques.md:65 | Mémoire stigmergique depuis la 1.6 | OK, same as FE04 |
+FC04 | docs/fr/caracteristiques.md:70-76 | 157, 160 et 154 contre 141, 139 et 105 | OK-R, same as FE05 |
+FC05 | docs/fr/caracteristiques.md:77 | "Jusqu'à six colonnes, les modèles de la 1.5.1" | IMPRECISE, same as FE06 | finding 9
+FC06 | docs/fr/caracteristiques.md:78-80 | cinq corrections; "qui va désormais jusqu'au bout" | UNBACKED, same as FE07 | finding 10
+
+== docs/units.md and docs/fr/unites.md
+UN01 | docs/units.md:35-39 | max2, min2 only in the pools of the console; take the dimension of their arguments; up to 1.5.1 the dimension of a product | OK | config.py:316-337, 392-394; dimensions.py:149-155
+UN02 | docs/fr/unites.md:36-40 | same | OK, same as UN01 | text equivalent
+
+== docs/usage.md and docs/fr/utilisation.md
+US01 | docs/usage.md:55-56 | modes 1 to 5 run built-in problems and benchmarks, mode 7 extrapolates | OK | console.py:603-609
+US02 | docs/usage.md:56-60 | "Mode 5 ... works since 1.6": IndexError after its result without exporting; stopped before its search with grammar_shared_base.json | OK for 1.5.1 (c10/console_bugs.txt); UNBACKED for "works" end to end on 1.6.0 | finding 10
+US03 | docs/fr/utilisation.md:59-65 | same | same as US01-US02 | text equivalent; finding 10
+
+== docs/measurements.md and docs/fr/mesures.md
+ME01 | docs/measurements.md:79-80 | "The change of 1.6 was decided the same way" | OK | PLAN.md, v1/campaign/reading.txt
+ME02 | docs/measurements.md:81-83 | beside 1.5.1, slower machine, fewer generations | OK / UNBACKED | as RM13-RM14 | finding 2
+ME03 | docs/measurements.md:83-86 | 212 of 390, 224 with units, 8 of 70, 37 and 28 of 78, 37 and 31 with units, both versions | OK-R | recompute_m2.txt
+ME04 | docs/measurements.md:86-89 | baseline 42 and 30; 1.6 40 and 40 against 41 and 29 | OK-R | recompute_m2.txt, recompute_other.txt
+MF01 | docs/fr/mesures.md:82-93 | same figures | OK-R, same as ME01-ME04 | the French sentence says "Mesurées côte à côte" without naming 1.5.1 where the English says "beside 1.5.1" (as its earlier sentences); no figure differs (en_fr_numbers.txt)
+
+== docs/architecture.md and docs/fr/architecture.md
+AR01 | docs/architecture.md:17 and table 26-45 | the lines of the 19 modules in 1.6.0 (75, 242, 621, 475, 217, 791, 449, 477, 295, 899, 1,387, 1,004, 1,715, 778, 420, 930, 581, 1,448, 856) | OK-R | recompute_other.txt
+AR02 | docs/architecture.md:46-49 | "Around the engine, the modules that 1.4.0 already had do not change: api, ..., dimensions" | MISLEADING | the page now gives "their lines in 1.6.0"; gp_elite/dimensions.py changed in 1.6 (C6, +7 lines; recompute_other.txt) | finding 8
+AR03 | docs/architecture.md:57-60 | 62 names, 53 change while a fit runs, 9 switches | OK-R | recompute_other.txt (56 in state.py + 3 + 3 = 62; _KEEP_LIBRARIES added)
+AF01 | docs/fr/architecture.md:17, 27-46, 47-50, 58-61 | same | same as AR01-AR03 | text and numbers equivalent
+
+== paper/paper.md
+PA01 | paper/paper.md:70-72 | "the exact law comes back in 154 of 205 fits against 105 for 1.5.1" | OK-R | recompute_m2.txt
+PA02 | paper/paper.md:235-238 | both recover 174; each of the 1,366 models under units passes the audit | OK-R | recompute_m2.txt
+PA03 | paper/paper.md:265-270 | "measured beside 1.5.1 on a slower machine": 212 of 390, 8 of 70, 224 of 390, 65 of 156, 40 and 40 of 78 against 41 and 29 | OK-R (figures); IMPRECISE ("a slower machine" names no comparator) | recompute_m2.txt | finding 2
+PA04 | paper/paper.md:292-294 | "used across several model versions between May and November 2026" | STALE | the work of 1.6.0 that the paper now reports was done on 3 to 5 December 2026 (git log 523df11..3353b2b); front matter "date: 23 November 2026" (paper.md:17) | finding 11
+
+== benchmarks/results_1.6/release/README.md
+RR01 | README:5 | plan committed in 064d6b4 before any measurement | OK | git log: 064d6b4 01:24:31, M1 starts 01:54:49
+RR02 | README:9-12 | 22cfebd (4 Dec 01:50 UTC) carries the engine; changes only the version number and opens the CHANGELOG section | OK | git show --stat 22cfebd
+RR03 | README:12-14 | wheel and source archive built with uv build from a clean export (build.sh, 01:54 UTC) | OK | environments.txt
+RR04 | README:14-18 | environments.txt: SHA-256s; 29 files equal to the commit; packages of the three environments on 3.11.18 | OK-R | recompute_other.txt (29 of 29 hashes equal at 22cfebd)
+RR05 | README:20-26 | M1 01:54-02:25: 13 configurations, 615 + 400 jobs, console, all identical; 22 tests pass | OK | M1.log, M1_A1.txt, M1_console_lines.txt, M1_tests.txt; 22 = 8 + 10 + 4 tests with their parameters
+RR06 | README:30-31 | container restarted between 06:36 and 11:05 UTC (up since 11:05:35) | OK | 8e18bc0 06:36:39; m2/driver.log:1
+RR07 | README:31-35 | M2 under way lost: TP and TPT10 done, the benches past 1,075 of 3,092; log kept | OK | m2/driver_first_run.log
+RR08 | README:35-44 | rebuild 11:10-11:12: environments line for line, 1.5.1 wheel SHA, 29 files, Pythons of M4, 124 files of PMLB | OK | rebuild/rebuild.txt, freeze_*.txt
+RR09 | README:46-56 | reproducible build: wheel 393d7f68..., 55 members, 12 dated, 29 files of 22cfebd, twine, environments hold the wheel | OK | rebuild/reproducible.txt, reproducible.sh (reinstalls /venv16r and /venv16rx)
+RR10 | README:58-60 | machine of the restart: "Intel(R) Xeon(R) Processor @ 2.10GHz", BogoMIPS 4200, L3 260 MiB | OK | rebuild/machine_20261204T1110.txt
+RR11 | README:60-63 | "the machine of M1 and of the campaigns of 1.5 and 1.6 reported an 'Intel(R) Xeon(R) Processor' (BogoMIPS 5400, L3 480 MiB, ...)" | IMPRECISE | M1.log:1 and v1/campaign/campaign.log:1 record the model name only; BogoMIPS and L3 are recorded for the size study of 1.5 (and the releases of 1.3 and 1.4), not for M1 or the campaign of V1 | finding 2
+RR12 | README:62-63 | both with AVX2 and AVX-512 and 4 cores | OK | the machine files; M1 records avx512 true; M1.log "4 cores"
+RR13 | README:63-64 | TP took 47 minutes, against 30 in the run lost | OK-R | timeline.txt (11:13:20 -> 11:59:47), m2/driver_first_run.log (02:25 -> 02:54:52)
+RR14 | README:64-65 | "A fit that runs to its budget of 30 s makes fewer generations there, for both versions alike" | UNBACKED (true when recomputed) | as RM14 | finding 2
+RR15 | README:67-68 | stopped about 13:18 UTC on 4 December (back at 13:49) | OK-R | timeline.txt (last record 13:18:23); m2/driver.log:98 up since 13:49:31
+RR16 | README:68-69 | stopped "about 03:16 UTC on 5 December (back at 03:54)" | IMPRECISE | a fit of the cell was written at 03:17:13 (timeline.txt); "back at 03:54:55" is in the message of 5a42ae3 only | finding 7
+RR17 | README:69-70 | resumed with its disk at 02:17 and 14:52 UTC on 5 December, nothing running | UNBACKED | no record of an uptime; 02:17 is consistent with m3/prepare.log:1 (load 0.00 0.00 0.00 seven minutes after M2 ended at load 3.52); 14:52 only from the gap between d34fd92 (04:25:50) and 72744f1 (14:53:14) | finding 7
+RR18 | README:70-73 | started again where the records stop; M2 held the same 244 jobs with both engines | OK-R | timeline.txt (244 and 244, the same jobs)
+RR19 | README:73-75 | records copied about every 45 minutes, whole lines, unread | OK for M2 (copies 11:14 to 02:09 about every 46 min); for M3 the first copy came at 03:55, 71 minutes after the start and after the stop | finding 7
+RR20 | README:75-77 | "Why the container stopped is not known; from 13:50 on, a task waiting in the background was kept running, renewed every 30 minutes" | UNBACKED (second part) | no record of the task; the message of 8be2ddb gave a cause (stopped "when none did") that the stop of about 03:17 on 5 December, under the task, contradicts; the README does not say so | finding 7
+RR21 | README:79-88 | M2 4 Dec 11:13 to 5 Dec 02:10; driver of fdc4f9e; 800, 3,092, 976; 4,868 per version, no crash | OK-R | m2/driver.log; recompute_m2.txt
+RR22 | README:85-88 | compare.sh runs the script of d4f62df, committed before any record was read; compare.txt committed (46f44d4) before it was read | OK | git log (d4f62df 01:49:49 on 4 Dec; 647fa79; 46f44d4 02:10:26, 43fa856 02:11:58)
+RR23 | README:88 | twenty criteria met | OK-R | compare.txt (20 lines, all met); recompute_m2.txt reproduces each figure
+RR24 | README:89-91 | 780 fits, none different | OK-R | recompute_m2.txt
+RR25 | README:92-93 | TP: 400 models of 1.5.1, median 11.1 s and 13.0 s | OK-R | recompute_m2.txt
+RR26 | README:94-97 | F41 168/170, no fall; F41N1 150, F41N10 94; R6 0.8095; collapses 11 | OK-R | recompute_m2.txt
+RR27 | README:98-99 | U41 174, U41N1 150, U41N10 93; 1,366 models pass, k20u included | OK-R | recompute_m2.txt
+RR28 | README:100-103 | k20 154/105, k5 157/141, k10 160/139, no fall; k20u 157/110; start 1.39, 1.50, 1.37 times | OK-R | recompute_m2.txt (1.394, 1.495, 1.368)
+RR29 | README:105-110 | frozen: TF78 212, TS14 8 of 70, TR25 0.7466, TF78U 224, TF78N 37 and 28, 37 and 31 under units, TPT10 400 same, tfk 40/40 vs 41/29, baseline 42 and 30 | OK-R | recompute_m2.txt
+RR30 | README:112-115 | the four fits of the benches of 1.4 that change status ran to their budget with both, a few generations apart, on tables where V1 does not act | OK-R | recompute_m2.txt (3, 5, 2 and 6 columns)
+RR31 | README:115-118 | III.4.33 found by the search of 1.5.1 at 26 s; 1.6.0 three more tolerant forms, same best seed, started 1.2 s later, ended at its budget on its form | OK-R | var records: 26.34 s, 51 generations; 13 -> 16 forms; 1.556 -> 2.721 s; NEAR at 30.64 s, budget reached
+RR32 | README:119-120 | limits_figures.txt read by the script of 1.3 | OK | 6525880
+RR33 | README:124-127 | list before any figure measured again: prepare.sh 02:17-02:42, committed in 645130f; cell checked unchanged | OK | m3/prepare.log, m3/check_cell_10T.txt; 645130f 02:44:36 (the cell log says 02:44, first record 02:45:00)
+RR34 | README:128-131 | 48 commands, 860 fits, 3 actions of V1 all on the twenty columns of robustness_check.py | OK-R | m3/tables_record/tables.jsonl (860 table events, 3 v1_acts, 48 commands, one exit 1)
+RR35 | README:131-133 | 666 blocks in 33 documents, 146 from a source where V1 can act or acted | OK | m3/public_figures.txt (last line)
+RR36 | README:134-137 | sources TF78, TF78U, TF78N, TR25, Dvar measured in M2; the twenty-column case quoted by no document | OK | m3/list_examined.txt; grep of the documents finds no twenty-column case
+RR37 | README:138-141 | cell k20_10T 02:44-04:27, stopped at 117 of 205, resumed; 205 fits of 300 s, four at a time, no crash | OK-R | timeline.txt (117 before 03:17:13; 205 records, factor 10, 300 s); m3/run_cell_10T.sh (--workers 4)
+RR38 | README:142-146 | point 9: 150 at the first generation in every cell (1.5.1 135, 130, 100); 10T 157, the same 150, 7 after | OK-R | recompute_point9.txt
+RR39 | README:150-155 | documents: a980fa2 (parts without figures), 9d4069e (READMEs, limits), 8d7b37e (CHANGELOG, what's new, paper, measurements) | OK | git show --stat
+RR40 | README:155-158 | architecture page added; mode 5 described in the usage pages | OK | a980fa2
+RR41 | README:160-162 | "M4, M5 and gate 18: To come." | STALE | M4 committed in 3353b2b (m4/summary.txt: 353 passed under 3.9.25, 3.11.18, 3.14.6; twine passes); the Tests run on 3353b2b succeeded (ci_runs.txt, read outside the repository) | finding 6
+
+== The plan (PLAN_RELEASE_1.6.md) against the records
+PL01 | PLAN_RELEASE_1.6.md:75-81 | M1 | OK | M1_A1.txt
+PL02 | PLAN_RELEASE_1.6.md:83-133 | M2 jobs, order, criteria written first | OK | m2/driver.sh (fdc4f9e), d4f62df, compare.txt
+PL03 | PLAN_RELEASE_1.6.md:134-142 | "Reported beside: ... the seeds placed, elementary, binomial and noise-tolerant, by suite and version" | GAP | compare.txt reports elementary and noise-tolerant seeds only; campaignR_*.jsonl hold no binomial seed; var_*.jsonl hold it in trace.binomial_seed (1.5.1 k5 30, k10 30, k20 0, k20u 0, tfk10 12, tfk20 1; 1.6.0 40, 40, 40, 40, 12, 12) | finding 3
+PL04 | PLAN_RELEASE_1.6.md:141-142 | "on Dvar and k20u, the exact laws by equation, and the returned formulas that take in an added variable" | GAP (partial) | compare.txt gives the equations only where the counts differ, and counts of formulas, not the formulas | finding 3
+PL05 | PLAN_RELEASE_1.6.md:148-165 | M3 list first, cell checked, cell run | OK | m3/
+PL06 | PLAN_RELEASE_1.6.md:167-171 | M4: suite under 3.9, 3.11, 3.14, versions recorded; twine; Tests green on the release commit | OK for the first two (m4/); the release commit is not made yet | finding 6
+PL07 | PLAN_RELEASE_1.6.md:182-192 | the documents in both languages | OK | the pages listed are changed in both languages
+
+== Other files of the candidate (outside the documents listed for this review)
+CI01 | CITATION.cff:14-15 | "version: 1.6.0", "date-released: 2026-12-03" | STALE | 2026-12-03 is the date of 1.5.1 (results_1.5.1/release/publish/after/publication.txt); set in 22cfebd; the plan leaves the date to gate 18 | finding 12

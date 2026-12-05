@@ -1,0 +1,24 @@
+== M2, 1.5.1
+TP: 400 records, first 2026-12-04 11:13:20, last 2026-12-04 11:59:47
+TPT10: 400 records, first 2026-12-04 11:59:56, last 2026-12-04 12:52:00
+benches of 1.4: 3092 records, first 2026-12-04 12:52:02, last 2026-12-05 00:07:36
+   gap of 0:32:57 between 2026-12-04 13:18:23 and 2026-12-04 13:51:20 (244 records before it)
+added variables: 976 records, first 2026-12-05 00:07:38, last 2026-12-05 02:09:03
+   benches of 1.4 written before 13:49 on 4 December: 244; last of them 2026-12-04 13:18:23
+   TP from 2026-12-04 11:13:20 to 2026-12-04 11:59:47 (46.5 min between the first and the last record)
+== M2, 1.6.0
+TP: 400 records, first 2026-12-04 11:13:20, last 2026-12-04 11:59:47
+TPT10: 400 records, first 2026-12-04 11:59:56, last 2026-12-04 12:51:59
+benches of 1.4: 3092 records, first 2026-12-04 12:52:03, last 2026-12-05 00:07:37
+   gap of 0:32:57 between 2026-12-04 13:18:23 and 2026-12-04 13:51:20 (244 records before it)
+added variables: 976 records, first 2026-12-05 00:07:38, last 2026-12-05 02:09:00
+   benches of 1.4 written before 13:49 on 4 December: 244; last of them 2026-12-04 13:18:23
+   TP from 2026-12-04 11:13:20 to 2026-12-04 11:59:47 (46.5 min between the first and the last record)
+
+M2, the jobs of the benches of 1.4 written before the stop of 4 December: 1.5.1 244, 1.6.0 244, the same jobs True
+
+== M3, the cell k20_10T
+k20_10T: 205 records, first 2026-12-05 02:45:00, last 2026-12-05 04:27:46
+   gap of 0:43:12 between 2026-12-05 03:17:13 and 2026-12-05 04:00:25 (117 records before it)
+   budget factor [(10, 205)], time_limit [(300.0, 205)], fits at the budget 46, longest fit 302.6 s
+   records before 03:54: 117

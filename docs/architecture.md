@@ -43,10 +43,12 @@ package outside the engine (`dim_search`, `dimensions` and `formula`, and
 | `console` | the printed result, the decoy report, the plot, `run`, the benchmark and the interactive menu | 1,448 |
 | `core` | the door: every name `gp_elite.core` had in 1.4.0 (below) | 856 |
 
-Around the engine, the modules that 1.4.0 already had do not change: `api`
-(`symbolic_regression`, the entry point), `sklearn_api` (`GPEliteRegressor`),
-`formula` (the formula in the user's own variables), `dimensions` and
-`dim_search` (physical units), `stability` and `cli`.
+Around the engine are the modules that 1.4.0 already had, which the split
+of 1.5 did not change: `api` (`symbolic_regression`, the entry point),
+`sklearn_api` (`GPEliteRegressor`), `formula` (the formula in the user's own
+variables), `dimensions` and `dim_search` (physical units), `stability` and
+`cli`. Of these, 1.6 changes `dimensions`: `max2` and `min2` take the
+dimension of their arguments.
 
 A fit goes this way: `symbolic_regression` prepares the data and calls
 `evolve`, which places the seeds, runs the generations of the islands (in

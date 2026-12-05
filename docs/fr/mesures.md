@@ -83,7 +83,7 @@ dans 37 et 28 ajustements sur 78 contre 34 et 27, et avec les unités dans 37 et
 ([`benchmarks/results_1.6/`](https://github.com/ariel95500-create/gp-elite/tree/main/benchmarks/results_1.6)).
 Mesurées côte à côte pour la sortie de la 1.6, sur une machine plus lente que
 celle des sorties précédentes, où un ajustement qui va jusqu'à son budget fait
-moins de générations, les deux versions retrouvent sur le jeu figé 212 lois
+moins de générations ([`machines.txt`](https://github.com/ariel95500-create/gp-elite/blob/main/benchmarks/results_1.6/release/m2/machines.txt)), les deux versions retrouvent sur le jeu figé 212 lois
 exactes sur 390 sur ses équations de Feynman et 224 avec les unités, 8
 ajustements exacts sur 70 sur ses systèmes de Strogatz, et sous bruit la
 structure dans 37 et 28 ajustements sur 78, et avec les unités dans 37 et 31.

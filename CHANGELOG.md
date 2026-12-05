@@ -4,9 +4,10 @@
 
 The seed finders choose their columns. Most exact laws are found at the
 first generation, from the seeds placed before it. Past six columns of one
-sign for the binomial finder, and past eight columns for the elementary
-one, 1.5.1 limited the combinations of columns it tried, and from 23
-columns the binomial finder gave up. 1.6 ranks the columns by how much of
+sign for the binomial finder, and past eight for the elementary ones,
+1.5.1 limited the combinations of columns it tried, and from 23 columns
+the binomial finder gave up. These finders use only the columns that keep
+one sign, so V1 does nothing on columns that change sign. 1.6 ranks the columns by how much of
 the target each one explains alone among the others, and adds the forms of
 three columns among those ranked first. Below their limits the finders are
 those of 1.5.1, operation for operation. The change was decided by a
@@ -25,7 +26,8 @@ of the TP diagnostic and its frozen set, with the defaults:
   and 154 fits of 205 against 141, 139 and 105, and in 157 against 110 with
   20 added and units; in every cell the seeds find at the first generation
   the 150 laws they find without added variables, where those of 1.5.1
-  find 135, 130 and 100; the start of a fit takes 1.4 to 1.5 times as long.
+  find 135, 130 and 100; in the three cells of Dvar, the start of a fit
+  takes 1.4 to 1.5 times as long.
   At ten times the time, 1.6.0 gives 157 with 20 added;
 - on tables of at most six columns, where neither version reaches its
   budget, the recorded formula, the error on the test rows and
@@ -47,9 +49,10 @@ of the TP diagnostic and its frozen set, with the defaults:
 
 The release measurement ran on a machine slower than that of the earlier
 releases (`benchmarks/results_1.6/release/README.md`): a fit that runs to
-its budget of 30 s makes fewer generations there, so such fits find a little
-less with both versions; on the earlier machine, 1.4.0 found 171 exact laws
-of the bench.
+its budget of 30 s makes fewer generations there, a median of 72.5 against
+112 on the bench for the same jobs (`m2/machines.txt`); on the earlier
+machine, 1.4.0, whose models 1.5.1 returns at equal work, found 171 exact
+laws of the bench, where 1.5.1 finds 170 here.
 
 ### Added
 - The ranking of the columns, and the forms of three columns of the
@@ -59,9 +62,10 @@ of the bench.
 - `max2` and `min2` take the dimension of their arguments, which must be
   the same, as for `+` and `-`; they were given the dimension of a
   product, so that `max2` of two lengths was an area.
-- `evolve` keeps, for its first generation, a grammar the console imported
-  and the libraries it carries from one problem of its benchmark to the
-  next; it cleared them, so that neither reached the search.
+- `evolve` keeps a grammar the console imported, and the libraries it
+  carries from one problem of its benchmark to the next, for the run that
+  follows; it cleared them when it started, so that neither reached the
+  search.
 - In the Syracuse mode, the workers of the parallel islands count the usage
   of the features, as the main process does, so that its bias towards the
   little-used features acts in them too.

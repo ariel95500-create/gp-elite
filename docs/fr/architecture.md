@@ -44,10 +44,12 @@ vérifie ces règles.
 | `console` | le résultat affiché, le rapport des leurres, le graphique, `run`, le banc d'essai et le menu interactif | 1 448 |
 | `core` | la porte : tous les noms qu'avait `gp_elite.core` dans la 1.4.0 (plus bas) | 856 |
 
-Autour du moteur, les modules que la 1.4.0 avait déjà ne changent pas : `api`
-(`symbolic_regression`, le point d'entrée), `sklearn_api` (`GPEliteRegressor`),
-`formula` (la formule dans les variables de l'utilisateur), `dimensions` et
-`dim_search` (les unités physiques), `stability` et `cli`.
+Autour du moteur se trouvent les modules que la 1.4.0 avait déjà, que le
+découpage de la 1.5 n'a pas changés : `api` (`symbolic_regression`, le point
+d'entrée), `sklearn_api` (`GPEliteRegressor`), `formula` (la formule dans les
+variables de l'utilisateur), `dimensions` et `dim_search` (les unités
+physiques), `stability` et `cli`. Parmi eux, la 1.6 change `dimensions` :
+`max2` et `min2` prennent la dimension de leurs arguments.
 
 Un ajustement suit ce chemin : `symbolic_regression` prépare les données et
 appelle `evolve`, qui place les graines, fait tourner les générations des îles

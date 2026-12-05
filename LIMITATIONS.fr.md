@@ -92,15 +92,16 @@ elle, aux variations près que le budget de 30 s produit d'une campagne à l'aut
 1.4.0.
 
 La version 1.6 laisse les chercheurs de graines choisir leurs colonnes sur une
-table de plus de six colonnes d'un même signe ou de plus de huit colonnes. Sur
-les autres, les chercheurs sont ceux de la 1.5.1, opération pour opération, et
+table de plus de six colonnes d'un même signe ; ils n'utilisent que les colonnes
+qui gardent un signe, si bien qu'elle ne fait rien sur des colonnes qui changent
+de signe, des données standardisées par exemple. Sur les autres, les chercheurs sont ceux de la 1.5.1, opération pour opération, et
 là où aucune version n'atteint son budget de temps, la formule enregistrée,
 l'erreur sur les lignes de test et `formula_exact` sont ceux de la 1.5.1, au bit
 près (780 ajustements de la mesure de sortie). Mesurée à côté de la 1.5.1 pour
 la sortie de la 1.6 (`benchmarks/results_1.6/release/`, les chiffres dans
 `m2/limits_figures.txt`), sur une machine plus lente que celle des sorties
 précédentes, où un ajustement qui va jusqu'à son budget fait moins de
-générations, les deux versions donnent les mêmes chiffres, ou des chiffres qui
+générations (`m2/machines.txt`), les deux versions donnent les mêmes chiffres, ou des chiffres qui
 bougent comme d'une campagne à l'autre. Les chiffres de la 1.6.0 viennent en
 premier :
 - 168 lois exactes sur 205 sur le banc de décision contre 170 (les deux
@@ -314,8 +315,9 @@ sur les 41 équations de Feynman du banc de décision sans bruit, cinq graines,
   graines de la 1.4 limitent leurs combinaisons de colonnes quand les colonnes
   augmentent, et perdent un tiers de leurs lois avec 20 ajoutées ; 26 formules
   rendues utilisent une variable ajoutée. Depuis la 1.6, ils classent les
-  colonnes au-delà de leurs limites : dans la mesure de sortie de la 1.6.0, à
-  côté de la 1.5.1, 157, 160 et 154 lois exactes contre 141, 139 et 105, les
+  colonnes au-delà de leurs limites : dans la mesure de sortie de la 1.6.0, sur
+  une machine plus lente que celle de l'étude de taille, à côté de la 1.5.1,
+  157, 160 et 154 lois exactes contre 141, 139 et 105, les
   graines trouvant dès la première génération, dans chaque cellule, les 150
   lois qu'elles trouvent sans variables ajoutées (1.5.1 : 135, 130 et 100). Les
   lois encore perdues sont certaines de celles que la recherche trouve après la

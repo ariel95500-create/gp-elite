@@ -5,12 +5,13 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 ## Technical features
 
 - **Seed finders that choose their columns** (v1.6): past six columns of one
-  sign for the binomial finder, and past eight columns for the elementary
-  ones, the columns are ranked by how much of the target each one explains
+  sign for the binomial finder, and past eight for the elementary ones,
+  which also use only the columns of one sign, the columns are ranked by how much of the target each one explains
   alone among the others, and the forms of three columns among those ranked
   first are tried as well; up to these limits the finders are those of
-  1.5.1, operation for operation, so on a table of up to six columns a fit
-  returns the models of 1.5.1 at equal seed and equal work
+  1.5.1, operation for operation, so where a table has at most six columns
+  of one sign a fit of the API returns the models of 1.5.1 at equal seed and
+  equal work
 - **More noise-tolerant seeds** (v1.4): a second pass that weights the rows by
   y² and does not need the target to keep one sign, scans of the logarithm, the
   sine and the cosine over their whole library, and new forms up to twelve
@@ -70,7 +71,8 @@ added to 1,000 rows, the exact law comes back in 157, 160 and 154 fits of
 205 with 5, 10 and 20 of them, against 141, 139 and 105 for 1.5.1 measured
 beside it, the seeds finding at the first generation all the laws they find
 without them ([limits, point 9](../LIMITATIONS.md#9-size-and-kind-of-data)).
-Up to six columns, the models of 1.5.1 at equal seed and equal work. And
+Up to six columns of one sign, the API returns the models of 1.5.1 at
+equal seed and equal work. And
 five corrections: `max2` and `min2` under units, the import of a grammar,
 the Syracuse mode in parallel, and two in mode 5 of the console, which now
 runs to its end.

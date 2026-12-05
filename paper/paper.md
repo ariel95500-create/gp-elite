@@ -262,7 +262,8 @@ recovers 214 exact laws in 390 fits without units with both versions, 10 in 70
 on the Strogatz systems against 9, and 228 in 390 with units with both; on the
 same 78 Feynman equations with 1 % and 10 % noise on the target, frozen before
 the work of 1.4, it retrieves the structure of the law in 65 of 156 fits
-against 61. Version 1.6.0, measured beside 1.5.1 on a slower machine,
+against 61. Version 1.6.0, measured beside 1.5.1 on a machine slower than that of the
+earlier releases,
 recovers 212 exact laws in 390 fits without units, 8 in 70 on the Strogatz
 systems and 224 in 390 with units, with both versions, and the structure of
 the law in 65 of the 156 noisy fits with both; with ten and twenty variables
@@ -290,7 +291,7 @@ maintainers merged the integration in September 2026
 
 Generative AI was used extensively in the development of this software, and in
 the writing of its documentation and of this paper. The assistant was Claude
-(Anthropic), used across several model versions between May and November
+(Anthropic), used across several model versions between May and December
 2026.
 
 The project began as the author's own work, before any AI involvement: the

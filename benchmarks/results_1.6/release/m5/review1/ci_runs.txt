@@ -1,0 +1,16 @@
+Read outside the repository, from the GitHub REST API (GET only), on 2026-12-05T15:46Z:
+gh api "repos/ariel95500-create/gp-elite/actions/runs?branch=claude/peaceful-knuth-4q7m4p&per_page=12"
+596	3353b2b	completed	success	2026-12-05T15:21:19Z	2026-12-05T15:28:08Z	Tests
+48	8d7b37e	completed	success	2026-12-05T14:58:55Z	2026-12-05T14:59:39Z	Draft PDF
+595	6525880	completed	success	2026-12-05T14:55:53Z	2026-12-05T15:04:33Z	Tests
+594	72744f1	completed	success	2026-12-05T14:55:34Z	2026-12-05T15:02:26Z	Tests
+593	454c11c	completed	success	2026-12-05T14:54:44Z	2026-12-05T15:01:08Z	Tests
+592	d34fd92	completed	success	2026-12-05T04:25:54Z	2026-12-05T04:32:36Z	Tests
+591	5a42ae3	completed	success	2026-12-05T03:55:54Z	2026-12-05T04:02:25Z	Tests
+590	d52cf79	completed	success	2026-12-05T02:45:44Z	2026-12-05T02:52:16Z	Tests
+589	645130f	completed	success	2026-12-05T02:44:40Z	2026-12-05T02:51:25Z	Tests
+588	5e275b5	completed	success	2026-12-05T02:22:29Z	2026-12-05T02:29:07Z	Tests
+587	43fa856	completed	success	2026-12-05T02:12:02Z	2026-12-05T02:18:01Z	Tests
+586	46f44d4	completed	success	2026-12-05T02:10:30Z	2026-12-05T02:16:11Z	Tests
+
+The Tests workflow ignores pushes that change only paper/** and **.md (.github/workflows/tests.yml, paths-ignore), so 9d4069e, 8d7b37e and 01a4849 have no Tests run.
