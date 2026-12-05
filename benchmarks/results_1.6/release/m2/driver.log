@@ -214,3 +214,12 @@ B 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
 2725 jobs done, 35041 s elapsed, 122 left
 2750 jobs done, 35433 s elapsed, 97 left
 2775 jobs done, 35850 s elapsed, 72 left
+2800 jobs done, 36239 s elapsed, 47 left
+2825 jobs done, 36660 s elapsed, 22 left
+--- Dvar, k20u and TF78 with added variables 2026-12-05T00:07
+976 jobs to run with 2 engines
+25 jobs done, 73 s elapsed, 950 left
+50 jobs done, 249 s elapsed, 926 left
+75 jobs done, 423 s elapsed, 901 left
+100 jobs done, 604 s elapsed, 876 left
+125 jobs done, 836 s elapsed, 850 left
