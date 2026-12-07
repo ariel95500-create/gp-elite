@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.0
+## 1.6.0 — "Sieve"
 
 The seed finders choose their columns. Most exact laws are found at the
 first generation, from the seeds placed before it. Past six columns of one

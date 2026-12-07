@@ -218,7 +218,16 @@ record, the French pages saying what the English ones say, the suite 353
 passed against the wheel; 5 findings, each corrected or answered in
 `M5_review2.md`.
 
-## Gate 18
+## Gate 18 (7 December 2026)
 
-To come. `CITATION.cff` keeps the date of 1.5.1, and the paper its date of 23
-November, until gate 18 sets the date of 1.6.0.
+The author received the measured figures, the differences with 1.5.1, the
+two reviews and their answers, and the consequence outside the benches: the
+wrapper of SRBench installs `gp-elite` from PyPI, so once 1.6.0 is there its
+runs change on the tables where more than six columns keep one sign on the
+training rows. He decided on 7 December 2026 to publish 1.6.0 as measured,
+under the name "Sieve", the sieve the seed finders now pass the columns of a
+wide table through; he publishes on PyPI himself, on a later day, from his
+computer. The CHANGELOG and the pages of what's new carry the name;
+`CITATION.cff` and the paper the date of the decision, as for 1.5.1.
+`publish/build.sh`, written before it runs, builds the files to publish
+again from this commit.

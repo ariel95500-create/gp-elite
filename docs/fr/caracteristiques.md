@@ -69,7 +69,7 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 
 ## Nouveautés
 
-**1.6** — les chercheurs de graines choisissent leurs colonnes : sur les 41
+**1.6 « Sieve »** — les chercheurs de graines choisissent leurs colonnes : sur les 41
 équations de Feynman du banc de décision avec des variables qui ne jouent aucun
 rôle dans la loi ajoutées à 1 000 lignes, la loi exacte revient dans 157, 160 et
 154 ajustements sur 205 avec 5, 10 et 20 d'entre elles, contre 141, 139 et 105

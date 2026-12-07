@@ -66,7 +66,7 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 
 ## What's new
 
-**1.6** — the seed finders choose their columns: on the 41 Feynman
+**1.6 "Sieve"** — the seed finders choose their columns: on the 41 Feynman
 equations of the decision bench with variables that play no part in the law
 added to 1,000 rows, the exact law comes back in 157, 160 and 154 fits of
 205 with 5, 10 and 20 of them, against 141, 139 and 105 for 1.5.1 measured
