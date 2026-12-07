@@ -1,0 +1,15 @@
+The files to publish of 1.6.0 "Sieve": commit 303860d, built with uv build from a clean export (git archive), SOURCE_DATE_EPOCH=1796677837 (07 December 2026 at 21:10:37 UTC, the time of the commit), on 07 December 2026 at 21:10 UTC.
+
+be065df0526a4267a34e6745bf3699e046be409f2574b4e43cef93f251093347  gp_elite-1.6.0-py3-none-any.whl
+f9cf58bcf4cd4dfdbc12978730def355e8d517fc91d01a4315c9f5ec673cef70  gp_elite-1.6.0.tar.gz
+
+== the files of gp_elite/ in the wheel against those of the candidate M1 measured (../environments.txt)
+29 files in the wheel, 29 in the candidate, 29 identical
+METADATA: gp_elite-1.6.0.dist-info/METADATA 11013 bytes
+
+== twine check --strict
+Checking gp_elite-1.6.0-py3-none-any.whl: [32mPASSED[0m
+Checking gp_elite-1.6.0.tar.gz: [32mPASSED[0m
+
+== the wheel alone in a fresh environment (/venv160pub), with the packages of /venv16r
+imports 1.6.0 from /venv160pub/lib/python3.11/site-packages/gp_elite/__init__.py under Python 3.11.18
