@@ -82,11 +82,12 @@ equal work it returns the models of 1.4.0, bit for bit
 within what the budget of 30 s moves from one campaign to the next (above).
 Point 9 adds what the size study of 1.5 measured on 1.4.0.
 
-Version 1.6 lets the seed finders choose their columns on a table of more
-than six columns of one sign; they use only the columns that keep one sign,
-so it does nothing on columns that change sign, standardised data for
-instance. On the others the finders are those of 1.5.1, operation for operation, and where neither
-version reaches its time budget the recorded formula, the error on the test
+Version 1.6 lets the seed finders choose their columns when more than six
+columns keep one sign on the rows they receive, the training rows after the
+hold-out; it ranks only those columns, so it does nothing on columns that
+change sign, standardised data for instance. On a table of at most six
+columns the finders are those of 1.5.1, operation for operation, and where
+neither version reaches its time budget the recorded formula, the error on the test
 rows and `formula_exact` are those of 1.5.1, to the bit (780 fits of the
 release measurement). Measured beside 1.5.1 for the release of 1.6
 (`benchmarks/results_1.6/release/`, the figures in `m2/limits_figures.txt`),

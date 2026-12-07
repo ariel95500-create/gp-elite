@@ -110,7 +110,7 @@ désormais les lois qu'elles trouvent sans les variables ajoutées, toutes les 1
 avec 20 ajoutées contre 100 pour la 1.5.1
 ([nouveautés](docs/fr/caracteristiques.md#nouveautés),
 [limites, point 9](LIMITATIONS.fr.md#9-la-taille-et-la-nature-des-données)).
-Jusqu'à six colonnes d'un même signe, les chercheurs sont ceux de la 1.5.1,
+Sur une table de six colonnes au plus, les chercheurs sont ceux de la 1.5.1,
 opération pour opération : les autres lignes ne diffèrent que là où un ajustement va jusqu'à
 son budget de 30 s, comme deux ajustements de F41. La mesure a tourné sur une
 machine plus lente que celle des sorties précédentes, où un tel ajustement fait

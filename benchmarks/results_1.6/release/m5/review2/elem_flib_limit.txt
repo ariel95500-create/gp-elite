@@ -1,0 +1,3 @@
+44 columns of one sign: library of f 4409
+45 columns of one sign: library of f None
+60 columns of one sign: library of f None

@@ -1,0 +1,107 @@
+# Review 2 of 1.6.0, HEAD f333119: one claim per line.
+# document:line | claim | verdict | evidence
+# Verdicts: OK (holds), WRONG (contradicted), PARTIAL (holds in part / incomplete), UNTESTED (holds by the code, no test).
+# R = recompute_m2_m3.txt (raw records of M2 and M3, read by my own script); C = code at HEAD; D = direct call (script and .txt in this folder).
+
+## README.md (and README.fr.md, same line numbers within 1)
+README.md:31-32 | Kepler example returns 0.00279171 + 0.999396 * a * sqrt(a) | OK (not rerun) | 1 column: V1 cannot act (C seeds.py _v1_first); M1/M2 identity; unchanged text
+README.md:45 | Python 3.9 to 3.14 | OK | m4/summary.txt: 353 passed under 3.9.25, 3.11.18, 3.14.6
+README.md:77-79 | without seed=, a fit is seeded with 0; same call, same data, same formula | OK, UNTESTED | C api.py:789 _base_seed = 0 when seed is None, 823-824 seeds random/np.random; no draw between 624 and 824; no test compares seed=None with seed=0 (test_corrections_1_5_1.py:43 checks only the caller's generators)
+README.md:94-96 | release measurement of 1.6.0, five seeds, 30 s per fit, beside 1.5.1 | OK | R: 3,092 + 976 jobs, engines 1.5.1 and 1.6.0, same keys, 0 crashes
+README.md:100 | F41 exact 170 / 168 | OK | R
+README.md:101 | 1 % noise structure 150 / 150 | OK | R
+README.md:102 | 10 % noise structure 94 / 94 | OK | R
+README.md:103 | units exact 174 / 174 | OK | R
+README.md:104 | 20 added variables exact 105 / 154 | OK | R (k20)
+README.md:105 | 1,366 of 1,366 models under units pass the audit, both versions | OK | R: 1,161 of the benches + 205 of k20u, units_ok True in all, both versions
+README.md:107-110 | the seeds now find the laws they find without added variables, all 150 with 20 added against 100 | OK | R: first-generation set of k20 (1.6.0) equals the 150 of r1000 and of F41 of M2; 1.5.1 100
+README.md:107-108 | on a table of many columns of one sign they rank them | PARTIAL | finding 1: one sign is counted on the training rows after the hold-out, not on the table
+README.md:113-114 | Up to six columns of one sign the finders are those of 1.5.1, operation for operation | WRONG (as stated on the table) | finding 1; D v1_holdout_rows.txt: table of six columns of one sign, V1 screens 160 x 7 and the model differs
+README.md:115-116 | the other rows differ only where a fit runs to its budget, as two fits of F41 do | OK | R: F41 I.16.6 s1 and II.2.42 s2, budget reached in both versions
+README.md:117-118 | a median of 72.5 against 112 generations on F41 | OK | m2/machines.txt feyn 112.0 / 72.5
+README.md:119 | on the earlier machine 1.4.0 found 171 exact laws of F41 | OK | m2/machines.txt count earlier 171
+README.md:124 | 15 exact laws against 6 for gplearn | OK (not remeasured) | paper:129 versions 1.0.0 to 1.4.0; m3/list_examined.txt: V1 never acted in the commands of the pages
+README.fr.md:76-120 | same statements as README.md:77-120 | OK as translation (finding 1 applies to 113-114) | compared sentence by sentence
+
+## CHANGELOG.md, ## 1.6.0 (file lines)
+CHANGELOG.md:5-10 | past six columns of one sign (binomial), past eight (elementary), 1.5.1 limited the combinations; from 23 columns the binomial gave up | OK | C seeds.py:495 (3 columns up to 6), 360-370 (4n+8n(n-1) = 4,140 > 4,096 at 23), 721 (3 columns up to 8)
+CHANGELOG.md:9-10 | these finders use only the columns that keep one sign, so V1 does nothing on columns that change sign | PARTIAL | C seeds.py:1151 the sine's g of one column takes every column (unchanged from 1.5.1); V1's own parts use only one-sign columns, E2 (every column) is off (state.py:47)
+CHANGELOG.md:10-12 | 1.6 ranks the columns ... and adds the forms of three columns among those ranked first | PARTIAL | finding 5: also the pairs of the eight first in the sine (seeds.py:1152-1156); nothing from 45 columns of one sign in the inverse and log forms (elem_flib_limit.txt)
+CHANGELOG.md:12-13 | below their limits the finders are those of 1.5.1, operation for operation | OK on the rows the finder receives | C seeds.py:441-446, 1152, 1284; finding 1 for the rows
+CHANGELOG.md:16-19 | 108 -> 156 of 205 with 20 added; 283 -> 320 of 410 with 5 and 10; 199 -> 255 of 328 on four new draws | OK | v1/campaign dvar_A/B.jsonl, conf_A/B.jsonl recounted
+CHANGELOG.md:20-24 | 3,092 fits, 976 with added variables, 800 of TP and TPT10 | OK | R
+CHANGELOG.md:25-27 | 157, 160, 154 of 205 against 141, 139, 105; 157 against 110 under units | OK | R
+CHANGELOG.md:27-29 | in every cell the seeds find at the first generation the 150 laws they find without added variables; 1.5.1 135, 130, 100 | OK | R: sets equal to r1000's and F41's 150
+CHANGELOG.md:29-30 | in the three cells of Dvar the start of a fit takes 1.4 to 1.5 times as long | OK | R: 1.394, 1.495, 1.368
+CHANGELOG.md:31 | at ten times the time, 157 with 20 added | OK | R: k20_10T 205 fits, 157 exact, time_limit 300
+CHANGELOG.md:32-35 | tables of at most six columns, no budget reached: formula, test error, formula_exact to the bit (780 fits); 400 TP models of 1.5.1 at the same median time | OK | R: 2,882 fits, 780 without budget, 0 differ; TP 400 identical; 11.06/11.11 s and 13.03/13.02 s
+CHANGELOG.md:36-39 | 168 against 170 (two fits at their budget in both), 174 with both, 150 and 94, 150 and 93 with units; real data the same | OK | R
+CHANGELOG.md:40-41 | 1,366 models under units pass | OK | R
+CHANGELOG.md:42-48 | frozen: 212 of 390, 224 with units, 8 of 70, 37 and 28, 37 and 31, TPT10 107 and 103 of 200, 40/41 and 40/29 of 78 | OK | R
+CHANGELOG.md:50-55 | slower machine: 72.5 against 112; 1.4.0 found 171 where 1.5.1 finds 170 | OK | m2/machines.txt
+CHANGELOG.md:58-59 | Added: the ranking, and the forms of three columns of the binomial and elementary finders past their limits | PARTIAL | finding 5 (pairs of the sine omitted)
+CHANGELOG.md:62-64 | max2/min2 take the dimension of their arguments, which must be the same; they were given the dimension of a product | OK | C dimensions.py:149-155; tests C6 pass
+CHANGELOG.md:65-68 | evolve keeps a grammar the console imported, and the libraries carried between problems of its benchmark, for the run that follows | PARTIAL | finding 2: also the library of fragments and co-graph after an import (mode 5 seed deposit, D c8_mode5_deposit.txt), the command line of gp_elite.core, any next evolve in the process
+CHANGELOG.md:69-71 | Syracuse workers count the usage of the features as the main process does | OK | C parallel.py:73-79 (reset in the initializer, Syracuse only), pool made per evolution (parallel.py:270-282); islands.py:445 records usage
+CHANGELOG.md:72-74 | mode 5 checks its famous values on the rows of its dataset and exports its grammar | OK | C console.py:1034; datasets.py:239 ns = arange(2, N+1) in order; D c8_mode5_deposit run reached evolve
+CHANGELOG.md:75-76 | mode 5 loads the shared grammar of the folder as mode 4 does; with the file it stopped before its search | OK | C console.py:974-977 (structural_only, decay 0.4, as console.py:839-842); D c8_mode5_deposit.txt (file case reaches evolve)
+CHANGELOG.md:79 | seed=None is the model of seed 0 | OK, UNTESTED | see README.md:77-79
+
+## LIMITATIONS.md (LIMITATIONS.fr.md 94-118 and 311-327, same content)
+LIMITATIONS.md:85-88 | 1.6 lets the finders choose their columns on a table of more than six columns of one sign; nothing on columns that change sign, standardised data for instance | PARTIAL | finding 1 (rows); data.py:215-260 standard scaling makes every column change sign
+LIMITATIONS.md:88 | On the others the finders are those of 1.5.1, operation for operation | WRONG (as stated on the table) | finding 1, D v1_holdout_rows.txt
+LIMITATIONS.md:88-91 | where neither version reaches its budget, formula, test error, formula_exact to the bit (780 fits) | OK | R (the 780 are on tables of at most six columns; the 120 more fits of at most six columns of one sign all reach their budget)
+LIMITATIONS.md:97-100 | 168 against 170, the same five equations never recovered; 174 with both, four never | OK | R: same set I.37.4, I.50.26, III.10.19, III.17.37, III.9.52; four under units
+LIMITATIONS.md:101 | 150 and 94 structures with both | OK | R
+LIMITATIONS.md:102-104 | 212 of 390 (202 and 10), 33 equations never recovered, 8 Strogatz of 70 | OK | R
+LIMITATIONS.md:105-106 | 11 collapses of 65 (worst -233), 64 of 250 (37 and 27) | OK | R: 5 + 6 of 30 + 35 ood fits, worst -232.5; 37 + 27 of 125 + 125
+LIMITATIONS.md:107 | 8 departing formulas of 130, 63 of 500, with both | OK | R formula_exact False
+LIMITATIONS.md:286-288 | the finders of 1.4 lose a third of their laws with 20 added | OK | m3/point9.txt 150 -> 100
+LIMITATIONS.md:288-292 | 157, 160, 154 against 141, 139, 105; the 150 laws at the first generation in every cell; 1.5.1 135, 130, 100 | OK | R
+LIMITATIONS.md:292-293 | the laws still lost are some of those the search finds after the first generation | OK | R: the 14 exact at r1000 and not in k20 were all found after the first generation at r1000
+LIMITATIONS.md:293-295 | ten times the time gives 157, the same 150 at the first generation and 7 after | OK | R: k20_10T first-generation set equals r1000's
+LIMITATIONS.md:295-296 | 22 formulas with an added variable against 28; 6 at ten times the time | OK | R
+LIMITATIONS.md:323-340 | E2 and S1 switched off, postponed | OK | state.py:47 _E2_SEEDS False
+
+## docs/features.md (docs/fr/caracteristiques.md 7-16, 67, 72-83, same content)
+docs/features.md:7-11 | past six (binomial) and eight (elementary) columns of one sign, columns ranked, forms of three columns tried | PARTIAL | finding 5
+docs/features.md:11-14 | where a table has at most six columns of one sign a fit of the API returns the models of 1.5.1 at equal seed and equal work | WRONG | finding 1, D v1_holdout_rows.txt: 6 columns of one sign in the table, model X0 / (1 + X1 * X2 / X3) against 0.0291065 + 1.24779 * X0 * exp(...) with the finders of 1.5.1
+docs/features.md:63 | since 1.6 the search that follows an import, or the transfer, starts from these memories | OK (and wider than the CHANGELOG) | C search.py:240-246, memory.py:1335, 1387; finding 2 for what is not said
+docs/features.md:67-72 | 157, 160, 154 against 141, 139, 105; the seeds find all the laws they find without them | OK | R
+docs/features.md:74-75 | up to six columns of one sign, the API returns the models of 1.5.1 at equal seed and equal work | WRONG | finding 1
+docs/features.md:75-78 | five corrections; mode 5 now runs to its end | OK | C console.py
+## docs/measurements.md (docs/fr/mesures.md, same)
+docs/measurements.md:79-90 | 212 of 390, 224 with units, 8 of 70, 37 and 28, 37 and 31; baseline 42 and 30; 40 and 40 against 41 and 29 | OK | R; results_1.6/baseline_tf78_counts.txt 42, 30
+## docs/units.md (docs/fr/unites.md, same)
+docs/units.md:35-39 | max2/min2, which only the pools of the console hold, take the dimension of their arguments; check_dimensions, audit_pareto, the gate gave a product | OK | C config.py:337, 394, 405-431 (cleaner pool only outside the generic-CSV mode), api.py:637-640 pools; dimensions.py:149-155
+## docs/usage.md (docs/fr/utilisation.md, same)
+docs/usage.md:55-60 | mode 5 works since 1.6; IndexError; stopped before its search with the shared grammar | OK | C console.py:974-1034; finding 2 for the seed deposit
+docs/usage.md:144-146 | seed=None gives seed 0 | OK, UNTESTED | as README.md:77-79
+## docs/architecture.md (docs/fr/architecture.md, same)
+docs/architecture.md:30-48 | the lines of the 19 modules in 1.6.0 | OK | wc -l of gp_elite/*.py, both pages
+docs/architecture.md:59-63 | 62 names of the state, 53 changing while a fit runs | OK | state.py adds _KEEP_LIBRARIES to the 61 of 1.5.1
+docs/architecture.md:85-88 | a name of the shared state read, set or deleted on gp_elite.core is read, set or deleted in gp_elite.state | WRONG for _KEEP_LIBRARIES | finding 4: core._STATE_NAMES holds 61 names, not _KEEP_LIBRARIES; reading it on core raises AttributeError, setting it does not reach state (D, command in the report)
+docs/architecture.md:52-57 | of the modules around the engine, 1.6 changes dimensions | OK | git diff v1.5.1..HEAD -- gp_elite: __init__ (version) besides
+## paper/paper.md
+paper/paper.md:70-72 | 154 of 205 against 105 with twenty added variables | OK | R
+paper/paper.md:235-238 | both recover 174, each of the 1,366 models under units passes | OK | R
+paper/paper.md:265-271 | 212 of 390, 8 of 70, 224 of 390, 65 of 156 noisy fits, 40 and 40 of 78 against 41 and 29 | OK | R: 37 + 28 = 65 of 78 + 78
+## records of the release cited by the documents
+release/README.md:110-114 | k20 154 / 105, k5 157 / 141, k10 160 / 139, k20u 157 / 110; ratios 1.39, 1.50, 1.37 | OK | R
+release/README.md:133-141 | binomial seeds 0 -> 40 (k20, k20u), 30 -> 40 (k5, k10), TF78 12 -> 12 and 1 -> 12; 90 and 70 formulas with an added variable | OK for the seeds | R (binomial from trace.binomial_seed)
+release/README.md:143-151 | V1 acts only past six columns of one sign; of 45 tables it can act on 32 | PARTIAL | the 32 checked from compare.txt; table_columns.py counts on the bench's training data before the API's hold-out (finding 1)
+## code claims (plans and record of 1.6)
+PLAN.md:178-185 | the screen: share of the variance lost when a column's terms leave a least-squares fit on all; y and log|y|; ties in column order; NumPy only | OK | C seeds.py:382-438
+PLAN.md:186-190 | binomial past six: adds the 3-column monomials of the six first; from 23 columns the library of 1-3 columns on them; f keeps every column | OK | C seeds.py:495-505
+PLAN.md:191-194 | elementary past eight: 3-column monomials of the eight first in f; pairs of the eight in the g of the sine and of the exponential | PARTIAL | C seeds.py:712-731, 1152-1156, 1283-1291; from 45 columns of one sign _elem_flib returns None first (elem_flib_limit.txt: 4,409 at 44, None at 45)
+PLAN.md:195-197 | every pass builds its libraries this way | OK | C seeds.py:496, 774, 926, 1057, 1152 (weighted passes on rows with y != 0)
+PLAN.md:130-132 | C8: evolve keeps what the console gave it ... any other run starts empty | PARTIAL | finding 2
+PLAN.md:133-137 | C10: workers reset their counter at the start of each evolution | OK | C parallel.py initializer per pool, pool per _evolve_parallel call
+PLAN.md:147-152 | C11: features from the row of the dataset (every integer 2..N_MAX in order, normalised as the model saw them) | OK | C datasets.py:239, 296-301; search.py:272-274 uses X_override as is
+PLAN.md:153-159 | C12: loads as mode 4 and the command line SYRACUSE; a rule naming a missing terminal cannot place it | OK (first part); not checked (second part) | C console.py:974-977, core.py:816-818
+PLAN.md:124-129 | C6: no pool of the API holds max2/min2 | OK | C api.py:637-640 (_GENCSV_POOLS), config.py:405-431
+## tests and history
+tests/test_v1_columns.py | the 3 tests of V1 and 4 unchanged, written first | OK, PARTIAL coverage | git: 2aa5c2b (09:16) before dec0ab5 (09:46); finding 3 for what they do not cover
+tests/test_corrections_1_6.py | C6, C8, C10 tests written first | OK, PARTIAL coverage | git: e6f3ffd (08:51) before 7d60e77, 7766b1a, d6111bd; no later change
+tests/test_corrections_1_6_console.py | C11, C12 tests written first | OK, PARTIAL coverage | git: 1ba9fdb (01:10) before f41b474 (01:11), 191d623 (01:14)
+tests (suite) | 353 tests pass against the wheel | OK | pytest_suite.txt: 353 passed in 305.55 s, /venv16r, Python 3.11.18

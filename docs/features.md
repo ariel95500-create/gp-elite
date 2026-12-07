@@ -6,12 +6,13 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 
 - **Seed finders that choose their columns** (v1.6): past six columns of one
   sign for the binomial finder, and past eight for the elementary ones,
-  which also use only the columns of one sign, the columns are ranked by how much of the target each one explains
-  alone among the others, and the forms of three columns among those ranked
-  first are tried as well; up to these limits the finders are those of
-  1.5.1, operation for operation, so where a table has at most six columns
-  of one sign a fit of the API returns the models of 1.5.1 at equal seed and
-  equal work
+  counted on the training rows the finders receive, the columns of one sign
+  are ranked by how much of the target each one explains alone among the
+  others, and the forms of three columns among those ranked first are tried
+  as well, with the pairs of the eight ranked first for the sine; up to
+  these limits the finders are those of 1.5.1, operation for operation, so
+  on a table of at most six columns a fit of the API returns the models of
+  1.5.1 at equal seed and equal work
 - **More noise-tolerant seeds** (v1.4): a second pass that weights the rows by
   y² and does not need the target to keep one sign, scans of the logarithm, the
   sine and the cosine over their whole library, and new forms up to twelve
@@ -60,7 +61,7 @@ Part of the documentation of GP_ELITE: back to the [README](../README.md); [vers
 - **ε-lexicase selection** (La Cava 2016) to preserve behavioral diversity
 - **Hold-out validation** + parsimonious champion selection (R² tolerance)
 - **Shift-free normalization** preserving multiplicative structure (x·y stays a clean product), for all data since 0.7
-- **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage. Since 1.6 the search that follows an import, or the transfer between problems of the console's benchmark, starts from these memories. Up to 1.5.1 neither had any effect: the search emptied the memories when it started, just after they were loaded
+- **Stigmergic memory** exportable across runs (grammar export/import) — a documented feature, not a measured performance advantage. Since 1.6 the search that follows an import, or the transfer between problems of the console's benchmark, starts from these memories, the grammar, the library of fragments and the co-graph, once. Up to 1.5.1 neither had any effect: the search emptied the memories when it started, just after they were loaded
 
 
 ## What's new
@@ -71,7 +72,7 @@ added to 1,000 rows, the exact law comes back in 157, 160 and 154 fits of
 205 with 5, 10 and 20 of them, against 141, 139 and 105 for 1.5.1 measured
 beside it, the seeds finding at the first generation all the laws they find
 without them ([limits, point 9](../LIMITATIONS.md#9-size-and-kind-of-data)).
-Up to six columns of one sign, the API returns the models of 1.5.1 at
+On a table of at most six columns, the API returns the models of 1.5.1 at
 equal seed and equal work. And
 five corrections: `max2` and `min2` under units, the import of a grammar,
 the Syracuse mode in parallel, and two in mode 5 of the console, which now

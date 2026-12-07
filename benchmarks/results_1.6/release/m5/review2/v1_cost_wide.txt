@@ -1,0 +1,6 @@
+{"columns": 25, "rows": 1000, "screen_s": 0.23, "first_three": [2, 1, 0]}
+{"columns": 50, "rows": 1000, "screen_s": 25.7, "first_three": [2, 1, 0]}
+{"columns": 100, "rows": 1000, "screen_s": 72.74, "first_three": [2, 1, 0]}
+1 BLAS thread: {"columns": 25, "rows": 1000, "screen_s": 0.15, "first_three": [2, 1, 0]}
+1 BLAS thread: {"columns": 50, "rows": 1000, "screen_s": 0.7, "first_three": [2, 1, 0]}
+1 BLAS thread: {"columns": 100, "rows": 1000, "screen_s": 4.87, "first_three": [2, 1, 0]}

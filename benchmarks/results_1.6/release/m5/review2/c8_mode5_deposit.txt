@@ -1,0 +1,10 @@
+exit 0
+    3. Benchmark standard     — FULL vs NOSEED
+[SEED] Seed expression deposited → (X[2] + (((X[0] + (X[0] + -1.203302)) + is_even((X[2] + (-0.251139 / (X[0] + -2....
+{"case": "no_file", "fragments": 0, "fragments_of_the_seed_expression": 0, "transitions": 0, "keep_flag_after": false}
+exit 0
+    3. Benchmark standard     — FULL vs NOSEED
+[TRANSFER-IMPORT] Grammaire structural_only depuis grammar_shared_base.json (1 structural rules decay=0.40 | 0 specific rules filtered).
+[TRANSFER] Structural grammar loaded (structural_only, decay=0.4)
+[SEED] Seed expression deposited → (X[2] + (((X[0] + (X[0] + -1.203302)) + is_even((X[2] + (-0.251139 / (X[0] + -2....
+{"case": "file", "fragments": 6, "fragments_of_the_seed_expression": 6, "transitions": 1, "keep_flag_after": false}

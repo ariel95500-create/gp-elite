@@ -146,9 +146,14 @@ the code (review 1, finding 1): the elementary finders, as the binomial one,
 use only the columns of one sign, the one call on every column belonging to
 E2, off by default (`gp_elite/seeds.py`, `gp_elite/state.py`), so V1 acts
 only past six columns of one sign. Of the 45 tables of more than six columns
-in `compare.txt`, it can act on 32, not 38. The lists were wider than
+in `compare.txt`, it can act on 32, not 38. And the finders count the
+columns of one sign on the rows they receive, the training rows after the
+hold-out (review 2, finding 1), where `table_columns.py` counts them on the
+training rows of the bench: a column that changes sign only on rows the API
+holds out counts as of one sign for the finders. The lists were wider than
 needed, which changes no criterion: the identity of M2 is checked on the
-tables of at most six columns.
+tables of at most six columns, of any sign, and a table of at most six
+columns has at most six of one sign on any of its rows.
 
 ## M3, the public figures V1 can move (5 December)
 
@@ -205,7 +210,13 @@ Review 1, the claims of the documents against the records
 (`m5/review1_report.md`, its scripts and ledger in `m5/review1/`): 179
 claims checked, 403 quotations of figures recomputed, every figure equal to
 its record; 12 findings, each corrected or answered in `M5_review1.md`.
-Review 2 comes after the corrections.
+Review 2, what the documents say the engine does against the code, the
+tests and the records (`m5/review2_report.md`, its scripts, notes and ledger
+in `m5/review2/`; interrupted twice by limits of use and restarts of the
+container, and resumed): 87 claims checked, every figure equal to its
+record, the French pages saying what the English ones say, the suite 353
+passed against the wheel; 5 findings, each corrected or answered in
+`M5_review2.md`.
 
 ## Gate 18
 

@@ -83,8 +83,9 @@ Les scripts, les bancs d'essai et les tests écrits pour la 1.4.0 lisent et
 modifient des noms sur `gp_elite.core`. Les tests de la 1.4.0 passent sans
 changement, et la porte garde ce dont ils dépendent :
 - chaque nom qu'avait `gp_elite.core` dans la 1.4.0 peut encore y être lu ;
-- un nom de l'état partagé, lu, modifié ou supprimé sur `gp_elite.core`, est
-  lu, modifié ou supprimé dans `gp_elite.state` (chacun est un descripteur de
+- un nom de l'état partagé de la 1.5, lu, modifié ou supprimé sur
+  `gp_elite.core`, est lu, modifié ou supprimé dans `gp_elite.state` (le nom
+  qu'ajoute la 1.6, `_KEEP_LIBRARIES`, n'est que dans `gp_elite.state`) (chacun est un descripteur de
   données de la classe du module, pour que le `monkeypatch` de pytest remette
   la bonne valeur) ;
 - tout autre nom modifié ou supprimé sur `gp_elite.core`, une fonction qu'un

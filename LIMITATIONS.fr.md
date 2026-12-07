@@ -91,11 +91,13 @@ elle, aux variations près que le budget de 30 s produit d'une campagne à l'aut
 (plus haut). Le point 9 ajoute ce que l'étude de taille de la 1.5 a mesuré sur la
 1.4.0.
 
-La version 1.6 laisse les chercheurs de graines choisir leurs colonnes sur une
-table de plus de six colonnes d'un même signe ; ils n'utilisent que les colonnes
-qui gardent un signe, si bien qu'elle ne fait rien sur des colonnes qui changent
-de signe, des données standardisées par exemple. Sur les autres, les chercheurs sont ceux de la 1.5.1, opération pour opération, et
-là où aucune version n'atteint son budget de temps, la formule enregistrée,
+La version 1.6 laisse les chercheurs de graines choisir leurs colonnes quand
+plus de six colonnes gardent un signe sur les lignes qu'ils reçoivent, les
+lignes d'entraînement après la mise de côté ; elle ne classe que ces colonnes,
+si bien qu'elle ne fait rien sur des colonnes qui changent de signe, des
+données standardisées par exemple. Sur une table de six colonnes au plus, les
+chercheurs sont ceux de la 1.5.1, opération pour opération, et là où aucune
+version n'atteint son budget de temps, la formule enregistrée,
 l'erreur sur les lignes de test et `formula_exact` sont ceux de la 1.5.1, au bit
 près (780 ajustements de la mesure de sortie). Mesurée à côté de la 1.5.1 pour
 la sortie de la 1.6 (`benchmarks/results_1.6/release/`, les chiffres dans

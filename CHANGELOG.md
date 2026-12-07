@@ -6,10 +6,15 @@ The seed finders choose their columns. Most exact laws are found at the
 first generation, from the seeds placed before it. Past six columns of one
 sign for the binomial finder, and past eight for the elementary ones,
 1.5.1 limited the combinations of columns it tried, and from 23 columns
-the binomial finder gave up. These finders use only the columns that keep
-one sign, so V1 does nothing on columns that change sign. 1.6 ranks the columns by how much of
-the target each one explains alone among the others, and adds the forms of
-three columns among those ranked first. Below their limits the finders are
+the binomial finder gave up. 1.6 ranks the columns of one sign by how much
+of the target each one explains alone among the others, and adds the forms
+of three columns among those ranked first, and the pairs of the eight
+ranked first to the sine. It counts the columns of one sign on the rows the
+finders receive, the training rows after the hold-out, so a column that
+changes sign only on a few rows may count; it does nothing on columns that
+change sign on the training rows, standardised data for instance. From 45
+columns of one sign the elementary finders, as in 1.5.1, try nothing but
+the sine. Below their limits the finders are
 those of 1.5.1, operation for operation. The change was decided by a
 comparison written before it ran (`benchmarks/results_1.6/PLAN.md`): on
 the 41-equation bench with variables that play no part in the law added to
@@ -62,10 +67,15 @@ laws of the bench, where 1.5.1 finds 170 here.
 - `max2` and `min2` take the dimension of their arguments, which must be
   the same, as for `+` and `-`; they were given the dimension of a
   product, so that `max2` of two lengths was an area.
-- `evolve` keeps a grammar the console imported, and the libraries it
-  carries from one problem of its benchmark to the next, for the run that
-  follows; it cleared them when it started, so that neither reached the
-  search.
+- After an import of a grammar (by the console, by the command line
+  `python -m gp_elite.core`, or by `import_grammar` in the same process) or
+  a transfer between the problems of the console's benchmark, the next
+  `evolve` keeps its three memories (the grammar, the library of fragments
+  and the co-graph), once; it emptied them when it started, so that none
+  reached the search. Mode 5 of the console deposits a seed expression in
+  the library of fragments before its search: it now reaches the search when
+  the folder holds the shared grammar, which the console imports, and not
+  otherwise.
 - In the Syracuse mode, the workers of the parallel islands count the usage
   of the features, as the main process does, so that its bias towards the
   little-used features acts in them too.

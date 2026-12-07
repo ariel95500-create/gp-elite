@@ -82,8 +82,9 @@ Scripts, benches and tests written for 1.4.0 read and set names on
 `gp_elite.core`. The tests of 1.4.0 pass unchanged, and the door keeps what
 they rely on:
 - every name `gp_elite.core` had in 1.4.0 can still be read on it;
-- a name of the shared state, read, set or deleted on `gp_elite.core`, is
-  read, set or deleted in `gp_elite.state` (each is a data descriptor of the
+- a name of the shared state of 1.5, read, set or deleted on
+  `gp_elite.core`, is read, set or deleted in `gp_elite.state` (the name 1.6
+  adds, `_KEEP_LIBRARIES`, is in `gp_elite.state` only) (each is a data descriptor of the
   class of the module, so that pytest's `monkeypatch` puts back the right
   value);
 - any other name set or deleted on `gp_elite.core`, a function a test
