@@ -1,0 +1,17 @@
+== the lines added since v1.5.1
+README.md / README.fr.md: 46 and 46 numbers; only in English {}; only in French {}
+LIMITATIONS.md / LIMITATIONS.fr.md: 68 and 69 numbers; only in English {}; only in French {'4': 1}
+docs/features.md / docs/fr/caracteristiques.md: 27 and 27 numbers; only in English {}; only in French {}
+docs/units.md / docs/fr/unites.md: 3 and 3 numbers; only in English {}; only in French {}
+docs/usage.md / docs/fr/utilisation.md: 7 and 7 numbers; only in English {}; only in French {}
+docs/measurements.md / docs/fr/mesures.md: 29 and 30 numbers; only in English {'1.5': 1, '1': 1}; only in French {'33': 1, '35': 1, '32': 1}
+docs/architecture.md / docs/fr/architecture.md: 12 and 12 numbers; only in English {}; only in French {}
+
+== the whole pages at HEAD
+README.md / README.fr.md: 62 and 64 numbers; only in English {}; only in French {'3': 2}
+LIMITATIONS.md / LIMITATIONS.fr.md: 614 and 614 numbers; only in English {'1.0': 1}; only in French {'1.2': 1}
+docs/features.md / docs/fr/caracteristiques.md: 151 and 151 numbers; only in English {}; only in French {}
+docs/units.md / docs/fr/unites.md: 82 and 82 numbers; only in English {}; only in French {}
+docs/usage.md / docs/fr/utilisation.md: 101 and 101 numbers; only in English {}; only in French {}
+docs/measurements.md / docs/fr/mesures.md: 177 and 172 numbers; only in English {'1.0': 1, '1.1': 1, '1.3': 1, '1': 1, '1.5': 1, '20': 1}; only in French {'-20': 1}
+docs/architecture.md / docs/fr/architecture.md: 58 and 58 numbers; only in English {}; only in French {}

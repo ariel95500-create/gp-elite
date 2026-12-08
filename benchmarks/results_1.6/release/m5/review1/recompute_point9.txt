@@ -1,0 +1,25 @@
+size study records: 1845; versions ['1.4.0']
+r1000 (size study, 1.4.0): fits 205, exact 168, at the first generation 150
+size 1.4.0   k5       fits 205 exact 144 first 135 after 9 uses_added 12; first == r1000's: False (135 of them in r1000's)
+size 1.4.0   k10      fits 205 exact 139 first 130 after 9 uses_added 16; first == r1000's: False (130 of them in r1000's)
+size 1.4.0   k20      fits 205 exact 108 first 100 after 8 uses_added 26; first == r1000's: False (100 of them in r1000's)
+size 1.4.0   k20_10T  fits 205 exact 120 first 100 after 20 uses_added 10; first == r1000's: False (100 of them in r1000's)
+M2 1.5.1     k5       fits 205 exact 141 first 135 after 6 uses_added 16; first == r1000's: False (135 of them in r1000's)
+M2 1.5.1     k10      fits 205 exact 139 first 130 after 9 uses_added 16; first == r1000's: False (130 of them in r1000's)
+M2 1.5.1     k20      fits 205 exact 105 first 100 after 5 uses_added 28; first == r1000's: False (100 of them in r1000's)
+M2 1.5.1     k20u     fits 205 exact 110 first 100 after 10 uses_added 30; first == r1000's: False (100 of them in r1000's)
+M2/M3 1.6.0  k5       fits 205 exact 157 first 150 after 7 uses_added 12; first == r1000's: True (150 of them in r1000's)
+M2/M3 1.6.0  k10      fits 205 exact 160 first 150 after 10 uses_added 17; first == r1000's: True (150 of them in r1000's)
+M2/M3 1.6.0  k20      fits 205 exact 154 first 150 after 4 uses_added 22; first == r1000's: True (150 of them in r1000's)
+M2/M3 1.6.0  k20u     fits 205 exact 157 first 150 after 7 uses_added 19; first == r1000's: True (150 of them in r1000's)
+M2/M3 1.6.0  k20_10T  fits 205 exact 157 first 150 after 7 uses_added 6; first == r1000's: True (150 of them in r1000's)
+
+20 added, 1.6.0: exact at r1000 not at T: 14; at T not at r1000: 0; of r1000's lost at T, how many were found after the first generation at r1000: 14
+at 10T: exact 157; first 150 (== r1000's first: True); after 7
+k20_10T fits at the budget: 46, median generations of those 537.5; k20 (T) fits at the budget 52, median generations 61.5
+size study k20_10T (1.4.0): fits at the budget 74, median generations 708.0; k20: 99, 89
+
+seeds at the first generation with 20 added: 1.5.1 100, 1.6.0 150
+1.5.1 k20: uses_added among exact 0, among others 28
+1.6.0 k20: uses_added among exact 0, among others 22
+1.6.0 k20_10T: uses_added among exact 0, among others 6

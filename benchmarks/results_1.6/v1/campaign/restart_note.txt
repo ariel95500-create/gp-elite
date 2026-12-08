@@ -1,0 +1,1 @@
+first start of the campaign at 10:24 UTC, stopped after 13 jobs (a background task of the session ends at 2 hours, the campaign takes about 4); its records removed; started again, detached, at 10:25:01

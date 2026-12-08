@@ -1,0 +1,30 @@
+The benches of 1.4: the fits whose status changes, 1.5.1 -> 1.6.0
+  feyn       I.16.6             seed 1: EXACT -> NEAR; budget reached True and True; generations 63 and 60
+  feyn       II.2.42            seed 2: EXACT -> NEAR; budget reached True and True; generations 67 and 71
+  ts         strogatz_glider1   seed 8: NEAR -> MISS; budget reached True and True; generations 91 and 88
+  ufeyn_n10  I.11.19            seed 2: MISS -> NEAR; budget reached True and True; generations 43 and 44
+TF78 with added variables (seed 5): the fits whose status changes, 1.5.1 -> 1.6.0
+  tfk10  feynman_III_4_33             EXACT -> NEAR; budget reached False and True
+  tfk10  feynman_I_15_3x              MISS -> NEAR; budget reached True and True
+  tfk10  feynman_I_41_16              MISS -> NEAR; budget reached True and True
+  tfk10  feynman_test_20              NEAR -> MISS; budget reached True and True
+  tfk20  feynman_II_10_9              NEAR -> EXACT; budget reached True and False
+  tfk20  feynman_II_13_34             MISS -> EXACT; budget reached True and False
+  tfk20  feynman_II_21_32             MISS -> EXACT; budget reached True and False
+  tfk20  feynman_II_37_1              NEAR -> EXACT; budget reached True and False
+  tfk20  feynman_II_6_15a             MISS -> EXACT; budget reached True and False
+  tfk20  feynman_I_24_6               MISS -> EXACT; budget reached True and False
+  tfk20  feynman_I_32_17              MISS -> NEAR; budget reached True and True
+  tfk20  feynman_I_39_11              NEAR -> EXACT; budget reached True and False
+  tfk20  feynman_I_43_43              MISS -> EXACT; budget reached True and False
+  tfk20  feynman_I_48_2               NEAR -> EXACT; budget reached True and False
+  tfk20  feynman_test_1               MISS -> NEAR; budget reached True and True
+  tfk20  feynman_test_5               MISS -> EXACT; budget reached True and False
+  tfk20  feynman_test_9               NEAR -> EXACT; budget reached True and False
+The exact law lost in tfk10, each version:
+  1.5.1 feynman_III_4_33: EXACT at 26.3 s, 51 generations, the start 1.56 s; tolerant seeds: 25 candidats, 13 formes, 11 sous le seuil
+    the best tolerant seed: ((v0 * v11) * exp((-0.081936 * ((v3 * v8) / (v0 * v11))))) (4.9e-06)
+    returned: -2.90163e-07 + v0 * v11 * exp(-0.0530926 * v3 * v8 / tanh(0.341781 * exp(-0.0465592 * v3 * v8 / (v0 * v11)) + 0.463828) / (v0 * v11))
+  1.6.0 feynman_III_4_33: NEAR at 30.6 s, 55 generations, the start 2.72 s; tolerant seeds: 25 candidats, 16 formes, 14 sous le seuil
+    the best tolerant seed: ((v0 * v11) * exp((-0.081936 * ((v3 * v8) / (v0 * v11))))) (4.9e-06)
+    returned: -0.00999458 + 1.00177 * v0 * v11 * exp(-0.0820643 * v3 * v8 / (v0 * v11))

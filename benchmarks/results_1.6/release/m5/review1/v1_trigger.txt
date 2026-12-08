@@ -1,0 +1,31 @@
+== the calls of _v1_first in gp_elite/seeds.py (HEAD)
+  496: first = _v1_first(X, y, cols, _V1_BINOM_COLS)        # [1.6-V1]
+  774: lib = _elem_flib(cols, _v1_first(X, y, cols, _V1_ELEM_COLS))   # [1.6-V1]
+  926: lib = _elem_flib(cols, _v1_first(X, y, cols, _V1_ELEM_COLS))   # [1.6-V1]
+ 1057: lib = _elem_flib(cols, _v1_first(X, y, cols, _V1_ELEM_COLS))   # [1.6-V1]
+ 1152: pair_cols = cols if len(cols) <= 8 else _v1_first(X, y, cols, _V1_ELEM_COLS)
+ 1284: pair_cols = every if len(every) <= 8 else _v1_first(X, y, every, _V1_ELEM_COLS)
+
+== how the columns passed are built (cols = ...; every = ...)
+  160: cols = [j for j in range(X.shape[1]) if np.all(X[:, j] > 0) or np.all(X[:, j] < 0)]
+  196: cols = [j for j in range(X.shape[1]) if np.all(X[:, j] > 0) or np.all(X[:, j] < 0)]
+  491: cols = [j for j in range(X.shape[1]) if np.all(X[:, j] > 0) or np.all(X[:, j] < 0)]
+ 1277: cols = [j for j in range(X.shape[1]) if np.all(X[:, j] != 0)] glib = []
+ 1283: every = list(range(X.shape[1])) pair_cols = every if len(every) <= 8 else _v1_first(X, y, every, _V1_ELEM_COLS)
+ 1363: cols = [j for j in range(X.shape[1]) if np.all(X[:, j] > 0) or np.all(X[:, j] < 0)]
+ 1388: cols = [j for j in range(X.shape[1]) if np.all(X[:, j] > 0) or np.all(X[:, j] < 0)]
+
+== the callers of the elementary forms and the columns they pass
+ 1372: out += _elem_inverse_forms(X, y, cols, inv, tol=tol)
+ 1374: out += _elem_trig_forms(X, y, cols, tol=tol)
+ 1376: out += _elem_aexp_forms(X, y, tol=tol)
+ 1405: out += _elem_log_scan(X, y, cols, tol, signed=not weighted)
+ 1407: out += _elem_inverse_forms_w(X, y, cols, inv, tol=tol)
+ 1409: out += _elem_trig_forms(X, y, cols, tol=tol, weighted=weighted, scan=scan)
+
+== the exponential of E2, the one finder that ranks every column
+ 1440: if state._E2_SEEDS and "exp" in uops:               # [1.4-E2]
+ 1441: kinds.append("aexp")
+gp_elite/state.py 47: _E2_SEEDS = False
+
+Reading: the binomial finder ranks the columns of one sign past six; the elementary finder (inverse, logarithm and sine forms, exact and noise-tolerant passes) ranks the columns of one sign past eight; only the exponential of E2 ranks every column past eight, and E2 is off by default. Under the defaults V1 acts only on a table with more than six columns of one sign.

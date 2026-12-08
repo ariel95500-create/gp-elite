@@ -1,0 +1,4 @@
+TP loi : 1.00009e-12
+ 10 generations : MSE = 3.631e-01   taille = 1   (0 s)
+ 30 generations : MSE = 3.631e-01   taille = 1   (0 s)
+ 60 generations : MSE = 3.631e-01   taille = 1   (0 s)

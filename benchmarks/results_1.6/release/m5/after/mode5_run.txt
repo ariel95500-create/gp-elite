@@ -1,0 +1,10 @@
+mode5_run.sh, 2026-12-05T15:54:25Z, /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py 1.6.0
+console.py and datasets.py changed between v1.5.1 and HEAD (3353b2b):  1 file changed, 17 insertions(+), 25 deletions(-)
+
+== 1. a folder empty: exit 0
+   final result printed: 1; 'Verification on a few famous values' reached: 1; grammar exported: 1
+   files left: gp_elite_best.txt gp_elite_log.csv grammar_meta_SYRACUSE.json grammar_shared_base.json out.txt 
+
+== 2. a folder with a file grammar_shared_base.json: exit 0
+   final result printed: 1; 'Verification on a few famous values' reached: 1; grammar exported: 1
+   files left: gp_elite_best.txt gp_elite_log.csv grammar_meta_SYRACUSE.json grammar_shared_base.json out.txt 

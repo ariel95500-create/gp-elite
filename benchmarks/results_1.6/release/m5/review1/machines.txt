@@ -1,0 +1,23 @@
+== Dvar and k20u: the campaign of V1 (earlier machine) against M2 (machine of the restart)
+A 1.5.1 k5    jobs 205; exact 144 -> 141; at the first generation 135 -> 135 (same set: True); same expr 165; fits at budget in both 66, median generations 86.5 -> 65.5, fewer in 66; median time to the first generation 0.284 -> 0.437 s
+A 1.5.1 k10   jobs 205; exact 139 -> 139; at the first generation 130 -> 130 (same set: True); same expr 174; fits at budget in both 68, median generations 89.5 -> 66.0, fewer in 68; median time to the first generation 0.361 -> 0.519 s
+A 1.5.1 k20   jobs 205; exact 108 -> 105; at the first generation 100 -> 100 (same set: True); same expr 154; fits at budget in both 99, median generations 87 -> 65, fewer in 99; median time to the first generation 0.568 -> 0.739 s
+A 1.5.1 k20u  jobs 205; exact 110 -> 110; at the first generation 100 -> 100 (same set: True); same expr 172; fits at budget in both 103, median generations 69 -> 51, fewer in 93; median time to the first generation 1.838 -> 2.634 s
+B dec0ab5 k5    jobs 205; exact 160 -> 157; at the first generation 150 -> 150 (same set: True); same expr 169; fits at budget in both 50, median generations 86.0 -> 64.0, fewer in 50; median time to the first generation 0.433 -> 0.609 s
+B dec0ab5 k10   jobs 205; exact 160 -> 160; at the first generation 150 -> 150 (same set: True); same expr 178; fits at budget in both 48, median generations 86.5 -> 64.0, fewer in 48; median time to the first generation 0.540 -> 0.776 s
+B dec0ab5 k20   jobs 205; exact 156 -> 154; at the first generation 150 -> 150 (same set: True); same expr 167; fits at budget in both 52, median generations 86.0 -> 61.5, fewer in 52; median time to the first generation 0.741 -> 1.011 s
+B dec0ab5 k20u  jobs 205; exact 158 -> 157; at the first generation 150 -> 150 (same set: True); same expr 179; fits at budget in both 58, median generations 67.0 -> 47.0, fewer in 48; median time to the first generation 1.108 -> 1.500 s
+
+== the benches of 1.4: M2 of 1.4 (1.4.0, earlier machine) against M2 of 1.6 (1.5.1)
+records: 1.4.0 3092, 1.5.1 3092, common keys 3092
+feyn      jobs 205; exact 171 -> 170; structure 0 -> 0; at budget in both 44: median generations 112.0 -> 72.5, fewer in 44; at budget in neither 158, same expr 158
+ufeyn     jobs 205; exact 174 -> 174; structure 0 -> 0; at budget in both 37: median generations 107 -> 72, fewer in 37; at budget in neither 168, same expr 168
+feyn_n1   jobs 205; exact 0 -> 0; structure 152 -> 150; at budget in both 205: median generations 115 -> 82, fewer in 205; at budget in neither 0, same expr 0
+feyn_n10  jobs 205; exact 0 -> 0; structure 95 -> 94; at budget in both 205: median generations 114 -> 79, fewer in 205; at budget in neither 0, same expr 0
+tf        jobs 390; exact 214 -> 212; structure 0 -> 0; at budget in both 171: median generations 106 -> 74, fewer in 171; at budget in neither 215, same expr 215
+utf       jobs 390; exact 228 -> 224; structure 0 -> 0; at budget in both 162: median generations 94.0 -> 67.0, fewer in 162; at budget in neither 219, same expr 219
+F41, the fits whose status differs, 1.4.0 (earlier machine) -> 1.5.1 (machine of the restart):
+   ('feyn', 'I.8.14', 'test', 3): EXACT -> NEAR, budget True/True, generations 124/80
+   ('feyn', 'I.37.4', 'test', 4): NEAR -> MISS, budget True/True, generations 104/64
+   ('feyn', 'II.2.42', 'test', 1): NEAR -> MISS, budget True/True, generations 118/70
+   ('feyn', 'III.17.37', 'test', 4): NEAR -> MISS, budget True/True, generations 105/67

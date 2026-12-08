@@ -1,0 +1,33 @@
+| cell | fits | exact | at the first generation | after it | formulas taking in an added variable |
+|---|---|---|---|---|---|
+| size study, 1.4.0: no added variable (r1000) | 205 | 168 | 150 | 18 | 0 |
+| size study, 1.4.0: k5 | 205 | 144 | 135 | 9 | 12 |
+| size study, 1.4.0: k10 | 205 | 139 | 130 | 9 | 16 |
+| size study, 1.4.0: k20 | 205 | 108 | 100 | 8 | 26 |
+| size study, 1.4.0: k20_10T | 205 | 120 | 100 | 20 | 10 |
+| M2, 1.5.1: k5 | 205 | 141 | 135 | 6 | 16 |
+| M2, 1.5.1: k10 | 205 | 139 | 130 | 9 | 16 |
+| M2, 1.5.1: k20 | 205 | 105 | 100 | 5 | 28 |
+| M2, 1.5.1: k20u | 205 | 110 | 100 | 10 | 30 |
+| M2, 1.6.0: k5 | 205 | 157 | 150 | 7 | 12 |
+| M2, 1.6.0: k10 | 205 | 160 | 150 | 10 | 17 |
+| M2, 1.6.0: k20 | 205 | 154 | 150 | 4 | 22 |
+| M2, 1.6.0: k20u | 205 | 157 | 150 | 7 | 19 |
+| M3, 1.6.0: k20_10T | 205 | 157 | 150 | 7 | 6 |
+
+The laws found at the first generation without added variables (r1000): 150
+  1.5.1, k5: 135 at the first generation; 135 of the 150 of r1000, 0 others
+  1.5.1, k10: 130 at the first generation; 130 of the 150 of r1000, 0 others
+  1.5.1, k20: 100 at the first generation; 100 of the 150 of r1000, 0 others
+  1.6.0, k5: 150 at the first generation; 150 of the 150 of r1000, 0 others
+  1.6.0, k10: 150 at the first generation; 150 of the 150 of r1000, 0 others
+  1.6.0, k20: 150 at the first generation; 150 of the 150 of r1000, 0 others
+
+20 added variables, 1.6.0, fit by fit: r1000 (size study) 168, k20 at T 154, at 10T 157
+  at T: 14 exact at r1000 are not, 0 the other way round
+  at 10T: 0 of the 14 come back; 4 exact neither at r1000 nor at T; 1 exact at T are not
+  come back: []
+  new at 10T: [('I.26.2', 0), ('I.26.2', 4), ('II.2.42', 3), ('III.17.37', 3)]
+  lost at 10T: [('II.2.42', 4)]
+  of these, through a formula taking in an added variable: []
+  still lost at 10T: [('I.16.6', 3), ('I.16.6', 4), ('I.26.2', 1), ('I.6.20a', 0), ('I.6.20a', 3), ('I.6.20a', 4), ('I.8.14', 0), ('I.8.14', 1), ('I.8.14', 2), ('I.8.14', 3), ('I.8.14', 4), ('II.2.42', 0), ('II.2.42', 1), ('II.2.42', 2), ('II.2.42', 4)]

@@ -1,0 +1,31 @@
+=== 7d60e77 1.6, C6: max2 and min2 take the dimension of their arguments   (run from 08:59:23Z)
+    gp_elite imported from: /tmp/suite16_7d60e77/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+    FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+    FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+    FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+    4 failed, 337 passed in 191.26s (0:03:11)
+=== note: at 7d60e77 one test failed beside those of the corrections not yet made,
+    test_infer_all_and_crossover_match_0_8, whose copy of the rules of 0.8 drew max2 as the
+    binary operator the rules do not know; C6 gives max2 its rule. f42f4eb names that operator
+    bar in the test, and the suite runs again there.
+=== f42f4eb 1.6, C6: the inference test of 0.8 draws an unknown binary operator, bar   (run from 09:03:31Z)
+    gp_elite imported from: /tmp/suite16_f42f4eb/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+    FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+    FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+    3 failed, 338 passed in 187.92s (0:03:07)
+=== 7766b1a 1.6, C8: evolve keeps what the console gave it, once   (run from 09:06:52Z)
+    gp_elite imported from: /tmp/suite16_7766b1a/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+    1 failed, 340 passed in 187.96s (0:03:07)
+=== d6111bd 1.6, C10: the workers of the Syracuse mode count the usage of the features   (run from 09:10:22Z)
+    gp_elite imported from: /tmp/suite16_d6111bd/gp_elite/__init__.py
+    341 passed in 181.61s (0:03:01)
+=== f41b474 1.6, C11: mode 5 checks the famous values on the rows of its dataset   (run from 01:11:12Z)
+    gp_elite imported from: /tmp/suite16_f41b474/gp_elite/__init__.py
+    FAILED tests/test_corrections_1_6_console.py::test_c12_mode_5_loads_the_shared_grammar_of_the_folder
+    1 failed, 352 passed in 184.75s (0:03:04)
+=== 191d623 1.6, C12: mode 5 loads the shared grammar of the folder without reading nd_key   (run from 01:14:36Z)
+    gp_elite imported from: /tmp/suite16_191d623/gp_elite/__init__.py
+    353 passed in 180.59s (0:03:00)

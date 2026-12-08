@@ -1,0 +1,80 @@
+benches: 3092 and 3092 records, same keys True, crashes 0 and 0
+engines: ['1.5.1'] ['1.6.0']
+
+| figure | 1.5.1 | 1.6.0 |
+| F41 exact | 170 | 168 |
+| U41 exact | 174 | 174 |
+| TF78 exact | 212 | 212 |
+| TF78 under units exact | 224 | 224 |
+| feyn_n1 structure | 150 | 150 |
+| feyn_n10 structure | 94 | 94 |
+| ufeyn_n1 structure | 150 | 150 |
+| ufeyn_n10 structure | 93 | 93 |
+| tf_n1 structure | 37 | 37 |
+| tf_n10 structure | 28 | 28 |
+| utf_n1 structure | 37 | 37 |
+| utf_n10 structure | 31 | 31 |
+| TS14 exact on test rows (of 70) | 8 | 8 |
+| TF78 main exact (of 290) | 202 | 202 |
+| TF78 bonus exact (of 100) | 10 | 10 |
+| feyn equations never exact (of 41) | 5 | 5 | same set: True
+     ['I.37.4', 'I.50.26', 'III.10.19', 'III.17.37', 'III.9.52']
+| ufeyn equations never exact (of 41) | 4 | 4 | same set: True
+| tf equations never exact (of 78) | 33 | 33 | same set: True
+  R6 1.5.1: folds 30 median R2 0.8095; ood 30 collapses 5 worst -224.2
+  R6 1.6.0: folds 30 median R2 0.8095; ood 30 collapses 5 worst -224.2
+  R7raw 1.5.1: folds 35 median R2 0.8787; ood 35 collapses 6 worst -232.5
+  R7raw 1.6.0: folds 35 median R2 0.8787; ood 35 collapses 6 worst -232.5
+  TR25 1.5.1: folds 125 median R2 0.7466; ood 125 collapses 37 worst -1.661e+12
+  TR25 1.6.0: folds 125 median R2 0.7466; ood 125 collapses 37 worst -1.661e+12
+  TR25raw 1.5.1: folds 125 median R2 0.7580; ood 125 collapses 27 worst -1.711e+04
+  TR25raw 1.6.0: folds 125 median R2 0.7580; ood 125 collapses 27 worst -1.711e+04
+| formula_exact False, real data of the bench (130) | 8 | 8 | (fits 130)
+| formula_exact False, real data of the test set (500) | 63 | 63 | (fits 500)
+| under units in the benches: fits, units_ok | 1161, 1161 | 1161, 1161 |
+
+fits whose status changes (benches):
+   ('feyn', 'I.16.6', 'test', 1) EXACT -> NEAR budget True True
+   ('feyn', 'II.2.42', 'test', 2) EXACT -> NEAR budget True True
+   ('ts', 'strogatz_glider1', 'test', 8) NEAR -> MISS budget True True
+   ('ufeyn_n10', 'I.11.19', 'test', 2) MISS -> NEAR budget True True
+
+identity: 2882 fits on tables of at most six columns; 780 reach no budget in either; 0 differ
+  (with at most six columns of one sign instead: 3002 fits, 780 reach no budget, 0 differ)
+  tables of more than six columns: 114; of more than six columns of one sign: 42
+
+tp: 400 and 400 fits; the same expr/front/law/useful/errors/size/generations in 400
+  arm plain (200 fits): law 123 -> 123, useful 174 -> 174, median time 11.06 -> 11.11 s
+  arm units (200 fits): law 120 -> 120, useful 139 -> 139, median time 13.03 -> 13.02 s
+
+tpt10: 400 and 400 fits; the same expr/front/law/useful/errors/size/generations in 400
+  arm plain (200 fits): law 107 -> 107, useful 173 -> 173, median time 10.82 -> 10.66 s
+  arm units (200 fits): law 103 -> 103, useful 122 -> 122, median time 13.79 -> 13.62 s
+
+added variables: 976 and 976 records, same keys True, crashes 0 0
+  k5     1.5.1: fits 205 exact 141 first 135 near 21 added 16 binomial 30 elem 35 tol 25 units_ok - med_first_gen 0.437
+         1.6.0: fits 205 exact 157 first 150 near 5 added 12 binomial 40 elem 40 tol 15 units_ok - med_first_gen 0.609
+  k10    1.5.1: fits 205 exact 139 first 130 near 23 added 16 binomial 30 elem 30 tol 30 units_ok - med_first_gen 0.519
+         1.6.0: fits 205 exact 160 first 150 near 9 added 17 binomial 40 elem 40 tol 15 units_ok - med_first_gen 0.776
+  k20    1.5.1: fits 205 exact 105 first 100 near 39 added 28 binomial 0 elem 30 tol 55 units_ok - med_first_gen 0.739
+         1.6.0: fits 205 exact 154 first 150 near 7 added 22 binomial 40 elem 40 tol 15 units_ok - med_first_gen 1.011
+  k20u   1.5.1: fits 205 exact 110 first 100 near 33 added 30 binomial 0 elem 30 tol 55 units_ok 205/205 med_first_gen 2.634
+         1.6.0: fits 205 exact 157 first 150 near 3 added 19 binomial 40 elem 40 tol 15 units_ok 205/205 med_first_gen 1.500
+  tfk10  1.5.1: fits 78 exact 41 first 40 near 8 added 12 binomial 12 elem 4 tol 18 units_ok - med_first_gen 0.648
+         1.6.0: fits 78 exact 40 first 40 near 10 added 15 binomial 12 elem 4 tol 18 units_ok - med_first_gen 1.083
+  tfk20  1.5.1: fits 78 exact 29 first 29 near 13 added 14 binomial 1 elem 4 tol 28 units_ok - med_first_gen 2.651
+         1.6.0: fits 78 exact 40 first 40 near 10 added 13 binomial 12 elem 4 tol 19 units_ok - med_first_gen 1.301
+  k5: median time to the first generation 0.437 -> 0.609 s, ratio 1.394
+  k10: median time to the first generation 0.519 -> 0.776 s, ratio 1.495
+  k20: median time to the first generation 0.739 -> 1.011 s, ratio 1.368
+  k5: equations exact at 3 seeds or more in 1.5.1 falling to 1 or none in 1.6.0: []
+  k10: equations exact at 3 seeds or more in 1.5.1 falling to 1 or none in 1.6.0: []
+  k20: equations exact at 3 seeds or more in 1.5.1 falling to 1 or none in 1.6.0: []
+  k20u: equations exact at 3 seeds or more in 1.5.1 falling to 1 or none in 1.6.0: []
+
+M3 k20_10T: 205 fits, crashes 0, exact 157, first 150, after 7, added 6, budget [300.0]
+  r1000 of the size study (1.4.0): exact 168, first 150
+  1.6.0 k20 (M2): first-generation set equal to r1000's: True (150, 150 in common)
+  1.6.0 k20_10T (M3): first-generation set equal to r1000's: True (150, 150 in common)
+  exact at r1000 and not in k20 of 1.6.0: 14, all found after the first generation at r1000: True
+  F41 of M2 (1.6.0): exact at the first generation 150

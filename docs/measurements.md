@@ -76,6 +76,18 @@ of 390 on its Feynman equations and 228 with units, and 1.4 has 10 exact fits of
 equations were also frozen with 1 % and 10 % noise on their target: there 1.4
 retrieves the structure of the law in 37 and 28 fits of 78 against 34 and 27,
 and with units in 37 and 33 against 35 and 32.
+The change of 1.6 was decided the same way
+([`benchmarks/results_1.6/`](https://github.com/ariel95500-create/gp-elite/tree/main/benchmarks/results_1.6)).
+Measured beside 1.5.1 for the release of 1.6, on a machine slower than that of
+the earlier releases, where a fit run to its budget makes fewer generations
+([`machines.txt`](https://github.com/ariel95500-create/gp-elite/blob/main/benchmarks/results_1.6/release/m2/machines.txt)),
+both versions recover on the frozen set 212 exact laws of 390 on its Feynman
+equations and 224 with units, 8 exact fits of 70 on its Strogatz systems, and
+under noise the structure in 37 and 28 fits of 78, and with units in 37 and
+31. With 10 and 20 variables that play no part in the law added to its Feynman
+equations, a set measured once with 1.5.1 before any change of 1.6 (42 and 30
+exact laws of 78), 1.6 recovers 40 and 40 against 41 and 29 for 1.5.1 beside
+it.
 
 GP_ELITE's niche: **zero barrier to entry**. A lab engineer, a student, or a technician points at a CSV file and gets a validated law back — without becoming a developer. `PySR` and `Operon` are faster and more accurate on large or hard problems; GP_ELITE does not claim otherwise.
 

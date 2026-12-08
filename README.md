@@ -74,6 +74,10 @@ if __name__ == "__main__":         # needed in scripts, not in notebooks
     print(result.r2_validation)    # its score on rows held out (None below 30 rows)
 ```
 
+Without `seed=`, a fit is seeded with 0: on the same machine, the same call
+on the same data returns the same formula. Pass other seeds to see how much
+the result varies.
+
 With scikit-learn, `GPEliteRegressor` is an estimator like the others:
 
 ```python
@@ -87,27 +91,32 @@ covers the options, how to read the result, and reproducibility.
 
 ## What it finds, measured
 
-In the release measurement of 1.4.0, five seeds and 30 s per fit, against
-1.3.0 measured beside it
-([`benchmarks/results_1.4/release/`](https://github.com/ariel95500-create/gp-elite/tree/main/benchmarks/results_1.4/release)):
+In the release measurement of 1.6.0, five seeds and 30 s per fit, against
+1.5.1 measured beside it
+([`benchmarks/results_1.6/release/`](https://github.com/ariel95500-create/gp-elite/tree/main/benchmarks/results_1.6/release)):
 
-| | 1.3.0 | 1.4.0 |
+| | 1.5.1 | 1.6.0 |
 |---|---|---|
-| 41 Feynman equations: exact law (of 205 fits) | 171 | 171 |
-| the same with 1 % noise: structure of the law (of 205) | 116 | 152 |
-| the same with 10 % noise: structure of the law (of 205) | 87 | 95 |
+| 41 Feynman equations: exact law (of 205 fits) | 170 | 168 |
+| the same with 1 % noise: structure of the law (of 205) | 150 | 150 |
+| the same with 10 % noise: structure of the law (of 205) | 94 | 94 |
 | the 41 with their physical units: exact law (of 205) | 174 | 174 |
-| models returned under units that pass the audit of units | 1,161 of 1,161 | 1,161 of 1,161 |
+| the 41 with 20 added variables that play no part in the law: exact law (of 205) | 105 | 154 |
+| models returned under units that pass the audit of units | 1,366 of 1,366 | 1,366 of 1,366 |
 
-1.4 places more noise-tolerant seeds at the start of the search, forms its
-finders fit to the data: hence the gains under noise
+1.6 lets the seed finders choose their columns: on a table of many columns
+of one sign, they rank them by how much of the target each one explains, and the
+seeds placed before the search now find the laws they find without the added
+variables, all 150 of them with 20 added against 100 for 1.5.1
 ([what's new](https://github.com/ariel95500-create/gp-elite/blob/main/docs/features.md#whats-new),
-[CHANGELOG](https://github.com/ariel95500-create/gp-elite/blob/main/CHANGELOG.md)).
-1.5 changes no model: it organises the engine in modules, and at equal seed
-and equal work returns the models of 1.4.0, bit for bit, at the same speed,
-so these figures hold for it, within what a budget of 30 s per fit moves
-between two campaigns of the same version (up to three fits on these suites)
-([how the engine is organised](https://github.com/ariel95500-create/gp-elite/blob/main/docs/architecture.md)).
+[limits, point 9](https://github.com/ariel95500-create/gp-elite/blob/main/LIMITATIONS.md#9-size-and-kind-of-data)).
+On a table of at most six columns the finders are those of 1.5.1,
+operation for operation: the other rows differ only where a fit runs to its budget of 30 s, as two
+fits of F41 do. The measurement ran on a machine slower than that of the
+earlier releases, where such a fit makes fewer generations (a median of 72.5
+against 112 on F41, [`machines.txt`](https://github.com/ariel95500-create/gp-elite/blob/main/benchmarks/results_1.6/release/m2/machines.txt)): on the earlier
+machine, 1.4.0 found 171 exact laws of F41
+([CHANGELOG](https://github.com/ariel95500-create/gp-elite/blob/main/CHANGELOG.md)).
 
 The structure of the law is retrieved when the returned model, its constants
 refitted on the noiseless data, reproduces the law. On 15 Feynman equations, head

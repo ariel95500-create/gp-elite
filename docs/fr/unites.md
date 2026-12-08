@@ -33,6 +33,12 @@ l'argument `feature_names=` de `check_dimensions`, et avec les noms du résultat
 pour `audit_pareto`. Une clé qui ne nomme aucune variable lève une erreur, de
 même qu'un indice au-delà de la dernière colonne quand les noms sont connus.
 
+Depuis la 1.6, `max2` et `min2`, que seuls les jeux d'opérateurs de la console
+contiennent, prennent la dimension de leurs arguments, qui doit être la même,
+comme pour `+` et `-`. Jusqu'à la 1.5.1, `check_dimensions`, `audit_pareto` et
+la porte des dimensions leur donnaient la dimension d'un produit : la plus
+grande de deux longueurs était une surface.
+
 **Effet mesuré** — Feynman II.11.3, `x = q·Ef/(m·(w0²−w²))`, 5 variables,
 5 seeds, 40 générations, budget identique pour les deux premiers bras :
 

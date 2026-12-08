@@ -16,7 +16,8 @@ from . import state
 from .config import (TRACE)
 from .tree import (to_string, tree_depth, tree_size)
 from .simplification import (_clear_simplify_caches)
-from .scoring import (fitness, raw_mse, wrap_linear_scaling)
+from .scoring import (fitness, raw_mse, reset_feature_usage,
+                      wrap_linear_scaling)
 from .memory import (update_residual_sig)
 from .final_choice import (_Patience, _early_stop_threshold, _holdout_mse,
                            _track_small_candidate, _track_val_candidate)
@@ -30,7 +31,7 @@ def _pool_probe():
 def _parallel_worker_init(data_path, use_ls, syracuse_mode,
                           gencsv=None, battery_mode=False,
                           ls_scale_only=False, dim_unknown_const=False,
-                          quiet=False):
+                          quiet=False, n_features=0):
     """Initializer du pool : reçoit les données constantes UNE fois par worker.
     [v0.7-PAR] Les tableaux (xs, ys, sondes, series Syracuse) arrivent par un
     fichier temporaire, pas par initargs : les initargs sont ecrits dans le
@@ -69,6 +70,13 @@ def _parallel_worker_init(data_path, use_ls, syracuse_mode,
     state.PROBE_X             = probe_x
     state._USE_LINEAR_SCALING = use_ls
     state._SYRACUSE_MODE      = syracuse_mode
+    # [1.6-C10] The counter of usage of the features, reset in a worker of
+    # the Syracuse mode as the main process resets it at the start of
+    # evolve(). Until 1.5.1 it stayed empty in the workers, and the bias of
+    # that mode towards the little-used features was off in them. Outside
+    # that mode it stays empty, as before: no other mode reads it.
+    if syracuse_mode and n_features:
+        reset_feature_usage(n_features)
     if syracuse_y_raw is not None:
         state._SYRACUSE_Y_RAW = syracuse_y_raw
     if syracuse_x_raw is not None:
@@ -267,7 +275,10 @@ def _evolve_parallel(islands, xs, ys, cfg, t0, log_rows):
                           state._SYRACUSE_MODE,
                           _gencsv, state._BATTERY_CSV_MODE,
                           state._LS_SCALE_ONLY, state._DIM_UNKNOWN_CONST,
-                          sys.stdout is not sys.__stdout__)) as ex:
+                          sys.stdout is not sys.__stdout__,
+                          # [1.6-C10] as search.evolve counts them
+                          len(cfg.TERMINALS) if hasattr(cfg, 'TERMINALS')
+                          else 1)) as ex:
             # [v0.7-PAR] Sonde : des taches vides d'abord. Un script sans
             # garde __main__ fait terminer chaque worker pendant son demarrage
             # (_exit_if_reimported_by_worker) ; la sonde echoue alors en

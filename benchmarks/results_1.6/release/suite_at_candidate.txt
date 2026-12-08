@@ -1,0 +1,3 @@
+=== 22cfebd Version 1.6.0 candidate: version number, the 1.6.0 section of the CHANGELOG opened   (run from 01:50:26Z)
+    gp_elite imported from: /tmp/suite16_22cfebd/gp_elite/__init__.py
+    353 passed in 187.38s (0:03:07)

@@ -1,0 +1,43 @@
+== the campaign of V1 (A = 1.5.1, B = the wheel of dec0ab5), exact laws by cell and draw
+dvar_A: 820 records; {('k10', 0): 139, ('k20', 0): 108, ('k20u', 0): 110, ('k5', 0): 144}
+   k5 + k10 = 283; k20 = 108
+dvar_B: 820 records; {('k10', 0): 160, ('k20', 0): 156, ('k20u', 0): 158, ('k5', 0): 160}
+   k5 + k10 = 320; k20 = 156
+conf_A: 328 records; {('k10', 1): 29, ('k10', 2): 26, ('k10', 3): 28, ('k10', 4): 28, ('k20', 1): 21, ('k20', 2): 23, ('k20', 3): 23, ('k20', 4): 21}
+   draws 1 to 4, k10 and k20: 199 of 328
+conf_B: 328 records; {('k10', 1): 33, ('k10', 2): 31, ('k10', 3): 33, ('k10', 4): 32, ('k20', 1): 32, ('k20', 2): 31, ('k20', 3): 32, ('k20', 4): 31}
+   draws 1 to 4, k10 and k20: 255 of 328
+
+== the baseline of TF78 with added variables (1.5.1, step 1)
+tfk10: 78 fits, exact 42, near 8
+tfk20: 78 fits, exact 30, near 13
+
+== 1.4.0 in the release of 1.4 (earlier machine)
+F41 exact 171 of 205
+
+== docs/architecture.md: the lines of the modules at HEAD
+  state           75
+  numeric         242
+  config          621
+  tree            475
+  simplification  217
+  evaluation      791
+  datasets        449
+  scoring         477
+  fitting         295
+  genetic         899
+  memory          1387
+  final_choice    1004
+  seeds           1715
+  islands         778
+  parallel        420
+  search          930
+  data            581
+  console         1448
+  core            856
+names assigned in state.py at HEAD: 56 (+ 3 set by a fit + 3 memories made by memory.py = 62)
+modules around the engine changed since v1.5.1: [' gp_elite/dimensions.py | 7 +++++++']
+
+== environments.txt against 22cfebd
+29 files listed, 29 equal to 22cfebd
+gp_elite/, tests/, pyproject.toml between 22cfebd and HEAD: ''

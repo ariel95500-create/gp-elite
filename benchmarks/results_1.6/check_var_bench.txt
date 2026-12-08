@@ -1,0 +1,6 @@
+1. draw 0 against the size bench: 123 of the 123 tables of k5, k10 and k20 identical
+   jobs of these cells: 615 in var_bench, 615 in the size bench, the same: True
+2. k20u: the data of k20 in all 41 equations, and 958 columns given a unit, each that of the variable it copies: yes
+3. draws 1 to 4 of k10 and k20: the law's columns and the targets kept, the added columns changed, in 328 of 328 tables
+4. TF78: 156 of the 156 tables have 1,000 finite training and test rows and their added columns
+5. jobs: the campaign 820 (k5, k10, k20, k20u, seeds 0 to 4), the confirmation 328 (k10, k20, draws 1 to 4, seed 0), the baseline of TF78 156 (tfk10, tfk20, seed 5)

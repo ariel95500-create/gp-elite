@@ -14,7 +14,7 @@ authors:
 affiliations:
   - index: 1
     name: Independent Researcher, France
-date: 23 November 2026
+date: 7 December 2026
 bibliography: paper.bib
 ---
 
@@ -67,6 +67,9 @@ directly; the default operator set is left as it was. Version 1.4 gives the
 seeds that tolerate noise more forms: on the 41 equations of the decision bench
 with Gaussian noise on the target, the structure of the law comes back in 247
 of 410 fits against 203 for 1.3, and the exact laws without noise are kept.
+Version 1.6 lets its seed finders choose their columns: on the same
+equations with twenty variables that play no part in the law added to their
+data, the exact law comes back in 154 of 205 fits against 105 for 1.5.1.
 
 # Statement of need
 
@@ -229,7 +232,10 @@ two arcsine laws of the bench, 1.3.0 recovers 174 against 166, and each of
 the 1,005 models passes the audit (`benchmarks/results_1.3/release/`).
 Measured beside 1.3.0 for the release of 1.4.0, both recover 174, and each of
 the 1,161 models returned under units, a noisy frozen set included, passes the
-audit (`benchmarks/results_1.4/release/`). The
+audit (`benchmarks/results_1.4/release/`). Measured beside 1.5.1 for the
+release of 1.6.0, both recover 174, and each of the 1,366 models returned
+under units, twenty added variables included, passes the audit
+(`benchmarks/results_1.6/release/`). The
 constraint guarantees that whatever is returned is physically coherent.
 
 Each release is also measured once on a test set frozen before any decision of
@@ -256,7 +262,13 @@ recovers 214 exact laws in 390 fits without units with both versions, 10 in 70
 on the Strogatz systems against 9, and 228 in 390 with units with both; on the
 same 78 Feynman equations with 1 % and 10 % noise on the target, frozen before
 the work of 1.4, it retrieves the structure of the law in 65 of 156 fits
-against 61. Three case studies
+against 61. Version 1.6.0, measured beside 1.5.1 on a machine slower than that of the
+earlier releases,
+recovers 212 exact laws in 390 fits without units, 8 in 70 on the Strogatz
+systems and 224 in 390 with units, with both versions, and the structure of
+the law in 65 of the 156 noisy fits with both; with ten and twenty variables
+that play no part in the law added to the frozen equations, it recovers 40
+and 40 exact laws of 78 against 41 and 29. Three case studies
 on public data accompany it: Kepler's third law with units, where the four
 inner planets give the product of the gravitational constant and the mass of
 the Sun within 0.002 % of its nominal value; Hubble's measurements of 1929; and
@@ -279,7 +291,7 @@ maintainers merged the integration in September 2026
 
 Generative AI was used extensively in the development of this software, and in
 the writing of its documentation and of this paper. The assistant was Claude
-(Anthropic), used across several model versions between May and November
+(Anthropic), used across several model versions between May and December
 2026.
 
 The project began as the author's own work, before any AI involvement: the

@@ -1,0 +1,46 @@
+campaign of V1, commit dec0ab5, 2026-12-03T10:25:03Z, Model name: Intel(R) Xeon(R) Processor, 4 cores, load 1.06 2.85 3.47
+B, the wheel: gp_elite-1.5.1-py3-none-any.whl, sha256 1fe4b53c1e3b48c4d5548bd7bf244359ded5dce755cdc8abc90a37a54e3617dd
+B, the files of gp_elite/ in the wheel: 29, 29 equal to those of dec0ab5
+A 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py numpy 2.4.6
+B 1.5.1 /venv16v1/lib/python3.11/site-packages/gp_elite/__init__.py numpy 2.4.6
+820 jobs to run with 2 engines
+25 jobs done, 70 s elapsed, 794 left
+50 jobs done, 236 s elapsed, 770 left
+75 jobs done, 406 s elapsed, 745 left
+100 jobs done, 586 s elapsed, 720 left
+125 jobs done, 802 s elapsed, 695 left
+150 jobs done, 968 s elapsed, 669 left
+175 jobs done, 1131 s elapsed, 645 left
+200 jobs done, 1352 s elapsed, 620 left
+225 jobs done, 1402 s elapsed, 595 left
+250 jobs done, 1597 s elapsed, 570 left
+275 jobs done, 1828 s elapsed, 544 left
+300 jobs done, 2054 s elapsed, 520 left
+325 jobs done, 2249 s elapsed, 494 left
+350 jobs done, 2287 s elapsed, 470 left
+375 jobs done, 2487 s elapsed, 444 left
+400 jobs done, 2645 s elapsed, 420 left
+425 jobs done, 2785 s elapsed, 394 left
+450 jobs done, 3019 s elapsed, 369 left
+475 jobs done, 3172 s elapsed, 345 left
+500 jobs done, 3368 s elapsed, 320 left
+525 jobs done, 3556 s elapsed, 294 left
+550 jobs done, 3641 s elapsed, 269 left
+575 jobs done, 3833 s elapsed, 245 left
+600 jobs done, 4030 s elapsed, 219 left
+625 jobs done, 4282 s elapsed, 194 left
+650 jobs done, 4478 s elapsed, 169 left
+675 jobs done, 4523 s elapsed, 145 left
+700 jobs done, 4774 s elapsed, 120 left
+725 jobs done, 4914 s elapsed, 95 left
+750 jobs done, 5047 s elapsed, 69 left
+775 jobs done, 5314 s elapsed, 44 left
+800 jobs done, 5475 s elapsed, 20 left
+Dvar and k20u done 2026-12-03T12:00:01Z, load 3.19 3.32 3.32
+130 jobs to run with 2 engines
+25 jobs done, 415 s elapsed, 104 left
+50 jobs done, 805 s elapsed, 79 left
+75 jobs done, 1209 s elapsed, 54 left
+100 jobs done, 1603 s elapsed, 29 left
+125 jobs done, 2010 s elapsed, 4 left
+Dreal done, end 2026-12-03T12:34:44Z, load 3.73 4.04 4.12

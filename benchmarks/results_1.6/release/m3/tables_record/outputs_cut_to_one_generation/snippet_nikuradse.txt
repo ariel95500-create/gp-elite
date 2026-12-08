@@ -1,0 +1,7 @@
+PvK R2 = 0.9434
+searched for 2 s
+size  R2      formula_exact  expression
+   6  0.9344  True           1.10306 - 0.133479 * log(r_k)
+   6  0.9344  True           1.10306 - 0.133479 * log(r_k)
+  12  0.9514  True           0.994438 - 0.108703 * log(|r_k - 2.29659 * (r_k - log_Re)|)
+rows where r_k ** log_Re exceeds 1e6: 304 of 362

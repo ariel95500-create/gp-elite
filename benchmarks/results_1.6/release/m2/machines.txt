@@ -1,0 +1,33 @@
+The benches of 1.4: 1.4.0 on the earlier machine (release of 1.4) against 1.5.1 on the slower one (M2)
+| suite | jobs | median gens at budget, earlier | slower | fewer / same / more | count, earlier | slower |
+|---|---|---|---|---|---|---|
+| feyn | 205 | 112.0 | 72.5 | 44 / 0 / 0 | 171 | 170 |
+| feyn_n1 | 205 | 115 | 82 | 205 / 0 / 0 | 152 | 150 |
+| feyn_n10 | 205 | 114 | 79 | 205 / 0 / 0 | 95 | 94 |
+| ufeyn | 205 | 107 | 72 | 37 / 0 / 0 | 174 | 174 |
+| ufeyn_n1 | 205 | 95 | 69 | 205 / 0 / 0 | 150 | 150 |
+| ufeyn_n10 | 205 | 90 | 63 | 205 / 0 / 0 | 93 | 93 |
+| tf | 390 | 106 | 74 | 171 / 0 / 0 | 214 | 212 |
+| utf | 390 | 94.0 | 67.0 | 162 / 0 / 0 | 228 | 224 |
+| tf_n1 | 78 | 111.0 | 78.0 | 78 / 0 / 0 | 37 | 37 |
+| tf_n10 | 78 | 113.0 | 79.0 | 78 / 0 / 0 | 28 | 28 |
+| utf_n1 | 78 | 89.0 | 66.0 | 78 / 0 / 0 | 37 | 37 |
+| utf_n10 | 78 | 84.5 | 63.5 | 78 / 0 / 0 | 33 | 31 |
+| ts | 140 | 102 | 68 | 115 / 0 / 0 | 16 | 14 |
+
+Dvar and k20u, 1.5.1: the campaign of V1 (earlier machine) against M2 (slower machine)
+| cell | jobs | median gens at budget, earlier | slower | fewer / same / more | count, earlier | slower |
+|---|---|---|---|---|---|---|
+| k5 | 205 | 86.5 | 65.5 | 66 / 0 / 0 | 144 | 141 |
+| k10 | 205 | 89.5 | 66.0 | 68 / 0 / 0 | 139 | 139 |
+| k20 | 205 | 87 | 65 | 99 / 0 / 0 | 108 | 105 |
+| k20u | 205 | 69 | 51 | 93 / 10 / 0 | 110 | 110 |
+
+Dvar and k20u, the engine of V1: the campaign of V1 (dec0ab5, earlier machine) against 1.6.0 in M2
+| cell | jobs | median gens at budget, earlier | slower | fewer / same / more | count, earlier | slower |
+|---|---|---|---|---|---|---|
+| k5 | 205 | 86.0 | 64.0 | 50 / 0 / 0 | 160 | 157 |
+| k10 | 205 | 86.5 | 64.0 | 48 / 0 / 0 | 160 | 160 |
+| k20 | 205 | 86.0 | 61.5 | 52 / 0 / 0 | 156 | 154 |
+| k20u | 205 | 67.0 | 47.0 | 48 / 10 / 0 | 158 | 157 |
+

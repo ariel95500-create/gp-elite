@@ -370,6 +370,82 @@ def _binom_library(cols, n_max):
     return lib
 
 
+# [1.6-V1] The seed finders choose their columns. Past its limit, a finder
+# ranks its columns by _screen_columns and builds, on the columns ranked first,
+# the monomials it builds below the limit. Below the limit nothing changes, and
+# no column is ranked.
+_V1_BINOM_COLS = 6                    # monômes g de trois colonnes jusque-là
+_V1_ELEM_COLS = 8                     # idem pour le chercheur élémentaire
+_V1_CACHE = {}                        # quelques rangs déjà calculés
+
+
+def _screen_columns(X, y, cols) -> list:
+    """[1.6-V1] The columns `cols` ranked by how much of the target each one
+    explains alone among the others: for each column, the share of the
+    variance of the target lost when its terms (the column, its square, and
+    its logarithm when it keeps one sign) are taken out of a least-squares fit
+    on the terms of every column. The target is y, and also log|y| when y
+    keeps one sign, the larger loss counting. Ties keep the order of the
+    columns. On the rows given, NumPy only; if the fits fail, the order of the
+    columns."""
+    X = np.asarray(X, dtype=float)
+    y = np.asarray(y, dtype=float)
+    key = (X.shape, tuple(cols), hash(X.tobytes()), hash(y.tobytes()))
+    hit = _V1_CACHE.get(key)
+    if hit is not None:
+        return list(hit)
+    loss = np.zeros(len(cols))
+    try:
+        with np.errstate(all="ignore"):
+            blocks = []
+            for j in cols:
+                x = X[:, j]
+                t = [x, x * x]
+                if np.all(x > 0) or np.all(x < 0):
+                    t.append(np.log(np.abs(x)))
+                B = np.column_stack(t)
+                B = B - B.mean(axis=0)
+                sd = np.sqrt(np.mean(B * B, axis=0))
+                keep = np.isfinite(sd) & (sd > 0)
+                blocks.append(B[:, keep] / sd[keep])
+            zs = [y]
+            if np.all(y > 0) or np.all(y < 0):
+                zs.append(np.log(np.abs(y)))
+            for z in zs:
+                z = z - np.mean(z)
+                vz = float(z @ z)
+                if not (np.isfinite(vz) and vz > 0):
+                    continue
+
+                def rss(parts):
+                    parts = [b for b in parts if b.shape[1]]
+                    if not parts:
+                        return vz
+                    A = np.column_stack(parts)
+                    r = z - A @ np.linalg.lstsq(A, z, rcond=None)[0]
+                    return float(r @ r)
+                full = rss(blocks)
+                for k in range(len(cols)):
+                    lk = (rss(blocks[:k] + blocks[k + 1:]) - full) / vz
+                    if np.isfinite(lk) and lk > loss[k]:
+                        loss[k] = lk
+    except (np.linalg.LinAlgError, ValueError):
+        loss = np.zeros(len(cols))
+    ranked = [cols[k] for k in sorted(range(len(cols)), key=lambda k: (-loss[k], k))]
+    if len(_V1_CACHE) >= 16:
+        _V1_CACHE.clear()
+    _V1_CACHE[key] = tuple(ranked)
+    return ranked
+
+
+def _v1_first(X, y, cols, limit):
+    """[1.6-V1] The `limit` columns of `cols` ranked first, in the order of the
+    columns; None when `cols` is within the limit, where nothing is ranked."""
+    if len(cols) <= limit:
+        return None
+    return sorted(_screen_columns(X, y, cols)[:limit])
+
+
 def _golden_min(f, a, b, it=60):
     """Minimum de f sur [a, b] par la section dorée : (x, f(x))."""
     gr = (math.sqrt(5.0) - 1.0) / 2.0
@@ -417,6 +493,12 @@ def _binomial_forms(X, y, top: int = 8, tol=None, weighted=False) -> list:
         if not cols or n < len(cols) + 6:
             return out
         lib = _binom_library(cols, 3 if len(cols) <= 6 else 2)
+        first = _v1_first(X, y, cols, _V1_BINOM_COLS)        # [1.6-V1]
+        if first is not None:
+            if lib is None:          # from 23 columns: the six ranked first
+                lib = _binom_library(first, 3)
+            else:                    # their monomials of three columns, added
+                lib = lib + [m for m in _binom_library(first, 3) if len(m) == 3]
         if lib is None:
             return out
         LU = np.log(np.abs(X[:, cols]))
@@ -627,9 +709,11 @@ _ELEM_W_GRID = np.linspace(0.05, 40.0, 800)
 _ELEM_TRIG_GATE = 0.05                # résidu de grille sous lequel on affine
 
 
-def _elem_flib(cols):
+def _elem_flib(cols, first=None):
     """Monômes f : 1, une colonne (±1, ±2), deux ou trois colonnes (±1 ;
-    trois seulement jusqu'à huit colonnes). None au-delà de _ELEM_MAX_LIB."""
+    trois seulement jusqu'à huit colonnes). None au-delà de _ELEM_MAX_LIB.
+    [1.6-V1] first : au-delà de huit colonnes, les huit classées en tête, dont
+    les monômes de trois colonnes s'ajoutent à la fin."""
     lib = [()]
     for j in cols:
         for e in (-2, -1, 1, 2):
@@ -640,6 +724,10 @@ def _elem_flib(cols):
                 lib.append(tuple(zip(js, es)))
                 if len(lib) > _ELEM_MAX_LIB:
                     return None
+    if first is not None:                                    # [1.6-V1]
+        for js in itertools.combinations(first, 3):
+            for es in itertools.product((-1, 1), repeat=3):
+                lib.append(tuple(zip(js, es)))
     return lib
 
 
@@ -683,7 +771,7 @@ def _elem_inverse_forms(X, y, cols, kinds, top: int = 6, tol=_BINOM_TOL) -> list
     tuples (kind, f, g, c), exposants de g arrondis au demi-entier."""
     n = y.shape[0]
     out = []
-    lib = _elem_flib(cols)
+    lib = _elem_flib(cols, _v1_first(X, y, cols, _V1_ELEM_COLS))   # [1.6-V1]
     if lib is None:
         return out
     FV = np.column_stack([_elem_mono(X, m) for m in lib])
@@ -835,7 +923,7 @@ def _elem_inverse_forms_w(X, y, cols, kinds, top: int = 6, tol=_BINOM_TOL) -> li
     y n'a pas de zéro (écartés par _elementary_forms)."""
     n = y.shape[0]
     out = []
-    lib = _elem_flib(cols)
+    lib = _elem_flib(cols, _v1_first(X, y, cols, _V1_ELEM_COLS))   # [1.6-V1]
     if lib is None:
         return out
     FV = np.column_stack([_elem_mono(X, m) for m in lib])
@@ -966,7 +1054,7 @@ def _elem_log_scan(X, y, cols, tol, signed: bool) -> list:
     tolérantes, les exposants de g par _log_g_exponents. signed : seulement
     les f où y/f garde un signe, comme dans la première passe."""
     n = y.shape[0]
-    lib = _elem_flib(cols)
+    lib = _elem_flib(cols, _v1_first(X, y, cols, _V1_ELEM_COLS))   # [1.6-V1]
     if lib is None:
         return []
     FV = np.column_stack([_elem_mono(X, m) for m in lib])
@@ -1061,8 +1149,9 @@ def _elem_trig_forms(X, y, cols, tol=_BINOM_TOL, weighted=False,
     (au lieu de la première qui passe). Sans eux, le calcul d'avant."""
     n = y.shape[0]
     glib = [((j, 1),) for j in range(X.shape[1])]
-    if len(cols) <= 8:
-        for j, k in itertools.combinations(cols, 2):
+    pair_cols = cols if len(cols) <= 8 else _v1_first(X, y, cols, _V1_ELEM_COLS)
+    if pair_cols:                                            # [1.6-V1]
+        for j, k in itertools.combinations(pair_cols, 2):
             for e1, e2 in ((1, 1), (1, -1), (-1, 1)):
                 glib.append(((j, e1), (k, e2)))
     nz = np.abs(y) > 0
@@ -1191,8 +1280,10 @@ def _elem_aexp_forms(X, y, tol=_BINOM_TOL) -> list:
         glib.append(((j, 1),))
         if j in cols:
             glib.append(((j, -1),))
-    if X.shape[1] <= 8:
-        for j, k in itertools.combinations(range(X.shape[1]), 2):
+    every = list(range(X.shape[1]))
+    pair_cols = every if len(every) <= 8 else _v1_first(X, y, every, _V1_ELEM_COLS)
+    if pair_cols:                                            # [1.6-V1]
+        for j, k in itertools.combinations(pair_cols, 2):
             glib.append(((j, 1), (k, 1)))
             if k in cols:
                 glib.append(((j, 1), (k, -1)))

@@ -1,5 +1,93 @@
 # Changelog
 
+## 1.6.0 — "Sieve"
+
+The seed finders choose their columns. Most exact laws are found at the
+first generation, from the seeds placed before it. Past six columns of one
+sign for the binomial finder, and past eight for the elementary ones,
+1.5.1 limited the combinations of columns it tried, and from 23 columns
+the binomial finder gave up. 1.6 ranks the columns of one sign by how much
+of the target each one explains alone among the others, and adds the forms
+of three columns among those ranked first, and the pairs of the eight
+ranked first to the sine. It counts the columns of one sign on the rows the
+finders receive, the training rows after the hold-out, so a column that
+changes sign only on a few rows may count; it does nothing on columns that
+change sign on the training rows, standardised data for instance. From 45
+columns of one sign the elementary finders, as in 1.5.1, try nothing but
+the sine. Below their limits the finders are
+those of 1.5.1, operation for operation. The change was decided by a
+comparison written before it ran (`benchmarks/results_1.6/PLAN.md`): on
+the 41-equation bench with variables that play no part in the law added to
+1,000 rows, the exact laws went from 108 of 205 to 156 with 20 added
+variables and from 283 of 410 to 320 with 5 and 10, and from 199 of 328 to
+255 on four new draws of the added variables
+(`benchmarks/results_1.6/v1/campaign/`). Measured on the package, side by
+side with 1.5.1 installed from PyPI (`benchmarks/results_1.6/release/`), on
+the 3,092 fits of the bench, of its noisy and units kinds and of the frozen
+test sets, on the 976 with added variables, at 30 s per fit, and on the 800
+of the TP diagnostic and its frozen set, with the defaults:
+
+- with 5, 10 and 20 added variables, the exact law comes back in 157, 160
+  and 154 fits of 205 against 141, 139 and 105, and in 157 against 110 with
+  20 added and units; in every cell the seeds find at the first generation
+  the 150 laws they find without added variables, where those of 1.5.1
+  find 135, 130 and 100; in the three cells of Dvar, the start of a fit
+  takes 1.4 to 1.5 times as long.
+  At ten times the time, 1.6.0 gives 157 with 20 added;
+- on tables of at most six columns, where neither version reaches its
+  budget, the recorded formula, the error on the test rows and
+  `formula_exact` are those of 1.5.1, to the bit (780 fits), and the 400
+  models of the TP diagnostic are those of 1.5.1, at the same median time;
+- without added variables, the bench gives 168 exact laws of 205 against
+  170 (two fits that run to their budget with both versions), 174 with
+  units with both, and the structure under noise in 150 and 94 fits with
+  both, and in 150 and 93 with units; the real data give the same figures;
+- every one of the 1,366 models returned under units passed the audit of
+  units;
+- on the frozen test sets, which decide nothing: 212 exact laws of 390 with
+  both versions, and 224 with units; 8 of 70 on the Strogatz systems with
+  both; on the frozen noisy set, the structure in 37 and 28 fits of 78 with
+  both, and with units in 37 and 31; on the frozen TP tables, the law in 107
+  and 103 fits of 200 with both; with added variables on the frozen
+  equations, 40 exact laws of 78 against 41 with 10 added, and 40 against
+  29 with 20.
+
+The release measurement ran on a machine slower than that of the earlier
+releases (`benchmarks/results_1.6/release/README.md`): a fit that runs to
+its budget of 30 s makes fewer generations there, a median of 72.5 against
+112 on the bench for the same jobs (`m2/machines.txt`); on the earlier
+machine, 1.4.0, whose models 1.5.1 returns at equal work, found 171 exact
+laws of the bench, where 1.5.1 finds 170 here.
+
+### Added
+- The ranking of the columns, and the forms of three columns of the
+  binomial and elementary finders past their limits.
+
+### Fixed
+- `max2` and `min2` take the dimension of their arguments, which must be
+  the same, as for `+` and `-`; they were given the dimension of a
+  product, so that `max2` of two lengths was an area.
+- After an import of a grammar (by the console, by the command line
+  `python -m gp_elite.core`, or by `import_grammar` in the same process) or
+  a transfer between the problems of the console's benchmark, the next
+  `evolve` keeps its three memories (the grammar, the library of fragments
+  and the co-graph), once; it emptied them when it started, so that none
+  reached the search. Mode 5 of the console deposits a seed expression in
+  the library of fragments before its search: it now reaches the search when
+  the folder holds the shared grammar, which the console imports, and not
+  otherwise.
+- In the Syracuse mode, the workers of the parallel islands count the usage
+  of the features, as the main process does, so that its bias towards the
+  little-used features acts in them too.
+- Mode 5 of the console checks its famous values on the rows of its
+  dataset, and exports its grammar; it ended on an `IndexError` after its
+  result.
+- Mode 5 of the console loads the shared grammar of the folder, as mode 4
+  does; with that file in the folder it stopped before its search.
+
+### Documented
+- `seed=None` is the model of seed 0.
+
 ## 1.5.1 — "Grout"
 
 Seven corrections found by the audit of the code made before the

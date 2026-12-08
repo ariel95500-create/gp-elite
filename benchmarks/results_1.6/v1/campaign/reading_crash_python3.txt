@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/gp-elite/benchmarks/results_1.6/v1/read_campaign.py", line 168, in <module>
+    campaign(*sys.argv[2:6])
+  File "/home/user/gp-elite/benchmarks/results_1.6/v1/read_campaign.py", line 49, in campaign
+    import feynman_bench as F
+  File "/home/user/gp-elite/benchmarks/feynman_bench.py", line 31, in <module>
+    from gp_elite import symbolic_regression
+ModuleNotFoundError: No module named 'gp_elite'

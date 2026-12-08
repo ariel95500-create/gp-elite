@@ -1,0 +1,22 @@
+--- 2026-12-04T11:12:54Z: 22cfebd built twice with SOURCE_DATE_EPOCH=1796349026 (2026-12-04T01:50:26Z, the time of the commit)
+393d7f6833fac9c00f5f305fc791917822225565a5a4f634648308dac3202ae1  gp_elite-1.6.0-py3-none-any.whl
+84ab6e401c372381a9b6169ee0f75f46e1c0301081c4864779b7ec8f4806713f  gp_elite-1.6.0.tar.gz
+393d7f6833fac9c00f5f305fc791917822225565a5a4f634648308dac3202ae1  gp_elite-1.6.0-py3-none-any.whl
+c10f0cdb53e6292e7e9cb20353068e28b7665e67a7567c91f62d66be8b4d2ade  gp_elite-1.6.0.tar.gz
+the wheel: the same bytes in both builds
+the source archive: 55 members in each, 55 with the same name, mode and bytes, in the same order; 12 dated with the time of the build
+Downloading cryptography (4.7MiB)
+ Downloaded cryptography
+Installed 27 packages in 14ms
+Checking 
+/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/rel16/s
+rc/dist/gp_elite-1.6.0-py3-none-any.whl: [32mPASSED[0m
+Checking 
+/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/rel16/s
+rc/dist/gp_elite-1.6.0.tar.gz: [32mPASSED[0m
+/venv16r: the same packages as in M1, gp_elite 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
+/venv16rx: the same packages as in M1, gp_elite 1.6.0 /venv16rx/lib/python3.11/site-packages/gp_elite/__init__.py
+the wheel: 29 files of gp_elite/, 29 equal to the commit
+/venv16r: 29 of them identical to the installed files
+/venv16rx: 29 of them identical to the installed files
+--- end 2026-12-04T11:13:02Z

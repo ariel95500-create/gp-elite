@@ -240,3 +240,45 @@ He decided on 3 December 2026:
 `CITATION.cff` is dated 3 December 2026, the day of the decision; the paper
 does not change. The files to publish are built again from the commit of
 this decision (`publish/`).
+
+## Publication (3 December 2026)
+
+- **The merge.** The pull request of the release (#14) was merged into
+  `main` at 07:55:40 UTC by a merge commit, 8371208, whose parents are
+  1771664 and 0ef1d28 and whose tree is that of 0ef1d28. The **Tests**
+  workflow is green for 0ef1d28, on its push and on the pull request, and
+  for the merge commit on `main`, whose run ended at 08:02:21.
+- **PyPI.** The author published the two files on 3 December 2026 at 08:10
+  UTC (08:10:14 and 08:10:16), after the run on `main` had ended green.
+  Their SHA-256 on PyPI are those of the files built from e407627
+  (`publish/files.txt`), and the description of the page is the README of
+  e407627, character for character. gp-elite 1.5.1, installed from PyPI by
+  uv in a fresh environment here (`/venv151p`, with the packages of
+  `/venv14p`), imports as 1.5.1, and its 29 files of `gp_elite/` are
+  identical to those of `main` (8371208), so to those of the second
+  candidate that M1 and M4 measured.
+- **The release page.** The release `1.5.1 "Grout"` on GitHub was
+  published at 08:13:50 UTC with the two files, whose SHA-256 are those of
+  `publish/files.txt`. Its tag, `v1.5.1`, with a lowercase v as every
+  earlier tag but `V1.5.0`, is on the merge commit 8371208. The **Tests**
+  workflow is green on the tag, and so is the **Draft PDF** workflow of the
+  paper.
+
+These facts were read back at 08:19 UTC (`publish/after/publication.txt`,
+by `publish/after/read_publication.sh`).
+
+## Files
+
+- `build.sh`, `environments.txt`, `run_m1.sh`, `M1.log`, `M1_C2.txt`,
+  `M1_C4.txt`, `M1_C4_timing.jsonl`, `M1_tests.txt`, `a1_runs/`, `m4/` and
+  `ci_runs.txt`: the first candidate (f3eb5d3).
+- `M5_review1.md`, `M5_review2.md`: what was done for each finding;
+  `m5/review1_report.md`, `m5/review2_report.md` and their folders: the
+  reports and the scripts of the reviews; `m5/after/`: the round of
+  corrections after M5, its suites and its checks, and the probes of the
+  second review run again.
+- `candidate2/`: the second candidate (fddf51b): its build, M1, M4, the
+  total time of A1 (`first_runs.*`) and the CI of the round (`ci_runs.*`).
+- `publish/`: the files to publish, built from the commit of gate 16;
+  `publish/after/`: the publication read back from PyPI, GitHub and
+  `/venv151p`.

@@ -1,0 +1,23 @@
+GP_ELITE 1.6.0 ready.
+362 measurements, roughness ratios [15.0, 30.6, 60.0, 126.0, 252.0, 507.0]
+253 rows to fit, 109 to test
+straight line, fitted          R2 test 0.6778
+line in log10(r_k), fitted     R2 test 0.9346
+Prandtl-von Karman, no fitting R2 test 0.9456   (all rows 0.9434)
+searched for 4 s
+
+size  R2 test  expression
+   6   0.9357  1.10108 - 0.133625 * log(r_k)
+  11   0.9362  1.13943 + 0.145898 * ((0.00197239 * r_k - 0.267434)² - log(r_k))
+  12   0.9429  0.539024 - 0.0266778 * (log(r_k) - 4.23801) * |log_Re|
+  30   0.9616  -0.00567738 - 1.07397 * (0.000328293 * exp(-log_Re / 1.81413) * r_k * log_Re)^tanh(0.00197
+searched for 5 s
+291 rows to fit (five roughness ratios), 71 to predict
+
+Prandtl-von Karman: level gap +0.042 sd
+size  level gap  expression
+   6  +0.225 sd   1.10096 - 0.132395 * log(r_k)
+   8  +0.226 sd   0.895803 + 0.13449 * log(log_Re / r_k)
+   9  -0.617 sd   0.128238 + 0.179174 * (|log(r_k) - 6.22851| + 0.00197239 * r_k)
+  21  -0.799 sd   0.306187 + 7.09079e-06 * (-0.000920175 * r_k + 6.99793 - 0.169732 * sq
+  30  +0.552 sd   -0.025108 - 2.09722 * (0.000328293 * exp(-log_Re / 1.96553) * r_k * lo

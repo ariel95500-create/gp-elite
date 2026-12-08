@@ -1,0 +1,113 @@
+The release candidate of 1.6.0: commit 22cfebd, built with uv build from a clean export (git archive) on 04 December 2026 at 01:54 UTC.
+
+d1bfe48c5b9943a7d728a278a19a1c13471b0e8bc28fae139d7fae822f995943  gp_elite-1.6.0-py3-none-any.whl
+a736e6f3cdbc9e6b6a2d4cc2c9406db4f38aa528fa88a052ea9052d90c2fef19  gp_elite-1.6.0.tar.gz
+
+== twine check --strict
+Checking gp_elite-1.6.0-py3-none-any.whl: [32mPASSED[0m
+Checking gp_elite-1.6.0.tar.gz: [32mPASSED[0m
+
+== /venv16r (Python 3.11.18), gp_elite from 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
+cloudpickle==3.1.2
+gp-elite @ file:///tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/rel16/src/dist/gp_elite-1.6.0-py3-none-any.whl
+iniconfig==2.3.1
+joblib==1.6.0
+mpmath==1.3.0
+narwhals==2.28.0
+numpy==2.4.6
+packaging==26.3
+pandas==3.0.6
+pluggy==1.7.0
+pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+scikit-learn==1.9.1
+scipy==1.17.1
+sympy==1.14.0
+threadpoolctl==3.7.0
+tzdata==2026.6
+
+== /venv16rx (Python 3.11.18), gp_elite from 1.6.0 /venv16rx/lib/python3.11/site-packages/gp_elite/__init__.py
+cloudpickle==3.1.2
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.66.1
+gp-elite @ file:///tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/rel16/src/dist/gp_elite-1.6.0-py3-none-any.whl
+gplearn==0.4.3
+iniconfig==2.3.1
+joblib==1.6.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+mpmath==1.3.0
+narwhals==2.28.0
+numpy==2.4.6
+nvidia-nccl-cu12==2.32.3
+packaging==26.3
+pandas==3.0.6
+pillow==12.3.0
+pluggy==1.7.0
+pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+scikit-learn==1.9.1
+scipy==1.17.1
+sympy==1.14.0
+threadpoolctl==3.7.0
+tzdata==2026.6
+xgboost==3.2.0
+
+== /venv151p (Python 3.11.18), gp_elite from 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+cloudpickle==3.1.2
+gp-elite==1.5.1
+iniconfig==2.3.1
+joblib==1.6.0
+mpmath==1.3.0
+narwhals==2.28.0
+numpy==2.4.6
+packaging==26.3
+pandas==3.0.6
+pluggy==1.7.0
+pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+scikit-learn==1.9.1
+scipy==1.17.1
+sympy==1.14.0
+threadpoolctl==3.7.0
+tzdata==2026.6
+
+== the files of gp_elite/ in the wheel (SHA-256), and whether each equals the file of 22cfebd
+4e4936c116a3096c9a4436f34df34924cc2fc08a5388b979b0869aef0f541b7c gp_elite/__init__.py same
+e16f123ed31905a07d35fabaad6f115ae7880b04e3db20bb722bb3d0e73d04fe gp_elite/__main__.py same
+1c9b3c93ce218d683d07b2b8c3ed4f2302233b4cb69d7c726a88fe9d019cfe19 gp_elite/api.py same
+63e5e7837baca40a01848d1f60f4ecf94fff7005716343a69c19cd2d23f11ec7 gp_elite/cli.py same
+65d20d6898f3d2660b7c2743d70661196b47f4040ff7398432f15251d086451a gp_elite/config.py same
+9477a5fee684c198dc67569e8c7c70ec3ef4381bb07e8b6b7c7f027f5672dc3c gp_elite/console.py same
+776b055a13f54da8da23b8aa27bb9830f66162f27380dfb2754eaeb0bb32b0da gp_elite/core.py same
+baa9cd4073cb32eacd289f633f855c6a3b504414758386c9599ae892c97ac778 gp_elite/data.py same
+3877f7c18e2ed58dc4b213d8652da8e51c63973d4519893604b82ea1e5e5485d gp_elite/datasets.py same
+c0754dde2cecb0a3fbd16323d112ef84cddfb3ac4cca1db8858d51151ea72097 gp_elite/dim_search.py same
+37567c73dcea1694eee7083ead8302fab3804377a14099113fc3f84e24eca2be gp_elite/dimensions.py same
+348fc1cd7696179954d1c77845f924f2b9a943badbfca805d4097d88be31dc1d gp_elite/evaluation.py same
+b538030f4839ce17ae82f9ab4696b6f480e0b891acd4e6862112602ecab75dd2 gp_elite/final_choice.py same
+d18ee1673a51d87c29b330e8b2896d308e5ab87743d99adbd675190b5bcfc173 gp_elite/fitting.py same
+f0789e704b68310f3133175e6207eab04b9cad9e9f8cfbddc2200230472386fa gp_elite/formula.py same
+6b4869448285c55f3be7c30f87ecbe0f05caf44e7ccc95471e6762246764eaf0 gp_elite/genetic.py same
+13d33d9757b216579c2a21ea266bb8414bad8631556dc38a2d1a39bd0492c0f5 gp_elite/islands.py same
+c787b10f5a5319dff018c493fa2c772d940d5d75c3a235b1f9d3e3125eb6e0c0 gp_elite/memory.py same
+1d879c05729dc56dba71bdf827fe5a3d79ef52e89b14e6bae3800092f5d5bf7c gp_elite/numeric.py same
+a47c046c89236800c4e01e9bcea15a0dc8ffe22348b8e35810bc2211a71456a8 gp_elite/parallel.py same
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 gp_elite/py.typed same
+612711ca8f1c2fed1f0c0090b83cd5f52e060e0f0e3114a923e44474abefeec7 gp_elite/scoring.py same
+f8c2f5238310abbce3c4c9a16e6f899b71bb5e1c0f2cfbe10703a70cc60fa5e3 gp_elite/search.py same
+fb6eed98597c137191f52da4f36283e041193a73923d5377fe371a936392c391 gp_elite/seeds.py same
+cca908641781e870f4a62ccf0ee35b96f7793c8581f55d5018ed9d01ee5337c9 gp_elite/simplification.py same
+22a83eed8f0e76112ff8f83753f387e4a125d254ef2a9de9a0e4da10cfdb79fe gp_elite/sklearn_api.py same
+9e099bc518c7114372870efb14e5e652678810032f1ba1a7dbf5d28ca0b5a405 gp_elite/stability.py same
+679dba7cc36f4c6774cddda0d1717128afdcdb88500c038af3ce7175cbe6f02b gp_elite/state.py same
+fb4b9fa3d447b28db56be3708e812c5b9d1963fe9962e98ba94daf32d85ab555 gp_elite/tree.py same
+29 files, 29 equal to the commit
+
+== 1.5.1 from PyPI (/venv151p): its gp_elite/ files against those of the wheel published (95bc8d9cff93d913740a3a2e83ea438d5dc2f5ec6aeb40a45c7fb7a762767b7d)
+29 files, 29 identical in /venv151p

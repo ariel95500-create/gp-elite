@@ -1,0 +1,189 @@
+[driver] gp_elite /tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/c10/before/gp_elite/__init__.py, seed 3
+
+══════════════════════════════════════════════════════════════════════
+  GP_ELITE  —  Symbolic Regression (1-D & N-D) via Genetic Programming
+══════════════════════════════════════════════════════════════════════
+
+  Available 1-D problems:
+
+  Classiques :
+     1.  sin(x²) + x·cos(x)                        [-3.0, 3.0]
+     2.  x³ - x² + x - 1                           [-3.0, 3.0]
+     3.  exp(-x²)·sin(2x)                          [-2.5, 2.5]
+     4.  log(1+x²)·cos(x)                          [-2.5, 2.5]
+
+  Complexes (★) :
+     5.  x·sin(x²)·cos(x/2)                        [-3.0, 3.0]
+     6.  exp(-|x|)·(x²-1)                          [-4.0, 4.0]
+     7.  sinc(x)·cos(x²)  [sinc=sin(x)/x]          [-3.0, 3.0]
+     8.  sin(πx)/(x²+1)                            [-3.0, 3.0]
+     9.  tanh(x)·exp(-x²/4)                        [-3.5, 3.5]
+    10.  x³·sin(1/x)                               [0.2, 3.0]
+
+  N-D problems (★★):
+   ND1.  X[:,0]·sin(X[:,1]) + X[:,2]²                    3 vars  [-3.0, 3.0]
+   ND2.  exp(-X[:,0]²)·cos(X[:,1])                       2 vars  [-2.5, 2.5]
+   ND3.  X[:,0]³ - X[:,1]·X[:,2]                         3 vars  [-3.0, 3.0]
+   ND4.  sin(X[:,0]+X[:,1]) · exp(-X[:,2]²/2)            3 vars  [-2.5, 2.5]
+   ND5.  X[:,0]·X[:,1] / (1 + X[:,2]²)                   3 vars  [-3.0, 3.0]
+  SYRACUSE.  Collatz flight time — 4 features [log2,v2,odd_part,mod4_1]  10 vars  [-2.0, 2.0]
+
+  N-D problems with decoy variable (★★★):
+   ND1_DECOY.  X[:,0]·sin(X[:,1]) + X[:,2]²  [+X[3] LEURRE]    4 vars  leurre=X[3]
+   ND3_DECOY.  X[:,0]³ - X[:,1]·X[:,2]  [+X[3] LEURRE]         4 vars  leurre=X[3]
+   ND5_DECOY.  X[:,0]·X[:,1]/(1+X[:,2]²)  [+X[3] LEURRE]       4 vars  leurre=X[3]
+  BATTERY_SOH.  1 - 0.02·exp(X[0])·X[1] - 0.005·X[2]²  [+X[3] LEURRE]  4 vars  leurre=X[3]
+
+──────────────────────────────────────────────────────────────────────
+
+  Available modes:
+    1. Single 1-D problem     — targeted run, fine-grained options
+    2. Ablation               — BASE / +LIB / +CO / +SEQ
+    3. Benchmark standard     — FULL vs NOSEED
+    4. Single N-D problem     — multi-variable regression  [v16-NDIM]
+    5. ★ SYRACUSE / Collatz  — flight time, 4 features [log2,v2,odd_part,mod4_1]  [SYRACUSE]
+    6. ★ Generic CSV          — regression on YOUR data (any file)  [v22-CSV]
+    7. ★ FORECAST             — extrapolate a trend beyond YOUR data  [v30]
+
+  Your choice [1/2/3/4/5/6/7] (default=1) : 
+  ★ Mode SYRACUSE — Conjecture de Collatz
+  Objectif : trouver f(n) ≈ temps_de_vol(n)
+
+  Starting integers up to N_MAX [100–10000] (default=2000) :   Mode rapide ? [u=ultrafast / f=fast / n=normal] (default=f) : 
+══════════════════════════════════════════════════════════════════════
+  [SYRACUSE] Generating the dataset...
+[SYRACUSE_COLLATZ] ✓ Dataset generated: 1999 samples, 10 features → normalized to [-2.0, 2.0]
+  Start        : n ∈ [2, 2000]
+  Temps de vol : min=1  max=181  moy=67.1
+  Features     :
+    X[0] = log2(n)             ∈ [1.00, 10.97]
+    X[1] = v2(n)               ∈ [0, 10]  (valuation 2-adique)
+    X[2] = log(max_h/n)        ∈ [0, 6.55]  moy=1.65  r=0.69 ★
+    X[3] = is_mod4_1(n)        25.0% de 1  (indicateur ±1)
+    X[4] = log2(n)*log2(v2+1)  interaction 2-adique × trend
+    X[5] = log(max_h2/max_h1)  ∈ [0, 5.18]  moy=0.84  r=0.73 ★★
+    X[6] = log(traj_step_14)   trajectory step 14  r_vol=0.54 [V42]
+    X[7] = log(traj_step_21)   trajectory step 21  r_vol=0.66 [V42]
+    X[8] = log(traj_step_28)   trajectory step 28  r_vol=0.76 [V42] ★
+    X[9] = log(traj_step_30)   trajectory step 30  r_vol=0.77 [V42] ★
+  Operators    : ['cos', 'log', 'sqrt', 'abs', 'neg', 'sq', 'cube', 'is_even', 'step', '+', '-', '*', '/', 'pow', 'max2', 'min2']
+  step/max/min : ✓ symbolic IF conditions enabled [V42]
+  Config    : fast  pop=400  gen=300  îles=3
+══════════════════════════════════════════════════════════════════════
+
+[SEED] Seed expression deposited → (X[2] + (((X[0] + (X[0] + -1.203302)) + is_even((X[2] + (-0.251139 / (X[0] + -2....
+[v17-SEMANTIC] Probe set initialized: 30 points × 10 features  [-2.0, 2.0]
+======================================================================
+Generations : 300  |  Ops : ['+', '-', '*', '/', 'pow', 'max2', 'min2', 'cos', 'log', 'sqrt', 'abs', 'neg', 'sq', 'cube', 'is_even', 'step']
+======================================================================
+
+[v21-VAL] Hold-out random : 1599 points train / 400 points validation (20%, seed=1234)
+          Evolution sees ONLY the train set; final champion selected on the validation set.
+GP_ELITE  —  3 islands × 133 individuals  (island 0=explorer, island 1=cleaner, island 2=stigmergic)
+
+[v20-PAR] Parallel mode active: 3 islands / 3 workers — rounds of 10 generations (stigmergic merge every round)
+[GEN 0009|I0] FIT=-453.34142749 RAW=1.17701119 SIZE=45 DEPTH=13 (1.4s)
+  EXPR = (0.449057 + (-0.069353 * log(((((((-1.334164 + X[8]) * (X[2] + X[8])))²)²)³ - (log(((((((-4.403263 + X[8]) * (X[2] + X[8])))²)²)³ - 0.01267)) / (max((X[7])², (1.059689 * X[3])) - (1.341582 - (pow(14.622065, X[1]) + (-X[9])))))))))
+
+[GEN 0009|I1] FIT=-1714.14822355 RAW=1.12762518 SIZE=15 DEPTH=07 (1.4s)
+  EXPR = (0.541153 + (-0.402608 * max(cos((X[9] + X[8])), (-((X[2] + X[9]) + X[8])))))
+
+[GEN 0019|I1] FIT=-1754.68865141 RAW=1.10886894 SIZE=13 DEPTH=07 (2.7s)
+  EXPR = (0.642192 + (-0.427381 * max(cos(X[9]), (-((X[2] + X[9]) + X[8])))))
+
+[GEN 0044|I1] FIT=-1800.72854772 RAW=1.07621999 SIZE=13 DEPTH=07 (6.1s)
+  EXPR = (0.823289 + (-0.663164 * max(cos(X[9]), (-(min(X[2], X[9]) + X[8])))))
+
+[GEN 0054|I1] FIT=-1802.74210709 RAW=1.06458970 SIZE=15 DEPTH=07 (7.7s)
+  EXPR = (0.810957 + (-0.658455 * max(cos(pow(X[9], X[0])), (-(min(X[2], X[9]) + X[8])))))
+
+[GEN 0064|I1] FIT=-1818.26172418 RAW=1.04393454 SIZE=17 DEPTH=07 (9.7s)
+  EXPR = (0.779839 + (-0.649175 * max(cos((min(X[2], X[9]) + X[8])), (-(min(X[2], X[9]) + X[8])))))
+
+  [SMART-RESET gen=105] 1 explorer island(s) — 3 semantic skeletons + 30% random (RAW=1.0439)
+  [SMART-RESET gen=150] 1 explorer island(s) — 3 semantic skeletons + 30% random (RAW=1.0439)
+  [SMART-RESET gen=195] 1 explorer island(s) — 3 semantic skeletons + 30% random (RAW=1.0439)
+  [SMART-RESET gen=240] 1 explorer island(s) — 3 semantic skeletons + 30% random (RAW=1.0439)
+[v21-VAL] Parsimonious selection: champion replaced — meilleur en validation (val 2.358e-01 vs 3.064e-01)
+
+──────────────────────────────────────────────────────────────────────
+[v21-VAL] GENERALIZATION REPORT (final champion)
+  MSE train      : 2.131055e-01
+  Validation MSE : 2.357865e-01   (never seen by evolution)
+  R² validation  : 0.7326
+  Ratio val/train: 1.11
+  ✓ Healthy generalization.
+──────────────────────────────────────────────────────────────────────
+[LOG] History exported → /tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/c10/runs/before_3/gp_elite_log.csv
+[STIGM] Fragments accumulated: 200
+[STIGM] τ max : 6.0000  |  τ moyen : 2.3854
+[STIGM] Dominant operators: [('*', 33), ('+', 30), ('-', 29), ('neg', 16), ('sq', 13)]
+[STIGM] Top 3 fragments :
+  τ=6.000  freq=578  step(X[0])
+  τ=6.000  freq=432  (X[2] / -0.228025)
+  τ=6.000  freq=983  (-X[2])
+
+[COGRAPH] Co-occurrence edges: 2000
+[COGRAPH] co max : 50.77062  |  co moyen : 13.34322
+[COGRAPH] Top 5 paires co-occurrentes :
+  co=48.6771  [max(X[0], 1.771114)]  ×  [(max(X[0], -4.573758) + X[2])]
+  co=48.5622  [max(X[0], 1.771114)]  ×  [sqrt(X[3])]
+  co=48.5360  [(max(X[0], -4.573758) + X[2])]  ×  [sqrt(X[3])]
+  co=47.8302  [(max(X[0], -4.573758) + X[2])]  ×  [(14.623862 + ((X[2] + 1.079123) * 3…]
+  co=47.8231  [sqrt(X[3])]  ×  [(14.623862 + ((X[2] + 1.079123) * 3…]
+
+[SEQ_MEM] Transitions apprises : 800  (poids total : 92816.25)
+[SEQ_MEM] Top 5 transitions :
+  root.root.unary           → max2
+  *.root.unary              → max2
+  *.-.right                 → X[2]
+  *.-.left                  → const
+  *.*.right                 → const
+
+======================================================================
+FINAL RESULT
+======================================================================
+
+Target        : Syracuse/Collatz flight time
+Expression    : (0.201407 + (0.659366 * ((pow((((max(X[0], -4.573758) + X[2]) - (1.242995 + max(-5.985108, -3.263074))) * sqrt(X[9])), sqrt(X[3])) * 0.094147) + max(((min(min(((pow(X[8], X[2]) - (X[7] - -1.954703)) + -4.036114), 10.720047), (14.623862 + ((X[2] + 1.079123) * (((15.0 * step(0.631732)) * -15.0))²))) * pow(X[9], 5.999994)) - X[7]), (X[9] - 1.077446)))))
+True MSE      : 2.1761902477e-01
+Hybrid score  : 0.8235840076   (5·(1-|r|) + mse/(1+mse))
+Fitness       : 0.8440840076
+Size          : 59
+Depth         : 14
+
+Verification:
+  X[0]  X[1]  X[2]  X[3]  X[4]  X[5]  X[6]  X[7]  X[8]  X[9]          target       predicted         error
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   -2.0000   -1.6000   -2.0000   -2.0000   -1.8862   -2.0000   -1.6236   -1.8418   -2.0000   -1.8549     -2.00000000     -1.47963740      5.20e-01
+   -1.7652   -2.0000   -0.9783   -2.0000   -2.0000   -2.0000   -1.6236   -1.8418   -2.0000   -1.8549     -1.86666667     -1.67130222      1.95e-01
+   -1.5986   -1.2000   -2.0000   -2.0000   -1.6394   -2.0000   -2.0000   -1.6424   -1.8495   -1.6721     -1.97777778     -1.44128889      5.36e-01
+   -1.4694   -2.0000   -1.2901    2.0000   -2.0000   -2.0000   -2.0000   -1.6424   -1.8495   -1.6721     -1.91111111     -1.55331335      3.58e-01
+   -1.3638   -1.6000   -1.4014   -2.0000   -1.7059   -1.2430   -2.0000   -1.6424   -1.8495   -1.6721     -1.84444444     -1.55267720      2.92e-01
+   -1.2746   -2.0000   -0.7761   -2.0000   -2.0000   -2.0000   -1.6236   -1.8418   -2.0000   -1.8549     -1.66666667     -1.73140199      6.47e-02
+   -1.1973   -0.8000   -2.0000   -2.0000   -1.3175   -2.0000   -1.8335   -2.0000   -1.6598   -2.0000     -1.95555556     -1.70011872      2.55e-01
+   -1.1290   -2.0000   -0.9295    2.0000   -2.0000   -1.5222   -1.5487   -1.8418   -2.0000   -1.8549     -1.60000000     -1.73113734      1.31e-01
+
+[SAVE] Meilleure solution → gp_elite_best.txt
+[VALIDATION] Final MSE (normalized space): 2.17643971e-01
+
+  Verification on a few famous values:
+       n     true_ft       pred_ft       abs_err
+  ----------------------------------------------
+
+======================================================================
+ERREUR FATALE — traceback complet :
+======================================================================
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/c10/before/gp_elite/cli.py", line 14, in main
+    core._interactive_menu()
+  File "/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/c10/before/gp_elite/console.py", line 1037, in _interactive_menu
+    feats_scaled = np.array([
+                            ^
+  File "/tmp/claude-0/-home-user/bc0c332b-bd15-5108-8e98-a0d2a0e03650/scratchpad/c10/before/gp_elite/console.py", line 1038, in <listcomp>
+    -2.0 + 4.0 * (feats_raw[i] - state._SYRACUSE_FEAT_MINS[i])
+                  ~~~~~~~~~^^^
+IndexError: index 4 is out of bounds for axis 0 with size 4
+======================================================================
+
+Appuyez sur Entrée pour quitter...

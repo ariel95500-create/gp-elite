@@ -1,0 +1,27 @@
+GP_ELITE 1.6.0 prêt.
+0.00279171 + 0.999396 * distance * sqrt(distance)
+unités déduites : [kg / s^2]
+valeur déduite  : 250.0
+362 mesures, rapports de rugosité [np.float64(15.0), np.float64(30.6), np.float64(60.0), np.float64(126.0), np.float64(252.0), np.float64(507.0)]
+Prandtl-von Karman, aucun paramètre ajusté : R2 = 0.9434
+recherche : 3 s
+
+taille R2      expression
+   6  0.9344  1.10306 - 0.133479 * log(r_k)
+  12  0.9514  0.994438 - 0.108703 * log(|r_k - 2.29659 * (r_k - log_Re)|)
+
+expression la plus compacte au-dessus de R2=0.90 (6 nœuds) :
+  1.10306 - 0.133479 * log(r_k)
+
+    r/k   Prandtl-von Karman    GP_ELITE
+   15.0               0.7761      0.7416
+   30.6               0.6537      0.6464
+   60.0               0.5521      0.5566
+  126.0               0.4523      0.4575
+  252.0               0.3685      0.3650
+  507.0               0.2914      0.2717
+
+corrélation avec la loi de manuel : 0.9967
+[cell 15] FileNotFoundError: [Errno 2] No such file or directory: 'mes_donnees.csv'
+1.43485 - 0.16849 * (log((r_k * log_Re)^0.952618) - tanh(0.00197239 * r_k))
+R² sur le hold-out interne : 0.933528096672197

@@ -1,0 +1,124 @@
+gp_elite 1.6.0  <-  /venv16rx/lib/python3.11/site-packages/gp_elite/__init__.py
+résultats : /home/user/rel16_m3_tables/out/run/scaling/scaling.jsonl
+=== BANC DE SCALING — bras 'none', tailles [25, 50, 100, 200, 500, 1000, 2000, 5000, 10000] ===
+    plage annoncée par le README : 25-10000 points
+
+--- I.12.1   mu*Nn
+  N=25     rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=25     rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.3s  propre
+  N=25     rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=50     rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.3s  propre
+  N=50     rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.3s  propre
+  N=50     rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.3s  propre
+  N=100    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=100    rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=100    rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=200    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=200    rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=200    rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.5s  propre
+  N=500    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.4s  propre
+  N=1000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.5s  propre
+  N=2000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       1.8s  propre
+  N=5000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       2.6s  propre
+  N=10000  rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=3       3.5s  propre
+
+--- I.8.14   sqrt((x2-x1)^2+(y2-y1)^2)
+  N=25     rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.8s  propre
+  N=25     rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.9s  propre
+  N=25     rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.8s  propre
+  N=50     rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.9s  propre
+  N=50     rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.9s  propre
+  N=50     rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.8s  propre
+  N=100    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.0s  propre
+  N=100    rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.2s  propre
+  N=100    rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.3s  propre
+  N=200    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.2s  propre
+  N=200    rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.2s  propre
+  N=200    rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.2s  propre
+  N=500    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.8s  propre
+  N=1000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.8s  propre
+  N=2000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      4.4s  propre
+  N=5000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      7.1s  propre
+  N=10000  rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      9.3s  propre
+
+--- III.15.12   2*U*(1-cos(k*d))
+  N=25     rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=11      2.2s  propre
+  N=25     rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=11      2.1s  propre
+  N=25     rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=11      2.2s  propre
+  N=50     rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.3s  propre
+  N=50     rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.2s  propre
+  N=50     rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.1s  propre
+  N=100    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.2s  propre
+  N=100    rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.2s  propre
+  N=100    rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.1s  propre
+  N=200    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.2s  propre
+  N=200    rep=1  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.2s  propre
+  N=200    rep=2  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.2s  propre
+  N=500    rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.5s  propre
+  N=1000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.5s  propre
+  N=2000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      2.9s  propre
+  N=5000   rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      3.8s  propre
+  N=10000  rep=0  EXACT  champ=0.0e+00 front=0.0e+00 size=10      5.5s  propre
+
+--- I.12.2   q1*q2/(4*pi*eps*r^2)
+  N=25     rep=0  EXACT  champ=1.2e-31 front=1.2e-31 size=10      1.2s  propre
+  N=25     rep=1  EXACT  champ=4.0e-32 front=4.0e-32 size=10      1.3s  propre
+  N=25     rep=2  EXACT  champ=8.1e-30 front=8.1e-30 size=10      1.3s  propre
+  N=50     rep=0  EXACT  champ=1.2e-31 front=1.2e-31 size=10      1.3s  propre
+  N=50     rep=1  EXACT  champ=7.6e-32 front=7.6e-32 size=10      1.3s  propre
+  N=50     rep=2  EXACT  champ=1.0e-31 front=1.0e-31 size=10      1.3s  propre
+  N=100    rep=0  EXACT  champ=3.8e-31 front=3.8e-31 size=10      1.3s  propre
+  N=100    rep=1  EXACT  champ=5.0e-32 front=5.0e-32 size=10      1.3s  propre
+  N=100    rep=2  EXACT  champ=1.2e-31 front=1.2e-31 size=10      1.3s  propre
+  N=200    rep=0  EXACT  champ=2.7e-32 front=2.7e-32 size=10      1.3s  propre
+  N=200    rep=1  EXACT  champ=1.4e-32 front=1.4e-32 size=10      1.4s  propre
+  N=200    rep=2  EXACT  champ=2.1e-32 front=2.1e-32 size=10      1.3s  propre
+  N=500    rep=0  EXACT  champ=1.1e-31 front=1.1e-31 size=10      1.3s  propre
+  N=1000   rep=0  EXACT  champ=2.3e-31 front=2.3e-31 size=10      1.4s  propre
+  N=2000   rep=0  EXACT  champ=1.2e-31 front=1.2e-31 size=10      1.5s  propre
+  N=5000   rep=0  EXACT  champ=9.3e-32 front=9.3e-32 size=10      2.2s  propre
+  N=10000  rep=0  EXACT  champ=3.1e-31 front=3.1e-31 size=10      2.9s  propre
+
+--- I.16.6   (u+v)/(1+u*v/c^2)
+  N=25     rep=0  MISS   champ=4.8e-03 front=4.8e-03 size=18      3.1s  
+  N=25     rep=1  MISS   champ=5.5e-03 front=5.5e-03 size=20      3.3s  
+  N=25     rep=2  MISS   champ=2.5e-01 front=2.5e-01 size=10      3.0s  
+  N=50     rep=0  MISS   champ=1.4e-02 front=1.4e-02 size=20      3.0s  
+  N=50     rep=1  MISS   champ=1.0e-02 front=1.0e-02 size=17      3.1s  
+  N=50     rep=2  MISS   champ=2.1e-02 front=2.1e-02 size=18      3.2s  
+  N=100    rep=0  MISS   champ=7.4e-03 front=7.4e-03 size=20      3.1s  
+  N=100    rep=1  MISS   champ=1.1e-02 front=1.1e-02 size=17      3.8s  
+  N=100    rep=2  MISS   champ=2.3e-01 front=2.3e-01 size=10      3.5s  
+  N=200    rep=0  MISS   champ=1.2e-02 front=1.2e-02 size=20      3.1s  
+  N=200    rep=1  MISS   champ=8.9e-03 front=8.9e-03 size=20      3.1s  
+  N=200    rep=2  MISS   champ=7.2e-03 front=7.2e-03 size=17      3.1s  
+  N=500    rep=0  MISS   champ=6.8e-03 front=6.5e-03 size=17      3.5s  
+  N=1000   rep=0  MISS   champ=5.7e-03 front=5.7e-03 size=20      3.9s  
+  N=2000   rep=0  MISS   champ=8.1e-03 front=8.1e-03 size=20      4.2s  
+  N=5000   rep=0  MISS   champ=8.0e-03 front=8.0e-03 size=20      6.3s  
+  N=10000  rep=0  MISS   champ=7.6e-03 front=7.6e-03 size=20      9.4s  
+
+=== SCALING — statut par équation et par taille (moteur 1.6.0) ===
+    (E=EXACT propre, e=EXACT non-canonique, N=NEAR, M=MISS ; | = plage citée par le README)
+équation   |    25     50    100    200    500   1000   2000   5000  10000|
+I.12.1     |   EEE    EEE    EEE    EEE      E      E      E      E      E|
+I.8.14     |   EEE    EEE    EEE    EEE      E      E      E      E      E|
+III.15.12  |   EEE    EEE    EEE    EEE      E      E      E      E      E|
+I.12.2     |   EEE    EEE    EEE    EEE      E      E      E      E      E|
+I.16.6     |   MMM    MMM    MMM    MMM      M      M      M      M      M|
+
+=== taux de récupération et coût par taille (modèle rendu) ===
+      N    exactes      <1e-3  front ex.   temps méd.  README
+     25    12/15      12/15      12/15          2.2s  dans la plage
+     50    12/15      12/15      12/15          2.2s  dans la plage
+    100    12/15      12/15      12/15          2.2s  dans la plage
+    200    12/15      12/15      12/15          2.2s  dans la plage
+    500     4/5        4/5        4/5           2.5s  dans la plage
+   1000     4/5        4/5        4/5           2.5s  dans la plage
+   2000     4/5        4/5        4/5           2.9s  dans la plage
+   5000     4/5        4/5        4/5           3.8s  dans la plage
+  10000     4/5        4/5        4/5           5.5s  dans la plage
+
+--- lecture pour le README ---
+
+Ce banc mesure l'effet de la TAILLE seule (bras 'none'). Il ne remplace ni le banc gelé ni les bras none/units.

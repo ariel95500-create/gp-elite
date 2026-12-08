@@ -1,0 +1,9 @@
+reference: /home/user/gp-elite/benchmarks/results_1.5.1/release/candidate2/a1_runs/a1_151r2, 6 lines of the result:
+   Leave blank to skip. Examples: kg | m/s | kg*m/s^2 | s^-1 | 1
+   If the law carries a dimensioned constant that is
+   Deduce an unknown constant? [y/N] :
+   force = 250 * elongation
+   Deduced constant units : [kg / s^2]
+   Deduced constant value : 250
+/home/user/a1_16r: lines identical, gp_elite_best.txt identical
+all identical

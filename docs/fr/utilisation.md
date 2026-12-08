@@ -56,6 +56,14 @@ Sur un CSV à deux colonnes de la loi de Hooke :
   Deduced constant value : 250
 ```
 
+Les autres modes font tourner les problèmes et les bancs d'essai intégrés à la
+console (modes 1 à 5), ou prolongent une tendance au-delà de vos données
+(mode 7). Le mode 5, le temps de vol de la suite de Syracuse, fonctionne depuis
+la 1.6 : jusqu'à la 1.5.1, il finissait sur une `IndexError` après avoir
+affiché son résultat, sans exporter sa grammaire, et il s'arrêtait avant sa
+recherche quand le dossier contenait la grammaire partagée
+`grammar_shared_base.json`.
+
 ### Par programmation (notebooks, pipelines)
 
 ```python

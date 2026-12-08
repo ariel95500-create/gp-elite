@@ -1,0 +1,10 @@
+=== tests/test_corrections_1_6_console.py of 1ba9fdb against 1.5.1 from PyPI, 2026-12-04T01:10Z
+    gp_elite imported from: 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+    E   IndexError: index 4 is out of bounds for axis 0 with size 4
+    E   IndexError: index 4 is out of bounds for axis 0 with size 4
+    E   UnboundLocalError: cannot access local variable 'nd_key' where it is not associated with a value
+    PASSED test_corrections_1_6_console.py::test_c12_unchanged_without_a_grammar_in_the_folder_mode_5_loads_none
+    FAILED test_corrections_1_6_console.py::test_c11_mode_5_checks_the_famous_values_on_the_features_of_the_dataset
+    FAILED test_corrections_1_6_console.py::test_c11_mode_5_exports_its_grammar_at_the_end
+    FAILED test_corrections_1_6_console.py::test_c12_mode_5_loads_the_shared_grammar_of_the_folder
+    3 failed, 1 passed in 0.07s

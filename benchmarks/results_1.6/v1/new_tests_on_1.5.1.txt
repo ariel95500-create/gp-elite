@@ -1,0 +1,13 @@
+=== tests/test_v1_columns.py of 2aa5c2b against 1.5.1 from PyPI, 2026-12-03T09:16Z
+    gp_elite imported from: 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+    E   AttributeError: module 'gp_elite.seeds' has no attribute '_screen_columns'
+    E   assert {11, 17, 20} in []
+    E   assert {6, 10} in []
+    PASSED test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+    PASSED test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+    PASSED test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+    PASSED test_v1_columns.py::test_v1_unchanged_below_the_limits_no_column_is_ranked
+    FAILED test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+    FAILED test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+    FAILED test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+    3 failed, 4 passed in 3.57s

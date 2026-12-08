@@ -1,0 +1,19 @@
+=== tests/test_corrections_1_6.py of e6f3ffd against 1.5.1 from PyPI, 2026-12-03T08:58Z
+    gp_elite imported from: 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+    PASSED test_corrections_1_6.py::test_c6_unchanged_a_product_and_a_sum
+    PASSED test_corrections_1_6.py::test_c8_unchanged_a_run_after_a_run_starts_empty
+    PASSED test_corrections_1_6.py::test_c10_unchanged_outside_the_syracuse_mode
+    FAILED test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+    FAILED test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+    FAILED test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+    FAILED test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+    FAILED test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+    FAILED test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+    FAILED test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+    7 failed, 3 passed in 0.37s
+    the reason of each failure (pytest --tb=line, the same run made again):
+      C6, of two lengths:            output is [m^2] but target is [m]   (max2 and min2)
+      C6, of a length and a time:    consistent, output [m s]            (max2 and min2)
+      C8, an imported grammar:       the first generation starts with no transition ({})
+      C8, the transfer:              the first generation starts with no transition ({})
+      C10, a worker of Syracuse:     its counter of usage has 0 entries, not 4

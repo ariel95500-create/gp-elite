@@ -1,0 +1,78 @@
+== record files
+campaignR  1.5.1 3092, 1.6.0 3092, same keys True, versions ['1.5.1'] / ['1.6.0']
+var        1.5.1 976, 1.6.0 976, same keys True, versions ['1.5.1'] / ['1.6.0']
+tp         1.5.1 400, 1.6.0 400, same keys True, versions ['1.5.1'] / ['1.6.0']
+tpt10      1.5.1 400, 1.6.0 400, same keys True, versions ['1.5.1'] / ['1.6.0']
+total fits per version: 4868
+crashes: 0 0
+
+== the table of the READMEs, the CHANGELOG, the limits, the paper
+1.5.1: F41 exact 170 of 205; F41N1 structure 150; F41N10 structure 94; U41 exact 174; U41N1 structure 150; U41N10 structure 93
+1.6.0: F41 exact 168 of 205; F41N1 structure 150; F41N10 structure 94; U41 exact 174; U41N1 structure 150; U41N10 structure 93
+1.5.1: models under units 1366 (benches 1161: {'ufeyn': 205, 'ufeyn_n1': 205, 'ufeyn_n10': 205, 'utf': 390, 'utf_n1': 78, 'utf_n10': 78}; k20u 205), passing units_ok 1366
+1.6.0: models under units 1366 (benches 1161: {'ufeyn': 205, 'ufeyn_n1': 205, 'ufeyn_n10': 205, 'utf': 390, 'utf_n1': 78, 'utf_n10': 78}; k20u 205), passing units_ok 1366
+
+== the frozen sets
+1.5.1: TF78 exact 212 of 390 (main 202 of 290, bonus 10 of 100); TS14 test exact 8 of 70; TF78 units 224 of 390; TF78N1 37, TF78N10 28 of 78; under units 37, 31
+   TF78 equations never exact: 33 of 78
+1.6.0: TF78 exact 212 of 390 (main 202 of 290, bonus 10 of 100); TS14 test exact 8 of 70; TF78 units 224 of 390; TF78N1 37, TF78N10 28 of 78; under units 37, 31
+   TF78 equations never exact: 33 of 78
+
+== real data
+1.5.1: R6 folds median R2 0.809459 (30 folds); collapses R6 5 + R7raw 6 = 11 of 65; worst -232.5370; TR25 folds median 0.746642; collapses tr 37 + trraw 27 = 64 of 250; formula_exact False bench 8 of 130, test 63 of 500
+1.6.0: R6 folds median R2 0.809459 (30 folds); collapses R6 5 + R7raw 6 = 11 of 65; worst -232.5370; TR25 folds median 0.746642; collapses tr 37 + trraw 27 = 64 of 250; formula_exact False bench 8 of 130, test 63 of 500
+
+== F41 and U41: equations never exact, exact once, and equations exact at 3+ seeds that fall to 1 or none
+feyn: never 1.5.1 ['I.37.4', 'I.50.26', 'III.10.19', 'III.17.37', 'III.9.52']; never 1.6.0 ['I.37.4', 'I.50.26', 'III.10.19', 'III.17.37', 'III.9.52']; once 1.5.1 ['I.11.19']; once 1.6.0 ['I.11.19']; fall []
+ufeyn: never 1.5.1 ['I.37.4', 'I.50.26', 'III.17.37', 'III.9.52']; never 1.6.0 ['I.37.4', 'I.50.26', 'III.17.37', 'III.9.52']; once 1.5.1 []; once 1.6.0 []; fall []
+
+== the fits of the benches of 1.4 whose status changes
+  ('feyn', 'I.16.6', 'test', 1): EXACT -> NEAR; budget True/True; generations 63/60; columns (3, 3, False)
+  ('feyn', 'II.2.42', 'test', 2): EXACT -> NEAR; budget True/True; generations 67/71; columns (5, 5, False)
+  ('ts', 'strogatz_glider1', 'test', 8): NEAR -> MISS; budget True/True; generations 91/88; columns (2, 1, False)
+  ('ufeyn_n10', 'I.11.19', 'test', 2): MISS -> NEAR; budget True/True; generations 43/44; columns (6, 6, False)
+
+== where 1.6 does not act (tables of at most six columns, no budget reached in either)
+small 2882, det 780, differ 0; longest recorded expr 160 characters, 590 records at 160 or more
+det by kind: {'feyn': 158, 'tf': 214, 'ts': 21, 'ufeyn': 168, 'utf': 219}
+tables with more than six columns: 210 fits; V1 can act (as table_columns.py says) on 150 fits; of them, with at most six columns of one sign: 60 fits
+  'V1 can act' with at most six columns of one sign: [('tr', '1028_SWD', 'fold', 10, 0, True), ('tr', '1028_SWD', 'ood', 10, 0, True), ('tr', '229_pwLinear', 'fold', 10, 0, True), ('tr', '229_pwLinear', 'ood', 10, 0, True), ('tr', '666_rmftsa_ladata', 'fold', 10, 0, True), ('tr', '666_rmftsa_ladata', 'ood', 10, 0, True), ('tr', 'solar_flare', 'fold', 10, 0, True), ('tr', 'solar_flare', 'ood', 10, 0, True), ('trraw', '229_pwLinear', 'fold', 10, 0, True), ('trraw', '229_pwLinear', 'ood', 10, 0, True), ('trraw', 'solar_flare', 'fold', 10, 0, True), ('trraw', 'solar_flare', 'ood', 10, 0, True)]
+
+== TP and TPT10
+TP plain: fits 200/200, law 123/123, median time 11.065 / 11.105 s (ratio 1.004)
+TP units: fits 200/200, law 120/120, median time 13.030 / 13.020 s (ratio 0.999)
+TP: same expr in 400 of 400
+TPT10 plain: fits 200/200, law 107/107, median time 10.820 / 10.655 s (ratio 0.985)
+TPT10 units: fits 200/200, law 103/103, median time 13.795 / 13.620 s (ratio 0.987)
+TPT10: same expr in 400 of 400
+TP, summed fit times: 1.5.1 5381 s, 1.6.0 5359 s
+
+== added variables (Dvar, k20u, TF78 with added variables)
+k5     fits 205/205 exact 141 -> 157, near 21 -> 5, uses_added 16 -> 12, baseline exact -
+k10    fits 205/205 exact 139 -> 160, near 23 -> 9, uses_added 16 -> 17, baseline exact -
+k20    fits 205/205 exact 105 -> 154, near 39 -> 7, uses_added 28 -> 22, baseline exact -
+k20u   fits 205/205 exact 110 -> 157, near 33 -> 3, uses_added 30 -> 19, baseline exact -
+tfk10  fits 78/78 exact 41 -> 40, near 8 -> 10, uses_added 12 -> 15, baseline exact 42
+tfk20  fits 78/78 exact 29 -> 40, near 13 -> 10, uses_added 14 -> 13, baseline exact 30
+k5    median time to the first generation 0.4370 -> 0.6090 s, ratio 1.3936
+k10   median time to the first generation 0.5190 -> 0.7760 s, ratio 1.4952
+k20   median time to the first generation 0.7390 -> 1.0110 s, ratio 1.3681
+k20u  median time to the first generation 2.6340 -> 1.5000 s, ratio 0.5695
+tfk10 median time to the first generation 0.6480 -> 1.0830 s, ratio 1.6713
+tfk20 median time to the first generation 2.6510 -> 1.3010 s, ratio 0.4908
+equations exact at 3+ seeds in 1.5.1 falling to 1 or none in 1.6.0 (k5, k10, k20): []
+k5 + k10: 280 -> 317
+
+== the binomial seeds, which compare.txt does not report (plan, M2, 'Reported beside')
+benches of 1.4: a field naming the binomial seed in campaignR_*.jsonl: False
+k5     binomial seed placed (trace.binomial_seed): 1.5.1 30, 1.6.0 40
+k10    binomial seed placed (trace.binomial_seed): 1.5.1 30, 1.6.0 40
+k20    binomial seed placed (trace.binomial_seed): 1.5.1 0, 1.6.0 40
+k20u   binomial seed placed (trace.binomial_seed): 1.5.1 0, 1.6.0 40
+tfk10  binomial seed placed (trace.binomial_seed): 1.5.1 12, 1.6.0 12
+tfk20  binomial seed placed (trace.binomial_seed): 1.5.1 1, 1.6.0 12
+seeds placed in TR25 and TR25raw (elementary, noise-tolerant), 1.5.1 / 1.6.0: [('tr', 0, 0), ('tr', 0, 0), ('trraw', 0, 7), ('trraw', 0, 7)]
+k5    median generations of the fits at their budget: 1.5.1 65, 1.6.0 64
+k10   median generations of the fits at their budget: 1.5.1 66.0, 1.6.0 64
+k20   median generations of the fits at their budget: 1.5.1 65.0, 1.6.0 61.5
+k20u  median generations of the fits at their budget: 1.5.1 51.0, 1.6.0 47

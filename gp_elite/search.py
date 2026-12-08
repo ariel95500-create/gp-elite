@@ -232,10 +232,18 @@ def evolve(func, cfg: Config, problem_key: str = '1',
     state._fitness_cache    = {}
     state._PARAMETRIC_CACHE = {}
     state._PRED_CACHE.clear()
-    state.FRAGMENT_LIB.fragments.clear()
-    state.FRAGMENT_LIB.generation = 0
-    state.COGRAPH.co.clear()
-    state.SEQ_MEM.transitions.clear()
+    # [1.6-C8] The three memories are emptied, as since v13.7, unless the
+    # console has just given them to this run (an imported grammar, or the
+    # transfer between the problems of its benchmark): then they are kept,
+    # once. Until 1.5.1 they were emptied here just after the console had
+    # filled them, so that the import and the transfer did nothing.
+    if state._KEEP_LIBRARIES:
+        state._KEEP_LIBRARIES = False
+    else:
+        state.FRAGMENT_LIB.fragments.clear()
+        state.FRAGMENT_LIB.generation = 0
+        state.COGRAPH.co.clear()
+        state.SEQ_MEM.transitions.clear()
 
     # [v17] Initialiser le probe set adapté aux dimensions du problème
     state.PROBE_X              = init_probe_set(cfg, n_probe=30)

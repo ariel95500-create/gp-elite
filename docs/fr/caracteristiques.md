@@ -4,6 +4,16 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 
 ## Caractéristiques techniques
 
+- **Des chercheurs de graines qui choisissent leurs colonnes** (v1.6) :
+  au-delà de six colonnes d'un même signe pour le chercheur binomial, et de
+  huit pour les chercheurs élémentaires, comptées sur les lignes
+  d'entraînement que reçoivent les chercheurs, les colonnes d'un même signe
+  sont classées selon la part de la cible que chacune explique seule parmi
+  les autres, et les formes de trois colonnes parmi les premières classées
+  sont essayées aussi, avec les paires des huit premières pour le sinus ;
+  jusqu'à ces limites, les chercheurs sont ceux de la 1.5.1, opération pour
+  opération : sur une table de six colonnes au plus, un ajustement de l'API
+  rend les modèles de la 1.5.1 à graine égale et travail égal
 - **Plus de graines tolérantes au bruit** (v1.4) : une seconde passe qui pondère
   les lignes par y² et n'exige plus que la cible garde un signe, des balayages du
   logarithme, du sinus et du cosinus sur toute leur bibliothèque, et de
@@ -54,11 +64,23 @@ Partie de la documentation de GP_ELITE : retour au [README](../../README.fr.md) 
 - **Sélection ε-lexicase** (La Cava 2016) pour préserver la diversité comportementale
 - **Validation hold-out** + sélection parcimonieuse du champion (tolérance R²)
 - **Normalisation sans décalage** préservant la structure multiplicative (x·y reste un produit propre), pour toutes les données depuis la 0.7
-- **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance mesuré. Jusqu'à la 1.5.1 incluse, l'import n'a pas d'effet, pas plus que le transfert entre problèmes du banc d'essai de la console : la recherche vide ces mémoires en démarrant, juste après leur chargement. L'export fonctionne ; la correction est prévue pour la 1.6
+- **Mémoire stigmergique** exportable entre exécutions (export/import de grammaires) — une fonctionnalité documentée, pas un avantage de performance mesuré. Depuis la 1.6, la recherche qui suit un import, ou le transfert entre problèmes du banc d'essai de la console, part de ces mémoires, la grammaire, la bibliothèque de fragments et le co-graphe, une fois. Jusqu'à la 1.5.1 incluse, ni l'un ni l'autre n'avait d'effet : la recherche vidait les mémoires en démarrant, juste après leur chargement
 
 
 ## Nouveautés
 
+**1.6 « Sieve »** — les chercheurs de graines choisissent leurs colonnes : sur les 41
+équations de Feynman du banc de décision avec des variables qui ne jouent aucun
+rôle dans la loi ajoutées à 1 000 lignes, la loi exacte revient dans 157, 160 et
+154 ajustements sur 205 avec 5, 10 et 20 d'entre elles, contre 141, 139 et 105
+pour la 1.5.1 mesurée à côté, les graines trouvant dès la première génération
+toutes les lois qu'elles trouvent sans elles
+([limites, point 9](../../LIMITATIONS.fr.md#9-la-taille-et-la-nature-des-données)).
+Sur une table de six colonnes au plus, l'API rend les modèles de la 1.5.1 à
+graine égale et travail égal.
+Et cinq corrections : `max2` et `min2` sous unités, l'import d'une grammaire, le
+mode Syracuse en parallèle, et deux dans le mode 5 de la console, qui va
+désormais jusqu'au bout.
 **1.5 « Mosaic »** — le moteur en modules : `gp_elite/core.py`, un seul fichier de 12 999
 lignes, devient 17 modules, un par rôle, et le module de l'état partagé
 ([comment le moteur est organisé](architecture.md)). À graine égale et travail

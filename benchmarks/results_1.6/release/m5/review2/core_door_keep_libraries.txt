@@ -1,0 +1,4 @@
+names passed on by core (_STATE_NAMES): 61 ; _KEEP_LIBRARIES among them: False
+read on gp_elite.core: AttributeError: module 'gp_elite.core' has no attribute '_KEEP_LIBRARIES'
+after gp_elite.core._KEEP_LIBRARIES = True, gp_elite.state._KEEP_LIBRARIES is False
+control, a name of 1.5: after gp_elite.core._USE_LINEAR_SCALING = False, state has False

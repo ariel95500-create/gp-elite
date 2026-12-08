@@ -1,0 +1,3 @@
+cell      draw  fits  exact  near  crash uses added  units ko
+tfk10        0    78     42     8      0          9         -
+tfk20        0    78     30    13      0         18         -

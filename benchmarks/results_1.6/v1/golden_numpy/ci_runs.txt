@@ -1,0 +1,598 @@
+ci_runs.sh, 2026-12-03T12:44:36Z, branch claude/peaceful-knuth-4q7m4p
+
+run 505, 14ed4c3 (1.6, step 1: the bench of the variables, its checks, and the baseline script): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 331 passed in 193.25s (0:03:13)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 331 passed in 149.06s (0:02:29)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 331 passed in 171.37s (0:02:51)
+   py3.12 / windows-latest: success, numpy-2.5.5, 331 passed in 229.36s (0:03:49)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 331 passed in 170.02s (0:02:50)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 331 passed in 283.65s (0:04:43)
+   py3.14 / windows-latest: success, numpy-2.5.5, 331 passed in 137.99s (0:02:17)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 331 passed in 201.22s (0:03:21)
+
+run 506, e6f3ffd (1.6, step 2: the tests of C6, C8 and C10, written before the corrections): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 7 failed, 334 passed in 170.68s (0:02:50)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 7 failed, 334 passed in 158.69s (0:02:38)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 198.91s (0:03:18)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / windows-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 211.73s (0:03:31)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 171.84s (0:02:51)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 288.33s (0:04:48)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / windows-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 199.07s (0:03:19)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 7 failed, 334 passed in 207.14s (0:03:27)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+
+run 507, d4f6270 (1.6: the baseline of TF78 with added variables; the new tests on 1.5.1): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 7 failed, 334 passed in 199.94s (0:03:19)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 7 failed, 334 passed in 185.05s (0:03:05)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 297.39s (0:04:57)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / windows-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 211.23s (0:03:31)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 216.26s (0:03:36)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 184.96s (0:03:04)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / windows-latest: failure, numpy-2.5.5, 7 failed, 334 passed in 201.52s (0:03:21)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 7 failed, 334 passed in 209.94s (0:03:29)
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_two_lengths_is_a_length[min2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[max2]
+      FAILED tests/test_corrections_1_6.py::test_c6_of_a_length_and_a_time_is_inconsistent[min2]
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+
+run 508, 7d60e77 (1.6, C6: max2 and min2 take the dimension of their arguments): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 4 failed, 337 passed in 234.11s (0:03:54)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 4 failed, 337 passed in 163.40s (0:02:43)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 4 failed, 337 passed in 225.14s (0:03:45)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+   py3.12 / windows-latest: failure, numpy-2.5.5, 4 failed, 337 passed in 317.19s (0:05:17)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 4 failed, 337 passed in 288.08s (0:04:48)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 4 failed, 337 passed in 197.06s (0:03:17)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+   py3.14 / windows-latest: failure, numpy-2.5.5, 4 failed, 337 passed in 156.39s (0:02:36)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 4 failed, 337 passed in 202.96s (0:03:22)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+      FAILED tests/test_speed_equivalence.py::test_infer_all_and_crossover_match_0_8
+
+run 509, f42f4eb (1.6, C6: the inference test of 0.8 draws an unknown binary operator, bar): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 3 failed, 338 passed in 237.57s (0:03:57)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 3 failed, 338 passed in 153.78s (0:02:33)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 3 failed, 338 passed in 215.61s (0:03:35)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / windows-latest: failure, numpy-2.5.5, 3 failed, 338 passed in 176.95s (0:02:56)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 3 failed, 338 passed in 203.76s (0:03:23)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 3 failed, 338 passed in 150.91s (0:02:30)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / windows-latest: failure, numpy-2.5.5, 3 failed, 338 passed in 204.25s (0:03:24)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 3 failed, 338 passed in 253.31s (0:04:13)
+      FAILED tests/test_corrections_1_6.py::test_c8_an_imported_grammar_reaches_the_first_generation_once
+      FAILED tests/test_corrections_1_6.py::test_c8_the_transfer_of_the_benchmark_reaches_the_next_problem
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+
+run 510, 7766b1a (1.6, C8: evolve keeps what the console gave it, once): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 1 failed, 340 passed in 335.62s (0:05:35)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 1 failed, 340 passed in 166.01s (0:02:46)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 1 failed, 340 passed in 191.89s (0:03:11)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.12 / windows-latest: failure, numpy-2.5.5, 1 failed, 340 passed in 254.80s (0:04:14)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 1 failed, 340 passed in 290.81s (0:04:50)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 1 failed, 340 passed in 203.04s (0:03:23)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.14 / windows-latest: failure, numpy-2.5.5, 1 failed, 340 passed in 302.03s (0:05:02)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 1 failed, 340 passed in 360.46s (0:06:00)
+      FAILED tests/test_corrections_1_6.py::test_c10_a_worker_of_the_syracuse_mode_counts_the_usage
+
+run 511, d6111bd (1.6, C10: the workers of the Syracuse mode count the usage of the features): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 341 passed in 338.64s (0:05:38)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 341 passed in 162.40s (0:02:42)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 212.26s (0:03:32)
+   py3.12 / windows-latest: success, numpy-2.5.5, 341 passed in 332.40s (0:05:32)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 284.85s (0:04:44)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 154.40s (0:02:34)
+   py3.14 / windows-latest: success, numpy-2.5.5, 341 passed in 308.84s (0:05:08)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 341 passed in 261.37s (0:04:21)
+
+run 512, b8bac2d (1.6, step 2: the suite after each correction; the script of A1, before it runs): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 341 passed in 161.63s (0:02:41)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 341 passed in 278.14s (0:04:38)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 297.86s (0:04:57)
+   py3.12 / windows-latest: success, numpy-2.5.5, 341 passed in 219.19s (0:03:39)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 200.74s (0:03:20)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 154.99s (0:02:34)
+   py3.14 / windows-latest: success, numpy-2.5.5, 341 passed in 202.73s (0:03:22)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 341 passed in 211.15s (0:03:31)
+
+run 513, 49cc72e (1.6, step 2: run_a1.sh checks the gp_elite/ of the working tree against the commit given): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 341 passed in 241.10s (0:04:01)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 341 passed in 274.44s (0:04:34)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 167.80s (0:02:47)
+   py3.12 / windows-latest: success, numpy-2.5.5, 341 passed in 314.72s (0:05:14)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 298.80s (0:04:58)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 341 passed in 195.82s (0:03:15)
+   py3.14 / windows-latest: success, numpy-2.5.5, 341 passed in 208.98s (0:03:28)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 341 passed in 206.12s (0:03:26)
+
+run 514, 4e6b503 (1.6, V1: its tests on 1.5.1 from PyPI: the 3 tests of V1 fail, the 4 unchanged pass): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 3 failed, 345 passed in 179.69s (0:02:59)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 3 failed, 345 passed in 164.92s (0:02:44)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 298.65s (0:04:58)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 262.80s (0:04:22)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 160.97s (0:02:40)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 150.43s (0:02:30)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 209.24s (0:03:29)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 6 failed, 342 passed in 362.04s (0:06:02)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+
+run 515, 20bd3f8 (1.6, V1: the scripts of its mechanics, its campaign and their reading): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 3 failed, 345 passed in 262.97s (0:04:22)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 6 failed, 342 passed in 289.46s (0:04:49)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 210.55s (0:03:30)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 176.47s (0:02:56)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 312.37s (0:05:12)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 157.97s (0:02:37)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 205.15s (0:03:25)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 3 failed, 345 passed in 206.91s (0:03:26)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+
+run 516, c28f42d (1.6, step 2: A1 of the corrections, its log so far (running)): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 3 failed, 345 passed in 195.36s (0:03:15)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 6 failed, 342 passed in 279.92s (0:04:39)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 232.64s (0:03:52)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 6 failed, 342 passed in 312.46s (0:05:12)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 204.28s (0:03:24)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 148.11s (0:02:28)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 213.73s (0:03:33)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 6 failed, 342 passed in 377.10s (0:06:17)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+
+run 517, 9d6aa88 (1.6, step 2: A1 of the corrections, identical to 1.5.1): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 3 failed, 345 passed in 203.44s (0:03:23)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 6 failed, 342 passed in 286.37s (0:04:46)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 222.09s (0:03:42)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 6 failed, 342 passed in 320.05s (0:05:20)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 214.45s (0:03:34)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 5 failed, 343 passed in 177.24s (0:02:57)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 6 failed, 342 passed in 298.82s (0:04:58)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 3 failed, 345 passed in 211.59s (0:03:31)
+      FAILED tests/test_v1_columns.py::test_v1_the_screen_ranks_the_law_columns_first
+      FAILED tests/test_v1_columns.py::test_v1_past_23_columns_the_binomial_finder_finds_g_of_three_columns
+      FAILED tests/test_v1_columns.py::test_v1_past_8_columns_the_sine_takes_a_pair_of_the_columns_ranked_first
+
+run 518, dec0ab5 (1.6, V1: the seed finders choose their columns): failure
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 348 passed in 197.53s (0:03:17)
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 3 failed, 345 passed in 277.51s (0:04:37)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 308.47s (0:05:08)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 262.98s (0:04:22)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 154.64s (0:02:34)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 201.78s (0:03:21)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 3 failed, 345 passed in 309.55s (0:05:09)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 348 passed in 253.80s (0:04:13)
+
+run 519, d8a177b (1.6, V1: the suite at dec0ab5 (348 passed, item 5 of the mechanics); the driver of items 1): failure
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 348 passed in 294.32s (0:04:54)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 348 passed in 197.76s (0:03:17)
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 170.43s (0:02:50)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 222.22s (0:03:42)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 173.46s (0:02:53)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 161.96s (0:02:41)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 216.40s (0:03:36)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 348 passed in 211.78s (0:03:31)
+
+run 520, 6431279 (1.6, V1: the mechanics so far (running): the seeds of the first tables): failure
+   py3.10 / ubuntu-latest: failure, numpy-2.2.6, 3 failed, 345 passed in 344.35s (0:05:44)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.11 / ubuntu-latest: failure, numpy-2.4.6, 3 failed, 345 passed in 279.45s (0:04:39)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 209.26s (0:03:29)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 3 failed, 345 passed in 314.01s (0:05:14)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 297.73s (0:04:57)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 198.84s (0:03:18)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 202.72s (0:03:22)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 3 failed, 345 passed in 369.34s (0:06:09)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+
+run 521, 491c374 (1.6, V1: the mechanics hold): failure
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 348 passed in 234.96s (0:03:54)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 348 passed in 166.46s (0:02:46)
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 189.14s (0:03:09)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 229.18s (0:03:49)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 165.30s (0:02:45)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 301.99s (0:05:01)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 154.94s (0:02:34)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: failure, numpy-2.0.2, 3 failed, 345 passed in 362.44s (0:06:02)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[binomial, 5 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+
+run 522, 7e0ede6 (1.6, V1: the campaign so far (running, detached since 10:25 UTC)): failure
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 348 passed in 245.53s (0:04:05)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 348 passed in 217.23s (0:03:37)
+   py3.12 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 324.57s (0:05:24)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.12 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 222.80s (0:03:42)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.13 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 204.64s (0:03:24)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / ubuntu-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 159.71s (0:02:39)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.14 / windows-latest: failure, numpy-2.5.5, 2 failed, 346 passed in 245.98s (0:04:05)
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[exp, 6 columns]
+      FAILED tests/test_v1_columns.py::test_v1_unchanged_below_the_limits_the_finders_return_what_1_5_1_returns[sine, 3 columns]
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 348 passed in 338.13s (0:05:38)
+
+run 523, fcc21e6 (1.6, V1: the campaign so far (running): Dvar and k20u done, Dreal under way): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 349 passed in 200.63s (0:03:20)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 349 passed in 287.53s (0:04:47)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 219.73s (0:03:39)
+   py3.12 / windows-latest: success, numpy-2.5.5, 349 passed in 318.17s (0:05:18)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 206.84s (0:03:26)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 187.77s (0:03:07)
+   py3.14 / windows-latest: success, numpy-2.5.5, 349 passed in 206.34s (0:03:26)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 349 passed in 204.02s (0:03:24)
+
+run 524, 4f5730c (1.6, V1: the campaign so far (running): Dreal 100 of 130): success
+   py3.10 / ubuntu-latest: success, numpy-2.2.6, 349 passed in 292.07s (0:04:52)
+   py3.11 / ubuntu-latest: success, numpy-2.4.6, 349 passed in 194.60s (0:03:14)
+   py3.12 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 209.68s (0:03:29)
+   py3.12 / windows-latest: success, numpy-2.5.5, 349 passed in 231.25s (0:03:51)
+   py3.13 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 172.52s (0:02:52)
+   py3.14 / ubuntu-latest: success, numpy-2.5.5, 349 passed in 293.78s (0:04:53)
+   py3.14 / windows-latest: success, numpy-2.5.5, 349 passed in 304.35s (0:05:04)
+   py3.9 / ubuntu-24.04: success, numpy-2.0.2, 349 passed in 253.59s (0:04:13)

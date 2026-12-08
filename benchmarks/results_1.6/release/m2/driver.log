@@ -1,0 +1,261 @@
+--- M2 starts 2026-12-04T11:13, benches of fdc4f9e, kernel 6.18.44-fc-v1252, up since 2026-12-04 11:05:35, load 0.40 0.17 0.05
+A 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+B 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
+--- TP and TPT10 2026-12-04T11:13
+400 jobs to run with 2 engines
+10/400 11:14:05
+20/400 11:15:04
+30/400 11:16:16
+40/400 11:17:18
+50/400 11:18:13
+60/400 11:19:04
+70/400 11:20:02
+80/400 11:20:58
+90/400 11:21:53
+100/400 11:22:54
+110/400 11:24:03
+120/400 11:25:11
+130/400 11:26:29
+140/400 11:27:27
+150/400 11:28:38
+160/400 11:29:41
+170/400 11:31:10
+180/400 11:32:13
+190/400 11:33:06
+200/400 11:34:03
+210/400 11:35:19
+220/400 11:36:18
+230/400 11:37:34
+240/400 11:38:46
+250/400 11:39:47
+260/400 11:40:51
+270/400 11:41:59
+280/400 11:43:04
+290/400 11:44:15
+300/400 11:45:27
+310/400 11:46:22
+320/400 11:47:15
+330/400 11:48:40
+340/400 11:50:32
+350/400 11:51:55
+360/400 11:55:01
+370/400 11:56:05
+380/400 11:58:28
+390/400 11:59:04
+400/400 11:59:47
+400 jobs to run with 2 engines
+10/400 12:00:44
+20/400 12:01:33
+30/400 12:02:28
+40/400 12:03:22
+50/400 12:04:20
+60/400 12:05:29
+70/400 12:06:25
+80/400 12:07:25
+90/400 12:08:37
+100/400 12:09:23
+110/400 12:10:58
+120/400 12:11:59
+130/400 12:13:10
+140/400 12:14:18
+150/400 12:15:12
+160/400 12:16:13
+170/400 12:17:04
+180/400 12:17:55
+190/400 12:19:24
+200/400 12:20:42
+210/400 12:21:40
+220/400 12:22:47
+230/400 12:23:48
+240/400 12:25:03
+250/400 12:26:07
+260/400 12:27:14
+270/400 12:28:17
+280/400 12:29:21
+290/400 12:30:19
+300/400 12:31:09
+310/400 12:31:55
+320/400 12:33:01
+330/400 12:34:57
+340/400 12:36:50
+350/400 12:38:39
+360/400 12:41:02
+370/400 12:43:09
+380/400 12:46:16
+390/400 12:49:37
+400/400 12:52:00
+--- the benches of 1.4 2026-12-04T12:52
+3092 jobs to run with 2 engines
+25 jobs done, 24 s elapsed, 3066 left
+50 jobs done, 204 s elapsed, 3041 left
+75 jobs done, 229 s elapsed, 3016 left
+100 jobs done, 370 s elapsed, 2992 left
+125 jobs done, 466 s elapsed, 2967 left
+150 jobs done, 659 s elapsed, 2941 left
+175 jobs done, 683 s elapsed, 2916 left
+200 jobs done, 924 s elapsed, 2892 left
+225 jobs done, 1278 s elapsed, 2866 left
+--- M2 starts 2026-12-04T13:50, benches of fdc4f9e, kernel 6.18.44-fc-v1252, up since 2026-12-04 13:49:31, load 0.12 0.05 0.02
+A 1.5.1 /venv151p/lib/python3.11/site-packages/gp_elite/__init__.py
+B 1.6.0 /venv16r/lib/python3.11/site-packages/gp_elite/__init__.py
+--- TP and TPT10 2026-12-04T13:50
+0 jobs to run with 2 engines
+0 jobs to run with 2 engines
+--- the benches of 1.4 2026-12-04T13:50
+2848 jobs to run with 2 engines
+25 jobs done, 432 s elapsed, 2822 left
+50 jobs done, 826 s elapsed, 2797 left
+75 jobs done, 1248 s elapsed, 2772 left
+100 jobs done, 1505 s elapsed, 2748 left
+125 jobs done, 1670 s elapsed, 2722 left
+150 jobs done, 1826 s elapsed, 2697 left
+175 jobs done, 1853 s elapsed, 2672 left
+200 jobs done, 1875 s elapsed, 2647 left
+225 jobs done, 1971 s elapsed, 2623 left
+250 jobs done, 2001 s elapsed, 2597 left
+275 jobs done, 2248 s elapsed, 2573 left
+300 jobs done, 2503 s elapsed, 2548 left
+325 jobs done, 2840 s elapsed, 2523 left
+350 jobs done, 2936 s elapsed, 2498 left
+375 jobs done, 3034 s elapsed, 2472 left
+400 jobs done, 3460 s elapsed, 2447 left
+425 jobs done, 3856 s elapsed, 2422 left
+450 jobs done, 4278 s elapsed, 2397 left
+475 jobs done, 4610 s elapsed, 2372 left
+500 jobs done, 4879 s elapsed, 2348 left
+525 jobs done, 5273 s elapsed, 2322 left
+550 jobs done, 5673 s elapsed, 2297 left
+575 jobs done, 6075 s elapsed, 2272 left
+600 jobs done, 6490 s elapsed, 2247 left
+625 jobs done, 6736 s elapsed, 2222 left
+650 jobs done, 7155 s elapsed, 2197 left
+675 jobs done, 7547 s elapsed, 2172 left
+700 jobs done, 7967 s elapsed, 2147 left
+725 jobs done, 8358 s elapsed, 2122 left
+750 jobs done, 8774 s elapsed, 2097 left
+775 jobs done, 9164 s elapsed, 2072 left
+800 jobs done, 9584 s elapsed, 2047 left
+825 jobs done, 9974 s elapsed, 2022 left
+850 jobs done, 10390 s elapsed, 1997 left
+875 jobs done, 10783 s elapsed, 1972 left
+900 jobs done, 11204 s elapsed, 1947 left
+925 jobs done, 11593 s elapsed, 1922 left
+950 jobs done, 12019 s elapsed, 1897 left
+975 jobs done, 12410 s elapsed, 1872 left
+1000 jobs done, 12830 s elapsed, 1847 left
+1025 jobs done, 13224 s elapsed, 1822 left
+1050 jobs done, 13639 s elapsed, 1797 left
+1075 jobs done, 14032 s elapsed, 1772 left
+1100 jobs done, 14449 s elapsed, 1747 left
+1125 jobs done, 14846 s elapsed, 1722 left
+1150 jobs done, 15261 s elapsed, 1697 left
+1175 jobs done, 15655 s elapsed, 1672 left
+1200 jobs done, 16069 s elapsed, 1647 left
+1225 jobs done, 16459 s elapsed, 1622 left
+1250 jobs done, 16877 s elapsed, 1597 left
+1275 jobs done, 17265 s elapsed, 1572 left
+1300 jobs done, 17678 s elapsed, 1547 left
+1325 jobs done, 18070 s elapsed, 1522 left
+1350 jobs done, 18484 s elapsed, 1497 left
+1375 jobs done, 18878 s elapsed, 1472 left
+1400 jobs done, 19292 s elapsed, 1447 left
+1425 jobs done, 19692 s elapsed, 1422 left
+1450 jobs done, 20101 s elapsed, 1397 left
+1475 jobs done, 20502 s elapsed, 1372 left
+1500 jobs done, 20912 s elapsed, 1347 left
+1525 jobs done, 21309 s elapsed, 1322 left
+1550 jobs done, 21418 s elapsed, 1297 left
+1575 jobs done, 21590 s elapsed, 1272 left
+1600 jobs done, 21615 s elapsed, 1247 left
+1625 jobs done, 21711 s elapsed, 1223 left
+1650 jobs done, 21803 s elapsed, 1197 left
+1675 jobs done, 21986 s elapsed, 1172 left
+1700 jobs done, 22017 s elapsed, 1147 left
+1725 jobs done, 22170 s elapsed, 1122 left
+1750 jobs done, 22492 s elapsed, 1097 left
+1775 jobs done, 22899 s elapsed, 1072 left
+1800 jobs done, 23299 s elapsed, 1047 left
+1825 jobs done, 23703 s elapsed, 1022 left
+1850 jobs done, 24099 s elapsed, 997 left
+1875 jobs done, 24504 s elapsed, 972 left
+1900 jobs done, 24902 s elapsed, 947 left
+1925 jobs done, 25308 s elapsed, 922 left
+1950 jobs done, 25705 s elapsed, 897 left
+1975 jobs done, 26110 s elapsed, 872 left
+2000 jobs done, 26507 s elapsed, 847 left
+2025 jobs done, 26913 s elapsed, 822 left
+2050 jobs done, 27313 s elapsed, 797 left
+2075 jobs done, 27718 s elapsed, 772 left
+2100 jobs done, 28119 s elapsed, 747 left
+2125 jobs done, 28521 s elapsed, 722 left
+2150 jobs done, 28850 s elapsed, 698 left
+2175 jobs done, 28957 s elapsed, 672 left
+2200 jobs done, 29190 s elapsed, 648 left
+2225 jobs done, 29273 s elapsed, 622 left
+2250 jobs done, 29296 s elapsed, 597 left
+2275 jobs done, 29387 s elapsed, 573 left
+2300 jobs done, 29425 s elapsed, 547 left
+2325 jobs done, 29562 s elapsed, 522 left
+2350 jobs done, 29815 s elapsed, 497 left
+2375 jobs done, 30144 s elapsed, 472 left
+2400 jobs done, 30243 s elapsed, 447 left
+2425 jobs done, 30285 s elapsed, 422 left
+2450 jobs done, 30673 s elapsed, 397 left
+2475 jobs done, 31091 s elapsed, 372 left
+2500 jobs done, 31453 s elapsed, 347 left
+2525 jobs done, 31867 s elapsed, 322 left
+2550 jobs done, 32190 s elapsed, 297 left
+2575 jobs done, 32613 s elapsed, 273 left
+2600 jobs done, 33005 s elapsed, 247 left
+2625 jobs done, 33424 s elapsed, 222 left
+2650 jobs done, 33814 s elapsed, 197 left
+2675 jobs done, 34234 s elapsed, 172 left
+2700 jobs done, 34628 s elapsed, 147 left
+2725 jobs done, 35041 s elapsed, 122 left
+2750 jobs done, 35433 s elapsed, 97 left
+2775 jobs done, 35850 s elapsed, 72 left
+2800 jobs done, 36239 s elapsed, 47 left
+2825 jobs done, 36660 s elapsed, 22 left
+--- Dvar, k20u and TF78 with added variables 2026-12-05T00:07
+976 jobs to run with 2 engines
+25 jobs done, 73 s elapsed, 950 left
+50 jobs done, 249 s elapsed, 926 left
+75 jobs done, 423 s elapsed, 901 left
+100 jobs done, 604 s elapsed, 876 left
+125 jobs done, 836 s elapsed, 850 left
+150 jobs done, 1003 s elapsed, 825 left
+175 jobs done, 1171 s elapsed, 801 left
+200 jobs done, 1398 s elapsed, 776 left
+225 jobs done, 1455 s elapsed, 751 left
+250 jobs done, 1651 s elapsed, 726 left
+275 jobs done, 1892 s elapsed, 700 left
+300 jobs done, 2133 s elapsed, 675 left
+325 jobs done, 2327 s elapsed, 651 left
+350 jobs done, 2369 s elapsed, 626 left
+375 jobs done, 2577 s elapsed, 600 left
+400 jobs done, 2752 s elapsed, 576 left
+425 jobs done, 2890 s elapsed, 550 left
+450 jobs done, 3130 s elapsed, 525 left
+475 jobs done, 3291 s elapsed, 500 left
+500 jobs done, 3488 s elapsed, 476 left
+525 jobs done, 3679 s elapsed, 450 left
+550 jobs done, 3770 s elapsed, 425 left
+575 jobs done, 3974 s elapsed, 401 left
+600 jobs done, 4174 s elapsed, 375 left
+625 jobs done, 4431 s elapsed, 350 left
+650 jobs done, 4625 s elapsed, 325 left
+675 jobs done, 4674 s elapsed, 301 left
+700 jobs done, 4928 s elapsed, 276 left
+725 jobs done, 5074 s elapsed, 251 left
+750 jobs done, 5211 s elapsed, 226 left
+775 jobs done, 5490 s elapsed, 200 left
+800 jobs done, 5656 s elapsed, 176 left
+825 jobs done, 5883 s elapsed, 150 left
+850 jobs done, 6035 s elapsed, 126 left
+875 jobs done, 6143 s elapsed, 101 left
+900 jobs done, 6341 s elapsed, 75 left
+925 jobs done, 6574 s elapsed, 50 left
+950 jobs done, 6898 s elapsed, 25 left
+975 jobs done, 7283 s elapsed, 0 left
+--- the columns of the tables 2026-12-05T02:09
+--- M2 ends 2026-12-05T02:10, load 1.81 3.22 3.52; records:    12828 total

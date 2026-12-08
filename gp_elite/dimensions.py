@@ -146,6 +146,13 @@ def _combine(node, dl, dr):
                 "pow with a non-constant exponent requires a dimensionless "
                 "base, got %s" % _fmt(dl))
         return dict(DIMENSIONLESS)
+    if op in ("max2", "min2"):
+        # [1.6-C6] max2 and min2 take the dimension of their arguments, which
+        # must be the same, as + and - do. Until 1.5.1 they fell to the line
+        # below, a product: max2 of two lengths came out in m².
+        if not _eq(dl, dr):
+            raise _DimError(f"cannot take {op} of {_fmt(dl)} and {_fmt(dr)}")
+        return dl
     # unknown binary op: require dimensionless to be safe
     return _mul(dl, dr)
 

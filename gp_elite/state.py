@@ -54,6 +54,9 @@ _PARALLEL_BROKEN = False     # vrai apres un pool brise : plus de tentative
 _PARALLEL_WARNED = False
 _TIME_LIMIT_HIT = False  # [v0.7-TIME] vrai si le dernier evolve() a ete
                          # interrompu par l'echeance cfg.DEADLINE
+_KEEP_LIBRARIES = False  # [1.6-C8] vrai apres un import de grammaire ou un
+                         # transfert de la console : le prochain evolve()
+                         # garde les trois memoires, une fois, sans les vider
 _VAL_XS = None          # hold-out features  (None = validation désactivée)
 _VAL_YS = None          # hold-out cible
 _VAL_TRAIN_XS = None    # [v23.1] train features (test de stabilité numérique)

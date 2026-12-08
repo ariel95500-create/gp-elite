@@ -1,0 +1,2 @@
+T = 0.00279171 + 0.999396 * a * sqrt(a)   R2 = 1.000000   0.5 s
+written: /home/user/rel16_m3_tables/work/kepler_plot.png

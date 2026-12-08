@@ -1,0 +1,4 @@
+draw 0: 976 jobs of k5,k10,k20,k20u,tfk10,tfk20, the same jobs in the same order: True; data the same for 976, arguments the same for 976
+draw 1: 976 jobs of k5,k10,k20,k20u,tfk10,tfk20, the same jobs in the same order: True; data the same for 976, arguments the same for 976
+k20_10T: 205 jobs; data those of k20 and arguments those of k20 but the budget for 205 (time_limit 300.0 s, generations 10000)
+ALL UNCHANGED

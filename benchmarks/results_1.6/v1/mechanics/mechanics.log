@@ -1,0 +1,9 @@
+mechanics of V1 on dec0ab5, start 2026-12-03T09:50:19Z, load 0.87 2.13 2.96
+items 3 and 4 done 09:51:44
+item 2 done 09:52:03
+item 1 done, end 2026-12-03T10:23:33Z
+note: items 2 to 4 computed their records (seeds.jsonl, and the ranks in the processes of the
+screen), but the two readings stopped at their first line, run by the system's python3, which has
+no gp_elite for feynman_bench to import (seeds.txt and screen.txt held the traceback). mechanics.sh
+now runs them with /venv151p/bin/python; the reading of the seeds is made again from seeds.jsonl,
+and the screen again (the same ranks: it is deterministic).

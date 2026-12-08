@@ -1,0 +1,22 @@
+| figure | 1.5.1 | 1.6.0 |
+|---|---|---|
+| 1. F41 exact fits of 205 | 170 | 168 |
+| 1. F41 equations never exact | ['I.37.4', 'I.50.26', 'III.10.19', 'III.17.37', 'III.9.52'] | ['I.37.4', 'I.50.26', 'III.10.19', 'III.17.37', 'III.9.52'] |
+| 1. F41 equations exact once in five | ['I.11.19'] | ['I.11.19'] |
+| 1. TF78 equations never exact (of 78) | 33 | 33 |
+| 2. TF78 exact fits of 390 | 212 | 212 |
+| 2. TF78 main exact fits of 290 | 202 | 202 |
+| 2. TF78 bonus exact fits of 100 | 10 | 10 |
+| 2. TS14 exact on the test rows, of 70 | 8 | 8 |
+| 3. structure retrieved with 1 % noise, of 205 | 150 | 150 |
+| 3. structure retrieved with 10 % noise, of 205 | 94 | 94 |
+| 4. bench, collapses out of domain, of 65 | 11 | 11 |
+| 4. bench, worst out-of-domain R2 | -232.53700317787002 | -232.53700317787002 |
+| 4. test set tr, collapses of 125 | 37 | 37 |
+| 4. test set tr, collapses on the six datasets with most | 28 | 28 |
+| 4. test set trraw, collapses of 125 | 27 | 27 |
+| 4. test set trraw, collapses on the six datasets with most | 25 | 25 |
+| 6. bench real data, formula_exact False, of 130 | 8 | 8 |
+| 6. test set real data, formula_exact False, of 500 | 63 | 63 |
+| 8. U41 exact fits of 205 | 174 | 174 |
+| 8. U41 equations never exact | 4 | 4 |

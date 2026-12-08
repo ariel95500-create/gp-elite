@@ -1,0 +1,8 @@
+confirmation: 328 records in A, 328 in B; draws [1, 2, 3, 4]
+HOLDS   B has at least 15 more exact laws than A over the 328 fits (199, 255), and no fewer than A minus 3 in each cell (k10 111, 129; k20 88, 126)
+
+V1 is KEPT.
+   draw 1: k10 29, 33; k20 21, 32
+   draw 2: k10 26, 31; k20 23, 31
+   draw 3: k10 28, 33; k20 23, 32
+   draw 4: k10 28, 32; k20 21, 31

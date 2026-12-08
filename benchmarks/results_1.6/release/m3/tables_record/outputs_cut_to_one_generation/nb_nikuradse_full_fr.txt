@@ -1,0 +1,23 @@
+GP_ELITE 1.6.0 prêt.
+362 mesures, rapports de rugosité [15.0, 30.6, 60.0, 126.0, 252.0, 507.0]
+253 lignes pour ajuster, 109 pour tester
+droite, ajustée                 R2 test 0.6778
+droite en log10(r_k), ajustée   R2 test 0.9346
+Prandtl-von Karman, sans ajuster R2 test 0.9456   (toutes les lignes 0.9434)
+recherche : 4 s
+
+taille  R2 test  expression
+     6   0.9357  1.10108 - 0.133625 * log(r_k)
+    11   0.9362  1.13943 + 0.145898 * ((0.00197239 * r_k - 0.267434)² - log(r_k))
+    12   0.9429  0.539024 - 0.0266778 * (log(r_k) - 4.23801) * |log_Re|
+    30   0.9616  -0.00567738 - 1.07397 * (0.000328293 * exp(-log_Re / 1.81413) * r_k * log_Re)^tanh(0.00197
+recherche : 4 s
+291 lignes pour ajuster (cinq rugosités), 71 à prédire
+
+Prandtl-von Karman : écart de niveau +0.042 écart-type
+taille  écart de niveau  expression
+     6  +0.225            1.10096 - 0.132395 * log(r_k)
+     8  +0.226            0.895803 + 0.13449 * log(log_Re / r_k)
+     9  -0.617            0.128238 + 0.179174 * (|log(r_k) - 6.22851| + 0.00197239 * r_k)
+    21  -0.799            0.306187 + 7.09079e-06 * (-0.000920175 * r_k + 6.99793 - 0.169732 * sq
+    30  +0.552            -0.025108 - 2.09722 * (0.000328293 * exp(-log_Re / 1.96553) * r_k * lo

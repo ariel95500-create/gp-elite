@@ -79,7 +79,18 @@ lois exactes sur 390 sur ses équations de Feynman et 228 avec les unités, et l
 tout changement de la 1.4, ses équations de Feynman ont aussi été figées avec
 1 % et 10 % de bruit sur leur cible : la 1.4 y retrouve la structure de la loi
 dans 37 et 28 ajustements sur 78 contre 34 et 27, et avec les unités dans 37 et
-33 contre 35 et 32.
+33 contre 35 et 32. Le changement de la 1.6 a été décidé de la même façon
+([`benchmarks/results_1.6/`](https://github.com/ariel95500-create/gp-elite/tree/main/benchmarks/results_1.6)).
+Mesurées côte à côte pour la sortie de la 1.6, sur une machine plus lente que
+celle des sorties précédentes, où un ajustement qui va jusqu'à son budget fait
+moins de générations ([`machines.txt`](https://github.com/ariel95500-create/gp-elite/blob/main/benchmarks/results_1.6/release/m2/machines.txt)), les deux versions retrouvent sur le jeu figé 212 lois
+exactes sur 390 sur ses équations de Feynman et 224 avec les unités, 8
+ajustements exacts sur 70 sur ses systèmes de Strogatz, et sous bruit la
+structure dans 37 et 28 ajustements sur 78, et avec les unités dans 37 et 31.
+Avec 10 et 20 variables qui ne jouent aucun rôle dans la loi ajoutées à ses
+équations de Feynman, un jeu mesuré une fois avec la 1.5.1 avant tout
+changement de la 1.6 (42 et 30 lois exactes sur 78), la 1.6 retrouve 40 et 40
+lois exactes contre 41 et 29 pour la 1.5.1 à côté.
 
 La niche de GP_ELITE : **zéro barrière d'entrée**. Un ingénieur de labo, un étudiant ou un technicien pointe un fichier CSV et reçoit une loi validée, sans devenir développeur. `PySR` et `Operon` sont plus rapides et plus précis sur les problèmes grands ou difficiles ; GP_ELITE ne prétend pas le contraire.
 
