@@ -1,0 +1,50 @@
+Read on 2026-12-08T17:31:06Z
+
+== PyPI, gp-elite 1.6.0 (https://pypi.org/pypi/gp-elite/1.6.0/json)
+  version 1.6.0
+  gp_elite-1.6.0-py3-none-any.whl      uploaded 2026-12-08T17:15:37.300925Z  size 261640  sha256 be065df0526a4267a34e6745bf3699e046be409f2574b4e43cef93f251093347
+  gp_elite-1.6.0.tar.gz                uploaded 2026-12-08T17:15:38.930711Z  size 304377  sha256 f9cf58bcf4cd4dfdbc12978730def355e8d517fc91d01a4315c9f5ec673cef70
+  description of the page identical to README.md of 303860d, the commit the files were built from: True (9374 and 9374 characters, content type text/markdown)
+  gp_elite-1.6.0-py3-none-any.whl: its sha256 is the one in publish/files.txt: True
+  gp_elite-1.6.0.tar.gz: its sha256 is the one in publish/files.txt: True
+
+== GitHub, the release on the tag v1.6.0
+  name: 1.6.0 "Sieve"
+  tag: v1.6.0, target main, draft false, prerelease false
+  created_at 2026-12-08T17:08:36Z, published_at 2026-12-08T17:24:02Z
+  description: 2405 characters, first line: The seed finders choose their columns. When more than six columns keep o...
+  asset gp_elite-1.6.0-py3-none-any.whl size 261640 sha256:be065df0526a4267a34e6745bf3699e046be409f2574b4e43cef93f251093347 uploaded 2026-12-08T17:21:52Z
+  asset gp_elite-1.6.0.tar.gz size 304377 sha256:f9cf58bcf4cd4dfdbc12978730def355e8d517fc91d01a4315c9f5ec673cef70 uploaded 2026-12-08T17:21:51Z
+  the latest release, as GitHub marks it: v1.6.0
+
+== GitHub, the releases (newest first, 5)
+  v1.6.0  1.6.0 "Sieve"  published_at 2026-12-08T17:24:02Z
+  v1.5.1  1.5.1 "Grout"  published_at 2026-12-03T08:13:50Z
+  v1.5.0  1.5.0 "Mosaic"  published_at 2026-11-30T08:50:40Z
+  v1.4.0  1.4.0 "Signal"  published_at 2026-11-23T17:15:17Z
+  v1.3.0  1.3.0 — "Arc"  published_at 2026-11-10T08:18:40Z
+
+== GitHub, the tags of 1.6 (git/matching-refs, case as stored)
+  refs/tags/v1.6.0 -> 0632c76 (commit)
+
+== GitHub, the pull request #15, and its merge commit in git
+  merged true at 2026-12-08T17:08:36Z by ariel95500-create; merge commit 0632c76; head f512e44; base main
+  origin/main: 0632c76; the parents of 0632c76: 8371208 f512e44
+  its tree is the tree of f512e44: yes
+
+== GitHub Actions, the runs on the merge commit 0632c76 (main and the tag)
+  48117815603 Draft PDF v1.6.0 push completed success created 2026-12-08T17:24:04Z updated 2026-12-08T17:24:47Z
+  48117815637 Tests v1.6.0 push completed success created 2026-12-08T17:24:04Z updated 2026-12-08T17:30:50Z
+  48114679445 Draft PDF main push completed success created 2026-12-08T17:08:44Z updated 2026-12-08T17:09:30Z
+  48114679593 Tests main push completed success created 2026-12-08T17:08:44Z updated 2026-12-08T17:15:08Z
+
+== GitHub Actions, the runs on the head of the pull request #15 (f512e44)
+  47921539499 Tests claude/peaceful-knuth-4q7m4p pull_request completed success created 2026-12-07T21:19:18Z updated 2026-12-07T21:24:41Z
+  47920016520 Tests claude/peaceful-knuth-4q7m4p push completed success created 2026-12-07T21:11:27Z updated 2026-12-07T21:17:57Z
+
+== /venv160p: gp-elite 1.6.0 installed from PyPI by uv, its gp_elite/ against git show 0632c76
+  imports 1.6.0 from /venv160p/lib/python3.11/site-packages/gp_elite/__init__.py python 3.11.18
+  29 of the 29 files of gp_elite/ at 0632c76 are identical in /venv160p
+  files in /venv160p/gp_elite, __pycache__ aside: 29
+  gp_elite-1.6.0.dist-info: INSTALLER uv, direct_url.json absent (installed from an index, not from a file or a URL)
+  index settings of uv in this environment: UV_INDEX_URL=unset, UV_DEFAULT_INDEX=unset, UV_EXTRA_INDEX_URL=unset (unset: uv uses pypi.org)

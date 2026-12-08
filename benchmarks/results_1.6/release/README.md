@@ -231,3 +231,30 @@ computer. The CHANGELOG and the pages of what's new carry the name;
 `CITATION.cff` and the paper the date of the decision, as for 1.5.1.
 `publish/build.sh`, written before it runs, builds the files to publish
 again from this commit.
+
+## Publication (8 December 2026)
+
+- **The merge.** The pull request of the release (#15) was merged into
+  `main` at 17:08:36 UTC by a merge commit, 0632c76, whose parents are
+  8371208 and f512e44 and whose tree is that of f512e44. The **Tests**
+  workflow is green for f512e44, on its push and on the pull request, and
+  for the merge commit on `main`, whose run ended at 17:15:08.
+- **PyPI.** The author published the two files on 8 December 2026 at 17:15
+  UTC (17:15:37 and 17:15:38), 29 seconds after the run on `main` had ended
+  green. Their SHA-256 on PyPI are those of the files built from 303860d
+  (`publish/files.txt`), and the description of the page is the README of
+  303860d, character for character. gp-elite 1.6.0, installed from PyPI by
+  uv in a fresh environment here (`/venv160p`, with the packages of
+  `/venv16r`), imports as 1.6.0, and its 29 files of `gp_elite/` are
+  identical to those of `main` (0632c76), so to those of the candidate that
+  M1 measured.
+- **The release page.** The release `1.6.0 "Sieve"` on GitHub was
+  published at 17:24:02 UTC with the two files, whose SHA-256 are those of
+  `publish/files.txt`, and a description that sums up the entry of the
+  CHANGELOG; GitHub marks it as the latest release. Its tag, `v1.6.0`, with
+  a lowercase v, is on the merge commit 0632c76. The **Tests** workflow is
+  green on the tag (its run ended at 17:30:50), and so is the **Draft PDF**
+  workflow of the paper.
+
+These facts were read back at 17:31 UTC (`publish/after/publication.txt`,
+by `publish/after/read_publication.sh`, committed before it ran).
