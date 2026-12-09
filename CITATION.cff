@@ -10,6 +10,7 @@ abstract: >-
 authors:
   - family-names: Hakou
     given-names: Sabri
+    orcid: "https://orcid.org/0009-0007-6229-5157"
 type: software
 version: 1.6.0
 date-released: 2026-12-07
