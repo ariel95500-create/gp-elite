@@ -515,6 +515,16 @@ def smooth_share(X, y):
     return (r / max(n - k, 1)) / max(float(np.var(y)), 1e-300)
 
 
+def scatter(X, y, trig=False):
+    """What no form can explain, about: the share of the variance that a smooth
+    fit leaves, or with trig=True an oscillation added to it."""
+    share = smooth_share(X, y)
+    if trig:
+        L = np.log(np.abs(X))
+        share = min(share, trig_scan(X, L - L.mean(axis=0), y)[1])
+    return share
+
+
 def _groups(X, L, y):
     """Columns that act together in a sum: two columns are linked when their
     cross terms matter to y beyond a smooth function of each. Returns, when
@@ -787,12 +797,15 @@ def _trig_grown(rng, lead, L, y, tss, late, unexplained):
     return pool
 
 
-def shape_forms(X, y, trig=False, deadline=None, keep=6, usable=None, verbose=False):
+def shape_forms(X, y, trig=False, deadline=None, keep=6, usable=None, scattered=False, verbose=False):
     """The best simplified forms of X (columns of one sign) and y, the best
     first; [] when a smooth fit, and with trig=True an oscillation added to it,
-    leaves more than SMOOTH_GATE of the variance. The stages stop at the first
-    form that is natural and leaves no trace of the columns in the residual.
-    usable: says of a form whether it can be returned."""
+    leaves more than SMOOTH_GATE of the variance, unless scattered=True. The
+    stages stop at the first form that is natural and leaves no trace of the
+    columns in the residual; with scattered=True, after the third at the latest:
+    on data that scatter that much, two shapes in a product, or a sum that
+    shares columns, followed the noise and predicted new rows less well
+    (PLAN4.md). usable: says of a form whether it can be returned."""
     t0 = time.time()
     late = _Work(deadline)
     rng = np.random.default_rng(20261229)
@@ -807,7 +820,7 @@ def shape_forms(X, y, trig=False, deadline=None, keep=6, usable=None, verbose=Fa
         scan, with_wave, without = trig_scan(X, L, y)
         wave = with_wave < 0.5 * without                       # an oscillation shows
         share = min(share, with_wave)
-    if share > SMOOTH_GATE:
+    if share > SMOOTH_GATE and not scattered:
         return []
 
     def key(f):
@@ -885,8 +898,9 @@ def shape_forms(X, y, trig=False, deadline=None, keep=6, usable=None, verbose=Fa
             sums = sorted((f.fit(L, y, 30) for f in _joined(found, d)), key=key)
             pool = sorted([_simplify(f, L, y, tss, late) for f in sums[:3]] + sums + pool, key=key)
             done = enough(pool[0], "sum")
+    done = done or scattered
     # 3b. an oscillation among other terms or shapes
-    if wave and not (done and (_turns(pool[0], L) > 0.0 or pool[0].sse < CLEAR * tss)):
+    if wave and not scattered and not (done and (_turns(pool[0], L) > 0.0 or pool[0].sse < CLEAR * tss)):
         left = max(late.most - late.done, 0.0)
         late.most = late.done + MAX_WAVE_FITS
         lead = [f.fit(L, y, 25) for f in _trig_leads(scan, X, L, y, late)]

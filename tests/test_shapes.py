@@ -93,11 +93,18 @@ def test_the_stage_may_run_out_of_work_anywhere(monkeypatch, fits):
         assert shape_forms(X, y, trig=laws is WAVES)
 
 
-def test_no_form_on_noise_nor_on_data_noisier_than_the_seeds_accept():
+def test_no_form_on_noise_nor_unasked_on_scattered_data(monkeypatch):
     rng = np.random.default_rng(0)
-    X, clean, _y = _data(LAWS["two separate effects"])
+    X, clean, _y = _data(LAWS["one real exponent"])
     assert shape_forms(X, rng.uniform(1.0, 10.0, len(X))) == []
-    assert shape_forms(X, clean + np.std(clean) * rng.standard_normal(len(X))) == []
+    y = clean + 0.7 * np.std(clean) * rng.standard_normal(len(X))    # a third of the variance
+    assert shapes.scatter(X, y) > shapes.SMOOTH_GATE
+    assert shape_forms(X, y) == []
+    found = shape_forms(X, y, scattered=True)
+    assert found and found[0].sse < 1.05 * np.sum((y - clean) ** 2)
+    # there, the stages stop before the products of two shapes and the mixed sums
+    monkeypatch.setattr(shapes, "_sparse", lambda *a: pytest.fail("the last stage ran"))
+    shape_forms(X, y, scattered=True)
 
 
 @pytest.mark.parametrize("name", sorted(list(PHI) + list(RELU) + list(TRIG)))
@@ -180,7 +187,7 @@ def test_the_scikit_learn_class_passes_the_option_on(monkeypatch):
 def test_an_option_that_can_do_nothing_says_so(kw, words):
     X, _clean, y = _data(LAWS["a threshold"])
     n, kw = kw.get("rows", len(y)), {k: v for k, v in kw.items() if k != "rows"}
-    with pytest.warns(UserWarning, match="shape_seeds=True had no effect.*" + words):
+    with pytest.warns(UserWarning, match="shape_seeds=True looked for no form on this fit.*" + words):
         _fit(X[:n], y[:n], **kw)
     with warnings.catch_warnings():
         warnings.simplefilter("error", UserWarning)
@@ -238,3 +245,129 @@ def test_the_constants_come_from_every_row_of_a_large_table(monkeypatch):
     X, clean, y = _data(LAWS["a hard ceiling"], n=6000)
     _fit(X, y)
     assert seen and min(f.sse for f in seen) > 0.5 * np.sum((y - clean) ** 2)      # not of 400 rows
+
+
+# ------------------------------------------- scattered data: the final choice
+
+def _pool(monkeypatch, X, y, texts, on=True, hold=0.2):
+    """The final choice of the engine, given formulas of the columns X[0] and
+    X[1], their constants as they are."""
+    from gp_elite import state
+    from gp_elite.tree import Node, tree_size
+    import gp_elite.final_choice as F
+    k = int(len(y) * (1 - hold))
+    for name, value in (("_VAL_TRAIN_XS", X[:k]), ("_VAL_TRAIN_YS", y[:k]), ("_VAL_XS", X[k:]), ("_VAL_YS", y[k:]),
+                        ("_PAIRED_CHOICE", on), ("_SWAP_PROBES", None), ("_NEAR_PROBE_XS", None), ("_VAL_CANDS", [])):
+        monkeypatch.setattr(state, name, value)
+    F._FAITHFUL_CACHE.clear()
+    make = lambda t: Node(t) if not isinstance(t, tuple) else Node(t[0], *map(make, t[1:]))
+    for t in texts:
+        node = make(t)
+        e2 = (evaluate_vector(node, X[k:]) - y[k:]) ** 2
+        state._VAL_CANDS.append((float(np.mean(e2)), float(np.std(e2, ddof=1) / np.sqrt(len(e2))), tree_size(node), node))
+    return F
+
+
+CURVE = ("+", 1.0, ("*", 2.0, ("tanh", ("*", 0.8, "X[0]"))))
+LINE = ("+", 1.55, ("*", 0.33, "X[0]"))
+
+
+def _curved(n=500, noise=0.5, seed=1):
+    rng = np.random.default_rng(seed)
+    X = np.column_stack([rng.uniform(0.1, 4.0, n), rng.uniform(0.5, 2.0, n)])
+    return X, 1.0 + 2.0 * np.tanh(0.8 * X[:, 0]) + noise * rng.standard_normal(n)
+
+
+def _choice(monkeypatch, X, y, on, texts=(CURVE, LINE), **kw):
+    from gp_elite.tree import to_string
+    F = _pool(monkeypatch, X, y, texts, on, **kw)
+    return to_string(F._select_one_se(None, float("inf"))[0])
+
+
+def test_on_scattered_data_the_line_does_not_pass_for_the_curve(monkeypatch):
+    """The two miss the same rows: the error of one says little of their gap.
+    Twenty draws, the variance of the noise four times that of the curve."""
+    kept = {on: sum("tanh" in _choice(monkeypatch, *_curved(noise=1.0, seed=s), on) for s in range(20))
+            for on in (True, False)}
+    assert kept[True] == 20 and kept[False] <= 17                 # False: the choice of 1.6.0
+
+
+def test_all_the_rows_may_settle_what_a_short_hold_out_cannot(monkeypatch):
+    import gp_elite.final_choice as F
+    draws = [_curved(n=150, noise=0.7, seed=s) for s in range(20)]     # 30 rows of hold-out
+    kept = sum("tanh" in _choice(monkeypatch, *d, True) for d in draws)
+    monkeypatch.setattr(F, "_FIRM", 1e9)
+    alone = sum("tanh" in _choice(monkeypatch, *d, True) for d in draws)
+    assert kept == 20 and alone <= 18
+
+
+def test_the_choice_is_that_of_1_6_0_on_clean_data_and_on_few_rows(monkeypatch):
+    X, y = _curved(noise=0.05)
+    F = _pool(monkeypatch, X, y, (CURVE, LINE))
+    assert not F._scattered(0.05 ** 2)
+    X, y = _curved(n=90)                                         # 18 rows of hold-out
+    F = _pool(monkeypatch, X, y, (CURVE, LINE))
+    assert not F._scattered(0.5 ** 2)
+    assert _choice(monkeypatch, X, y, True) == _choice(monkeypatch, X, y, False)
+
+
+def test_comparing_row_by_row_only_takes_candidates_away(monkeypatch):
+    """The gap of a candidate wild on a single row has a standard error as
+    large as itself: it is the threshold of 1.6.0 that keeps it out."""
+    from gp_elite import state
+    X, y = _curved(noise=1.0, seed=1)
+    X[400, 1] = 1.001                                             # the first row of the hold-out
+    wild = ("+", CURVE, ("/", 0.02, ("-", "X[1]", 1.0)))
+    F = _pool(monkeypatch, X, y, (CURVE, LINE, wild))
+    curve, line, wild = state._VAL_CANDS
+    pool, today = sorted(state._VAL_CANDS, key=lambda t: t[0]), curve[0] + curve[1]
+    assert pool == [curve, line, wild] and line[0] <= today < wild[0]
+    assert F._near_best(pool, today, 0.0) == [curve]
+    monkeypatch.setattr(state, "_PAIRED_CHOICE", False)
+    assert F._near_best(pool, today, 0.0) == [curve, line]
+
+
+def test_a_formula_wild_between_the_rows_is_set_aside(monkeypatch):
+    """y follows the first column; the pole of the second formula is where no
+    row is, but where a row with one column of another falls."""
+    rng = np.random.default_rng(3)
+    a = rng.uniform(0.5, 4.0, 500)
+    X = np.column_stack([a, a + 0.3 + 0.1 * rng.random(500)])
+    y = 1.0 + 2.0 * np.tanh(0.8 * a) + 0.5 * rng.standard_normal(500)
+    pole = ("+", CURVE, ("/", 0.01, ("-", "X[1]", "X[0]")))
+    F = _pool(monkeypatch, X, y, (CURVE, pole))
+    from gp_elite import state
+    pool = list(state._VAL_CANDS)
+    assert F._steady(pool) == pool[:1]
+    assert F._steady(pool[1:]) == pool[1:]                       # nothing better: kept
+    monkeypatch.setattr(state, "_PAIRED_CHOICE", False)
+    assert F._steady(pool) == pool
+
+
+def test_the_final_choice_of_the_option_is_not_kept_for_the_next_call():
+    from gp_elite import state
+    X, y = _curved(n=150)
+    kw = dict(generations=1, seed=0, parallel=False)
+    symbolic_regression(X, y, shape_seeds=True, **kw)
+    assert state._PAIRED_CHOICE is True
+    symbolic_regression(X, y, **kw)
+    assert state._PAIRED_CHOICE is False
+    with pytest.warns(UserWarning, match="units="):
+        symbolic_regression(X, y, shape_seeds=True, units=["m", "m"], target_units="m", **kw)
+    assert state._PAIRED_CHOICE is False
+
+
+def test_on_scattered_data_the_forms_reach_the_final_choice(monkeypatch):
+    import gp_elite.shape_seeds as shape_seeds
+    kept, real = [], shape_seeds._track_val_candidate
+    monkeypatch.setattr(shape_seeds, "_track_val_candidate", lambda t: kept.append(t) or real(t))
+    X, y = _curved()
+    symbolic_regression(X, y, shape_seeds=True, generations=1, seed=0, parallel=False)
+    assert kept
+    err = float(np.mean((evaluate_vector(kept[0], X / np.max(np.abs(X), axis=0)) - y) ** 2))
+    law = float(np.mean((1.0 + 2.0 * np.tanh(0.8 * X[:, 0]) - y) ** 2))
+    assert err < 1.05 * law                                       # its constants are fitted
+    kept.clear()
+    X, y = _curved(noise=0.05)
+    symbolic_regression(X, y, shape_seeds=True, generations=1, seed=0, parallel=False)
+    assert not kept

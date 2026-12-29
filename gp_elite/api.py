@@ -577,10 +577,14 @@ def symbolic_regression(
                   log(1 + u), sommes de deux ou trois termes ; sinus et cosinus
                   avec operators='trig' ou 'full') et place celles qui font
                   mieux que les graines habituelles. Le fit prend quelques
-                  secondes de plus. Sans effet avec units=, avec
-                  extrapolate=True ou sous 30 lignes d'entraînement : l'appel
-                  avertit alors. False (défaut) : les modèles de la 1.6.0.
-                  Mesures : benchmarks/results_shapes/RESULTS3.md.
+                  secondes de plus. Sur des données dispersées (la meilleure
+                  formule laisse plus d'un dixième de la variance), le choix
+                  final compare aussi les candidats ligne à ligne, et rend une
+                  formule plus longue quand elle prédit mieux la validation.
+                  Sans effet avec units=, avec extrapolate=True ou sous 30
+                  lignes d'entraînement : l'appel avertit alors. False
+                  (défaut) : les modèles de la 1.6.0.
+                  Mesures : benchmarks/results_shapes/RESULTS3.md, RESULTS4.md.
     restarts : nombre d'évolutions indépendantes (seeds espacés). Les archives
                   de candidats de TOUS les runs sont fusionnées — le hold-out
                   étant déterministe et identique entre runs, leurs MSE de
@@ -1064,7 +1068,7 @@ def symbolic_regression(
         if shape_seeds and "shape_seed_off" in core.TRACE.value:
             # [essai] Une option demandée qui ne fait rien ne le tait pas.
             import warnings
-            warnings.warn("GP_ELITE: shape_seeds=True had no effect on this fit: %s."
+            warnings.warn("GP_ELITE: shape_seeds=True looked for no form on this fit: %s."
                           % core.TRACE.value["shape_seed_off"], UserWarning, stacklevel=2)
 
         return SRResult(

@@ -69,6 +69,8 @@ _VAL_TRAIN_YS = None    # [v23.1] train cible
 _EXTRAP_PROBE_XS = None
 _EXTRAP_BAND = None     # (y_lo, y_hi) plausibles
 _VAL_CANDS: list = []   # [(val_mse, val_se, size, node)] candidats-champions
+_PAIRED_CHOICE = False  # [trial] shape_seeds=True : voir final_choice._scattered
+_SWAP_PROBES = None     # [trial] (sondes, bas, haut) de final_choice._steady
 _POLISH_GRACE_S = 1.0
 _POLISH_ADMITTED = 0          # variantes polies admises (diagnostic, bancs)
 _SMALL_CV = False

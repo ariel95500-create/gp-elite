@@ -47,6 +47,7 @@ def _split_holdout(xs, ys, cfg):
     state._VAL_TRAIN_XS = None; state._VAL_TRAIN_YS = None
     state._EXTRAP_PROBE_XS = None; state._EXTRAP_BAND = None
     state._NEAR_PROBE_XS = None; state._NEAR_BAND = None; _NEAR_CACHE.clear()
+    state._SWAP_PROBES = None
     _FAITHFUL_CACHE.clear()
     state._VAL_CANDS.clear()
     frac = float(getattr(cfg, "VALIDATION_SPLIT", 0.0) or 0.0)
@@ -228,6 +229,11 @@ def evolve(func, cfg: Config, problem_key: str = '1',
     # etre remis a zero a chaque evolve(), sinon il fuit d'un ajustement au
     # suivant dans un meme processus.
     state._TIME_LIMIT_HIT = False
+    # [trial] With shape_seeds=True, the final choice may compare the errors
+    # row by row (final_choice._scattered), in a plain fit only.
+    state._PAIRED_CHOICE = (bool(getattr(cfg, "SHAPE_SEEDS", False)) and state._GENERIC_CSV_MODE
+                            and state._CUSTOM_LOSS_FN is None and not _dim_active(cfg)
+                            and not bool(getattr(cfg, "EXTRAPOLATION_MODE", False)))
     # FIX v13.7 : vider les caches entre runs pour éviter les biais
     # inter-problèmes (hash structurel identique, domaine différent).
     state._fitness_cache    = {}

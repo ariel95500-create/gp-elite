@@ -7,9 +7,11 @@ fits, nothing is placed. They are placed only when the best of them beats the
 seeds already there by more than the noise explains: a look-alike of a law
 that is already a seed can be shorter than it, and the final choice prefers
 the shorter of two formulas that fit as well. Sine and cosine only when the
-pool has them. Off unless symbolic_regression is called with shape_seeds=True;
-where it can do nothing even so, under units= for instance, it says why
-(_no_effect) and the call warns.
+pool has them. Where a smooth fit leaves more than a tenth of the variance, the
+forms are not held to the threshold of the noise-tolerant seeds, and they are
+kept for the final choice too. Off unless symbolic_regression is called with
+shape_seeds=True; where it can do nothing even so, under units= for instance,
+it says why (_no_effect) and the call warns.
 """
 from __future__ import annotations
 
@@ -21,10 +23,11 @@ import numpy as np
 from . import state
 from .config import TRACE, _dim_active
 from .tree import Node, to_string
-from .final_choice import _lm_to_convergence
+from .final_choice import _lm_to_convergence, _track_val_candidate
 from .seeds import (_TOLERANT_REL, _half_integer_power, _product,
                     _seed_rel_error, _v1_first)
-from .shapes import MAX_COLS, _exp_cost, shape_forms
+from .scoring import wrap_linear_scaling
+from .shapes import MAX_COLS, SMOOTH_GATE, _exp_cost, scatter, shape_forms
 
 _MIN_ROWS = 30                 # rows it needs, once the hold-out is set aside
 _MAX_ROWS = 400                # rows the forms are fitted on at most
@@ -226,9 +229,11 @@ def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     Xr, yr = X[rows][:, cols], y[rows]
     mean, neg = np.log(np.abs(Xr)).mean(axis=0), [bool(X[0, j] < 0) for j in cols]
     write = lambda f: _form_tree(f, [terms[j] for j in cols], neg, mean, bops, uops)
+    trig, scattered = {"sin", "cos"} <= uops, False
     try:
         with np.errstate(all="ignore"):
-            forms = shape_forms(Xr, yr, trig={"sin", "cos"} <= uops, usable=lambda f: write(f) is not None,
+            scattered = scatter(Xr, yr, trig) > SMOOTH_GATE
+            forms = shape_forms(Xr, yr, trig=trig, usable=lambda f: write(f) is not None, scattered=scattered,
                                 deadline=None if end is None else t0 + _TIME_SHARE * max(end - t0, 0.0))
             if len(rows) < len(y):                             # their constants, on every row
                 L = np.log(np.abs(X[:, cols])) - mean
@@ -238,7 +243,7 @@ def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     scored, seen = [], set()
     for f in forms:
         t = write(f)
-        if t is None or not _seed_rel_error(t, X, y) <= _TOLERANT_REL:
+        if t is None or not (scattered or _seed_rel_error(t, X, y) <= _TOLERANT_REL):
             continue
         h = t.canonical_hash()
         if h not in seen:
@@ -248,6 +253,12 @@ def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     out = []
     if scored and scored[0][0] < beat - _MARGIN:
         out = [t for sc, _i, t in scored if sc <= scored[0][0] + _CLOSE]
+    if scattered and state._PAIRED_CHOICE:
+        # Where the noise is large the search easily loses a form for a shorter
+        # one, which fits about as well: the forms, with their scale, are also
+        # kept for the final choice.
+        for t in out:
+            _track_val_candidate(wrap_linear_scaling(t, X, y))
     TRACE.set("shape_seed_s", round(time.time() - t0, 3))
     if out:
         TRACE.set("shape_seed", " | ".join(to_string(t) for t in out))
