@@ -95,7 +95,7 @@ def test_a_fit_runs_after_evolve_island_was_deleted_on_core_and_put_back(monkeyp
 
 def test_the_name_state_set_on_core_does_not_replace_the_state_of_the_engine(monkeypatch):
     users = [m for m in core._ENGINE_MODULES if "state" in vars(m)]
-    assert len(users) == 15                 # numeric and simplification use none
+    assert len(users) == 16                 # numeric, simplification and shapes use none
     monkeypatch.setattr(core, "state", object())
     assert all(m.state is state for m in users)
     assert core._USE_LINEAR_SCALING is state._USE_LINEAR_SCALING

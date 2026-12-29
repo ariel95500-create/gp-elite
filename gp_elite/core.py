@@ -541,6 +541,8 @@ _ENGINE_MODULES = tuple(sys.modules[__package__ + "." + _m] for _m in (
     'memory',
     'final_choice',
     'seeds',
+    'shapes',
+    'shape_seeds',
     'islands',
     'parallel',
     'search',

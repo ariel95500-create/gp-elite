@@ -34,6 +34,7 @@ from .final_choice import (_FAITHFUL_CACHE, _NEAR_CACHE, _Patience,
 from .seeds import (_make_binomial_seeds, _make_elementary_seeds,
                     _make_motif_seeds, _make_power_law_seeds,
                     _make_tolerant_seeds)
+from .shape_seeds import _make_shape_seeds
 from .islands import (Island, _smart_reset_explorers, evolve_island, migrate)
 from .parallel import (_SkipLogExport, _evolve_parallel,
                        _exit_if_reimported_by_worker, _parallel_enabled)
@@ -632,6 +633,19 @@ def evolve(func, cfg: Config, problem_key: str = '1',
                 slot = _base6 + j
                 if slot < len(target_island.population):
                     target_island.population[slot] = tnd.copy()
+    # [trial] Shape seeds (see shape_seeds.py): closed forms with real
+    # exponents, looked for only when no exact form was found; one copy in
+    # each island, after the other seeds.
+    _shape = [] if (_binom or _elem) else _make_shape_seeds(xs, ys, cfg)
+    if _shape:
+        _base7 = ((len(seeds) + (len(_cseeds) if _cseeds else 0)
+                   + len(_motifs)) // cfg.N_ISLANDS + 1 + len(_plaw)
+                  + len(_binom) + len(_elem) + len(_tol))
+        for target_island in islands:
+            for j, snd in enumerate(_shape):
+                slot = _base7 + j
+                if slot < len(target_island.population):
+                    target_island.population[slot] = snd.copy()
     # [v16-NDIM] Pas de seeds spécifiques pour les problèmes N-D.
     # La couverture des opérateurs est assurée par _nd_diverse_population()
     # dans Island.initialize_nd(), et le transfert de grammaire par SEQ_MEM.

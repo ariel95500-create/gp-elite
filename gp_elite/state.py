@@ -48,6 +48,7 @@ _E2_SEEDS = False
 _TOLERANT_SEEDS = True
 _TOLERANT_N2 = True
 _TOLERANT_REFIT = False
+_SHAPE_SEEDS = True         # [trial] the seeds of shape_seeds.py
 _CUSTOM_LOSS_PARSIMONY = 0.0
 _feature_usage_counter: List[int] = []   # initialisé par reset_feature_usage()
 _PARALLEL_BROKEN = False     # vrai apres un pool brise : plus de tentative

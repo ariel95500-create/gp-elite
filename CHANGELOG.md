@@ -1,5 +1,13 @@
 # Changelog
 
+## Trial branch, not released: shape seeds
+
+A stage that fits closed forms with real exponents and places them as seeds,
+when no exact seed was found (`gp_elite/shapes.py`, `gp_elite/shape_seeds.py`).
+It is a trial: its plan, its criteria and its measurements are in
+`benchmarks/results_shapes/`. Off under `units=` and below 30 rows;
+`gp_elite.state._SHAPE_SEEDS = False` turns it off everywhere.
+
 ## 1.6.0 — "Sieve"
 
 The seed finders choose their columns. Most exact laws are found at the

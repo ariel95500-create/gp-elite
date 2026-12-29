@@ -13,7 +13,7 @@ import gp_elite.core as core
 
 ORDER = ["state", "numeric", "config", "tree", "simplification", "evaluation",
          "datasets", "scoring", "fitting", "genetic", "memory", "final_choice",
-         "seeds", "islands", "parallel", "search", "data", "console"]
+         "seeds", "shapes", "shape_seeds", "islands", "parallel", "search", "data", "console"]
 OUTSIDE = {"api", "sklearn_api", "formula", "dimensions", "dim_search",
            "stability", "cli"}
 PKG = os.path.dirname(os.path.abspath(gp_elite.__file__))
