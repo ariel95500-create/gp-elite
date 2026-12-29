@@ -35,10 +35,10 @@ vérifie ces règles.
 | `fitting` | l'ajustement des constantes : Levenberg-Marquardt et Adam | 295 |
 | `genetic` | les arbres aléatoires, la déduplication, la sélection ε-lexicase et par tournoi, le croisement, les mutations, les rangs de Pareto, les arbres stigmergiques | 899 |
 | `memory` | la bibliothèque de fragments, les points sondes et les signatures sémantiques, le co-graphe, la mémoire de séquences, `warm_transfer` | 1 387 |
-| `final_choice` | l'arrêt anticipé, la patience, la validation, les finalistes et leur polissage, le domaine proche, la règle d'un écart-type, les petites tables, et (essai) le choix sur des données dispersées | 1 094 |
+| `final_choice` | l'arrêt anticipé, la patience, la validation, les finalistes et leur polissage, le domaine proche, la règle d'un écart-type, les petites tables, et (essai) le choix sur des données dispersées | 1 088 |
 | `seeds` | les graines placées avant la première génération : motifs, lois de puissance, formes binomiales, élémentaires et tolérantes au bruit, et depuis la 1.6 le classement des colonnes que leurs chercheurs essaient | 1 715 |
 | `shapes` | (essai) des formes à exposants réels ajustées directement : puissances, une ou deux formes, seuils, sommes, et le sinus et le cosinus quand la réserve les contient ; NumPy, et une loi de probabilité de SciPy | 978 |
-| `shape_seeds` | (essai) ces formes écrites en arbres et placées comme graines quand elles font mieux que les graines déjà là ; activées par `shape_seeds=True` | 265 |
+| `shape_seeds` | (essai) ces formes écrites en arbres et placées comme graines quand elles font mieux que les graines déjà là ; activées par `shape_seeds=True` | 276 |
 | `islands` | `Island`, la migration, une génération d'une île (`evolve_island`), la remise à zéro des îles exploratrices | 778 |
 | `parallel` | les îles en parallèle : les processus, leurs réserves, la garde du module principal | 420 |
 | `search` | la séparation de la validation, le candidat linéaire, et `evolve`, qui mène un ajustement des graines au choix final | 952 |

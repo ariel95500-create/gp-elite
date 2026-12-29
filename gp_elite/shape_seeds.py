@@ -9,9 +9,9 @@ that is already a seed can be shorter than it, and the final choice prefers
 the shorter of two formulas that fit as well. Sine and cosine only when the
 pool has them. Where a smooth fit leaves more than a tenth of the variance, the
 forms are not held to the threshold of the noise-tolerant seeds, and they are
-kept for the final choice too. Off unless symbolic_regression is called with
-shape_seeds=True; where it can do nothing even so, under units= for instance,
-it says why (_no_effect) and the call warns.
+kept for the final choice too, which must have enough rows to judge them. Off
+unless symbolic_regression is called with shape_seeds=True; where it can do
+nothing even so, under units= for instance, it says why and the call warns.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import numpy as np
 from . import state
 from .config import TRACE, _dim_active
 from .tree import Node, to_string
-from .final_choice import _lm_to_convergence, _track_val_candidate
+from .final_choice import _MIN_WEIGHED, _lm_to_convergence, _track_val_candidate, _weighs
 from .seeds import (_TOLERANT_REL, _half_integer_power, _product,
                     _seed_rel_error, _v1_first)
 from .scoring import wrap_linear_scaling
@@ -199,6 +199,14 @@ def _no_effect(cfg, bops, X):
     return None
 
 
+def _too_scattered():
+    """Why the stage leaves scattered data alone, in words."""
+    n = 0 if state._VAL_YS is None else len(state._VAL_YS)
+    if n < _MIN_WEIGHED:
+        return "on data this scattered it needs %d rows of hold-out, and there are %d" % (_MIN_WEIGHED, n)
+    return "on data this scattered it only works with the default loss"
+
+
 def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     """0 to 6 trees, the best form first. rivals: the seeds already placed."""
     if not getattr(cfg, "SHAPE_SEEDS", False) or not state._GENERIC_CSV_MODE:
@@ -233,6 +241,9 @@ def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     try:
         with np.errstate(all="ignore"):
             scattered = scatter(Xr, yr, trig) > SMOOTH_GATE
+            if scattered and not _weighs():
+                TRACE.set("shape_seed_off", _too_scattered())
+                return []
             forms = shape_forms(Xr, yr, trig=trig, usable=lambda f: write(f) is not None, scattered=scattered,
                                 deadline=None if end is None else t0 + _TIME_SHARE * max(end - t0, 0.0))
             if len(rows) < len(y):                             # their constants, on every row
@@ -253,7 +264,7 @@ def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     out = []
     if scored and scored[0][0] < beat - _MARGIN:
         out = [t for sc, _i, t in scored if sc <= scored[0][0] + _CLOSE]
-    if scattered and state._PAIRED_CHOICE:
+    if scattered:
         # Where the noise is large the search easily loses a form for a shorter
         # one, which fits about as well: the forms, with their scale, are also
         # kept for the final choice.

@@ -374,35 +374,39 @@ def _refit_scaling(tree, xs, ys):
 
 
 # ════════════════════════════════════════════════════════════════
-# [trial] SCATTERED DATA: THE ERRORS COMPARED ROW BY ROW
+# [trial] SCATTERED DATA: ALL THE ROWS HAVE A SAY
 # ════════════════════════════════════════════════════════════════
 # With shape_seeds=True only. When even the best candidate leaves a tenth of
-# the variance or more, the standard error of its own error says little of the
-# gap between two formulas: both miss the same rows by much the same amount.
-# On 511 giant planets, where 40 % of the variance is scatter, a straight line
-# passed for the equal of a formula that predicts new planets better. There, a
-# shorter candidate must also be within one standard error of the best on the
-# differences between their squared errors, row by row; and as the hold-out is
-# short, all the rows must not be firmly against it (BIC, one parameter for
-# each constant of the tree). The rule only takes candidates away from those of
-# today, never adds one: at worst it returns the best on the hold-out. And a
-# candidate that leaves the data by far when one column of a row is taken from
-# another row is set aside: seen on two fits in 110, a formula good on the
-# hold-out and wild on new rows. The thresholds were set on other tables than
-# those of the benchmarks (benchmarks/results_shapes/PLAN4.md).
+# the variance or more, the standard error of its error is large, and the rule
+# of one standard error returns a formula that is too short. On 511 giant
+# planets, where 40 % of the variance is scatter, a straight line passed for
+# the equal of a formula that predicts new planets better: the hold-out is
+# short, and it alone was asked. There, a shorter candidate is kept only when
+# all the rows are not firmly against it (BIC, one parameter for each constant
+# of the tree). The rule only takes candidates away from those of today, never
+# adds one: at worst it returns the best on the hold-out. And a candidate that
+# leaves the data by far when one column of a row is taken from another row is
+# set aside: seen on two fits in 110, a formula good on the hold-out and wild
+# on new rows. The thresholds were set on other tables than those of the
+# benchmarks (benchmarks/results_shapes/PLAN4.md and PLAN5.md).
 
 _SCATTERED = 0.10             # share of the variance the best candidate leaves
-_MIN_PAIRED = 20              # rows of hold-out it takes
-_FIRM = 10.0                  # BIC the best may gain on a shorter one, all rows
+_MIN_WEIGHED = 20             # rows of hold-out it takes
+_FIRM = 10.0                  # BIC the best may gain on a shorter one
 _SWAPS = 2000                 # rows with one column taken from another row
 _SWAP_K = 2.0                 # ranges of y allowed on each side of y
 
 
+def _weighs() -> bool:
+    """True when this fit may weigh all the rows: a plain fit with
+    shape_seeds=True, and enough of a hold-out."""
+    return state._WEIGHED_CHOICE and state._VAL_YS is not None and len(state._VAL_YS) >= _MIN_WEIGHED
+
+
 def _scattered(best_mse) -> bool:
-    """True when this fit compares its candidates row by row."""
-    if not state._PAIRED_CHOICE or state._VAL_YS is None or len(state._VAL_YS) < _MIN_PAIRED:
-        return False
-    return best_mse > _SCATTERED * float(np.var(state._VAL_YS))
+    """True when this fit weighs all the rows and its best candidate leaves
+    more than a tenth of the variance."""
+    return _weighs() and best_mse > _SCATTERED * float(np.var(state._VAL_YS))
 
 
 def _steady(pool) -> list:
@@ -433,33 +437,23 @@ def _steady(pool) -> list:
     return [t for t in pool if stays(t[3])] or pool
 
 
-def _near_best(pool, thr, band) -> list:
+def _near_best(pool, thr) -> list:
     """The candidates of `pool` the data do not tell from the best: an error
-    under `thr` and, on scattered data, a gap to the best, row by row, within
-    its standard error or `band`, and no firm evidence against them over all
+    under `thr` and, on scattered data, no firm evidence against them over all
     the rows."""
     near = [t for t in pool if t[0] <= thr]
     best = min(pool, key=lambda t: t[0])
     if len(near) < 2 or not _scattered(best[0]):
         return near
 
-    def squares(node):
+    def bic(node):
+        n = len(state._VAL_YS) + len(state._VAL_TRAIN_YS)
         with np.errstate(all="ignore"):
-            return [(evaluate_vector(node, X) - y) ** 2 for X, y in (
-                (state._VAL_XS, state._VAL_YS), (state._VAL_TRAIN_XS, state._VAL_TRAIN_YS))]
-
-    def bic(node, e):
-        n = len(e[0]) + len(e[1])
-        s = float(np.sum(e[0]) + np.sum(e[1]))
+            s = sum(float(np.sum((evaluate_vector(node, X) - y) ** 2)) for X, y in (
+                (state._VAL_XS, state._VAL_YS), (state._VAL_TRAIN_XS, state._VAL_TRAIN_YS)))
         return n * math.log(max(s, 1e-300) / n) + math.log(n) * len(_collect_constants_ordered(node))
-    ref, root = squares(best[3]), math.sqrt(len(state._VAL_YS))
-    most, out = bic(best[3], ref) + _FIRM, []
-    for t in near:
-        e = squares(t[3])
-        gap = e[0] - ref[0]
-        if float(np.mean(gap)) <= max(float(np.std(gap, ddof=1)) / root, band) and bic(t[3], e) <= most:
-            out.append(t)
-    return out or [best]
+    most = bic(best[3]) + _FIRM
+    return [t for t in near if t is best or bic(t[3]) <= most]
 
 
 def _finalists(cfg, k: int = 8) -> list:
@@ -485,7 +479,7 @@ def _finalists(cfg, k: int = 8) -> list:
         except Exception:
             pass
     small = []
-    for t in sorted(_near_best(ranked, thr, band), key=lambda t: (t[2], t[0])):
+    for t in sorted(_near_best(ranked, thr), key=lambda t: (t[2], t[0])):
         try:
             h = t[3].exact_hash()
         except Exception:
@@ -649,7 +643,7 @@ def _select_one_se(champion, champ_val):
             state._EXACT_PRIORITY_SWAPS = state._EXACT_PRIORITY_SWAPS + 1
             TRACE.set("exact_priority", "loi exacte préférée à une "
                       "approximation plus courte")
-    eligible = _near_best(pool, thr, r2_band)
+    eligible = _near_best(pool, thr)
     eligible.sort(key=lambda t: (t[2], t[0]))   # plus petit, puis meilleur MSE
     # [v0.8] DEPARTAGE PAR LA FIDÉLITÉ DE LA FORMULE. Parmi les candidats que
     # les données ne savent pas distinguer, on préfère le plus petit dont la

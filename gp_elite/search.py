@@ -229,11 +229,11 @@ def evolve(func, cfg: Config, problem_key: str = '1',
     # etre remis a zero a chaque evolve(), sinon il fuit d'un ajustement au
     # suivant dans un meme processus.
     state._TIME_LIMIT_HIT = False
-    # [trial] With shape_seeds=True, the final choice may compare the errors
-    # row by row (final_choice._scattered), in a plain fit only.
-    state._PAIRED_CHOICE = (bool(getattr(cfg, "SHAPE_SEEDS", False)) and state._GENERIC_CSV_MODE
-                            and state._CUSTOM_LOSS_FN is None and not _dim_active(cfg)
-                            and not bool(getattr(cfg, "EXTRAPOLATION_MODE", False)))
+    # [trial] With shape_seeds=True, the final choice weighs all the rows on
+    # scattered data (final_choice._weighs), in a plain fit only.
+    state._WEIGHED_CHOICE = (bool(getattr(cfg, "SHAPE_SEEDS", False)) and state._GENERIC_CSV_MODE
+                             and state._CUSTOM_LOSS_FN is None and not _dim_active(cfg)
+                             and not bool(getattr(cfg, "EXTRAPOLATION_MODE", False)))
     # FIX v13.7 : vider les caches entre runs pour éviter les biais
     # inter-problèmes (hash structurel identique, domaine différent).
     state._fitness_cache    = {}

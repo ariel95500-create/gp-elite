@@ -1,16 +1,17 @@
 """Measured tables: gp-elite 1.6.0 against the trial branch with
-shape_seeds=True (PLAN4.md).
+shape_seeds=True (PLAN4.md, PLAN5.md).
 
     python benchmarks/results_shapes/real_tables.py run --a PYTHON_A \
-        --b PYTHON_B --out FILE [--sets R6,R7raw,new] [--seeds 0,1]
+        --b PYTHON_B --out FILE [--sets R6,R7raw,new2] [--seeds 2,3]
     python benchmarks/results_shapes/real_tables.py summary FILE...
 
 PYTHON_A has 1.6.0, PYTHON_B the wheel of the branch. One process per fit, the
 two engines side by side, 30 s each; a run started again goes on where it
 stopped. R6 and R7raw are the tables of decision_bench.py: the 5 folds, and the
-far rows held out ("ood"). `new`: eight PMLB tables this trial had not opened
-before its plan was written, in their own units, split the same way, 1,000 rows
-of them at most.
+far rows held out ("ood"). `new` (PLAN4.md) and `new2` (PLAN5.md): tables this
+trial had not opened before the plan was written, from PMLB and Rdatasets, in
+their own units, split the same way, 1,000 rows of them at most; the rows with
+a missing value are left out.
 """
 import argparse
 import gzip
@@ -29,31 +30,48 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 NEW = ["1089_USCrime", "201_pol", "227_cpu_small", "527_analcatdata_election2000",
        "537_houses", "659_sleuth_ex1714", "auto_insurance_losses", "nikuradse_2"]
+# the target, then the columns; None: all the others
+NEW2 = {"auto_insurance_losses": None,
+        "MASS/Boston": ("medv", None),
+        "ISLR/Auto": ("mpg", "cylinders displacement horsepower weight acceleration year origin"),
+        "ggplot2/diamonds": ("price", "carat depth table x y z"),
+        "openintro/bdims": ("wgt", None),
+        "palmerpenguins/penguins": ("body_mass_g", "bill_length_mm bill_depth_mm flipper_length_mm"),
+        "MASS/GAGurine": ("GAG", "Age"),
+        "datasets/quakes": ("mag", "lat long depth stations"),
+        "robustbase/NOxEmissions": ("LNOx", "LNOxEm sqrtWS"),
+        "AER/CASchools": ("read", "students teachers calworks lunch computer expenditure income english"),
+        "quantreg/engel": ("foodexp", "income")}
+RDATASETS = "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/{n}.csv"
 SPLITS = ["fold%d" % k for k in range(5)] + ["ood"]
 # SHA-256 of the decompressed files, as they were when this was measured
 SHA256 = {}
 
 
 def _load(name):
+    import csv
     import pmlb_frozen as P
     os.makedirs(P.CACHE, exist_ok=True)
-    path = os.path.join(P.CACHE, name + ".tsv.gz")
+    rd = "/" in name                                              # Rdatasets, else PMLB
+    path = os.path.join(P.CACHE, name.replace("/", "_") + (".csv.gz" if rd else ".tsv.gz"))
     if not os.path.exists(path):
-        with urllib.request.urlopen(P.URL.format(n=name), timeout=120) as r:
+        with urllib.request.urlopen((RDATASETS if rd else P.URL).format(n=name), timeout=120) as r:
             blob = r.read()
         with open(path + ".part%d" % os.getpid(), "wb") as f:
-            f.write(blob)
+            f.write(gzip.compress(blob) if rd else blob)
         os.replace(path + ".part%d" % os.getpid(), path)
     with gzip.open(path) as f:
         raw = f.read()
     seen = hashlib.sha256(raw).hexdigest()
     if SHA256.get(name, seen) != seen:
         raise RuntimeError("%s is not the file that was measured" % name)
-    import csv
-    rows = list(csv.reader(io.StringIO(raw.decode()), delimiter="\t"))
-    k = rows[0].index("target")
-    A = np.array([[float(v) for v in r] for r in rows[1:]])
-    X, y = np.delete(A, k, axis=1), A[:, k]
+    rows = list(csv.reader(io.StringIO(raw.decode()), delimiter="," if rd else "\t"))
+    target, cols = NEW2.get(name) or ("target", None)
+    cols = cols.split() if cols else [c for c in rows[0] if c not in (target, "rownames")]
+    take = [rows[0].index(c) for c in cols + [target]]
+    A = [[r[k] for k in take] for r in rows[1:]]
+    A = np.array([[float(v) for v in r] for r in A if not {"", "NA", "nan"} & set(r)])
+    X, y = A[:, :-1], A[:, -1]
     if len(y) > 1000:
         keep = np.sort(np.random.default_rng(0).choice(len(y), 1000, replace=False))
         X, y = X[keep], y[keep]
@@ -62,7 +80,7 @@ def _load(name):
 
 def _data(job):
     import decision_bench as D
-    if job["set"] != "new":
+    if job["set"] in ("R6", "R7raw"):
         return D.real_data(job["problem"], job["split"], raw=job["set"] == "R7raw")
     import pmlb_frozen as P
     real, P.load = P.load, _load                # the splits of decision_bench
@@ -93,12 +111,12 @@ def one(job):
     try:
         from gp_elite import state
         from gp_elite.final_choice import _scattered
-        by_row = bool(state._VAL_CANDS and _scattered(min(t[0] for t in state._VAL_CANDS)))
+        weighed = bool(state._VAL_CANDS and _scattered(min(t[0] for t in state._VAL_CANDS)))
     except ImportError:                         # 1.6.0
-        by_row = None
+        weighed = None
     return dict(job, r2=1.0 - e if np.isfinite(e) else -1e30, r2_validation=r.r2_validation,
                 size=int(r.size), time=round(dt, 1), rows=len(ytr), expr=r.expression[:400],
-                by_row=by_row, seeds=TRACE.value.get("shape_seed"),
+                weighed=weighed, seeds=TRACE.value.get("shape_seed"),
                 stage_s=TRACE.value.get("shape_seed_s"), off=TRACE.value.get("shape_seed_off"),
                 warned=[str(w.message)[:200] for w in said if "shape_seeds" in str(w.message)],
                 engine=gp_elite.__file__, version=gp_elite.__version__)
@@ -106,7 +124,7 @@ def one(job):
 
 def jobs(sets, seeds):
     import decision_bench as D
-    tables = {"R6": D.REAL, "R7raw": D.REAL_RAW, "new": NEW}
+    tables = {"R6": D.REAL, "R7raw": D.REAL_RAW, "new": NEW, "new2": list(NEW2)}
     return [dict(set=s, problem=n, split=k, seed=seed)
             for seed in seeds for s in sets for n in tables[s] for k in SPLITS]
 
@@ -150,7 +168,7 @@ def summary(paths):
     keys = sorted({k[:-1] for k in R if k[:-1] + (0,) in R and k[:-1] + (1,) in R})
     out = {}
     for s in dict.fromkeys(k[0] for k in keys):
-        print("\n%s%s" % (s, "" if s != "new" else " (tables this trial had not opened)"))
+        print("\n%s%s" % (s, " (tables this trial had not opened)" if s.startswith("new") else ""))
         print("%-30s %27s %19s %17s %s" % ("", "mean test R2 of the folds", "worst fold", "median size", "far rows held out"))
         for n in dict.fromkeys(k[1] for k in keys if k[0] == s):
             row = {}
@@ -184,8 +202,8 @@ if __name__ == "__main__":
     r = sub.add_parser("run")
     for flag in ("--a", "--b", "--out"):
         r.add_argument(flag, required=True)
-    r.add_argument("--sets", default="R6,R7raw,new")
-    r.add_argument("--seeds", default="0,1")
+    r.add_argument("--sets", default="R6,R7raw,new2")
+    r.add_argument("--seeds", default="2,3")
     r.add_argument("--max-seconds", type=float, default=None)
     q = sub.add_parser("summary")
     q.add_argument("files", nargs="+")
