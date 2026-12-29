@@ -8,7 +8,7 @@ It is a trial: its plans, its criteria and its measurements are in
 `benchmarks/results_shapes/`. Off under `units=` and below 30 rows;
 `gp_elite.state._SHAPE_SEEDS = False` turns it off everywhere.
 
-Since its first version (`PLAN2.md`, `RESULTS2.md`, `PLAN3.md`):
+Since its first version (`PLAN2.md`, `RESULTS2.md`, `PLAN3.md`, `RESULTS3.md`):
 
 - its forms are placed only when the best of them beats the seeds already
   there by more than the noise explains, their constants fitted too. Under
