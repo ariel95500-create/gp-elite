@@ -513,6 +513,7 @@ def symbolic_regression(
     restarts: int = 1,
     time_limit: Optional[float] = None,
     patience: Optional[int] = None,
+    shape_seeds: bool = False,
     verbose: bool = False,
 ) -> SRResult:
     """Trouve une expression symbolique reliant X à y.
@@ -571,6 +572,15 @@ def symbolic_regression(
                   son budget le reçoit en entier, comme en 1.1. Un entier k
                   applique une patience de k générations quel que soit le
                   budget ; 0 la coupe.
+    shape_seeds : [essai] True cherche avant la première génération des formes
+                  à exposants réels (puissances, saturations, seuils,
+                  log(1 + u), sommes de deux ou trois termes ; sinus et cosinus
+                  avec operators='trig' ou 'full') et place celles qui font
+                  mieux que les graines habituelles. Le fit prend quelques
+                  secondes de plus. Sans effet avec units=, avec
+                  extrapolate=True ou sous 30 lignes d'entraînement : l'appel
+                  avertit alors. False (défaut) : les modèles de la 1.6.0.
+                  Mesures : benchmarks/results_shapes/RESULTS3.md.
     restarts : nombre d'évolutions indépendantes (seeds espacés). Les archives
                   de candidats de TOUS les runs sont fusionnées — le hold-out
                   étant déterministe et identique entre runs, leurs MSE de
@@ -683,6 +693,7 @@ def symbolic_regression(
             generations = 200 if thorough else 100
         cfg.GENERATIONS = int(generations)
         cfg.WRITE_LOG_CSV = False      # [v0.7] l'API n'ecrit aucun fichier
+        cfg.SHAPE_SEEDS = bool(shape_seeds)        # [essai] voir shape_seeds.py
         # [v0.4] Recherche contrainte par les dimensions (opt-in).
         if units is not None:
             from .dim_search import normalize_units_arg
@@ -1049,6 +1060,12 @@ def symbolic_regression(
                 % (raw_formula.rows_off, len(y), raw_formula.max_error,
                    _exact_alternatives(pareto_entries)),
                 RuntimeWarning, stacklevel=2)
+
+        if shape_seeds and "shape_seed_off" in core.TRACE.value:
+            # [essai] Une option demandée qui ne fait rien ne le tait pas.
+            import warnings
+            warnings.warn("GP_ELITE: shape_seeds=True had no effect on this fit: %s."
+                          % core.TRACE.value["shape_seed_off"], UserWarning, stacklevel=2)
 
         return SRResult(
             expression=expression,

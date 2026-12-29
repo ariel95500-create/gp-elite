@@ -121,6 +121,17 @@ guarantee.
   the stop does not act there.
 - `restarts=`: independent evolutions whose candidates are merged before the final
   choice.
+- `shape_seeds=True` (on trial, off by default): before the first generation, the
+  engine also fits forms whose exponents are real numbers: powers, saturations such
+  as 1 − exp(−u) or tanh(u), log(1 + u), thresholds, sums of two or three terms and,
+  with `operators="trig"` or `"full"`, a sine or a cosine. Those that beat the other
+  seeds join them. On twenty laws drawn at random, with 1 % of noise, the law came
+  back in 18 fits against 3 without the option
+  (`benchmarks/results_shapes/RESULTS3.md`, one seed); on real data it changes
+  little. A fit takes a few seconds more. The forms only use the columns that keep
+  one sign. The option needs 30 rows once the hold-out is set aside (38 in all by
+  default), and has no effect with `units=` or `extrapolate=True`: the call then
+  warns.
 
 **Your data.** `X` can be a NumPy array, a list of rows or a pandas DataFrame,
 whose column names then become the variable names; `y` a 1-D array or a single

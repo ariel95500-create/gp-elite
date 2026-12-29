@@ -20,7 +20,8 @@ noise (of the standard deviation of the target).
          --python A/bin/python --python B/bin/python --out a.jsonl --out b.jsonl
   python benchmarks/results_shapes/hidden_laws.py summary --set LH20b a.jsonl b.jsonl
 
-One process per fit, both engines started together, 30 s per fit, seed 0.
+One process per fit, both engines started together, 30 s per fit, seed 0. An
+engine that has the option shape_seeds runs with it on.
 "The law": the returned model, its constants fitted again on the clean target,
 reproduces the law on 1,000 other points (1 - R^2 < 1e-9), as "structure
 retrieved" in the benches of the project. Errors: on these points, and on
@@ -143,16 +144,17 @@ def law_found(formula, L):
 
 
 ONE = """
-import io, json, sys, warnings
+import inspect, io, json, sys, warnings
 from contextlib import redirect_stdout
 warnings.filterwarnings("ignore")
 sys.path.insert(0, %r)
 import numpy as np, gp_elite, hidden_laws as H
 from gp_elite.config import TRACE
 L, POOL = H.laws(sys.argv[2])[int(sys.argv[1])], H.SETS[sys.argv[2]][2]
+on = dict(shape_seeds=True) if "shape_seeds" in inspect.signature(gp_elite.symbolic_regression).parameters else {}
 with redirect_stdout(io.StringIO()):
     r = gp_elite.symbolic_regression(L["X"], L["y"], feature_names=H.NAMES, seed=0, time_limit=30.0,
-                                     operators=POOL, generations=1000, parallel=False, verbose=False)
+                                     operators=POOL, generations=1000, parallel=False, verbose=False, **on)
 p, q = np.asarray(r.predict(L["Xt"]), float), np.asarray(r.predict(L["Xo"]), float)
 print(json.dumps(dict(law=L["law"], i=int(sys.argv[1]), expr=r.expression, sympy=r.sympy(), r2val=r.r2_validation,
       err=float(np.mean((p - L["yt"]) ** 2) / L["yt"].var()),

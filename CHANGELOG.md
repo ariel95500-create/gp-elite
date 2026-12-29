@@ -2,11 +2,18 @@
 
 ## Trial branch, not released: shape seeds
 
-A stage that fits closed forms with real exponents and places them as seeds,
-when no exact seed was found (`gp_elite/shapes.py`, `gp_elite/shape_seeds.py`).
-It is a trial: its plans, its criteria and its measurements are in
-`benchmarks/results_shapes/`. Off under `units=` and below 30 rows;
-`gp_elite.state._SHAPE_SEEDS = False` turns it off everywhere.
+A new option, `shape_seeds=True`, of `symbolic_regression` and of
+`GPEliteRegressor`, off by default. A stage fits closed forms with real
+exponents and places them as seeds, when no exact seed was found
+(`gp_elite/shapes.py`, `gp_elite/shape_seeds.py`). Without the option, the
+models are those of 1.6.0. It is a trial, on one seed: its plans, its
+criteria and its measurements, made with the option on, are in
+`benchmarks/results_shapes/`.
+
+The option has no effect with `units=` or `extrapolate=True`, below 30 rows
+once the hold-out is set aside, on columns that all change sign, or with
+operators that do not include the division (`conserve`). The call then
+warns.
 
 Since its first version (`PLAN2.md`, `RESULTS2.md`, `PLAN3.md`, `RESULTS3.md`):
 

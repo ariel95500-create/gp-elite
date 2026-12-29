@@ -136,3 +136,7 @@ python benchmarks/phase1_bench.py run-paired $Q --kinds feyn_n10 --problems I.15
 
 A: `gp-elite==1.6.0` from PyPI; B: the wheel of commit `e5c3c11`. The records
 are in `records/third/`.
+
+In that commit the stage always runs. In the following ones it is an option of
+the engine, `shape_seeds=True`, off by default: `hidden_laws.py` turns it on by
+itself, `phase1_bench.py` does not.

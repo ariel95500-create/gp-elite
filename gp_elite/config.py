@@ -158,6 +158,8 @@ class Config:
     FINAL_POLISH: bool     = True
     # [v0.8] Monômes ajustés en échelle log (voir _make_power_law_seeds).
     POWER_LAW_SEEDS: bool  = True
+    # [trial] The seeds of shape_seeds.py: symbolic_regression(shape_seeds=True).
+    SHAPE_SEEDS: bool      = False
     ADAM_LR: float         = 0.05
     ADAM_BETA1: float      = 0.9
     ADAM_BETA2: float      = 0.999

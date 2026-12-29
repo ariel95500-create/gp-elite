@@ -1,12 +1,14 @@
 """The shape seeds (trial): shapes.py finds closed forms with real exponents,
-shape_seeds.py writes them as trees and places them (benchmarks/results_shapes/
-PLAN.md and PLAN2.md)."""
+shape_seeds.py writes them as trees and places them, with shape_seeds=True
+(benchmarks/results_shapes/)."""
+import inspect
+import warnings
+
 import numpy as np
 import pytest
 
 import gp_elite.shapes as shapes
-import gp_elite.state as state
-from gp_elite import symbolic_regression
+from gp_elite import GPEliteRegressor, symbolic_regression
 from gp_elite.evaluation import evaluate_vector
 from gp_elite.shape_seeds import _NEEDS, _form_tree
 from gp_elite.shapes import PHI, RELU, TRIG, Form, describe, shape_forms
@@ -128,17 +130,61 @@ def test_the_tree_of_a_sum_keeps_the_ratio_of_its_terms():
     assert np.sum(rest ** 2) < 1e-3 * np.sum((clean - clean.mean()) ** 2)
 
 
-def _fit(X, y, **kw):
+def _fit(X, y, shape_seeds=True, **kw):
     return symbolic_regression(X, y, feature_names=list("abcd"), generations=4, seed=0,
-                               parallel=False, verbose=False, **kw)
+                               parallel=False, verbose=False, shape_seeds=shape_seeds, **kw)
 
 
-def test_the_engine_returns_a_threshold_law_only_with_the_shape_seeds(monkeypatch):
+def test_the_engine_returns_a_threshold_law_only_with_the_shape_seeds():
     X, clean, y = _data(LAWS["a threshold"], n=200)
     err = lambda r: float(np.mean((r.predict(X) - clean) ** 2) / np.var(clean))
     assert err(_fit(X, y)) < 1e-4
-    monkeypatch.setattr(state, "_SHAPE_SEEDS", False)
-    assert err(_fit(X, y)) > 1e-3
+    assert err(_fit(X, y, shape_seeds=False)) > 1e-3
+
+
+def test_the_option_is_off_by_default(monkeypatch):
+    import gp_elite.shape_seeds as shape_seeds
+    assert inspect.signature(symbolic_regression).parameters["shape_seeds"].default is False
+    assert GPEliteRegressor().shape_seeds is False
+    ran = []
+    monkeypatch.setattr(shape_seeds, "shape_forms", lambda *a, **k: ran.append(1) or [])
+    X, _clean, y = _data(LAWS["a threshold"])
+    kw = dict(generations=2, seed=0, parallel=False)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        symbolic_regression(X, y, **kw)
+        assert ran == []
+        symbolic_regression(X, y, shape_seeds=True, **kw)
+        assert ran == [1]
+        symbolic_regression(X, y, **kw)                         # the choice of a call is not kept
+        assert ran == [1]
+
+
+def test_the_scikit_learn_class_passes_the_option_on(monkeypatch):
+    import gp_elite.sklearn_api as sklearn_api
+    seen, real = [], sklearn_api.symbolic_regression
+    monkeypatch.setattr(sklearn_api, "symbolic_regression", lambda *a, **k: seen.append(k["shape_seeds"]) or real(*a, **k))
+    X, _clean, y = _data(LAWS["a threshold"], n=60)
+    for on in (True, False):
+        GPEliteRegressor(shape_seeds=on, generations=1, parallel=False).fit(X, y)
+    assert seen == [True, False]
+
+
+@pytest.mark.parametrize("kw, words", [
+    (dict(units=["m", "s", "kg", "K"], target_units="m*s"), "units="),
+    (dict(extrapolate=True), "extrapolation"),
+    (dict(operators="conserve"), "division"),
+    (dict(normalize="standard"), "keep one sign"),
+    (dict(rows=30), "30 rows"),
+])
+def test_an_option_that_can_do_nothing_says_so(kw, words):
+    X, _clean, y = _data(LAWS["a threshold"])
+    n, kw = kw.get("rows", len(y)), {k: v for k, v in kw.items() if k != "rows"}
+    with pytest.warns(UserWarning, match="shape_seeds=True had no effect.*" + words):
+        _fit(X[:n], y[:n], **kw)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        _fit(X[:n], y[:n], shape_seeds=False, **kw)
 
 
 def test_the_stage_waits_for_the_exact_seeds_and_stays_off_under_units(monkeypatch):
@@ -150,7 +196,8 @@ def test_the_stage_waits_for_the_exact_seeds_and_stays_off_under_units(monkeypat
     _fit(X, y)                                                  # an exact binomial seed is placed
     assert calls == []
     X, _clean, y = _data(LAWS["a threshold"])
-    _fit(X, y, units=["m", "s", "kg", "K"], target_units="m*s")
+    with pytest.warns(UserWarning, match="units="):
+        _fit(X, y, units=["m", "s", "kg", "K"], target_units="m*s")
     assert calls == [[]]
 
 

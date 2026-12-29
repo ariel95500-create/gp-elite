@@ -633,9 +633,10 @@ def evolve(func, cfg: Config, problem_key: str = '1',
                 slot = _base6 + j
                 if slot < len(target_island.population):
                     target_island.population[slot] = tnd.copy()
-    # [trial] Shape seeds (see shape_seeds.py): closed forms with real
-    # exponents, looked for only when no exact form was found, and placed only
-    # when they beat the seeds above; one copy in each island, after them.
+    # [trial] Shape seeds (see shape_seeds.py), with shape_seeds=True: closed
+    # forms with real exponents, looked for only when no exact form was found,
+    # and placed only when they beat the seeds above; one copy in each island,
+    # after them.
     _shape = [] if (_binom or _elem) else _make_shape_seeds(
         xs, ys, cfg, rivals=list(_plaw) + list(_tol))
     if _shape:

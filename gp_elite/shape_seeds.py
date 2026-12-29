@@ -7,8 +7,9 @@ fits, nothing is placed. They are placed only when the best of them beats the
 seeds already there by more than the noise explains: a look-alike of a law
 that is already a seed can be shorter than it, and the final choice prefers
 the shorter of two formulas that fit as well. Sine and cosine only when the
-pool has them. Not under units= for now, nor below 30 rows. The switch is
-state._SHAPE_SEEDS.
+pool has them. Off unless symbolic_regression is called with shape_seeds=True;
+where it can do nothing even so, under units= for instance, it says why
+(_no_effect) and the call warns.
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ from .seeds import (_TOLERANT_REL, _half_integer_power, _product,
                     _seed_rel_error, _v1_first)
 from .shapes import MAX_COLS, _exp_cost, shape_forms
 
+_MIN_ROWS = 30                 # rows it needs, once the hold-out is set aside
 _MAX_ROWS = 400                # rows the forms are fitted on at most
 _TIME_SHARE = 0.3              # of the time left, when the fit has a deadline
 _EXACT = 1e-12                 # a seed under this relative error is the law
@@ -173,10 +175,30 @@ def _score_to_beat(rivals, X, y, cfg):
     return best
 
 
+def _one_sign(X) -> list:
+    """The columns that keep one sign and vary: the only ones a form can use."""
+    return [j for j in range(X.shape[1])
+            if (np.all(X[:, j] > 0) or np.all(X[:, j] < 0)) and np.ptp(X[:, j]) > 0]
+
+
+def _no_effect(cfg, bops, X):
+    """Why the stage can do nothing in this fit, in words; None if it can."""
+    if _dim_active(cfg):
+        return "it does not handle units= yet"
+    if bool(getattr(cfg, "EXTRAPOLATION_MODE", False)):
+        return "it is off in extrapolation mode"
+    if not {"+", "-", "*", "/"} <= bops:
+        return "the operators of this pool do not include the division"
+    if len(X) < _MIN_ROWS:
+        return "it needs %d rows once the hold-out is set aside, and there are %d" % (_MIN_ROWS, len(X))
+    if not _one_sign(X):
+        return "it only uses columns that keep one sign, and there is none"
+    return None
+
+
 def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     """0 to 6 trees, the best form first. rivals: the seeds already placed."""
-    if not state._SHAPE_SEEDS or not state._GENERIC_CSV_MODE or _dim_active(cfg) \
-            or bool(getattr(cfg, "EXTRAPOLATION_MODE", False)):
+    if not getattr(cfg, "SHAPE_SEEDS", False) or not state._GENERIC_CSV_MODE:
         return []
     terms = list(getattr(cfg, "TERMINALS", []) or [])
     bops, uops = set(state._GENERIC_BINARY_OPS), set(state._GENERIC_UNARY_OPS)
@@ -186,16 +208,16 @@ def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
     except Exception:
         return []
     X = X.reshape(-1, 1) if X.ndim == 1 else X
-    if X.ndim != 2 or y.ndim != 1 or X.shape != (y.shape[0], len(terms)) or y.shape[0] < 30 \
-            or not {"+", "-", "*", "/"} <= bops \
+    if X.ndim != 2 or y.ndim != 1 or X.shape != (y.shape[0], len(terms)) \
             or not (np.all(np.isfinite(X)) and np.all(np.isfinite(y))) or not np.var(y) > 0:
         return []
-    cols = [j for j in range(X.shape[1])
-            if (np.all(X[:, j] > 0) or np.all(X[:, j] < 0)) and np.ptp(X[:, j]) > 0]
+    why = _no_effect(cfg, bops, X)
+    if why is not None:
+        TRACE.set("shape_seed_off", why)
+        return []
+    cols = _one_sign(X)
     if len(cols) > MAX_COLS:
         cols = _v1_first(X, y, cols, MAX_COLS)
-    if not cols:
-        return []
     t0, end = time.time(), getattr(cfg, "DEADLINE", None)
     beat = _score_to_beat(rivals, X, y, cfg)
     if beat is None:

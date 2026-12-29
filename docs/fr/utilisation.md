@@ -132,6 +132,18 @@ exacte, sans garantie.
   n'y agit pas.
 - `restarts=` : évolutions indépendantes dont les candidats sont fusionnés avant le
   choix final.
+- `shape_seeds=True` (à l'essai, éteinte par défaut) : avant la première génération,
+  le moteur ajuste aussi des formes dont les exposants sont des nombres réels :
+  puissances, saturations comme 1 − exp(−u) ou tanh(u), log(1 + u), seuils, sommes
+  de deux ou trois termes et, avec `operators="trig"` ou `"full"`, un sinus ou un
+  cosinus. Celles qui font mieux que les autres graines les rejoignent. Sur vingt
+  lois tirées au hasard, avec 1 % de bruit, la loi est revenue dans 18 ajustements,
+  contre 3 sans l'option (`benchmarks/results_shapes/RESULTS3.md`, une seule graine) ;
+  sur les données réelles, elle change peu de choses. Un ajustement prend quelques
+  secondes de plus. Les formes n'utilisent que les colonnes qui gardent le même
+  signe. Il faut 30 lignes une fois la validation mise de côté (38 en tout par
+  défaut), et l'option n'a aucun effet avec `units=` ou `extrapolate=True` : l'appel
+  avertit alors.
 
 **Vos données.** `X` peut être un tableau NumPy, une liste de lignes ou un
 DataFrame pandas, dont les noms de colonnes deviennent alors les noms de

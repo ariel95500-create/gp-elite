@@ -46,7 +46,7 @@ class GPEliteRegressor(RegressorMixin, BaseEstimator):
                  generations=None, speed="fast", validation_split=0.20,
                  restarts=1, robust=False, parallel=None, random_state=0,
                  units=None, target_units=None, unknown_constant=False,
-                 time_limit=None):
+                 time_limit=None, shape_seeds=False):
         # store-only: no logic here (sklearn requirement)
         self.operators = operators
         self.normalize = normalize
@@ -68,6 +68,9 @@ class GPEliteRegressor(RegressorMixin, BaseEstimator):
         # l'echeance, la recherche s'arrete proprement et rend le meilleur
         # modele trouve au lieu d'etre tuee sans resultat.
         self.time_limit = time_limit
+        # [essai] Formes a exposants reels placees avant la recherche (voir
+        # symbolic_regression).
+        self.shape_seeds = shape_seeds
 
     # sklearn tags. The API changed in 1.6: new versions call __sklearn_tags__,
     # older ones call _more_tags. Support both so SRBench works on any version.
@@ -122,7 +125,7 @@ class GPEliteRegressor(RegressorMixin, BaseEstimator):
             robust=self.robust, parallel=self.parallel,
             units=self.units, target_units=self.target_units,
             unknown_constant=self.unknown_constant,
-            time_limit=self.time_limit,
+            time_limit=self.time_limit, shape_seeds=self.shape_seeds,
             seed=self.random_state)
         self.equation_ = self.model_.expression
         self.is_fitted_ = True
