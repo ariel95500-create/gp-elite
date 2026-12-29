@@ -3,8 +3,12 @@ engine and placed like the noise-tolerant seeds.
 
 They are looked for only when no exact seed was placed, on the training rows,
 and placed under the threshold of the noise-tolerant seeds; where nothing
-fits, nothing is placed. Not under units= for now, nor below 30 rows. The
-switch is state._SHAPE_SEEDS.
+fits, nothing is placed. They are placed only when the best of them beats the
+seeds already there by more than the noise explains: a look-alike of a law
+that is already a seed can be shorter than it, and the final choice prefers
+the shorter of two formulas that fit as well. Sine and cosine only when the
+pool has them. Not under units= for now, nor below 30 rows. The switch is
+state._SHAPE_SEEDS.
 """
 from __future__ import annotations
 
@@ -16,16 +20,20 @@ import numpy as np
 from . import state
 from .config import TRACE, _dim_active
 from .tree import Node, to_string
+from .final_choice import _lm_to_convergence
 from .seeds import (_TOLERANT_REL, _half_integer_power, _product,
                     _seed_rel_error, _v1_first)
-from .shapes import MAX_COLS, shape_forms
+from .shapes import MAX_COLS, _exp_cost, shape_forms
 
-_MAX_ROWS = 1000               # rows the forms are fitted on at most
-_TIME_SHARE = 0.2              # of the time left, when the fit has a deadline
+_MAX_ROWS = 400                # rows the forms are fitted on at most
+_TIME_SHARE = 0.3              # of the time left, when the fit has a deadline
+_EXACT = 1e-12                 # a seed under this relative error is the law
+_MARGIN = 10.0                 # what the best form must gain on the other seeds (BIC)
+_CLOSE = 6.0                   # forms this close to the best are placed with it
 _NEEDS = {"exp-": "exp", "exp+": "exp", "rise": "exp", "sech": "exp", "bose": "exp",
           "fermi": "exp", "logf": "log", "tanh": "tanh", "p.5": "sqrt", "p-.5": "sqrt",
           "m.5": "sqrt", "m-.5": "sqrt", "cap": "abs", "floor": "abs", "relu+": "abs",
-          "relu-": "abs"}
+          "relu-": "abs", "sin": "sin", "cos": "cos", "vers": "cos"}
 _DOUBLED = ("cap", "floor", "relu+", "relu-")     # written as twice their value
 
 
@@ -86,6 +94,10 @@ def _shape_tree(name, c, g):
         return inv(Node("-", Node("exp", u()), one()))
     if name == "fermi":
         return inv(Node("+", Node("exp", u()), one()))
+    if name in ("sin", "cos"):
+        return Node(name, u())
+    if name == "vers":
+        return Node("-", one(), Node("cos", u()))
     if name == "cap":                                          # 2 min(u, 1)
         return Node("-", Node("+", one(), u()), gap())
     if name == "floor":                                        # 2 max(u, 1)
@@ -126,8 +138,43 @@ def _form_tree(form, terms, neg, mean, bops, uops):
     return tree
 
 
-def _make_shape_seeds(xs, ys, cfg) -> list:
-    """0 to 6 trees, the best form first."""
+def _price(tree, n, exponent=False) -> float:
+    """What the constants of a tree cost, in the units of the BIC: log(n) each,
+    an exponent as shapes.py prices it, nothing for a 1."""
+    v = tree.value
+    if tree.left is None and tree.right is None:
+        if isinstance(v, str) or abs(v) == 1.0:
+            return 0.0
+        return _exp_cost(float(v)) if exponent else math.log(n)
+    out = _price(tree.left, n) if tree.left is not None else 0.0
+    return out + (_price(tree.right, n, v == "pow") if tree.right is not None else 0.0)
+
+
+def _score(tree, X, y) -> float:
+    """n log(relative error) + the price of the constants."""
+    n = len(y)
+    r = _seed_rel_error(tree, X, y)
+    return n * math.log(max(r, 1e-26)) + _price(tree, n) if math.isfinite(r) else math.inf
+
+
+def _score_to_beat(rivals, X, y, cfg):
+    """The best score of the seeds already placed, their constants fitted by
+    the engine as the forms had theirs; None when one of them is exact."""
+    best = math.inf
+    for t in rivals:
+        if _seed_rel_error(t, X, y) < _EXACT:
+            return None
+        try:
+            with np.errstate(all="ignore"):
+                fitted = _lm_to_convergence(t, X, y, cfg)
+        except Exception:
+            fitted = None
+        best = min(best, _score(t, X, y), math.inf if fitted is None else _score(fitted, X, y))
+    return best
+
+
+def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
+    """0 to 6 trees, the best form first. rivals: the seeds already placed."""
     if not state._SHAPE_SEEDS or not state._GENERIC_CSV_MODE or _dim_active(cfg) \
             or bool(getattr(cfg, "EXTRAPOLATION_MODE", False)):
         return []
@@ -150,15 +197,23 @@ def _make_shape_seeds(xs, ys, cfg) -> list:
     if not cols:
         return []
     t0, end = time.time(), getattr(cfg, "DEADLINE", None)
+    beat = _score_to_beat(rivals, X, y, cfg)
+    if beat is None:
+        return []
     rows = np.unique(np.linspace(0, len(y) - 1, min(len(y), _MAX_ROWS)).astype(int))
     Xr, yr = X[rows][:, cols], y[rows]
     try:
         with np.errstate(all="ignore"):
-            forms = shape_forms(Xr, yr, None if end is None else t0 + _TIME_SHARE * max(end - t0, 0.0))
+            forms = shape_forms(Xr, yr, trig={"sin", "cos"} <= uops,
+                                deadline=None if end is None else t0 + _TIME_SHARE * max(end - t0, 0.0))
+            mean = np.log(np.abs(Xr)).mean(axis=0)
+            if len(rows) < len(y):                             # their constants, on every row
+                L = np.log(np.abs(X[:, cols])) - mean
+                forms = [f.fit(L, y) for f in forms]
     except Exception:                                          # a trial must not stop a fit
         forms = []
-    mean, neg = np.log(np.abs(Xr)).mean(axis=0), [bool(X[0, j] < 0) for j in cols]
-    out, seen = [], set()
+    neg = [bool(X[0, j] < 0) for j in cols]
+    scored, seen = [], set()
     for f in forms:
         t = _form_tree(f, [terms[j] for j in cols], neg, mean, bops, uops)
         if t is None or not _seed_rel_error(t, X, y) <= _TOLERANT_REL:
@@ -166,7 +221,11 @@ def _make_shape_seeds(xs, ys, cfg) -> list:
         h = t.canonical_hash()
         if h not in seen:
             seen.add(h)
-            out.append(t)
+            scored.append((_score(t, X, y), len(scored), t))
+    scored.sort(key=lambda r: r[:2])
+    out = []
+    if scored and scored[0][0] < beat - _MARGIN:
+        out = [t for sc, _i, t in scored if sc <= scored[0][0] + _CLOSE]
     TRACE.set("shape_seed_s", round(time.time() - t0, 3))
     if out:
         TRACE.set("shape_seed", " | ".join(to_string(t) for t in out))

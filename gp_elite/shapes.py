@@ -7,7 +7,9 @@ The finders of seeds.py try inner monomials with the exponents -2, -1, 1 and
 2 only, and know neither 1 - exp(-u) nor log(1 + u). Here the exponents are
 fitted by least squares from several starts, then set one after the other to
 a natural value (zero, halves, thirds, one decimal) as long as the price of a
-parameter pays for it.
+parameter pays for it. With trig=True, phi may also be the sine, the cosine or
+1 - cos(u): a scan finds the frequency of an oscillation, then the terms and
+the shapes that go with it are added one at a time.
 
 NumPy only, but for the F distribution, taken from SciPy (which scikit-learn
 installs). Nothing here depends on the clock unless a deadline is given: the
@@ -23,6 +25,8 @@ import time
 import numpy as np
 
 MAX_COLS = 6                   # columns a form may use at most
+MAX_FITS = 2000                # least squares of 14 parameters, in one call at most
+MAX_WAVE_FITS = 3500           # the same, when an oscillation shows
 SMOOTH_GATE = 0.10             # share of the variance a smooth fit may leave
 
 
@@ -39,7 +43,7 @@ def _minus(q):                               # (1 - u)^q, u < 1
 
 
 def _x_expm1(u):
-    return np.where(u < 1e-8, 1.0, u / np.expm1(np.maximum(u, 1e-300)))
+    return np.where(u < 1e-8, 1.0, u / np.expm1(np.clip(u, 1e-300, 700.0)))
 
 
 # name -> (log phi(u), d log phi / d log u), u > 0
@@ -68,6 +72,25 @@ RELU = {
     "relu-": (lambda u: np.log(np.maximum(1.0 - u, 1e-290)),
               lambda u: np.where(u < 1.0, -u / np.maximum(1.0 - u, 1e-9), 0.0)),
 }
+# With trig=True. They change sign: a term multiplies their values, and the log
+# stage takes them only on the first arc, where they stay positive.
+TRIG = {                                     # name -> (phi(u), d phi / d log u)
+    "sin": (np.sin, lambda u: u * np.cos(u)),
+    "cos": (np.cos, lambda u: -u * np.sin(u)),
+    "vers": (lambda u: 1.0 - np.cos(u), lambda u: u * np.sin(u)),
+}
+ARC = {"sin": np.pi, "cos": np.pi / 2, "vers": 2 * np.pi}
+
+
+def _on_arc(name):
+    val, der = TRIG[name]
+
+    def lf(u):
+        return np.where(u < ARC[name], np.log(np.maximum(val(np.minimum(u, ARC[name])), 1e-300)), np.nan)
+    return lf, lambda u: der(u) / np.maximum(np.abs(val(u)), 1e-12)
+
+
+ON_ARC = {k: _on_arc(k) for k in TRIG}
 SUM_PHI = ("exp-", "p-1", "rise", "tanh", "relu+", "logf", "p.5", "relu-", "cap", "floor")
 ONE_PHI = (None, "p1", "p-1", "p.5", "p-.5", "m1", "m-1", "m.5", "m-.5", "exp-", "exp+",
            "rise", "logf", "tanh", "cap", "floor", "relu+", "relu-")
@@ -75,7 +98,8 @@ ONE_PHI = (None, "p1", "p-1", "p.5", "p-.5", "m1", "m-1", "m.5", "m-.5", "exp-",
 PHI_COST = dict({k: 4.0 for k in PHI},
                 **{"p1": 1.0, "p-1": 1.0, "exp-": 1.0, "tanh": 2.0, "rise": 2.0, "logf": 2.0,
                    "p.5": 2.0, "p-.5": 2.0, "exp+": 2.0, "m1": 2.0, "m-1": 2.0, "m.5": 3.0,
-                   "m-.5": 3.0, "cap": 2.0, "floor": 2.0, "relu+": 2.0, "relu-": 2.0})
+                   "m-.5": 3.0, "cap": 2.0, "floor": 2.0, "relu+": 2.0, "relu-": 2.0,
+                   "sin": 2.0, "cos": 2.0, "vers": 2.0})
 NATURAL = (-3.0, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 3.0)
 FREE_COST = 3.0                              # above log(n), for an exponent left free
 
@@ -91,8 +115,22 @@ def _exp_cost(e):
 
 def _lphi(name, v):
     u = np.exp(np.clip(v, -60.0, 30.0))
-    lf, ps = PHI[name] if name in PHI else RELU[name]
+    lf, ps = PHI.get(name) or RELU.get(name) or ON_ARC[name]
     return lf(u), ps(u)
+
+
+class _Work:
+    """Counts the fits of a call. Called, it says whether to stop: after
+    `most` fits, or past the deadline when there is one."""
+
+    def __init__(self, deadline=None):
+        self.done, self.most, self.deadline = 0.0, MAX_FITS, deadline
+
+    def __call__(self):
+        return self.done >= self.most or (self.deadline is not None and time.time() > self.deadline)
+
+    def spend(self, parameters):
+        self.done += max(parameters, 7) / 14.0
 
 
 # --------------------------------------------------------------- log stage
@@ -151,17 +189,19 @@ def _log_stage(L, z, w, names, K0, iters):
 class Form:
     """terms: one tuple of shape names per term, e.g. (("exp-",), ()) for
     b1*x^p*exp(-u) + b2*x^q. th: for each term p(d), then (kappa, a(d)) for
-    each of its shapes; free: mask of the parameters still fitted; lin: the
-    coefficients of the terms, then a0."""
+    each of its shapes; free: mask of the parameters still fitted; back: the
+    functions fitted linearly beside the terms, the constant alone if None;
+    lin: the coefficients of the terms, then of these functions."""
 
-    def __init__(self, terms, th, d, free=None):
+    def __init__(self, terms, th, d, free=None, back=None):
         self.terms, self.d = tuple(tuple(t) for t in terms), d
         self.th = np.asarray(th, float).copy()
         self.free = np.ones(len(self.th), bool) if free is None else free.copy()
+        self.back = back
         self.sse, self.lin = math.inf, None
 
     def copy(self):
-        f = Form(self.terms, self.th, self.d, self.free)
+        f = Form(self.terms, self.th, self.d, self.free, self.back)
         f.sse, f.lin = self.sse, None if self.lin is None else self.lin.copy()
         return f
 
@@ -184,29 +224,47 @@ class Form:
         return out
 
     def _parts(self, L, th):
-        d, F, P = self.d, [], []
+        """The value of each term, and its derivatives by log u, one per shape."""
+        d, F, D = self.d, [], []
         for s, t in self.layout():
-            lp, psi = L @ th[s:s + d], []
+            lp, psi, osc = L @ th[s:s + d], {}, {}
             for i, nm in enumerate(t):
                 k = s + d + i * (d + 1)
-                lf, ps = _lphi(nm, th[k] + L @ th[k + 1:k + 1 + d])
-                lp = lp + lf
-                psi.append(ps)
-            F.append(np.exp(np.clip(lp, -600, 300)))
-            P.append(psi)
-        return F, P
+                v = th[k] + L @ th[k + 1:k + 1 + d]
+                if nm in TRIG:
+                    u = np.exp(np.clip(v, -60.0, 7.0))
+                    osc[i] = TRIG[nm][0](u), TRIG[nm][1](u)
+                else:
+                    lf, psi[i] = _lphi(nm, v)
+                    lp = lp + lf
+            base = np.exp(np.clip(lp, -600, 300))
+            f = base
+            for val, _der in osc.values():
+                f = f * val
+            der = []
+            for i in range(len(t)):
+                if i in psi:
+                    der.append(f * psi[i])
+                else:
+                    g = base * osc[i][1]
+                    for j in osc:
+                        g = g if j == i else g * osc[j][0]
+                    der.append(g)
+            F.append(f)
+            D.append(der)
+        return F, D
 
     def solve_lin(self, L, y, th=None):
         """The linear coefficients in closed form: (sse, lin, residual, terms,
         their derivatives, scaled basis), None when a term cannot be used."""
-        F, P = self._parts(L, self.th if th is None else th)
-        A = np.column_stack(F + [np.ones(len(y))])
+        F, D = self._parts(L, self.th if th is None else th)
+        A = np.column_stack(F + [np.ones(len(y)) if self.back is None else self.back])
         sc = np.max(np.abs(A), axis=0)
         if not (np.all(np.isfinite(A)) and np.all(sc > 1e-200)):
             return None
         c = np.linalg.lstsq(A / sc, y, rcond=1e-12)[0] / sc
         r = y - A @ c
-        return float(r @ r), c, r, F, P, A / sc
+        return float(r @ r), c, r, F, D, A / sc
 
     def fit(self, L, y, iters=40):
         """Levenberg-Marquardt on y, the linear coefficients projected out."""
@@ -220,22 +278,22 @@ class Form:
             for _ in range(iters):
                 if not idx.size:
                     break
-                sse, c, r, F, P, A = cur
+                sse, c, r, F, D, A = cur
                 cols = []
-                for t, (f, psi) in enumerate(zip(F, P)):
+                for t, (f, der) in enumerate(zip(F, D)):
                     cols.append((c[t] * f)[:, None] * L)
-                    cols += [(c[t] * f * ps)[:, None] * B for ps in psi]
+                    cols += [(c[t] * g)[:, None] * B for g in der]
                 J = np.column_stack(cols)[:, idx]
                 Q = np.linalg.qr(A)[0]
                 J = J - Q @ (Q.T @ J)
                 if not np.all(np.isfinite(J)):
                     break
                 H, gr = J.T @ J, J.T @ r
-                D = np.diag(H).copy()
+                dg = np.diag(H).copy()
                 new = None
                 for _t in range(7):
                     try:
-                        st = np.linalg.solve(H + lam * np.diag(D + 1e-10 * (1e-300 + D.max())), gr)
+                        st = np.linalg.solve(H + lam * np.diag(dg + 1e-10 * (1e-300 + dg.max())), gr)
                     except np.linalg.LinAlgError:
                         lam *= 10
                         continue
@@ -270,7 +328,7 @@ def _without_shape(form, t, i):
     k = s + d + i * (d + 1)
     keep = np.r_[np.arange(k), np.arange(k + d + 1, len(form.th))]
     f = Form([tuple(n for j, n in enumerate(x) if (q, j) != (t, i)) for q, x in enumerate(form.terms)],
-             form.th[keep], d, form.free[keep])
+             form.th[keep], d, form.free[keep], form.back)
     f.free[s:s + d] = True
     return f
 
@@ -286,6 +344,7 @@ def _simplify(form, L, y, tss, late, tries=450):
 
     def attempt(vals, base, iters=12):
         left[0] -= 1
+        late.spend(len(base.th))
         f = base.copy()
         for i, v in vals:
             f.th[i], f.free[i] = v, False
@@ -353,6 +412,38 @@ def _simplify(form, L, y, tss, late, tries=450):
     return best.fit(L, y, 40)
 
 
+_SWAPS = ("exp-", "p-1", "rise", "tanh", "logf", "p1", "p.5", "p-.5", "exp+", "m-1", "m1", "cap")
+
+
+def _swap(form, L, y, tss, late):
+    """The form with one shape replaced by another, when the score improves:
+    shapes that look alike lead the fits to the same place."""
+    n, best = len(y), form
+    key = lambda f: f.score(n, tss)
+    for t, (s, names) in enumerate(form.layout()):
+        for i, nm in enumerate(names):
+            if nm in TRIG or nm in RELU:
+                continue
+            k = s + form.d + i * (form.d + 1)
+            for new in _SWAPS:
+                if new == nm or late():
+                    continue
+                terms = [tuple(new if (q, j) == (t, i) else x for j, x in enumerate(u)) for q, u in enumerate(form.terms)]
+                for flip in (1.0, -1.0):                        # u, or 1/u
+                    f = Form(terms, form.th, form.d, form.free, form.back)
+                    a = slice(k + 1, k + 1 + form.d)
+                    f.th[a] *= flip
+                    f.th[k] = flip * form.th[k] - (0.7 if new[0] == "m" else 0.0)
+                    f.free[s:s + form.d] = f.free[a] = True
+                    f.fit(L, y, 25)
+                    late.spend(len(f.th))
+                    if math.isfinite(f.sse) and n * math.log(max(f.sse, 1e-300) / max(form.sse, 1e-300)) < 12.0:
+                        f = _simplify(f, L, y, tss, late, 120)
+                        if key(f) < key(best):
+                            best = f
+    return best
+
+
 def _natural(form):
     """Every exponent of the form has a natural value."""
     return all(not form.free[i] and _exp_cost(form.th[i]) < 5.0 for i in form.slots())
@@ -372,12 +463,8 @@ def _standard(A):
     return (A - A.mean(0)) / np.maximum(A.std(0), 1e-12)
 
 
-def _lack_of_fit(form, L, y):
-    """True when the residual still depends on the columns (F test, 1 %)."""
-    cur = form.solve_lin(L, y)
-    if cur is None:
-        return True
-    r = cur[2]
+def structure_left(r, L):
+    """True when the residual r still depends on the columns (F test, 1 %)."""
     n, d = L.shape
     Z = _standard(L)
     A = np.column_stack([np.ones(n)] + [Z[:, j] for j in range(d)]
@@ -388,6 +475,11 @@ def _lack_of_fit(form, L, y):
     q = np.linalg.qr(A)[0]
     e = r - q @ (q.T @ r)
     return _ftest(float(r @ r), float(e @ e), A.shape[1] - 1, n, A.shape[1]) < 0.01
+
+
+def _lack_of_fit(form, L, y):
+    cur = form.solve_lin(L, y)
+    return cur is None or structure_left(cur[2], L)
 
 
 def _blocks(X, L):
@@ -417,11 +509,11 @@ def smooth_share(X, y):
     return (r / max(n - k, 1)) / max(float(np.var(y)), 1e-300)
 
 
-def _groups(X, L, y):
+def _groups(X, L, y, least=2):
     """Columns that act together in a sum: two columns are linked when their
     cross terms matter to y beyond a smooth function of each. Returns, when
-    there are two groups or three, each group and y less the smooth part of
-    the others."""
+    there are `least` groups to three, each group and y less the smooth part
+    of the others."""
     n, d = X.shape
     own, pair = _blocks(X, L)
     full, kt = _rss(list(own.values()) + list(pair.values()), y)
@@ -440,7 +532,7 @@ def _groups(X, L, y):
                 for k in u:
                     comp[k] = u
     groups = sorted({tuple(sorted(comp[j])) for j in active})
-    if not 2 <= len(groups) <= 3:
+    if not least <= len(groups) <= 3:
         return []
     parts = [np.column_stack([own[j] for j in g] + [pair[k] for k in pair if k[0] in g and k[1] in g])
              for g in groups]
@@ -454,13 +546,23 @@ def _groups(X, L, y):
 
 # ------------------------------------------------------------------ search
 
-def _starts(rng, S, d):
+def _kappa(rng, name, v):
+    """A start for the constant of a shape, v = L @ a: anywhere around 1, but
+    inside the domain of the shapes that have one."""
+    top = 1.0 if name in PHI and name[0] == "m" else ARC.get(name)
+    if top is None:
+        return rng.normal(0.0, 1.2)
+    return math.log(top * rng.uniform(0.15, 0.97)) - float(np.max(v))
+
+
+def _starts(rng, S, L, name):
+    d = L.shape[1]
     K = np.zeros((S, d + 1))
     vals = np.array([-2, -1.5, -1, -.5, .5, 1, 1.5, 2])
     for s in range(S):
         m = int(rng.integers(1, min(3, d) + 1))
         K[s, 1 + rng.choice(d, size=m, replace=False)] = rng.choice(vals, size=m)
-        K[s, 0] = rng.normal(0.0, 1.2)
+        K[s, 0] = _kappa(rng, name, L @ K[s, 1:])
     return K
 
 
@@ -484,16 +586,21 @@ def _best_of(rough, keep):
     return out
 
 
-def _one_term(rng, L, y, late, reps):
+def _one_term(rng, L, y, late, reps, trig=False):
     """The best single terms (with a0) on y itself, whatever its sign."""
     d, rough = L.shape[1], []
-    for rep in range(reps * len(ONE_PHI)):
+    names = ONE_PHI + (tuple(TRIG) if trig else ())
+    for rep in range(reps * len(names)):
         if late():
             break
-        nm = ONE_PHI[rep % len(ONE_PHI)]
-        th = _sparse(rng, d, 1, 2) if nm is None else np.r_[
-            _sparse(rng, d, 0, 2) * ((rep // len(ONE_PHI)) % 2), rng.normal(0, 1), _sparse(rng, d, 1, 2)]
+        nm = names[rep % len(names)]
+        if nm is None:
+            th = _sparse(rng, d, 1, 2)
+        else:
+            p, a = _sparse(rng, d, 0, 2) * ((rep // len(names)) % 2), _sparse(rng, d, 1, 2)
+            th = np.r_[p, _kappa(rng, nm, L @ a), a]
         f = Form(((nm,) if nm else (),), th, d).fit(L, y, 12)
+        late.spend(len(f.th))
         if math.isfinite(f.sse):
             rough.append((f.sse, rep, f))
     out = _best_of(rough, 5)
@@ -502,33 +609,252 @@ def _one_term(rng, L, y, late, reps):
     return [f.fit(L, y, 30) for f in out]
 
 
-def shape_forms(X, y, deadline=None, keep=6, verbose=False):
+def _effects(rng, parts, L, late, trig=False):
+    """For each group of columns, its best simplified single terms."""
+    n, out = L.shape[0], []
+    for g, yg in parts:
+        Lg, tg = L[:, list(g)], float(np.sum((yg - yg.mean()) ** 2))
+        fs = [_simplify(f, Lg, yg, tg, late, 120) for f in _one_term(rng, Lg, yg, late, 8 + 6 * len(g), trig)]
+        fs = sorted((f for f in fs if math.isfinite(f.sse)), key=lambda f: f.score(n, tg))
+        out.append((g, fs[:3] + [f for f in fs[3:] if f.terms == ((),)]))
+    return out
+
+
+def _joined(found, d, first=None):
+    """The sums that take one form of each group, after the form `first`."""
+    out = []
+    for combo in itertools.islice(itertools.product(*[fs for _g, fs in found]), 36):
+        terms = [] if first is None else list(first.terms)
+        th, fr = ([], []) if first is None else ([first.th], [first.free])
+        for (g, _fs), f in zip(found, combo):
+            g, w = list(g), len(g)
+            big, free = np.zeros(d + len(f.terms[0]) * (d + 1)), np.zeros(d + len(f.terms[0]) * (d + 1), bool)
+            big[g], free[g] = f.th[:w], f.free[:w]
+            for i in range(len(f.terms[0])):
+                k, at = w + i * (w + 1), d + i * (d + 1)
+                big[at], free[at] = f.th[k], True
+                big[[at + 1 + j for j in g]] = f.th[k + 1:k + 1 + w]
+                free[[at + 1 + j for j in g]] = f.free[k + 1:k + 1 + w]
+            terms.append(f.terms[0])
+            th.append(big)
+            fr.append(free)
+        out.append(Form(terms, np.concatenate(th), d, np.concatenate(fr)))
+    return out
+
+
+# ------------------------------------------------------------- oscillations
+
+def _background(X, L, pairs):
+    """An orthonormal basis of smooth functions of each column, and of the
+    products of two columns with `pairs`."""
+    n, d = X.shape
+    Z, M = _standard(X), _standard(L)
+    A = [np.ones(n)] + [f for j in range(d) for f in (Z[:, j], Z[:, j] ** 2, M[:, j])]
+    if pairs:
+        A += [f for i, j in itertools.combinations(range(d), 2) for f in (Z[:, i] * Z[:, j], M[:, i] * M[:, j])]
+    u, sv, _vt = np.linalg.svd(np.column_stack(A), full_matrices=False)
+    return u[:, sv > 1e-6 * sv[0]]
+
+
+def trig_scan(X, L, y, keep=6):
+    """The arguments w * prod |x_j|^e_j whose sine and cosine, with an
+    amplitude that varies with the columns, explain y best beyond a smooth
+    function of each column: ([(rss, e, w)], the best first, and the share of
+    the variance that the best one leaves)."""
+    n, d = L.shape
+    Z, M = _standard(X), _standard(L)
+    wide = n >= 5 * d + 30
+    S = np.column_stack([np.ones(n)] + [np.column_stack([Z[:, j], Z[:, j] ** 2, M[:, j]] if wide else [M[:, j]])
+                                        for j in range(d)])
+    Q = np.linalg.qr(S)[0]
+    r = y - Q @ (Q.T @ y)
+    eye = np.eye(d)
+    lib = [v * eye[j] for j in range(d) for v in (1.0, 2.0, 0.5, -1.0)]
+    lib += [u * eye[i] + v * eye[j] for i, j in itertools.combinations(range(d), 2)
+            for u, v in ((1.0, 1.0), (1.0, -1.0), (-1.0, 1.0))]
+    span = np.geomspace(2.0, 45.0, 44)                         # radians covered by the data
+    amp = np.column_stack([np.ones(n), M])
+    found = []
+    for e in lib:
+        g = np.exp(L @ e)
+        w = span / np.ptp(g)
+        arg = w[:, None] * g[None, :]
+        T = np.concatenate([np.sin(arg)[:, None, :] * amp.T[None], np.cos(arg)[:, None, :] * amp.T[None]], axis=1)
+        T = T - (T @ Q) @ Q.T
+        H = T @ T.transpose(0, 2, 1)
+        b = T @ r
+        k = H.shape[1]
+        ridge = 1e-8 * np.trace(H, axis1=1, axis2=2)[:, None, None] * np.eye(k)
+        rss = float(r @ r) - np.einsum("wk,wk->w", b, np.linalg.solve(H + ridge, b[:, :, None])[:, :, 0])
+        low = [i for i in range(len(w)) if (i == 0 or rss[i] <= rss[i - 1]) and (i == len(w) - 1 or rss[i] < rss[i + 1])]
+        found += [(float(rss[i]), e, float(w[i])) for i in sorted(low, key=lambda i: rss[i])[:2]]
+    found.sort(key=lambda t: t[0])
+    left = max(n - S.shape[1] - 2 * (d + 1) - 2, 1)
+    share = found[0][0] / left / max(float(np.var(y)), 1e-300)
+    plain = float(r @ r) / max(n - S.shape[1], 1) / max(float(np.var(y)), 1e-300)
+    return found[:keep], share, plain
+
+
+def _more_shape(rng, f, L, y, late, reps=48):
+    """The form with one more shape beside its oscillation (a damping)."""
+    d, rough = f.d, []
+    if len(f.terms[0]) > 1:
+        return []
+    for rep in range(reps):
+        if late():
+            break
+        nm, a = ("exp-", "p-1", "p1", "exp+")[rep % 4], _sparse(rng, d, 1, 2)
+        g = Form((f.terms[0] + (nm,),), np.r_[f.th, _kappa(rng, nm, L @ a) - 1.0, a], d, None, f.back).fit(L, y, 8)
+        late.spend(len(g.th))
+        if math.isfinite(g.sse):
+            rough.append((g.sse, rep, g))
+    return [g.fit(L, y, 30) for _s, _i, g in sorted(rough, key=lambda r: r[:2])[:2]]
+
+
+def _trig_forms(rng, scan, X, L, y, tss, late):
+    """Forms with an oscillation among other terms. Its own is fitted first,
+    beside a smooth function of each column (then of each pair, if that is not
+    enough); the smooth part is then replaced by closed forms, one per group
+    of columns."""
+    n, d = L.shape
+    key = lambda f: f.score(n, tss)
+    lead = []
+    for pairs in (False, True):
+        back = _background(X, L, pairs)
+        if back.shape[1] + 3 * d + 10 > n:
+            break
+        lead = []
+        for _rss, e, w in scan:
+            for nm in ("sin", "cos"):
+                if not late():
+                    lead.append(Form(((nm,),), np.r_[np.zeros(d), math.log(w), e], d, None, back).fit(L, y, 25))
+                    late.spend(2 * d)
+        lead = [_simplify(f, L, y, tss, late, 130) for f in sorted(lead, key=lambda f: f.sse)[:3]]
+        lead = sorted((f for f in lead if math.isfinite(f.sse) and f.terms[0]), key=key)
+        if not lead:                                           # the oscillation does not pay
+            return []
+        if structure_left(lead[0].solve_lin(L, y)[2], L):
+            for f in _more_shape(rng, lead[0], L, y, late):
+                lead.append(_simplify(f, L, y, tss, late, 160))
+            lead.sort(key=key)
+        if not structure_left(lead[0].solve_lin(L, y)[2], L):
+            break
+    pool = []
+    for f in lead[:2]:
+        one = Form(f.terms, f.th, d, f.free)
+        pool.append(one.copy().fit(L, y, 40))
+        rest = y - f.lin[0] * f._parts(L, f.th)[0][0]
+        found = _effects(rng, _groups(X, L, rest, 1), L, late)
+        if not found or not all(fs for _g, fs in found):
+            continue
+        sums = sorted((g.fit(L, y, 30) for g in _joined(found, d, one)), key=key)
+        sums = [g if late() else _simplify(g, L, y, tss, late, 160) for g in sums[:3]] + sums[3:]
+        pool += sums
+        g = sums[0]
+        if g.terms[0][:1] == ("cos",):                         # q - q cos(u) is q (1 - cos(u))
+            for t, (at, names) in enumerate(g.layout()):
+                if t and not names and np.allclose(g.th[at:at + d], g.th[:d]):
+                    keep = np.r_[np.arange(at), np.arange(at + d, len(g.th))]
+                    terms = [("vers",) + g.terms[0][1:]] + [u for j, u in enumerate(g.terms) if j not in (0, t)]
+                    pool.append(_simplify(Form(terms, g.th[keep], d, g.free[keep]).fit(L, y, 30), L, y, tss, late, 120))
+    return [f for f in pool if math.isfinite(f.sse)]
+
+
+def _grow(rng, f, L, y, late, reps=72):
+    """The form with one more term, or one more shape in its first term."""
+    d, rough = f.d, []
+    first = np.round(2 * f.th[:d]) / 2
+    for rep in range(reps):
+        if late():
+            break
+        if rep % 3 < 2:                                        # a monomial, or a part of the first factor
+            q = np.where(rng.random(d) < 0.6, first, 0.0) if rep % 3 == 1 else np.zeros(d)
+            new = f.terms + ((),)
+            th = np.r_[f.th, q if np.any(q) else _sparse(rng, d, 1, 2)]
+        else:
+            nm, a = ("exp-", "p-1", "p1", "exp+")[(rep // 3) % 4], _sparse(rng, d, 1, 2)
+            at = d + len(f.terms[0]) * (d + 1)
+            new = (f.terms[0] + (nm,),) + f.terms[1:]
+            th = np.r_[f.th[:at], _kappa(rng, nm, L @ a) - 1.0, a, f.th[at:]]
+        if len(new) > 3 or len(new[0]) > 2:
+            continue
+        g = Form(new, th, d).fit(L, y, 7)
+        late.spend(len(g.th))
+        if math.isfinite(g.sse):
+            rough.append((g.sse, rep, g))
+    return [g.fit(L, y, 30) for _s, _i, g in sorted(rough, key=lambda r: r[:2])[:4]]
+
+
+def _trig_grown(rng, scan, L, y, tss, late, enough):
+    """Forms with an oscillation, from the scan, grown by a term or a shape at
+    a time while the residual still depends on the columns."""
+    n, d = L.shape
+    key = lambda f: f.score(n, tss)
+    rough = []
+    for i, (_rss, e, w) in enumerate(scan):
+        for nm in TRIG:
+            f = Form(((nm,),), np.r_[np.zeros(d), math.log(w), e], d).fit(L, y, 25)
+            late.spend(2 * d)
+            if math.isfinite(f.sse):
+                rough.append((f.sse, i, f))
+    lead = _best_of(rough, 3)                                  # one of each kind: they look alike
+    pool = lead + [_simplify(f, L, y, tss, late, 200) for f in lead]
+    if lead and enough(min(pool, key=key), "alone"):
+        return pool
+    lead = [f for _s, _i, f in sorted(rough, key=lambda r: r[:2])[:2]]
+    for _round in range(3):
+        if not lead or late():
+            break
+        new = [g for f in lead for g in _grow(rng, f, L, y, late)]
+        lead = sorted((f for f in new if math.isfinite(f.sse)), key=lambda f: f.sse)[:2]
+        neat = [_simplify(f, L, y, tss, late, 200) for f in lead]
+        pool += new + neat
+        if neat and enough(min(neat, key=key), "grown"):
+            break
+    return pool
+
+
+def shape_forms(X, y, trig=False, deadline=None, keep=6, verbose=False):
     """The best simplified forms of X (columns of one sign) and y, the best
-    first; [] when a smooth fit already leaves more than SMOOTH_GATE of the
-    variance. The stages stop at the first form that is natural and leaves no
-    trace of the columns in the residual."""
+    first; [] when a smooth fit, and with trig=True an oscillation added to it,
+    leaves more than SMOOTH_GATE of the variance. The stages stop at the first
+    form that is natural and leaves no trace of the columns in the residual."""
     t0 = time.time()
-    late = (lambda: False) if deadline is None else (lambda: time.time() > deadline)
+    late = _Work(deadline)
     rng = np.random.default_rng(20261229)
     n, d = X.shape
     tss = float(np.sum((y - y.mean()) ** 2))
-    if not tss > 0 or smooth_share(X, y) > SMOOTH_GATE:
+    if not tss > 0:
         return []
     L = np.log(np.abs(X))
     L = L - L.mean(axis=0)
+    share, scan, wave = smooth_share(X, y), [], False
+    if trig:
+        scan, with_wave, without = trig_scan(X, L, y)
+        wave = with_wave < 0.5 * without                       # an oscillation shows
+        late.most = MAX_WAVE_FITS if wave else MAX_FITS
+        share = min(share, with_wave)
+    if share > SMOOTH_GATE:
+        return []
     key = lambda f: f.score(n, tss)
 
     def enough(f, what):
         ok = math.isfinite(f.sse) and _natural(f) and not _lack_of_fit(f, L, y)
+        if ok and trig:                                        # nor an oscillation
+            _found, with_wave, without = trig_scan(X, L, f.solve_lin(L, y)[2])
+            ok = with_wave > 0.6 * without
         if verbose:
-            print("   %-12s %.1fs %s %.2e %s" % (what, time.time() - t0, f.terms, f.sse / tss, "enough" if ok else ""))
+            print("   %-12s %.1fs %5d %s %.2e %s" % (what, time.time() - t0, late.done, f.terms,
+                                                     f.sse / tss, "enough" if ok else ""))
         return ok
 
     sgn = 1.0 if np.sum(y > 0) >= np.sum(y < 0) else -1.0
     good, logs = sgn * y > 0, []
-    if good.mean() > 0.9:                                      # noise constant, then proportional
+    if good.mean() > 0.6:                                      # noise constant: weights |y|
         ay = np.abs(y[good])
-        logs = [(L[good], np.log(ay), ay / ay.max()), (L[good], np.log(ay), np.ones(len(ay)))]
+        logs = [(L[good], np.log(ay), ay / ay.max())]
+        if good.mean() > 0.9:                                  # noise proportional to y
+            logs.append((L[good], np.log(ay), np.ones(len(ay))))
 
     def from_logs(names, c, K, k_best, base):
         lg, z, w = base
@@ -540,6 +866,7 @@ def shape_forms(X, y, deadline=None, keep=6, verbose=False):
                     tot = tot + _lphi(nm, B @ K[s, i * (d + 1):(i + 1) * (d + 1)])[0]
                 p = np.linalg.lstsq(B * w[:, None], (z - tot) * w, rcond=None)[0][1:]
                 out.append(Form((names,), np.r_[p, K[s]], d).fit(L, y, 30))
+                late.spend(28)                                 # with its share of the log stage
         return out
 
     # 1. a power law
@@ -549,40 +876,28 @@ def shape_forms(X, y, deadline=None, keep=6, verbose=False):
         p0 = np.linalg.lstsq(np.column_stack([np.ones(len(z)), lg]) * w[:, None], z * w, rcond=None)[0][1:]
     pool = [_simplify(Form(((),), p0, d).fit(L, y), L, y, tss, late)]
     done = enough(pool[0], "power")
+    # 1b. an oscillation that shows: the stages below cannot follow it
+    if not done and wave:
+        pool = sorted(_trig_grown(rng, scan, L, y, tss, late, enough) + pool, key=key)
+        pool = [_swap(pool[0], L, y, tss, late)] + pool
+        if not enough(pool[0], "grown"):
+            pool = sorted(_trig_forms(rng, scan, X, L, y, tss, late) + pool, key=key)
+            enough(pool[0], "beside")
+        done = True
     # 2. one shape
     if not done and logs:
         for base in logs:
-            for nm in PHI:
+            for nm in list(PHI) + (list(TRIG) if trig else []):
                 if not late():
-                    pool += from_logs((nm,), *_log_stage(*base, (nm,), _starts(rng, 40, d), 36), 2, base)
+                    pool += from_logs((nm,), *_log_stage(*base, (nm,), _starts(rng, 40, base[0], nm), 36), 2, base)
         pool.sort(key=key)
         pool = sorted([_simplify(f, L, y, tss, late) for f in pool[:4] if not late()] + pool, key=key)
         done = enough(pool[0], "one shape")
     # 3. a sum of effects of separate columns
     if not done and not late():
-        found = []
-        for g, yg in _groups(X, L, y):
-            Lg, tg = L[:, list(g)], float(np.sum((yg - yg.mean()) ** 2))
-            fs = [_simplify(f, Lg, yg, tg, late, 120) for f in _one_term(rng, Lg, yg, late, 8 + 6 * len(g))]
-            fs.sort(key=lambda f: f.score(n, tg))
-            found.append((g, fs[:3] + [f for f in fs[3:] if f.terms == ((),)]))
+        found = _effects(rng, _groups(X, L, y), L, late, trig)
         if found and all(fs for _g, fs in found):
-            sums = []
-            for combo in itertools.islice(itertools.product(*[fs for _g, fs in found]), 36):
-                th, fr = [], []
-                for (g, _fs), f in zip(found, combo):
-                    g, lg_, m = list(g), len(g), len(f.terms[0])
-                    big, free = np.zeros(d + m * (d + 1)), np.zeros(d + m * (d + 1), bool)
-                    big[g], free[g] = f.th[:lg_], f.free[:lg_]
-                    for i in range(m):
-                        k, kk = lg_ + i * (lg_ + 1), d + i * (d + 1)
-                        big[kk], free[kk] = f.th[k], True
-                        big[[kk + 1 + j for j in g]] = f.th[k + 1:k + 1 + lg_]
-                        free[[kk + 1 + j for j in g]] = f.free[k + 1:k + 1 + lg_]
-                    th.append(big)
-                    fr.append(free)
-                sums.append(Form([f.terms[0] for f in combo], np.concatenate(th), d, np.concatenate(fr)).fit(L, y, 30))
-            sums.sort(key=key)
+            sums = sorted((f.fit(L, y, 30) for f in _joined(found, d)), key=key)
             pool = sorted([_simplify(f, L, y, tss, late) for f in sums[:3]] + sums + pool, key=key)
             done = enough(pool[0], "sum")
     # 4. two shapes
@@ -598,7 +913,7 @@ def shape_forms(X, y, deadline=None, keep=6, verbose=False):
             for nm in PHI:
                 if not late():
                     names = (h.terms[0][0], nm)
-                    K0 = np.column_stack([np.repeat(h.th[None, d:2 * d + 1], 20, axis=0), _starts(rng, 20, d)])
+                    K0 = np.column_stack([np.repeat(h.th[None, d:2 * d + 1], 20, axis=0), _starts(rng, 20, logs[0][0], nm)])
                     pool += from_logs(names, *_log_stage(*logs[0], names, K0, 27), 1, logs[0])
         pool.sort(key=key)
         pool = sorted([_simplify(f, L, y, tss, late) for f in pool[:3] if not late()] + pool, key=key)
@@ -610,12 +925,14 @@ def shape_forms(X, y, deadline=None, keep=6, verbose=False):
             if late():
                 break
             nm = SUM_PHI[rep % len(SUM_PHI)]
-            th = np.r_[_sparse(rng, d, 0, 2), rng.normal(0, 1), _sparse(rng, d, 1, 2)]
+            p, a = _sparse(rng, d, 0, 2), _sparse(rng, d, 1, 2)
+            th = np.r_[p, _kappa(rng, nm, L @ a), a]
             if nm in RELU and (rep // len(SUM_PHI)) % 2:
                 f = Form(((nm,),), th, d)
             else:
                 f = Form(((nm,), ()), np.r_[th, _sparse(rng, d, 1, 2)], d)
             f.fit(L, y, 5)
+            late.spend(len(f.th))
             if math.isfinite(f.sse):
                 rough.append((f.sse, rep, f))
         pool = sorted([f.fit(L, y, 40) for f in _best_of(rough, 8)] + pool, key=key)
@@ -627,9 +944,11 @@ def shape_forms(X, y, deadline=None, keep=6, verbose=False):
     near = [f for f in pool if n * math.log(max(f.sse / tss, 1e-26)) < lim]
     pick = sorted(near, key=key)[:5]
     pick += [f for f in sorted(near, key=lambda f: f.sse)[:5] if all(f is not g for g in pick)]
+    late.most = max(late.most, late.done) + 600                # to tidy the last ones
     out, seen = [], set()
-    for f in pick:
+    for i, f in enumerate(pick):
         g = f if _natural(f) or late() else _simplify(f, L, y, tss, late, 250)
+        g = _swap(g, L, y, tss, late) if i < 2 else g
         k = (g.terms, tuple(np.round(g.th[~g.free], 3)), round(g.sse / tss, 8))
         if k not in seen:
             seen.add(k)

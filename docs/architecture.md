@@ -23,7 +23,7 @@ package outside the engine (`dim_search`, `dimensions` and `formula`, and
 
 | module | what it holds | lines |
 |---|---|---|
-| `state` | the shared state: the names that change while a fit runs | 75 |
+| `state` | the shared state: the names that change while a fit runs | 76 |
 | `numeric` | the protected operators, scalar and vectorised: the safe forms of the operations formulas use | 242 |
 | `config` | the run trace (`TRACE`), `Config`, the pools of operators, the configurations the console makes | 621 |
 | `tree` | the tree of a formula: `Node`, its hashes, its text and sympy form, its size, depth, complexity and constants | 475 |
@@ -36,14 +36,14 @@ package outside the engine (`dim_search`, `dimensions` and `formula`, and
 | `memory` | the fragment library, the probe set and semantic signatures, the co-graph, the sequence memory, `warm_transfer` | 1,387 |
 | `final_choice` | early stop, patience, the hold-out, the finalists and their polish, the near domain, the rule of one standard error, the small tables | 1,004 |
 | `seeds` | the seeds placed before the first generation: motifs, power laws, binomial, elementary and noise-tolerant forms, and since 1.6 the ranking of the columns their finders try | 1,715 |
-| `shapes` | (trial) closed forms with real exponents fitted directly: powers, one or two shapes, thresholds, sums; NumPy, and one distribution of SciPy | 651 |
-| `shape_seeds` | (trial) these forms written as trees and placed as seeds; the switch is `state._SHAPE_SEEDS` | 173 |
+| `shapes` | (trial) closed forms with real exponents fitted directly: powers, one or two shapes, thresholds, sums, and the sine and cosine when the pool has them; NumPy, and one distribution of SciPy | 970 |
+| `shape_seeds` | (trial) these forms written as trees and placed as seeds when they beat the seeds already there; the switch is `state._SHAPE_SEEDS` | 232 |
 | `islands` | `Island`, migration, one generation of an island (`evolve_island`), the reset of the explorer islands | 778 |
 | `parallel` | the islands in parallel: the workers, the pools of processes, the guard of the main module | 420 |
-| `search` | the hold-out split, the linear candidate, and `evolve`, which runs a fit from the seeds to the final choice | 930 |
+| `search` | the hold-out split, the linear candidate, and `evolve`, which runs a fit from the seeds to the final choice | 945 |
 | `data` | the scalers, the loading of CSV files and their optional dependencies, the problems of the console | 581 |
 | `console` | the printed result, the decoy report, the plot, `run`, the benchmark and the interactive menu | 1,448 |
-| `core` | the door: every name `gp_elite.core` had in 1.4.0 (below) | 856 |
+| `core` | the door: every name `gp_elite.core` had in 1.4.0 (below) | 858 |
 
 Around the engine are the modules that 1.4.0 already had, which the split
 of 1.5 did not change: `api` (`symbolic_regression`, the entry point),
@@ -58,9 +58,9 @@ parallel or not), and makes the final choice.
 
 ## The shared state
 
-62 names hold data that can change once the engine is imported: 53 change
+63 names hold data that can change once the engine is imported: 53 change
 while a fit runs (the hold-out rows, the caches, the custom loss, the pools
-of operators of the CSV mode, the memories of the search...), and 9 are
+of operators of the CSV mode, the memories of the search...), and 10 are
 switches of the seeds and of the final choice that only the tests set. They
 live in `gp_elite/state.py`, and every function reads and sets them
 there, at the moment it runs:

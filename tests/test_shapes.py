@@ -1,17 +1,18 @@
 """The shape seeds (trial): shapes.py finds closed forms with real exponents,
 shape_seeds.py writes them as trees and places them (benchmarks/results_shapes/
-PLAN.md)."""
+PLAN.md and PLAN2.md)."""
 import numpy as np
 import pytest
 
+import gp_elite.shapes as shapes
 import gp_elite.state as state
 from gp_elite import symbolic_regression
 from gp_elite.evaluation import evaluate_vector
 from gp_elite.shape_seeds import _NEEDS, _form_tree
-from gp_elite.shapes import PHI, RELU, Form, describe, shape_forms
+from gp_elite.shapes import PHI, RELU, TRIG, Form, describe, shape_forms
 
 OPS_B = {"+", "-", "*", "/", "pow"}
-OPS_U = {"exp", "log", "sqrt", "tanh", "sq", "neg", "abs"}
+OPS_U = {"exp", "log", "sqrt", "tanh", "sq", "neg", "abs", "sin", "cos"}
 
 
 def _data(law, n=160, seed=5, noise=0.01):
@@ -37,21 +38,55 @@ LAWS = {
 }
 
 
-@pytest.mark.parametrize("name", sorted(LAWS))
+WAVES = {
+    "one minus a cosine": lambda a, b, c, d: 2.0 * a * (1.0 - np.cos(0.8 * b * d)),
+    "an interference of three terms": lambda a, b, c, d: a + b + 2.0 * np.sqrt(a * b) * np.cos(c),
+    "a modulated factor": lambda a, b, c, d: 1.5 * d * (1.0 + 0.6 * a * np.cos(b)),
+}
+
+
+@pytest.mark.parametrize("name", sorted(LAWS) + sorted(WAVES))
 def test_the_law_is_the_best_form_under_one_per_cent_of_noise(name):
-    X, clean, y = _data(LAWS[name])
-    forms = shape_forms(X, y)
+    X, clean, y = _data({**LAWS, **WAVES}[name])
+    forms = shape_forms(X, y, trig=name in WAVES)
     assert forms and _is_the_law(forms[0], X, clean), describe(forms[0], "abcd") if forms else "no form"
+
+
+def test_no_sine_nor_cosine_without_trig():
+    X, _clean, y = _data(WAVES["a modulated factor"])
+    assert not any(n in TRIG for f in shape_forms(X, y) for t in f.terms for n in t)
 
 
 def test_the_forms_do_not_depend_on_the_clock(monkeypatch):
     X, _clean, y = _data(LAWS["a hard ceiling"])
     a = [(describe(f, "abcd"), f.sse) for f in shape_forms(X, y)]
-    import gp_elite.shapes as S
     ticks = iter(range(10 ** 9))
-    monkeypatch.setattr(S.time, "time", lambda: 1e6 * next(ticks))      # a very slow machine
+    monkeypatch.setattr(shapes.time, "time", lambda: 1e6 * next(ticks))      # a very slow machine
     b = [(describe(f, "abcd"), f.sse) for f in shape_forms(X, y)]
     assert a == b
+
+
+DAMPED = lambda a, b, c, d: 1.8 * np.sin(1.4 * b) * np.exp(-0.12 * c) + 0.4 * np.sqrt(a)
+
+
+@pytest.mark.parametrize("fits", (1, 300, 900))
+def test_the_stage_may_run_out_of_work_anywhere(monkeypatch, fits):
+    monkeypatch.setattr(shapes, "MAX_FITS", fits)
+    monkeypatch.setattr(shapes, "MAX_WAVE_FITS", fits)
+    assert shape_forms(*_data(DAMPED)[::2], trig=True)
+    assert shape_forms(*_data(LAWS["a threshold"])[::2])
+
+
+def test_the_stage_may_run_out_of_work_once_its_sums_are_joined(monkeypatch):
+    works, joins, work, joined = [], [], shapes._Work, shapes._joined
+    monkeypatch.setattr(shapes, "_Work", lambda *a: works.append(work(*a)) or works[-1])
+
+    def join_and_stop(*a):
+        works[-1].most = 0
+        joins.append(joined(*a)[:1])
+        return joins[-1]
+    monkeypatch.setattr(shapes, "_joined", join_and_stop)
+    assert shape_forms(*_data(DAMPED)[::2], trig=True) and joins
 
 
 def test_no_form_on_noise_nor_on_data_noisier_than_the_seeds_accept():
@@ -61,7 +96,7 @@ def test_no_form_on_noise_nor_on_data_noisier_than_the_seeds_accept():
     assert shape_forms(X, clean + np.std(clean) * rng.standard_normal(len(X))) == []
 
 
-@pytest.mark.parametrize("name", sorted(list(PHI) + list(RELU)))
+@pytest.mark.parametrize("name", sorted(list(PHI) + list(RELU) + list(TRIG)))
 def test_the_tree_of_a_shape_gives_the_shape(name):
     X = np.random.default_rng(1).uniform(0.4, 2.0, (80, 3))
     L = np.log(X)
@@ -73,7 +108,7 @@ def test_the_tree_of_a_shape_gives_the_shape(name):
     form.lin = np.array([1.0, 0.0])
     tree = _form_tree(form, ["X[0]", "X[1]", "X[2]"], [False] * 3, mean, OPS_B, OPS_U)
     got = np.asarray(evaluate_vector(tree, X), dtype=float)
-    r = got / target if name not in RELU else (got + 1e-300)[target > 1e-6] / target[target > 1e-6]
+    r = got[np.abs(target) > 1e-6] / target[np.abs(target) > 1e-6]
     assert np.ptp(r) < 1e-6 * abs(np.mean(r)), name
     if name in _NEEDS:                                          # without the operator, no tree
         assert _form_tree(form, ["X[0]", "X[1]", "X[2]"], [False] * 3, mean, OPS_B, OPS_U - {_NEEDS[name]}) is None
@@ -108,10 +143,50 @@ def test_the_stage_waits_for_the_exact_seeds_and_stays_off_under_units(monkeypat
     import gp_elite.search as search
     calls = []
     real = search._make_shape_seeds
-    monkeypatch.setattr(search, "_make_shape_seeds", lambda *a: calls.append(real(*a)) or calls[-1])
+    monkeypatch.setattr(search, "_make_shape_seeds", lambda *a, **k: calls.append(real(*a, **k)) or calls[-1])
     X, _clean, y = _data(lambda a, b, c, d: a * b / (1.0 + c / d), noise=0.0)
     _fit(X, y)                                                  # an exact binomial seed is placed
     assert calls == []
     X, _clean, y = _data(LAWS["a threshold"])
     _fit(X, y, units=["m", "s", "kg", "K"], target_units="m*s")
     assert calls == [[]]
+
+
+def test_nothing_is_placed_beside_a_seed_that_is_already_the_law(monkeypatch):
+    """Under noise a look-alike shorter than the law would win the final choice
+    (II.11.27, I.18.12 and III.15.12 were lost to the first version)."""
+    import gp_elite.search as search
+    placed = []
+    real = search._make_shape_seeds
+    monkeypatch.setattr(search, "_make_shape_seeds", lambda *a, **k: placed.append((k["rivals"], real(*a, **k))) or placed[-1][1])
+    X, _clean, y = _data(lambda a, b, c, d: a * b * c / (1.0 - 0.012 * a * c))
+    _fit(X, y)
+    rivals, shapes = placed[-1]
+    assert rivals and shapes == []
+    monkeypatch.setattr(search, "_make_shape_seeds", lambda *a, **k: placed.append(real(*a, rivals=())) or placed[-1])
+    _fit(X, y)
+    assert placed[-1]                                           # without the rivals, forms are placed
+
+
+def test_an_exact_power_law_does_not_start_the_stage(monkeypatch):
+    import gp_elite.shape_seeds as shape_seeds
+    monkeypatch.setattr(shape_seeds, "shape_forms", lambda *a, **k: pytest.fail("the stage ran"))
+    X, clean, _y = _data(lambda a, b, c, d: 3.0 * a * b ** 2 / c, noise=0.0)
+    r = _fit(X, clean)
+    assert np.max(np.abs(r.predict(X) - clean)) < 1e-6 * np.max(np.abs(clean))
+
+
+def test_the_engine_returns_a_three_term_interference_with_the_trig_pool():
+    X, clean, y = _data(WAVES["an interference of three terms"], n=200)
+    r = _fit(X, y, operators="trig")
+    assert float(np.mean((r.predict(X) - clean) ** 2) / np.var(clean)) < 1e-4
+
+
+def test_the_constants_come_from_every_row_of_a_large_table(monkeypatch):
+    import gp_elite.shape_seeds as shape_seeds
+    seen = []
+    monkeypatch.setattr(shape_seeds, "_form_tree", lambda form, *a: seen.append(form) or _form_tree(form, *a))
+    X, clean, y = _data(LAWS["a hard ceiling"], n=6000)
+    _fit(X, y)
+    assert seen and all(np.isfinite(f.sse) for f in seen)
+    assert min(f.sse for f in seen) > 0.5 * np.sum((y - clean) ** 2)      # the residual of the training rows, not of 400

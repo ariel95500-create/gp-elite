@@ -24,7 +24,7 @@ vérifie ces règles.
 
 | module | ce qu'il contient | lignes |
 |---|---|---|
-| `state` | l'état partagé : les noms qui changent pendant un ajustement | 75 |
+| `state` | l'état partagé : les noms qui changent pendant un ajustement | 76 |
 | `numeric` | les opérateurs protégés, scalaires et vectoriels : les formes sûres des opérations qu'utilisent les formules | 242 |
 | `config` | la trace d'un ajustement (`TRACE`), `Config`, les réserves d'opérateurs, les configurations de la console | 621 |
 | `tree` | l'arbre d'une formule : `Node`, ses empreintes, son texte et sa forme sympy, sa taille, sa profondeur, sa complexité et ses constantes | 475 |
@@ -37,14 +37,14 @@ vérifie ces règles.
 | `memory` | la bibliothèque de fragments, les points sondes et les signatures sémantiques, le co-graphe, la mémoire de séquences, `warm_transfer` | 1 387 |
 | `final_choice` | l'arrêt anticipé, la patience, la validation, les finalistes et leur polissage, le domaine proche, la règle d'un écart-type, les petites tables | 1 004 |
 | `seeds` | les graines placées avant la première génération : motifs, lois de puissance, formes binomiales, élémentaires et tolérantes au bruit, et depuis la 1.6 le classement des colonnes que leurs chercheurs essaient | 1 715 |
-| `shapes` | (essai) des formes à exposants réels ajustées directement : puissances, une ou deux formes, seuils, sommes ; NumPy, et une loi de probabilité de SciPy | 651 |
-| `shape_seeds` | (essai) ces formes écrites en arbres et placées comme graines ; l'interrupteur est `state._SHAPE_SEEDS` | 173 |
+| `shapes` | (essai) des formes à exposants réels ajustées directement : puissances, une ou deux formes, seuils, sommes, et le sinus et le cosinus quand la réserve les contient ; NumPy, et une loi de probabilité de SciPy | 970 |
+| `shape_seeds` | (essai) ces formes écrites en arbres et placées comme graines quand elles font mieux que les graines déjà là ; l'interrupteur est `state._SHAPE_SEEDS` | 232 |
 | `islands` | `Island`, la migration, une génération d'une île (`evolve_island`), la remise à zéro des îles exploratrices | 778 |
 | `parallel` | les îles en parallèle : les processus, leurs réserves, la garde du module principal | 420 |
-| `search` | la séparation de la validation, le candidat linéaire, et `evolve`, qui mène un ajustement des graines au choix final | 930 |
+| `search` | la séparation de la validation, le candidat linéaire, et `evolve`, qui mène un ajustement des graines au choix final | 945 |
 | `data` | les mises à l'échelle, le chargement des fichiers CSV et leurs dépendances facultatives, les problèmes de la console | 581 |
 | `console` | le résultat affiché, le rapport des leurres, le graphique, `run`, le banc d'essai et le menu interactif | 1 448 |
-| `core` | la porte : tous les noms qu'avait `gp_elite.core` dans la 1.4.0 (plus bas) | 856 |
+| `core` | la porte : tous les noms qu'avait `gp_elite.core` dans la 1.4.0 (plus bas) | 858 |
 
 Autour du moteur se trouvent les modules que la 1.4.0 avait déjà, que le
 découpage de la 1.5 n'a pas changés : `api` (`symbolic_regression`, le point
@@ -59,10 +59,10 @@ appelle `evolve`, qui place les graines, fait tourner les générations des île
 
 ## L'état partagé
 
-62 noms tiennent des données qui peuvent changer une fois le moteur importé :
+63 noms tiennent des données qui peuvent changer une fois le moteur importé :
 53 changent pendant un ajustement (les lignes de validation, les mémoires cache,
 la perte personnalisée, les réserves d'opérateurs du mode CSV, les mémoires de
-la recherche...), et 9 sont des interrupteurs des graines et du choix final que
+la recherche...), et 10 sont des interrupteurs des graines et du choix final que
 seuls les tests modifient. Ils vivent dans `gp_elite/state.py`, et chaque
 fonction les lit et les modifie là, au moment où elle s'exécute :
 

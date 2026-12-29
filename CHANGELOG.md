@@ -4,9 +4,22 @@
 
 A stage that fits closed forms with real exponents and places them as seeds,
 when no exact seed was found (`gp_elite/shapes.py`, `gp_elite/shape_seeds.py`).
-It is a trial: its plan, its criteria and its measurements are in
+It is a trial: its plans, its criteria and its measurements are in
 `benchmarks/results_shapes/`. Off under `units=` and below 30 rows;
 `gp_elite.state._SHAPE_SEEDS = False` turns it off everywhere.
+
+Second version (`PLAN2.md`, `RESULTS2.md`):
+
+- its forms are placed only when the best of them beats the seeds already
+  there by more than the noise explains, their constants fitted too. Under
+  noise the first version could place a look-alike beside the law, and the
+  final choice prefers the shorter of two formulas that fit as well;
+- it does not run after an exact power law;
+- with a pool that has them (`trig`, `full`), it knows the sine, the cosine
+  and 1 − cos: a scan finds the frequency, then the other terms are added one
+  at a time, or an amplitude, a damping and a smooth part are told apart;
+- it stops after a fixed amount of work, whatever the machine, and only a
+  `time_limit` can cut it earlier.
 
 ## 1.6.0 — "Sieve"
 
