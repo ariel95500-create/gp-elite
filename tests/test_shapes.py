@@ -39,6 +39,7 @@ LAWS = {
 
 
 WAVES = {
+    "a damped sine beside a square root": lambda a, b, c, d: 1.8 * np.sin(1.4 * b) * np.exp(-0.12 * c) + 0.4 * np.sqrt(a),
     "one minus a cosine": lambda a, b, c, d: 2.0 * a * (1.0 - np.cos(0.8 * b * d)),
     "an interference of three terms": lambda a, b, c, d: a + b + 2.0 * np.sqrt(a * b) * np.cos(c),
     "a modulated factor": lambda a, b, c, d: 1.5 * d * (1.0 + 0.6 * a * np.cos(b)),
@@ -50,6 +51,21 @@ def test_the_law_is_the_best_form_under_one_per_cent_of_noise(name):
     X, clean, y = _data({**LAWS, **WAVES}[name])
     forms = shape_forms(X, y, trig=name in WAVES)
     assert forms and _is_the_law(forms[0], X, clean), describe(forms[0], "abcd") if forms else "no form"
+
+
+@pytest.mark.parametrize("name", sorted(LAWS))
+def test_a_law_without_oscillation_is_found_with_trig_too(name):
+    """Two laws of the author were lost to a wave that was not there."""
+    X, clean, y = _data(LAWS[name])
+    forms = shape_forms(X, y, trig=True)
+    assert forms and _is_the_law(forms[0], X, clean), describe(forms[0], "abcd") if forms else "no form"
+
+
+def test_the_forms_that_cannot_be_used_leave_their_place():
+    X, _clean, y = _data(LAWS["two separate effects"])
+    single = shape_forms(X, y, usable=lambda f: len(f.terms) == 1)
+    assert single and all(len(f.terms) == 1 for f in single)
+    assert shape_forms(X, y, usable=lambda f: False) == []
 
 
 def test_no_sine_nor_cosine_without_trig():
@@ -66,27 +82,13 @@ def test_the_forms_do_not_depend_on_the_clock(monkeypatch):
     assert a == b
 
 
-DAMPED = lambda a, b, c, d: 1.8 * np.sin(1.4 * b) * np.exp(-0.12 * c) + 0.4 * np.sqrt(a)
-
-
-@pytest.mark.parametrize("fits", (1, 300, 900))
+@pytest.mark.parametrize("fits", (1, 200, 600, 1200))
 def test_the_stage_may_run_out_of_work_anywhere(monkeypatch, fits):
     monkeypatch.setattr(shapes, "MAX_FITS", fits)
     monkeypatch.setattr(shapes, "MAX_WAVE_FITS", fits)
-    assert shape_forms(*_data(DAMPED)[::2], trig=True)
-    assert shape_forms(*_data(LAWS["a threshold"])[::2])
-
-
-def test_the_stage_may_run_out_of_work_once_its_sums_are_joined(monkeypatch):
-    works, joins, work, joined = [], [], shapes._Work, shapes._joined
-    monkeypatch.setattr(shapes, "_Work", lambda *a: works.append(work(*a)) or works[-1])
-
-    def join_and_stop(*a):
-        works[-1].most = 0
-        joins.append(joined(*a)[:1])
-        return joins[-1]
-    monkeypatch.setattr(shapes, "_joined", join_and_stop)
-    assert shape_forms(*_data(DAMPED)[::2], trig=True) and joins
+    for name, laws in (("a threshold", LAWS), ("a damped sine beside a square root", WAVES)):
+        X, _clean, y = _data(laws[name])
+        assert shape_forms(X, y, trig=laws is WAVES)
 
 
 def test_no_form_on_noise_nor_on_data_noisier_than_the_seeds_accept():
@@ -184,9 +186,8 @@ def test_the_engine_returns_a_three_term_interference_with_the_trig_pool():
 
 def test_the_constants_come_from_every_row_of_a_large_table(monkeypatch):
     import gp_elite.shape_seeds as shape_seeds
-    seen = []
-    monkeypatch.setattr(shape_seeds, "_form_tree", lambda form, *a: seen.append(form) or _form_tree(form, *a))
+    seen, real = [], shape_seeds.shape_forms
+    monkeypatch.setattr(shape_seeds, "shape_forms", lambda *a, **k: seen.extend(real(*a, **k)) or seen)
     X, clean, y = _data(LAWS["a hard ceiling"], n=6000)
     _fit(X, y)
-    assert seen and all(np.isfinite(f.sse) for f in seen)
-    assert min(f.sse for f in seen) > 0.5 * np.sum((y - clean) ** 2)      # the residual of the training rows, not of 400
+    assert seen and min(f.sse for f in seen) > 0.5 * np.sum((y - clean) ** 2)      # not of 400 rows

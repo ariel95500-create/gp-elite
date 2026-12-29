@@ -36,7 +36,7 @@ package outside the engine (`dim_search`, `dimensions` and `formula`, and
 | `memory` | the fragment library, the probe set and semantic signatures, the co-graph, the sequence memory, `warm_transfer` | 1,387 |
 | `final_choice` | early stop, patience, the hold-out, the finalists and their polish, the near domain, the rule of one standard error, the small tables | 1,004 |
 | `seeds` | the seeds placed before the first generation: motifs, power laws, binomial, elementary and noise-tolerant forms, and since 1.6 the ranking of the columns their finders try | 1,715 |
-| `shapes` | (trial) closed forms with real exponents fitted directly: powers, one or two shapes, thresholds, sums, and the sine and cosine when the pool has them; NumPy, and one distribution of SciPy | 970 |
+| `shapes` | (trial) closed forms with real exponents fitted directly: powers, one or two shapes, thresholds, sums, and the sine and cosine when the pool has them; NumPy, and one distribution of SciPy | 964 |
 | `shape_seeds` | (trial) these forms written as trees and placed as seeds when they beat the seeds already there; the switch is `state._SHAPE_SEEDS` | 232 |
 | `islands` | `Island`, migration, one generation of an island (`evolve_island`), the reset of the explorer islands | 778 |
 | `parallel` | the islands in parallel: the workers, the pools of processes, the guard of the main module | 420 |

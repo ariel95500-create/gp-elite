@@ -1,12 +1,14 @@
 """Laws drawn at random, never read before the engine they judge was final
-(benchmarks/results_shapes/PLAN.md and PLAN2.md).
+(benchmarks/results_shapes/PLAN.md, PLAN2.md and PLAN3.md).
 
   LH20, LH20b  twenty laws each. Powers of the columns times one or two
                functions of a monomial (1 + u, 1/(1 + u), exp(-u),
                1 - exp(-u), log(1 + u), tanh(u), sqrt(1 + u)), or the sum of
                two monomials; half-integer exponents from -2 to 2.
-  LT12         twelve laws with a sine or a cosine over 0.8 to 3 turns, alone,
-               as 1 - cos, damped, or beside a monomial (pool "trig").
+  LH20c        twenty more, fitted with the pool "full": laws without any
+               oscillation, where a sine and a cosine are allowed.
+  LT12, LT12b  twelve laws each with a sine or a cosine over 0.8 to 3 turns,
+               alone, as 1 - cos, damped, or beside a monomial (pool "trig").
   LU12         twelve laws with a function the shape seeds do not know: an
                arctangent, u/(1 + u^2), (1 + u)^-1.5, a bump, a logistic step,
                |x - c|, a power whose exponent is a column, log(x + r*z).
@@ -35,7 +37,8 @@ import sys
 import numpy as np
 
 SETS = {"LH20": (20261229, 20, "physical"), "LH20b": (20261230, 20, "physical"),
-        "LT12": (20261231, 12, "trig"), "LU12": (20270101, 12, "physical")}
+        "LT12": (20261231, 12, "trig"), "LU12": (20270101, 12, "physical"),
+        "LT12b": (20270102, 12, "trig"), "LH20c": (20270103, 20, "full")}
 NOISE = 0.01
 POWERS = [-2, -1.5, -1, -.5, .5, 1, 1.5, 2]
 SHAPES = ["(1+{k}*{m})", "(1/(1+{k}*{m}))", "exp(-{k}*{m})", "(1-exp(-{k}*{m}))",
@@ -69,7 +72,7 @@ def laws(name="LH20"):
         def beside(e, share):                                  # e + r * a monomial of the column c
             q = mono([c])
             return "%s+%s*%s" % (e, num(share * np.std(value(e, X)) / np.std(value(q, X))), q)
-        if name == "LT12":
+        if name.startswith("LT12"):
             m = mono([b])
             k = num(2 * np.pi * rng.uniform(.8, 3) / np.ptp(value(m, X)))
             u, C = rng.random(), num(10 ** rng.uniform(-1, 1.5))
@@ -165,6 +168,7 @@ def main():
     r.add_argument("--python", action="append", required=True)
     r.add_argument("--out", action="append", required=True)
     r.add_argument("--set", default="LH20", choices=sorted(SETS))
+    r.add_argument("--only", default=None, help="numbers of the laws to run, 0,3,5")
     s = sub.add_parser("summary")
     s.add_argument("--set", default="LH20", choices=sorted(SETS))
     s.add_argument("paths", nargs="+")
@@ -174,7 +178,7 @@ def main():
         env = dict(os.environ, PYTHONHASHSEED="0", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
         done = [{json.loads(l)["i"] for l in open(o, encoding="utf-8") if l.strip()} if os.path.exists(o) else set()
                 for o in a.out]                                # a run that was stopped goes on
-        for i in range(SETS[a.set][1]):
+        for i in [int(v) for v in a.only.split(",")] if a.only else range(SETS[a.set][1]):
             ps = [(subprocess.Popen([py, "-c", ONE % here, str(i), a.set], env=env, cwd="/", stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, text=True), out)
                   for py, out, d in zip(a.python, a.out, done) if i not in d]

@@ -202,26 +202,26 @@ def _make_shape_seeds(xs, ys, cfg, rivals=()) -> list:
         return []
     rows = np.unique(np.linspace(0, len(y) - 1, min(len(y), _MAX_ROWS)).astype(int))
     Xr, yr = X[rows][:, cols], y[rows]
+    mean, neg = np.log(np.abs(Xr)).mean(axis=0), [bool(X[0, j] < 0) for j in cols]
+    write = lambda f: _form_tree(f, [terms[j] for j in cols], neg, mean, bops, uops)
     try:
         with np.errstate(all="ignore"):
-            forms = shape_forms(Xr, yr, trig={"sin", "cos"} <= uops,
+            forms = shape_forms(Xr, yr, trig={"sin", "cos"} <= uops, usable=lambda f: write(f) is not None,
                                 deadline=None if end is None else t0 + _TIME_SHARE * max(end - t0, 0.0))
-            mean = np.log(np.abs(Xr)).mean(axis=0)
             if len(rows) < len(y):                             # their constants, on every row
                 L = np.log(np.abs(X[:, cols])) - mean
                 forms = [f.fit(L, y) for f in forms]
     except Exception:                                          # a trial must not stop a fit
         forms = []
-    neg = [bool(X[0, j] < 0) for j in cols]
     scored, seen = [], set()
     for f in forms:
-        t = _form_tree(f, [terms[j] for j in cols], neg, mean, bops, uops)
+        t = write(f)
         if t is None or not _seed_rel_error(t, X, y) <= _TOLERANT_REL:
             continue
         h = t.canonical_hash()
         if h not in seen:
             seen.add(h)
-            scored.append((_score(t, X, y), len(scored), t))
+            scored.append((_score(t, X, y) + f.owed, len(scored), t))
     scored.sort(key=lambda r: r[:2])
     out = []
     if scored and scored[0][0] < beat - _MARGIN:
