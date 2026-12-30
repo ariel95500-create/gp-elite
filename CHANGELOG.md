@@ -23,7 +23,8 @@ where even the best formula leaves more than a tenth of the variance:
   kept for the final choice;
 - the final choice still prefers the shortest formula within one standard error
   of the best, unless all the rows are firmly against it (BIC): on 511 giant
-  planets it returned a straight line in the place of a law. The formulas are
+  planets it returned a straight line in the place of a formula that predicts
+  better (checked in `benchmarks/results_shapes/planets/`). The formulas are
   longer;
 - a formula that runs far away from the data when one column of a row is taken
   from another row is set aside.

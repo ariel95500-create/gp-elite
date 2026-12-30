@@ -1,0 +1,284 @@
+What check.py prints, part by part, then first_pass.py (30 December 2026).
+
+== star
+power of the mass (S), of the temperature (H) of the star in the swelling; gain in 2 ln(likelihood)
+radius Gaia, star archive
+  S, all                                 n=635  e -0.062 [-0.087 ; -0.041]  s 0.372 [0.117 ; 0.658]  gain 8.6
+  H, all                                 n=635  e -0.048 [-0.073 ; -0.027]  s 1.845 [1.128 ; 2.927]  gain 39.6
+  S, found from space                    n=309  e -0.046 [-0.083 ; -0.013]  s 0.459 [-0.833 ; 1.105]  gain 2.4
+  H, found from space                    n=309  e -0.025 [-0.057 ; -0.001]  s 3.243 [2.166 ; 4.580]  gain 35.9
+radius archive, star Gaia
+  S, all                                 n=635  e -0.079 [-0.104 ; -0.057]  s 0.733 [0.360 ; 1.064]  gain 17.2
+  H, all                                 n=635  e -0.058 [-0.083 ; -0.035]  s 2.026 [1.520 ; 2.966]  gain 57.4
+  S, found from space                    n=309  e -0.065 [-0.103 ; -0.026]  s 0.507 [-0.493 ; 1.339]  gain 2.0
+  H, found from space                    n=309  e -0.042 [-0.080 ; -0.008]  s 3.412 [2.379 ; 5.811]  gain 29.0
+all Gaia
+  S, all                                 n=635  e -0.062 [-0.086 ; -0.041]  s 0.458 [0.058 ; 0.923]  gain 7.1
+  H, all                                 n=635  e -0.046 [-0.073 ; -0.024]  s 1.703 [0.921 ; 2.740]  gain 29.2
+  S, found from space                    n=309  e -0.041 [-0.080 ; -0.010]  s 0.285 [-1.012 ; 0.903]  gain 0.9
+  H, found from space                    n=309  e -0.024 [-0.058 ; 0.007]  s 2.857 [1.905 ; 4.760]  gain 26.7
+all archive
+  S, all                                 n=635  e -0.082 [-0.108 ; -0.061]  s 0.938 [0.678 ; 1.158]  gain 57.6
+  H, all                                 n=635  e -0.062 [-0.088 ; -0.040]  s 1.977 [1.489 ; 2.859]  gain 55.7
+  S, found from space                    n=309  e -0.075 [-0.114 ; -0.033]  s 0.936 [0.017 ; 1.607]  gain 8.7
+  H, found from space                    n=309  e -0.047 [-0.085 ; -0.012]  s 3.106 [1.918 ; 4.846]  gain 27.0
+
+== temperature
+s: power of the temperature of the star in the swelling; u: of another quantity; k: on the whole radius
+radius Gaia, star archive
+  reference                              n=635  e -0.048 [-0.073 ; -0.027]  s 1.845 [1.128 ; 2.927]  gain 39.6
+  found from space                       n=309  e -0.025 [-0.057 ; -0.001]  s 3.243 [2.166 ; 4.580]  gain 35.9
+  swelling: exp(-c/T^3)                  n=635  e -0.049 [-0.073 ; -0.028]  s 2.002 [1.467 ; 3.115]  gain 53.9
+  swelling: 1-exp(-T^5/c)                n=635  e -0.048 [-0.073 ; -0.029]  s 2.092 [1.537 ; 3.018]  gain 50.5
+  swelling: free                         n=635  e -0.047 [-0.072 ; -0.028]  s 2.284 [1.540 ; 3.346]  gain 52.9
+  star's radii wrong with temperature    n=635  e -0.053 [-0.075 ; -0.035]  k -0.207 [-0.291 ; -0.131]  s 2.502 [1.776 ; 3.531]  gain 67.0
+  with the orbital period                n=635  e -0.048 [-0.074 ; -0.028]  u 0.008 [-0.148 ; 0.114]  s 1.828 [1.088 ; 2.960]  gain 32.0
+  with the mass of the star              n=635  e -0.047 [-0.071 ; -0.026]  u -0.139 [-0.462 ; 0.117]  s 1.997 [1.259 ; 3.143]  gain 29.8
+  with the age, not planned              n=598  e -0.060 [-0.083 ; -0.037]  u -0.107 [-0.173 ; -0.022]  s 1.113 [0.366 ; 2.408]  gain 10.2
+  with the radius of the star, not planned n=635  e -0.047 [-0.073 ; -0.027]  u -0.100 [-0.326 ; 0.066]  s 1.893 [1.185 ; 2.983]  gain 40.4
+  found by 2018                          n=340  e -0.064 [-0.095 ; -0.035]  s 1.557 [0.614 ; 2.450]  gain 17.6
+  found since 2019                       n=295  e -0.043 [-0.080 ; -0.016]  s 2.001 [1.253 ; 3.789]  gain 25.2
+  stars well measured, not planned       n=585  e -0.050 [-0.070 ; -0.031]  s 1.889 [1.195 ; 3.075]  gain 38.6
+  one Jupiter mass at 1750 K: R 1.32 [1.28 ; 1.35] around a star of 5200 K, 1.46 [1.43 ; 1.49] around one of 6500 K
+  the planets of 0.6 to 1.8 Jupiter masses between 1600 and 1900 K, median R: 1.27 around the 13 stars under 5700 K, 1.43 around the 23 stars over 6300 K
+  slope of ln R along ln H, at equal temperature, mass and metals (not planned)
+    0.0 to 1.0 thousand kelvins  n=141  -0.23 [-0.31 ; -0.14]
+    1.0 to 1.3 thousand kelvins  n=104  -0.01 [-0.18 ; +0.24]
+    1.3 to 1.6 thousand kelvins  n=155  +0.29 [+0.06 ; +0.52]
+    1.6 to 2.0 thousand kelvins  n=179  +0.70 [+0.38 ; +0.99]
+    2.0 to 9.0 thousand kelvins  n=56  +0.51 [+0.13 ; +0.78]
+  fitted on the 340 found by 2018, judged on the 295 found since
+    nothing of the star  root mean square 0.0509  median error 6.0 %  gain 0.0
+    its mass             root mean square 0.0506  median error 6.0 %  gain 7.3
+    its temperature      root mean square 0.0497  median error 6.1 %  gain 14.5
+    its temperature against nothing [-0.0026 ; +0.0004]
+radius archive, star Gaia
+  reference                              n=635  e -0.058 [-0.083 ; -0.035]  s 2.026 [1.520 ; 2.966]  gain 57.4
+  found from space                       n=309  e -0.042 [-0.080 ; -0.008]  s 3.412 [2.379 ; 5.811]  gain 29.0
+  swelling: exp(-c/T^3)                  n=635  e -0.059 [-0.083 ; -0.036]  s 1.979 [1.570 ; 2.955]  gain 59.1
+  swelling: 1-exp(-T^5/c)                n=635  e -0.057 [-0.081 ; -0.034]  s 2.240 [1.783 ; 3.160]  gain 66.4
+  swelling: free                         n=635  e -0.056 [-0.082 ; -0.033]  s 2.396 [1.716 ; 3.437]  gain 65.1
+  star's radii wrong with temperature    n=635  e -0.059 [-0.083 ; -0.036]  k -0.032 [-0.113 ; 0.048]  s 2.102 [1.578 ; 3.096]  gain 52.0
+  with the orbital period                n=635  e -0.058 [-0.082 ; -0.033]  u -0.076 [-0.264 ; 0.032]  s 2.174 [1.660 ; 3.429]  gain 57.6
+  with the mass of the star              n=635  e -0.055 [-0.080 ; -0.030]  u -0.231 [-0.780 ; 0.234]  s 2.326 [1.561 ; 3.787]  gain 41.3
+  with the age, not planned              n=635  e -0.059 [-0.083 ; -0.038]  u -0.103 [-0.252 ; 0.069]  s 1.497 [0.643 ; 2.571]  gain 13.5
+  with the radius of the star, not planned n=635  e -0.057 [-0.082 ; -0.032]  u -0.056 [-0.339 ; 0.100]  s 2.068 [1.557 ; 3.216]  gain 57.8
+  found by 2018                          n=340  e -0.066 [-0.097 ; -0.035]  s 1.751 [1.093 ; 2.588]  gain 29.5
+  found since 2019                       n=295  e -0.061 [-0.102 ; -0.029]  s 2.205 [1.283 ; 4.044]  gain 21.8
+  stars well measured, not planned       n=585  e -0.055 [-0.079 ; -0.031]  s 1.894 [1.337 ; 2.857]  gain 46.1
+  one Jupiter mass at 1750 K: R 1.31 [1.27 ; 1.34] around a star of 5200 K, 1.48 [1.45 ; 1.51] around one of 6500 K
+  the planets of 0.6 to 1.8 Jupiter masses between 1600 and 1900 K, median R: 1.23 around the 4 stars under 5700 K, 1.49 around the 25 stars over 6300 K
+  slope of ln R along ln H, at equal temperature, mass and metals (not planned)
+    0.0 to 1.0 thousand kelvins  n=142  -0.03 [-0.11 ; +0.06]
+    1.0 to 1.3 thousand kelvins  n=108  +0.06 [-0.18 ; +0.33]
+    1.3 to 1.6 thousand kelvins  n=168  +0.21 [-0.05 ; +0.45]
+    1.6 to 2.0 thousand kelvins  n=161  +1.07 [+0.81 ; +1.36]
+    2.0 to 9.0 thousand kelvins  n=56  +0.54 [+0.26 ; +0.74]
+  fitted on the 340 found by 2018, judged on the 295 found since
+    nothing of the star  root mean square 0.0534  median error 6.2 %  gain 0.0
+    its mass             root mean square 0.0522  median error 6.3 %  gain 19.6
+    its temperature      root mean square 0.0522  median error 6.2 %  gain 23.6
+    its temperature against nothing [-0.0027 ; +0.0003]
+planets of 0.1 to 0.36 Jupiter masses
+  radius Gaia, star archive: by simulation, 1.8 would come out at 1.6 +- 2.6
+  measured                               n=147  e -0.117 [-0.237 ; 0.047]  s 4.714 [-1.131 ; 8.000]  gain 3.0
+  radius archive, star Gaia: by simulation, 1.8 would come out at 1.7 +- 2.1
+  measured                               n=147  e -0.117 [-0.238 ; 0.043]  s 2.659 [-1.719 ; 7.916]  gain 1.4
+
+== light
+  radius Gaia, star archive all              a power of the temperature 39.6; the light under 300 nm 50.2, 350 nm 54.5, 400 nm 54.8, 500 nm 49.2, 700 nm 32.3, 1000 nm 17.9, 2000 nm 3.9
+  radius Gaia, star archive found from space a power of the temperature 35.9; the light under 300 nm 23.9, 350 nm 26.0, 400 nm 26.3, 500 nm 23.5, 700 nm 15.5, 1000 nm 8.2, 2000 nm 1.7
+  radius archive, star Gaia all              a power of the temperature 57.4; the light under 300 nm 52.5, 350 nm 54.0, 400 nm 52.8, 500 nm 46.4, 700 nm 27.5, 1000 nm 15.3, 2000 nm 3.5
+  radius archive, star Gaia found from space a power of the temperature 29.0; the light under 300 nm 16.7, 350 nm 17.4, 400 nm 17.4, 500 nm 15.6, 700 nm 10.7, 1000 nm 5.9, 2000 nm 1.3
+  all Gaia                  all              a power of the temperature 29.2; the light under 300 nm 44.4, 350 nm 47.2, 400 nm 46.8, 500 nm 39.8, 700 nm 27.2, 1000 nm 15.0, 2000 nm 3.3
+  all Gaia                  found from space a power of the temperature 26.7; the light under 300 nm 24.8, 350 nm 25.2, 400 nm 24.3, 500 nm 20.7, 700 nm 13.2, 1000 nm 6.9, 2000 nm 1.4
+  all archive               all              a power of the temperature 55.7; the light under 300 nm 44.5, 350 nm 48.4, 400 nm 49.1, 500 nm 45.4, 700 nm 32.4, 1000 nm 15.7, 2000 nm 3.6
+  all archive               found from space a power of the temperature 27.0; the light under 300 nm 11.0, 350 nm 13.4, 400 nm 14.6, 500 nm 14.6, 700 nm 10.9, 1000 nm 6.2, 2000 nm 1.4
+
+== metals
+e: the same change of every radius; d: delay of the swelling, both in dex by dex of [Fe/H]
+635 planets, values of Gaia; what they can tell, by simulation
+  the same decrease everywhere   d comes out at -0.000 +- 0.030, seen in 4 % of the draws
+  a delay alone, 0.09            d comes out at 0.091 +- 0.028, seen in 91 % of the draws
+gain in 2 ln(likelihood) over a model without the metals
+  the same decrease everywhere        27.8  e -0.057
+  a delay                             27.1  d 0.096
+  a smaller swelling                  22.3  u -0.268
+  everywhere and a delay              30.5  e -0.033  d 0.050
+  everywhere and a smaller swelling   29.1  e -0.043  u -0.099
+the test, both free, and its checks
+  the test                               n=635  e -0.033 [-0.072 ; 0.007]  d 0.050 [-0.018 ; 0.131]  gain 2.8
+  swelling: exp(-c/T^3)                  n=635  e -0.025 [-0.071 ; 0.022]  d 0.065 [-0.016 ; 0.164]  gain 4.4
+  swelling: 1-exp(-T^5/c)                n=635  e -0.035 [-0.073 ; 0.006]  d 0.050 [-0.009 ; 0.125]  gain 3.5
+  metals of SWEET-Cat only               n=278  e -0.052 [-0.108 ; -0.011]  d 0.003 [-0.078 ; 0.085]  gain 0.0
+  values of the archive only             n=649  e -0.040 [-0.075 ; -0.001]  d 0.042 [-0.024 ; 0.122]  gain 1.9
+  found from space                       n=309  e 0.012 [-0.049 ; 0.079]  d 0.142 [0.005 ; 0.312]  gain 6.2
+  found from the ground                  n=304  e -0.058 [-0.098 ; -0.018]  d 0.020 [-0.053 ; 0.086]  gain 0.3
+  below 2200 K                           n=612  e -0.032 [-0.074 ; 0.014]  d 0.060 [-0.015 ; 0.161]  gain 3.5
+  below 4 Jupiter masses                 n=580  e -0.025 [-0.069 ; 0.015]  d 0.058 [-0.026 ; 0.144]  gain 3.3
+  with the mass of the star              n=635  e -0.030 [-0.072 ; 0.012]  s 0.564 [0.198 ; 0.951]  d 0.071 [-0.007 ; 0.170]  gain 4.3
+the repeat, on planets of 0.1 to 0.36 Jupiter masses
+  by simulation, a delay of 0.09 would come out at 0.05 +- 0.18
+  Saturns                                n=147  e -0.176 [-0.386 ; 0.047]  d 0.016 [-0.524 ; 0.622]  gain 0.0
+  the two together: d 0.050 [-0.025 ; 0.124]
+with the temperature of the star in the swelling, and the loss of the ground (not planned)
+  radius Gaia, star archive              n=635  e -0.036 [-0.076 ; 0.003]  s 1.801 [1.075 ; 2.876]  d 0.029 [-0.045 ; 0.116]  gain 0.7
+  radius archive, star Gaia              n=635  e -0.038 [-0.081 ; 0.018]  s 2.022 [1.536 ; 2.955]  d 0.051 [-0.031 ; 0.166]  gain 1.4
+  all Gaia                               n=635  e -0.037 [-0.076 ; 0.002]  s 1.619 [0.863 ; 2.717]  d 0.027 [-0.053 ; 0.121]  gain 0.6
+slope of ln R along [Fe/H], at equal temperature and mass, below and above 1000 K (not planned)
+  radius Gaia            cold n=141 -0.03 [-0.14 ; +0.09]  hot n=494 -0.15 [-0.22 ; -0.09]  gap [-0.25 ; +0.01]
+  radius archive         cold n=142 -0.09 [-0.19 ; +0.01]  hot n=493 -0.20 [-0.27 ; -0.13]  gap [-0.23 ; +0.02]
+  Saturns, radius Gaia   cold n=66 -0.38 [-0.82 ; +0.14]  hot n=81 -0.15 [-0.94 ; +0.13]  gap [-0.72 ; +0.73]
+how many planets of this quality it would take, by simulation
+    635 planets, a delay of 0.05 and a decrease  +- 0.027, seen in 42 % of the draws
+    635 planets, a delay alone, 0.09             +- 0.035, seen in 72 % of the draws
+   1270 planets, a delay of 0.05 and a decrease  +- 0.022, seen in 60 % of the draws
+   1270 planets, a delay alone, 0.09             +- 0.021, seen in 99 % of the draws
+   2540 planets, a delay of 0.05 and a decrease  +- 0.015, seen in 92 % of the draws
+   2540 planets, a delay alone, 0.09             +- 0.014, seen in 100 % of the draws
+   3810 planets, a delay of 0.05 and a decrease  +- 0.012, seen in 100 % of the draws
+   3810 planets, a delay alone, 0.09             +- 0.012, seen in 100 % of the draws
+
+== relations
+values of Gaia, without the stars badly measured; constants a, b, c, then the power of H
+  all the well measured planets   n=428  1.04 [1.03 ; 1.06]  1.00 [0.87 ; 1.12]  5.15 [4.37 ; 6.07]
+  all the well measured planets   n=428  1.03 [1.02 ; 1.05]  0.75 [0.62 ; 0.88]  4.05 [3.24 ; 4.96]  1.23 [0.84 ; 2.09]
+  those known at the end of 2018  n=227  1.03 [0.99 ; 1.06]  0.97 [0.79 ; 1.13]  4.80 [3.49 ; 6.20]
+  those known at the end of 2018  n=227  1.02 [0.98 ; 1.05]  0.73 [0.54 ; 0.91]  3.65 [2.40 ; 5.25]  1.33 [0.74 ; 2.69]
+291 planets kept apart, all; constants of those known at the end of 2018
+  the formula                            median error 5.6 %  root mean square 0.0481  against it, the formula [+0.0000 ; +0.0000], with the star's temperature [-0.0020 ; -0.0003]
+  the same with the star's temperature   median error 5.8 %  root mean square 0.0469  against it, the formula [+0.0003 ; +0.0020], with the star's temperature [+0.0000 ; +0.0000]
+  Sestovic et al. 2018                   median error 6.2 %  root mean square 0.0521  against it, the formula [-0.0079 ; -0.0004], with the star's temperature [-0.0087 ; -0.0019]
+  Edmondson et al. 2023                  median error 8.4 %  root mean square 0.0604  against it, the formula [-0.0176 ; -0.0071], with the star's temperature [-0.0186 ; -0.0084]
+  a straight line in T                   median error 7.6 %  root mean square 0.0552  against it, the formula [-0.0112 ; -0.0032], with the star's temperature [-0.0122 ; -0.0045]
+186 planets kept apart, where Thorngren et al. applies; constants of those known at the end of 2018
+  the formula                            median error 5.5 %  root mean square 0.0461  against it, the formula [+0.0000 ; +0.0000], with the star's temperature [-0.0027 ; -0.0008]
+  the same with the star's temperature   median error 5.5 %  root mean square 0.0443  against it, the formula [+0.0008 ; +0.0027], with the star's temperature [+0.0000 ; +0.0000]
+  Thorngren et al. 2021, eq. 4           median error 5.5 %  root mean square 0.0468  against it, the formula [-0.0029 ; +0.0010], with the star's temperature [-0.0048 ; -0.0007]
+  Thorngren, constants fitted likewise   median error 5.3 %  root mean square 0.0469  against it, the formula [-0.0033 ; +0.0012], with the star's temperature [-0.0051 ; -0.0005]
+  Thorngren, with the star's temperature median error 4.9 %  root mean square 0.0449  against it, the formula [-0.0020 ; +0.0040], with the star's temperature [-0.0034 ; +0.0018]
+  Sestovic et al. 2018                   median error 6.1 %  root mean square 0.0505  against it, the formula [-0.0090 ; -0.0003], with the star's temperature [-0.0105 ; -0.0022]
+  Edmondson et al. 2023                  median error 8.0 %  root mean square 0.0534  against it, the formula [-0.0124 ; -0.0024], with the star's temperature [-0.0142 ; -0.0042]
+  a straight line in T                   median error 7.4 %  root mean square 0.0520  against it, the formula [-0.0111 ; -0.0014], with the star's temperature [-0.0129 ; -0.0032]
+  Thorngren with the star's temperature, against the same without [-0.0039 ; -0.0001]
+
+== forms
+1900 formulas of three constants on 428 planets; 8 within 6 of the best (BIC)
+   0.0  1-exp(-T^5/c)  M^-1/3  c Z^1/2   H        planets kept apart 0.0469
+   0.1  1/(1+c/T^6)    M^-1/2  c Z^1/2   H        planets kept apart 0.0473
+   0.9  1/(1+c/T^6)    M^-1/3  c Z^1/2   H        planets kept apart 0.0465
+   1.4  1-exp(-T^5/c)  M^-1/2  c Z^1/2   H        planets kept apart 0.0478
+   2.8  tanh(T^5/c)    M^-1/3  c Z^1/2   H        planets kept apart 0.0470
+   3.7  tanh(T^5/c)    M^-1/2  c Z^1/2   H        planets kept apart 0.0480
+   4.2  tanh(T^4/c)    M^-1/3  c Z^1/2   H        planets kept apart 0.0474
+   4.9  tanh(T^5/c)    M^-1/2  c Z^1/2   H^2      planets kept apart 0.0474
+   6.0  tanh(T^4/c)    M^-1/3  b Z^-1/4  H        planets kept apart 0.0472
+   6.1  tanh(T^5/c)    M^-1/3  c Z^1/2   H^2      planets kept apart 0.0464
+   6.1  1-exp(-T^5/c)  M^-1/2  b Z^-1/4  H        planets kept apart 0.0476
+   7.0  tanh(T^4/c)    M^-1/2  b Z^-1/4  H        planets kept apart 0.0480
+  the formula, no star number 527, 44.9 behind, planets kept apart 0.0481
+  the formula, S^1/2   number 129, 21.9 behind, planets kept apart 0.0467
+  the formula, S       number 131, 22.0 behind, planets kept apart 0.0460
+  the formula, H       number 87, 18.7 behind, planets kept apart 0.0471
+  the formula, H^2     number 265, 30.9 behind, planets kept apart 0.0468
+  best gap by power of the mass: {'0': 95.8, '1/4': 10.4, '1/3': 0.0, '1/2': 0.1}
+  best gap by place of the metals: {'no metals': 15.8, 'c Z^1/2': 0.0, 'c Z': 12.7, 'b Z^-1/4': 6.0, 'b Z^-1/2': 23.3}
+  best gap by star: {'no star': 26.6, 'S^1/2': 10.5, 'S': 13.6, 'H': 0.0, 'H^2': 4.9}
+
+== method
+  true power 0.0, half lost at a depth of 0.90 %: -0.01 +- 0.16 with the loss in the model, 0.18 without; the interval holds the truth 56 times of 60
+  true power 0.5, half lost at a depth of 0.90 %: 0.50 +- 0.14 with the loss in the model, 0.65 without; the interval holds the truth 59 times of 60
+  true power 0.0, half lost at a depth of 0.46 %: -0.00 +- 0.16 with the loss in the model, 0.08 without; the interval holds the truth 58 times of 60
+  true power 0.5, half lost at a depth of 0.46 %: 0.50 +- 0.15 with the loss in the model, 0.57 without; the interval holds the truth 56 times of 60
+
+== engine
+  archive  given MTZS  seed 0: R = 1.0126 + 0.60517 * S / M^0.333333 * exp(-3.24426 * sqrt(Z) / (T * T²))   (138 planets less well measured: median error 7.7 %)
+  archive  given MTZS  seed 1: R = 1.01568 + 0.411283 * S / (0.0775194 * M + 0.255037 * T) * exp(-4.37111 * sqrt(Z) / (T * T²))   (138 planets less well measured: median error 8.1 %)
+  archive  given MTZS  seed 2: R = 1.0126 + 0.60517 * S / M^0.333333 * exp(-3.24426 * sqrt(Z) / (T * T²))   (138 planets less well measured: median error 7.7 %)
+  archive  given MTZH  seed 0: R = 1.01163 + 0.535514 * H * sqrt(H) / M^0.333333 * (1 - exp(-0.0721098 * T * (T²)² * H / sqrt(Z)))   (138 planets less well measured: median error 8.6 %)
+  archive  given MTZH  seed 1: R = 1.01163 + 0.535514 * H * sqrt(H) / M^0.333333 * (1 - exp(-0.0721098 * T * (T²)² * H / sqrt(Z)))   (138 planets less well measured: median error 8.6 %)
+  archive  given MTZH  seed 2: R = 1.01163 + 0.535514 * H * sqrt(H) / M^0.333333 * (1 - exp(-0.0721098 * T * (T²)² * H / sqrt(Z)))   (138 planets less well measured: median error 8.6 %)
+  archive  given MTZSH seed 0: R = 1.01711 + 0.576286 * S / M^0.333333 * exp(-3.26306 * sqrt(Z) / (T * T² * H))   (138 planets less well measured: median error 7.4 %)
+  archive  given MTZSH seed 1: R = 1.01711 + 0.576286 * S / M^0.333333 * exp(-3.26306 * sqrt(Z) / (T * T² * H))   (138 planets less well measured: median error 7.4 %)
+  archive  given MTZSH seed 2: R = 1.01711 + 0.576286 * S / M^0.333333 * exp(-3.26306 * sqrt(Z) / (T * T² * H))   (138 planets less well measured: median error 7.4 %)
+  Gaia DR4 given MTZS  seed 0: R = 0.966281 + 0.946821 * (0.070614 * T²)^((0.0752696 * M)^(0.070614 * T²))   (90 planets less well measured: median error 7.0 %)
+  Gaia DR4 given MTZS  seed 1: R = 1.62237 + 0.838227 * tanh(tanh(log(T) - 1.32526 - 0.0752696 * M + 0.406653 * S))   (90 planets less well measured: median error 6.3 %)
+  Gaia DR4 given MTZS  seed 2: R = 2.3251 - 1.34401 * (0.0200016 * T * M)^(0.0187645 * T * T²)   (90 planets less well measured: median error 7.3 %)
+  Gaia DR4 given MTZH  seed 0: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
+  Gaia DR4 given MTZH  seed 1: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
+  Gaia DR4 given MTZH  seed 2: R = 0.966281 + 0.946821 * (0.070614 * T²)^((0.0752696 * M)^(0.070614 * T²))   (90 planets less well measured: median error 7.0 %)
+  Gaia DR4 given MTZSH seed 0: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
+  Gaia DR4 given MTZSH seed 1: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
+  Gaia DR4 given MTZSH seed 2: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
+
+
+---- first_pass.py
+
+== star
+A. the power of the mass of the star; BIC in its favour; root mean square error of log10 R
+  archive, all                             n=511  0.86 [0.61 ; 1.11]  BIC +40.7  new planets, with it 0.0502 without 0.0518 [-0.0026 ; -0.0004]
+  archive, found from space                n=269  1.01 [0.48 ; 1.58]  BIC +10.4  new planets, with it 0.0537 without 0.0545 [-0.0021 ; +0.0006]
+  archive, found from the ground           n=224  0.95 [0.67 ; 1.24]  BIC +38.3  new planets, with it 0.0434 without 0.0468 [-0.0056 ; -0.0014]
+D. the temperature of the planets made again, from their star and their orbit
+  archive, all                             n=511  0.76 [0.53 ; 0.99]  BIC +33.7  new planets, with it 0.0489 without 0.0501 [-0.0021 ; -0.0002]
+H. on the planets whose values can be made again
+  archive, all                             n=451  0.84 [0.59 ; 1.10]  BIC +37.0  new planets, with it 0.0509 without 0.0525 [-0.0028 ; -0.0003]
+  archive, found from space                n=219  1.07 [0.52 ; 1.78]  BIC +10.1  new planets, with it 0.0563 without 0.0576 [-0.0029 ; +0.0005]
+  archive, found from the ground           n=217  0.92 [0.64 ; 1.21]  BIC +36.0  new planets, with it 0.0428 without 0.0461 [-0.0054 ; -0.0012]
+  Gaia DR4, all                            n=451  0.33 [-0.22 ; 0.89]  BIC -1.2  new planets, with it 0.0478 without 0.0478 [-0.0006 ; +0.0008]
+  Gaia DR4, found from space               n=219  0.03 [-1.32 ; 1.12]  BIC -5.4  new planets, with it 0.0517 without 0.0512 [+0.0002 ; +0.0009]
+  Gaia DR4, found from the ground          n=217  0.37 [-0.31 ; 1.16]  BIC -0.2  new planets, with it 0.0425 without 0.0425 [-0.0017 ; +0.0025]
+  archive, but the star's mass from Gaia   n=451  0.64 [0.28 ; 0.91]  BIC +11.8  new planets, with it 0.0519 without 0.0525 [-0.0014 ; +0.0002]
+  archive, but the radius from Gaia        n=451  0.70 [0.43 ; 1.03]  BIC +21.7  new planets, with it 0.0480 without 0.0491 [-0.0020 ; -0.0000]
+what had gone wrong
+  without OGLE-TR-56 b   alone the power moves by +0.26; its star: radius 2.37 in Gaia, 1.36 in the archive; mass 0.93, 1.23
+  without KELT-4 A b     alone the power moves by +0.09; its star: radius 1.70 in Gaia, 1.60 in the archive; mass 0.81, 1.20
+  without BD-14 3065 b   alone the power moves by +0.07; its star: radius 2.26 in Gaia, 2.35 in the archive; mass 1.04, 1.41
+  without TOI-2184 b     alone the power moves by +0.05; its star: radius 2.79 in Gaia, 2.90 in the archive; mass 1.54, 1.53
+  Gaia DR4, without OGLE-TR-56 b           n=450  0.58 [0.24 ; 0.98]  BIC +10.1  new planets, with it 0.0468 without 0.0474 [-0.0013 ; +0.0002]
+  Gaia DR4, good stars, all                n=428  0.75 [0.45 ; 1.14]  BIC +20.1  new planets, with it 0.0451 without 0.0460 [-0.0018 ; -0.0001]
+  Gaia DR4, good stars, found from space   n=207  0.18 [-0.77 ; 1.05]  BIC -5.1  new planets, with it 0.0487 without 0.0484 [-0.0001 ; +0.0007]
+  Gaia DR4, good stars, found from the ground n=207  0.91 [0.59 ; 1.58]  BIC +27.0  new planets, with it 0.0389 without 0.0414 [-0.0041 ; -0.0008]
+
+== rivals
+C. archive, all; root mean square error of log10 R, new planets
+  temperature          n=511  neither 0.0518  the mass 0.0502  it 0.0505  the two 0.0502  it for the mass [-0.0005 ; +0.0009]  the mass added to it [-0.0008 ; +0.0004]
+  luminosity           n=511  neither 0.0518  the mass 0.0502  it 0.0507  the two 0.0503  it for the mass [-0.0003 ; +0.0011]  the mass added to it [-0.0012 ; +0.0004]
+  radius               n=511  neither 0.0518  the mass 0.0502  it 0.0517  the two 0.0502  it for the mass [+0.0003 ; +0.0029]  the mass added to it [-0.0030 ; -0.0002]
+  density              n=511  neither 0.0518  the mass 0.0502  it 0.0519  the two 0.0502  it for the mass [+0.0005 ; +0.0031]  the mass added to it [-0.0031 ; -0.0004]
+  gravity              n=511  neither 0.0518  the mass 0.0502  it 0.0520  the two 0.0502  it for the mass [+0.0005 ; +0.0030]  the mass added to it [-0.0031 ; -0.0004]
+  age                  n=484  neither 0.0525  the mass 0.0509  it 0.0516  the two 0.0509  it for the mass [-0.0003 ; +0.0017]  the mass added to it [-0.0016 ; +0.0001]
+  period of the planet n=511  neither 0.0518  the mass 0.0502  it 0.0519  the two 0.0501  it for the mass [+0.0005 ; +0.0027]  the mass added to it [-0.0031 ; -0.0004]
+C. archive, space; root mean square error of log10 R, new planets
+  temperature          n=269  neither 0.0545  the mass 0.0537  it 0.0530  the two 0.0532  it for the mass [-0.0020 ; +0.0003]  the mass added to it [-0.0001 ; +0.0006]
+  luminosity           n=269  neither 0.0545  the mass 0.0537  it 0.0541  the two 0.0540  it for the mass [-0.0004 ; +0.0015]  the mass added to it [-0.0010 ; +0.0007]
+  radius               n=269  neither 0.0545  the mass 0.0537  it 0.0549  the two 0.0538  it for the mass [-0.0001 ; +0.0025]  the mass added to it [-0.0027 ; +0.0003]
+  density              n=269  neither 0.0545  the mass 0.0537  it 0.0548  the two 0.0538  it for the mass [-0.0002 ; +0.0025]  the mass added to it [-0.0025 ; +0.0003]
+  gravity              n=269  neither 0.0545  the mass 0.0537  it 0.0548  the two 0.0538  it for the mass [-0.0003 ; +0.0024]  the mass added to it [-0.0024 ; +0.0003]
+  age                  n=253  neither 0.0553  the mass 0.0542  it 0.0544  the two 0.0543  it for the mass [-0.0011 ; +0.0015]  the mass added to it [-0.0010 ; +0.0008]
+  period of the planet n=269  neither 0.0545  the mass 0.0537  it 0.0547  the two 0.0537  it for the mass [-0.0004 ; +0.0024]  the mass added to it [-0.0026 ; +0.0006]
+
+== fakes
+B. 888 publications of 241 planets: the mass of the star changes by 13.1 %, the radius of the planet by its power 0.32
+  a formula WITHOUT the mass of the star, and these errors: power 0.39 [-0.02 ; 1.11]
+A. found from the ground, the power by likelihood
+  no floor                                             n=224  1.01
+  transits under 0.38 % are lost                       n=221  0.97
+  transits under 0.53 % are lost                       n=212  0.97
+not planned: 269 planets found from space, a formula WITHOUT the mass of the star, a search that loses shallow transits
+  half of the planets lost at a depth of (none lost): power -0.01 [-0.39 ; 0.33], 100 % kept
+  half of the planets lost at a depth of 0.6 %: power 0.38 [-0.08 ; 0.87], 71 % kept
+  half of the planets lost at a depth of 0.9 %: power 0.51 [-0.01 ; 1.07], 51 % kept
+  half of the planets lost at a depth of 1.2 %: power 0.53 [-0.17 ; 1.19], 37 % kept
+
+== ahead
+E. archive: constants fitted on the 247 planets known at the end of 2018, judged on the 264 found since
+  the formula            median error 5.6 %  root mean square 0.0467
+  without the star       median error 5.5 %  root mean square 0.0464
+  a straight line in T   median error 7.9 %  root mean square 0.0560
+  Sestovic et al. 2018   median error 6.4 %  root mean square 0.0505
+  Edmondson et al. 2023  median error 8.7 %  root mean square 0.0621
+
+== metals
+G. 511 planets of the archive: the delay ahead of the same decrease everywhere by 1.1 (BIC), of a smaller swelling by 10.1 (6 were asked)
+  402 planets kept apart, root mean square: {'everywhere': '0.0551', 'size': '0.0552', 'delay': '0.0548'}

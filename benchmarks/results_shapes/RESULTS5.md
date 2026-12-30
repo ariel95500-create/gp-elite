@@ -88,9 +88,13 @@ and the fifth a close relative.
   those of 1.6.0 7.5 % (0.0572). The form is not settled: this one comes back as
   it is in one fold of ten.
 - That hotter planets are larger, heavier ones less so, and those of metal-rich
-  stars a little smaller is known (Thorngren et al. 2021, arXiv:2101.05285). The
-  same study does not keep the mass of the star, which may stand for a bias: the
-  radius of a planet is measured from that of its star.
+  stars a little smaller is known (Thorngren et al. 2021, arXiv:2101.05285).
+- **Checked since, with other measurements** (`planets/README.md`). S stands for the
+  temperature of the star, which this table does not hold: at equal heat received,
+  the planets of hotter stars are more swollen, as Jin et al. had published
+  (arXiv:2501.06395). That the metals delay the swelling, as the formula says, is not
+  shown. The formula predicts as well as the best published relation, and its form
+  is not settled.
 
 ## What it costs
 
