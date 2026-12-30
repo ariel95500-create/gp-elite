@@ -1,12 +1,13 @@
 """The formula gp-elite returned for the radius of giant planets, checked. README.md
 gives the results, RULES.fr.md the rules written before each test, output.txt what
-this file prints; first_pass.py holds the first tests, which one star had misled.
+this file prints; first_pass.py holds the first tests, which one star had misled,
+light.py the test of the colour of the light.
 
     python benchmarks/results_shapes/planets/check.py [PART...]
 
     star         the star: its mass, or its temperature?
     temperature  the checks of the temperature of the star
-    light        a lead: does a part only of the light count?
+    light        the lead that light.py tests: a part only of the light, by a black body
     metals       do the metals of the star delay the swelling?
     relations    the formula and the published relations, on planets kept apart
     forms        1,900 formulas of the same length
@@ -142,21 +143,22 @@ def fit(d, names=(), start=(1.01, 0.6, 1.18), power=0.8):
 
 # ----------------------------- the model that resists a star badly measured
 #
-# ln R = e ln10 F + k X + ln(a M^q0 + b M^-p exp(s X + u Y) g(T / 10^(d F))), F = [Fe/H]
+# ln R = e ln10 F + k X + ln(a M^q0 + b M^-p exp(s X + u Y) g(T exp(w Q) / 10^(d F))), F = [Fe/H]
 #
 # g rises from 0 to 1 with the temperature: the swelling. X and Y are logarithms of
-# quantities of the star. The residuals follow Student's law with 4 degrees of
+# quantities of the star; Q serves in light.py only. The residuals follow Student's law with 4 degrees of
 # freedom, their scale being the error of measurement and a scatter of the planets.
 # A planet found from the ground had to be seen: with the probability
 # 1 / (1 + exp(-(depth - half) / width)), its likelihood is divided by the mean of it.
 
 SHAPE = ["a", "q0", "b", "p", "t0", "n", "scatter", "half", "width"]
-START = dict(a=1.05, q0=0., b=.55, p=.35, t0=np.log(1.6), n=6., e=0., d=0., s=0., u=0., k=0.,
+START = dict(a=1.05, q0=0., b=.55, p=.35, t0=np.log(1.6), n=6., e=0., d=0., s=0., u=0., k=0., w=0.,
              scatter=np.log(.07), half=.6, width=np.log(.2))
-STEP = dict(a=.05, q0=.05, b=.1, p=.1, t0=.1, n=2., e=.03, d=.05, s=.4, u=.4, k=.1, scatter=.15, half=.15, width=.4)
-LOW = dict(a=.6, q0=-.5, b=.02, p=-.5, t0=np.log(.8), n=1., e=-1, d=-1.5, s=-6, u=-6, k=-2,
+STEP = dict(a=.05, q0=.05, b=.1, p=.1, t0=.1, n=2., e=.03, d=.05, s=.4, u=.4, k=.1, w=.3, scatter=.15, half=.15,
+            width=.4)
+LOW = dict(a=.6, q0=-.5, b=.02, p=-.5, t0=np.log(.8), n=1., e=-1, d=-1.5, s=-6, u=-6, k=-2, w=-4,
            scatter=np.log(.02), half=.05, width=np.log(.02))
-HIGH = dict(a=1.5, q0=.5, b=3., p=1.5, t0=np.log(3.5), n=25., e=1, d=1.5, s=8, u=6, k=2,
+HIGH = dict(a=1.5, q0=.5, b=3., p=1.5, t0=np.log(3.5), n=25., e=1, d=1.5, s=8, u=6, k=2, w=8,
             scatter=np.log(.4), half=2.5, width=np.log(1.5))
 GIANTS = START, LOW, HIGH
 SATURNS = (dict(START, a=1.2, q0=.33, b=1., p=-1., t0=np.log(1.2), n=8., scatter=np.log(.13), half=.4),
@@ -165,12 +167,14 @@ KNOTS = np.array([.9, 1.15, 1.4, 1.7, 2., 2.4, 3.2])             # of the free c
 FREE = ["h%d" % i for i in range(1, 7)]
 for _box, _v in (*zip(GIANTS, (None, 0., 3.)), *zip(SATURNS, (None, 0., 3.)), (STEP, .1)):
     _box.update(zip(FREE, (.1, .25, .4, .55, .65, .7) if _v is None else [_v] * 6))
-QUANTILES = student_t.ppf((np.arange(40) + .5) / 40, 4)
+_edges = np.r_[np.arange(39) / 39 * .97, 1 - .03 * 10. ** (-np.arange(0, 6.1, .5)), 1.]     # finer in the far tail
+QUANTILES, WEIGHTS = student_t.ppf((_edges[1:] + _edges[:-1]) / 2, 4), np.diff(_edges)
 
 
 def model(q, v, curve):
     """(ln R, its derivatives)."""
-    m, t = np.log(v["M"]), np.log(v["T"]) - q["d"] * L10 * v["F"]
+    colour = v.get("Q", 0.)
+    m, t = np.log(v["M"]), np.log(v["T"]) - q["d"] * L10 * v["F"] + q["w"] * colour
     size = np.exp(-q["p"] * m + q["s"] * v["X"] + q["u"] * v["Y"])
     out, x = {}, t - q["t0"]
     if curve == "free":
@@ -195,7 +199,7 @@ def model(q, v, curve):
         out = {h: size * bumps[i] / whole for i, h in enumerate(FREE)}
     else:
         out = {k: f * x for k, x in out.items()}
-        out.update(b=f / q["b"], t0=-f * rise, d=-f * rise * L10 * v["F"])
+        out.update(b=f / q["b"], t0=-f * rise, d=-f * rise * L10 * v["F"], w=f * rise * colour)
     out.update(a=core / q["a"] / whole, q0=core * m / whole, p=-f * m, s=f * v["X"], u=f * v["Y"], e=L10 * v["F"],
                k=v["X"])
     return q["e"] * L10 * v["F"] + q["k"] * v["X"] + np.log(whole), out
@@ -216,8 +220,8 @@ def cost(q, v, loss, curve):
         depth = c[:, None] * np.exp(2 * (m[k][:, None] + s[k][:, None] * QUANTILES))
         u = (depth - q["half"]) / w
         p = expit(u)
-        mean = np.maximum(p.mean(1), 1e-9)
-        r = p * (1 - p) / mean[:, None] / 40
+        mean = np.maximum(p @ WEIGHTS, 1e-300)
+        r = p * (1 - p) * WEIGHTS / mean[:, None]
         out[k] += np.logaddexp(0, -x) + np.log(mean)
         by_m[k] += np.sum(r * 2 * depth / w, 1)
         by_s[k] += np.sum(r * 2 * depth * QUANTILES / w, 1)
@@ -234,7 +238,7 @@ def best(v, more=(), loss=True, start=None, curve="logistic", box=GIANTS):
     names = [k for k in SHAPE if (loss and v["ground"].any()) or k not in ("half", "width")]
     names = [k for k in names if (k != "n" or curve == "logistic") and (k not in ("b", "t0") or curve != "free")]
     names += list(more) + (FREE if curve == "free" else [])
-    base = dict(start or first, **{k: 0. for k in "edsuk" if k not in names})
+    base = dict(start or first, **{k: 0. for k in "edsukw" if k not in names})
     step, found = np.array([STEP[k] for k in names]), None
 
     def f(x):

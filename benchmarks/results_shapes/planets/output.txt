@@ -1,43 +1,43 @@
-What check.py prints, part by part, then first_pass.py (30 December 2026).
+What check.py prints, part by part, then light.py and first_pass.py (30 December 2026).
 
 == star
 power of the mass (S), of the temperature (H) of the star in the swelling; gain in 2 ln(likelihood)
 radius Gaia, star archive
-  S, all                                 n=635  e -0.062 [-0.087 ; -0.041]  s 0.372 [0.117 ; 0.658]  gain 8.6
-  H, all                                 n=635  e -0.048 [-0.073 ; -0.027]  s 1.845 [1.128 ; 2.927]  gain 39.6
+  S, all                                 n=635  e -0.062 [-0.087 ; -0.041]  s 0.372 [0.119 ; 0.659]  gain 8.6
+  H, all                                 n=635  e -0.048 [-0.073 ; -0.027]  s 1.849 [1.138 ; 2.923]  gain 39.8
   S, found from space                    n=309  e -0.046 [-0.083 ; -0.013]  s 0.459 [-0.833 ; 1.105]  gain 2.4
   H, found from space                    n=309  e -0.025 [-0.057 ; -0.001]  s 3.243 [2.166 ; 4.580]  gain 35.9
 radius archive, star Gaia
-  S, all                                 n=635  e -0.079 [-0.104 ; -0.057]  s 0.733 [0.360 ; 1.064]  gain 17.2
-  H, all                                 n=635  e -0.058 [-0.083 ; -0.035]  s 2.026 [1.520 ; 2.966]  gain 57.4
+  S, all                                 n=635  e -0.079 [-0.104 ; -0.057]  s 0.733 [0.367 ; 1.062]  gain 17.3
+  H, all                                 n=635  e -0.058 [-0.083 ; -0.035]  s 1.999 [1.520 ; 2.917]  gain 54.9
   S, found from space                    n=309  e -0.065 [-0.103 ; -0.026]  s 0.507 [-0.493 ; 1.339]  gain 2.0
   H, found from space                    n=309  e -0.042 [-0.080 ; -0.008]  s 3.412 [2.379 ; 5.811]  gain 29.0
 all Gaia
-  S, all                                 n=635  e -0.062 [-0.086 ; -0.041]  s 0.458 [0.058 ; 0.923]  gain 7.1
-  H, all                                 n=635  e -0.046 [-0.073 ; -0.024]  s 1.703 [0.921 ; 2.740]  gain 29.2
+  S, all                                 n=635  e -0.062 [-0.086 ; -0.041]  s 0.458 [0.060 ; 0.923]  gain 7.2
+  H, all                                 n=635  e -0.046 [-0.072 ; -0.024]  s 1.708 [0.923 ; 2.723]  gain 29.4
   S, found from space                    n=309  e -0.041 [-0.080 ; -0.010]  s 0.285 [-1.012 ; 0.903]  gain 0.9
   H, found from space                    n=309  e -0.024 [-0.058 ; 0.007]  s 2.857 [1.905 ; 4.760]  gain 26.7
 all archive
-  S, all                                 n=635  e -0.082 [-0.108 ; -0.061]  s 0.938 [0.678 ; 1.158]  gain 57.6
-  H, all                                 n=635  e -0.062 [-0.088 ; -0.040]  s 1.977 [1.489 ; 2.859]  gain 55.7
+  S, all                                 n=635  e -0.082 [-0.106 ; -0.062]  s 0.938 [0.689 ; 1.150]  gain 57.2
+  H, all                                 n=635  e -0.063 [-0.087 ; -0.041]  s 1.946 [1.468 ; 2.803]  gain 52.5
   S, found from space                    n=309  e -0.075 [-0.114 ; -0.033]  s 0.936 [0.017 ; 1.607]  gain 8.7
   H, found from space                    n=309  e -0.047 [-0.085 ; -0.012]  s 3.106 [1.918 ; 4.846]  gain 27.0
 
 == temperature
 s: power of the temperature of the star in the swelling; u: of another quantity; k: on the whole radius
 radius Gaia, star archive
-  reference                              n=635  e -0.048 [-0.073 ; -0.027]  s 1.845 [1.128 ; 2.927]  gain 39.6
+  reference                              n=635  e -0.048 [-0.073 ; -0.027]  s 1.849 [1.138 ; 2.923]  gain 39.8
   found from space                       n=309  e -0.025 [-0.057 ; -0.001]  s 3.243 [2.166 ; 4.580]  gain 35.9
-  swelling: exp(-c/T^3)                  n=635  e -0.049 [-0.073 ; -0.028]  s 2.002 [1.467 ; 3.115]  gain 53.9
-  swelling: 1-exp(-T^5/c)                n=635  e -0.048 [-0.073 ; -0.029]  s 2.092 [1.537 ; 3.018]  gain 50.5
-  swelling: free                         n=635  e -0.047 [-0.072 ; -0.028]  s 2.284 [1.540 ; 3.346]  gain 52.9
-  star's radii wrong with temperature    n=635  e -0.053 [-0.075 ; -0.035]  k -0.207 [-0.291 ; -0.131]  s 2.502 [1.776 ; 3.531]  gain 67.0
-  with the orbital period                n=635  e -0.048 [-0.074 ; -0.028]  u 0.008 [-0.148 ; 0.114]  s 1.828 [1.088 ; 2.960]  gain 32.0
-  with the mass of the star              n=635  e -0.047 [-0.071 ; -0.026]  u -0.139 [-0.462 ; 0.117]  s 1.997 [1.259 ; 3.143]  gain 29.8
-  with the age, not planned              n=598  e -0.060 [-0.083 ; -0.037]  u -0.107 [-0.173 ; -0.022]  s 1.113 [0.366 ; 2.408]  gain 10.2
-  with the radius of the star, not planned n=635  e -0.047 [-0.073 ; -0.027]  u -0.100 [-0.326 ; 0.066]  s 1.893 [1.185 ; 2.983]  gain 40.4
+  swelling: exp(-c/T^3)                  n=635  e -0.049 [-0.073 ; -0.028]  s 1.998 [1.467 ; 3.108]  gain 53.9
+  swelling: 1-exp(-T^5/c)                n=635  e -0.048 [-0.073 ; -0.029]  s 2.094 [1.540 ; 2.993]  gain 50.7
+  swelling: free                         n=635  e -0.047 [-0.072 ; -0.029]  s 2.277 [1.545 ; 3.272]  gain 53.1
+  star's radii wrong with temperature    n=635  e -0.053 [-0.075 ; -0.035]  k -0.207 [-0.291 ; -0.131]  s 2.507 [1.783 ; 3.531]  gain 67.2
+  with the orbital period                n=635  e -0.048 [-0.074 ; -0.028]  u 0.006 [-0.139 ; 0.111]  s 1.835 [1.146 ; 2.881]  gain 32.2
+  with the mass of the star              n=635  e -0.047 [-0.071 ; -0.026]  u -0.139 [-0.450 ; 0.114]  s 1.994 [1.259 ; 3.093]  gain 29.8
+  with the age, not planned              n=598  e -0.060 [-0.083 ; -0.037]  u -0.107 [-0.173 ; -0.022]  s 1.114 [0.367 ; 2.408]  gain 10.2
+  with the radius of the star, not planned n=635  e -0.047 [-0.072 ; -0.027]  u -0.097 [-0.300 ; 0.059]  s 1.887 [1.207 ; 2.980]  gain 40.7
   found by 2018                          n=340  e -0.064 [-0.095 ; -0.035]  s 1.557 [0.614 ; 2.450]  gain 17.6
-  found since 2019                       n=295  e -0.043 [-0.080 ; -0.016]  s 2.001 [1.253 ; 3.789]  gain 25.2
+  found since 2019                       n=295  e -0.043 [-0.080 ; -0.017]  s 1.966 [1.262 ; 3.657]  gain 25.5
   stars well measured, not planned       n=585  e -0.050 [-0.070 ; -0.031]  s 1.889 [1.195 ; 3.075]  gain 38.6
   one Jupiter mass at 1750 K: R 1.32 [1.28 ; 1.35] around a star of 5200 K, 1.46 [1.43 ; 1.49] around one of 6500 K
   the planets of 0.6 to 1.8 Jupiter masses between 1600 and 1900 K, median R: 1.27 around the 13 stars under 5700 K, 1.43 around the 23 stars over 6300 K
@@ -53,19 +53,19 @@ radius Gaia, star archive
     its temperature      root mean square 0.0497  median error 6.1 %  gain 14.5
     its temperature against nothing [-0.0026 ; +0.0004]
 radius archive, star Gaia
-  reference                              n=635  e -0.058 [-0.083 ; -0.035]  s 2.026 [1.520 ; 2.966]  gain 57.4
+  reference                              n=635  e -0.058 [-0.083 ; -0.035]  s 1.999 [1.520 ; 2.917]  gain 54.9
   found from space                       n=309  e -0.042 [-0.080 ; -0.008]  s 3.412 [2.379 ; 5.811]  gain 29.0
-  swelling: exp(-c/T^3)                  n=635  e -0.059 [-0.083 ; -0.036]  s 1.979 [1.570 ; 2.955]  gain 59.1
-  swelling: 1-exp(-T^5/c)                n=635  e -0.057 [-0.081 ; -0.034]  s 2.240 [1.783 ; 3.160]  gain 66.4
-  swelling: free                         n=635  e -0.056 [-0.082 ; -0.033]  s 2.396 [1.716 ; 3.437]  gain 65.1
-  star's radii wrong with temperature    n=635  e -0.059 [-0.083 ; -0.036]  k -0.032 [-0.113 ; 0.048]  s 2.102 [1.578 ; 3.096]  gain 52.0
-  with the orbital period                n=635  e -0.058 [-0.082 ; -0.033]  u -0.076 [-0.264 ; 0.032]  s 2.174 [1.660 ; 3.429]  gain 57.6
-  with the mass of the star              n=635  e -0.055 [-0.080 ; -0.030]  u -0.231 [-0.780 ; 0.234]  s 2.326 [1.561 ; 3.787]  gain 41.3
-  with the age, not planned              n=635  e -0.059 [-0.083 ; -0.038]  u -0.103 [-0.252 ; 0.069]  s 1.497 [0.643 ; 2.571]  gain 13.5
-  with the radius of the star, not planned n=635  e -0.057 [-0.082 ; -0.032]  u -0.056 [-0.339 ; 0.100]  s 2.068 [1.557 ; 3.216]  gain 57.8
-  found by 2018                          n=340  e -0.066 [-0.097 ; -0.035]  s 1.751 [1.093 ; 2.588]  gain 29.5
-  found since 2019                       n=295  e -0.061 [-0.102 ; -0.029]  s 2.205 [1.283 ; 4.044]  gain 21.8
-  stars well measured, not planned       n=585  e -0.055 [-0.079 ; -0.031]  s 1.894 [1.337 ; 2.857]  gain 46.1
+  swelling: exp(-c/T^3)                  n=635  e -0.060 [-0.084 ; -0.037]  s 1.947 [1.552 ; 2.938]  gain 56.8
+  swelling: 1-exp(-T^5/c)                n=635  e -0.057 [-0.081 ; -0.036]  s 2.216 [1.768 ; 3.093]  gain 63.7
+  swelling: free                         n=635  e -0.057 [-0.082 ; -0.033]  s 2.359 [1.685 ; 3.370]  gain 62.2
+  star's radii wrong with temperature    n=635  e -0.059 [-0.084 ; -0.037]  k -0.033 [-0.116 ; 0.047]  s 2.078 [1.562 ; 3.030]  gain 49.5
+  with the orbital period                n=635  e -0.058 [-0.083 ; -0.034]  u -0.064 [-0.241 ; 0.036]  s 2.123 [1.615 ; 3.278]  gain 54.5
+  with the mass of the star              n=635  e -0.056 [-0.081 ; -0.032]  u -0.149 [-0.757 ; 0.326]  s 2.195 [1.487 ; 3.640]  gain 38.0
+  with the age, not planned              n=635  e -0.060 [-0.083 ; -0.039]  u -0.122 [-0.269 ; 0.049]  s 1.365 [0.468 ; 2.341]  gain 11.8
+  with the radius of the star, not planned n=635  e -0.058 [-0.083 ; -0.034]  u -0.025 [-0.307 ; 0.121]  s 2.018 [1.533 ; 3.134]  gain 55.0
+  found by 2018                          n=340  e -0.066 [-0.095 ; -0.035]  s 1.751 [1.117 ; 2.588]  gain 29.5
+  found since 2019                       n=295  e -0.062 [-0.103 ; -0.031]  s 2.109 [1.211 ; 3.939]  gain 20.0
+  stars well measured, not planned       n=585  e -0.055 [-0.079 ; -0.031]  s 1.895 [1.338 ; 2.857]  gain 46.2
   one Jupiter mass at 1750 K: R 1.31 [1.27 ; 1.34] around a star of 5200 K, 1.48 [1.45 ; 1.51] around one of 6500 K
   the planets of 0.6 to 1.8 Jupiter masses between 1600 and 1900 K, median R: 1.23 around the 4 stars under 5700 K, 1.49 around the 25 stars over 6300 K
   slope of ln R along ln H, at equal temperature, mass and metals (not planned)
@@ -77,22 +77,22 @@ radius archive, star Gaia
   fitted on the 340 found by 2018, judged on the 295 found since
     nothing of the star  root mean square 0.0534  median error 6.2 %  gain 0.0
     its mass             root mean square 0.0522  median error 6.3 %  gain 19.6
-    its temperature      root mean square 0.0522  median error 6.2 %  gain 23.6
+    its temperature      root mean square 0.0522  median error 6.2 %  gain 23.5
     its temperature against nothing [-0.0027 ; +0.0003]
 planets of 0.1 to 0.36 Jupiter masses
-  radius Gaia, star archive: by simulation, 1.8 would come out at 1.6 +- 2.6
-  measured                               n=147  e -0.117 [-0.237 ; 0.047]  s 4.714 [-1.131 ; 8.000]  gain 3.0
-  radius archive, star Gaia: by simulation, 1.8 would come out at 1.7 +- 2.1
-  measured                               n=147  e -0.117 [-0.238 ; 0.043]  s 2.659 [-1.719 ; 7.916]  gain 1.4
+  radius Gaia, star archive: by simulation, 1.8 would come out at 0.8 +- 2.2
+  measured                               n=147  e -0.118 [-0.236 ; 0.013]  s 4.707 [-1.244 ; 8.000]  gain 3.0
+  radius archive, star Gaia: by simulation, 1.8 would come out at 1.7 +- 2.2
+  measured                               n=147  e -0.119 [-0.241 ; 0.009]  s 2.660 [-1.684 ; 7.542]  gain 1.4
 
 == light
-  radius Gaia, star archive all              a power of the temperature 39.6; the light under 300 nm 50.2, 350 nm 54.5, 400 nm 54.8, 500 nm 49.2, 700 nm 32.3, 1000 nm 17.9, 2000 nm 3.9
+  radius Gaia, star archive all              a power of the temperature 39.8; the light under 300 nm 49.3, 350 nm 54.0, 400 nm 54.6, 500 nm 49.4, 700 nm 32.3, 1000 nm 17.9, 2000 nm 3.9
   radius Gaia, star archive found from space a power of the temperature 35.9; the light under 300 nm 23.9, 350 nm 26.0, 400 nm 26.3, 500 nm 23.5, 700 nm 15.5, 1000 nm 8.2, 2000 nm 1.7
-  radius archive, star Gaia all              a power of the temperature 57.4; the light under 300 nm 52.5, 350 nm 54.0, 400 nm 52.8, 500 nm 46.4, 700 nm 27.5, 1000 nm 15.3, 2000 nm 3.5
+  radius archive, star Gaia all              a power of the temperature 54.9; the light under 300 nm 48.4, 350 nm 50.3, 400 nm 49.3, 500 nm 43.4, 700 nm 27.5, 1000 nm 15.3, 2000 nm 3.5
   radius archive, star Gaia found from space a power of the temperature 29.0; the light under 300 nm 16.7, 350 nm 17.4, 400 nm 17.4, 500 nm 15.6, 700 nm 10.7, 1000 nm 5.9, 2000 nm 1.3
-  all Gaia                  all              a power of the temperature 29.2; the light under 300 nm 44.4, 350 nm 47.2, 400 nm 46.8, 500 nm 39.8, 700 nm 27.2, 1000 nm 15.0, 2000 nm 3.3
+  all Gaia                  all              a power of the temperature 29.4; the light under 300 nm 44.3, 350 nm 47.4, 400 nm 47.1, 500 nm 39.7, 700 nm 27.2, 1000 nm 15.0, 2000 nm 3.3
   all Gaia                  found from space a power of the temperature 26.7; the light under 300 nm 24.8, 350 nm 25.2, 400 nm 24.3, 500 nm 20.7, 700 nm 13.2, 1000 nm 6.9, 2000 nm 1.4
-  all archive               all              a power of the temperature 55.7; the light under 300 nm 44.5, 350 nm 48.4, 400 nm 49.1, 500 nm 45.4, 700 nm 32.4, 1000 nm 15.7, 2000 nm 3.6
+  all archive               all              a power of the temperature 52.5; the light under 300 nm 39.2, 350 nm 43.6, 400 nm 44.6, 500 nm 41.6, 700 nm 27.4, 1000 nm 15.6, 2000 nm 3.6
   all archive               found from space a power of the temperature 27.0; the light under 300 nm 11.0, 350 nm 13.4, 400 nm 14.6, 500 nm 14.6, 700 nm 10.9, 1000 nm 6.2, 2000 nm 1.4
 
 == metals
@@ -122,9 +122,9 @@ the repeat, on planets of 0.1 to 0.36 Jupiter masses
   Saturns                                n=147  e -0.176 [-0.386 ; 0.047]  d 0.016 [-0.524 ; 0.622]  gain 0.0
   the two together: d 0.050 [-0.025 ; 0.124]
 with the temperature of the star in the swelling, and the loss of the ground (not planned)
-  radius Gaia, star archive              n=635  e -0.036 [-0.076 ; 0.003]  s 1.801 [1.075 ; 2.876]  d 0.029 [-0.045 ; 0.116]  gain 0.7
-  radius archive, star Gaia              n=635  e -0.038 [-0.081 ; 0.018]  s 2.022 [1.536 ; 2.955]  d 0.051 [-0.031 ; 0.166]  gain 1.4
-  all Gaia                               n=635  e -0.037 [-0.076 ; 0.002]  s 1.619 [0.863 ; 2.717]  d 0.027 [-0.053 ; 0.121]  gain 0.6
+  radius Gaia, star archive              n=635  e -0.036 [-0.076 ; 0.003]  s 1.805 [1.079 ; 2.868]  d 0.029 [-0.045 ; 0.116]  gain 0.7
+  radius archive, star Gaia              n=635  e -0.037 [-0.080 ; 0.020]  s 1.995 [1.536 ; 2.871]  d 0.053 [-0.030 ; 0.170]  gain 1.5
+  all Gaia                               n=635  e -0.037 [-0.076 ; 0.002]  s 1.618 [0.858 ; 2.717]  d 0.027 [-0.053 ; 0.121]  gain 0.6
 slope of ln R along [Fe/H], at equal temperature and mass, below and above 1000 K (not planned)
   radius Gaia            cold n=141 -0.03 [-0.14 ; +0.09]  hot n=494 -0.15 [-0.22 ; -0.09]  gap [-0.25 ; +0.01]
   radius archive         cold n=142 -0.09 [-0.19 ; +0.01]  hot n=493 -0.20 [-0.27 ; -0.13]  gap [-0.23 ; +0.02]
@@ -186,10 +186,10 @@ values of Gaia, without the stars badly measured; constants a, b, c, then the po
   best gap by star: {'no star': 26.6, 'S^1/2': 10.5, 'S': 13.6, 'H': 0.0, 'H^2': 4.9}
 
 == method
-  true power 0.0, half lost at a depth of 0.90 %: -0.01 +- 0.16 with the loss in the model, 0.18 without; the interval holds the truth 56 times of 60
-  true power 0.5, half lost at a depth of 0.90 %: 0.50 +- 0.14 with the loss in the model, 0.65 without; the interval holds the truth 59 times of 60
-  true power 0.0, half lost at a depth of 0.46 %: -0.00 +- 0.16 with the loss in the model, 0.08 without; the interval holds the truth 58 times of 60
-  true power 0.5, half lost at a depth of 0.46 %: 0.50 +- 0.15 with the loss in the model, 0.57 without; the interval holds the truth 56 times of 60
+  true power 0.0, half lost at a depth of 0.90 %: 0.00 +- 0.16 with the loss in the model, 0.19 without; the interval holds the truth 57 times of 60
+  true power 0.5, half lost at a depth of 0.90 %: 0.51 +- 0.13 with the loss in the model, 0.65 without; the interval holds the truth 58 times of 60
+  true power 0.0, half lost at a depth of 0.46 %: -0.00 +- 0.16 with the loss in the model, 0.08 without; the interval holds the truth 59 times of 60
+  true power 0.5, half lost at a depth of 0.46 %: 0.51 +- 0.15 with the loss in the model, 0.57 without; the interval holds the truth 56 times of 60
 
 == engine
   archive  given MTZS  seed 0: R = 1.0126 + 0.60517 * S / M^0.333333 * exp(-3.24426 * sqrt(Z) / (T * T²))   (138 planets less well measured: median error 7.7 %)
@@ -210,6 +210,162 @@ values of Gaia, without the stars badly measured; constants a, b, c, then the po
   Gaia DR4 given MTZSH seed 0: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
   Gaia DR4 given MTZSH seed 1: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
   Gaia DR4 given MTZSH seed 2: R = 1.01951 + 0.39076 * T * sqrt(Z) / M^0.666667 * exp(-1.90616 * Z / (sqrt(M) * T² * H * H²))   (90 planets less well measured: median error 5.7 %)
+
+
+---- light.py
+
+== shares
+radius Gaia, star archive
+  0.23 micron  330 stars, scatter 0.245; from a star of 5200 K to one of 6500 K x 11.62; from [Fe/H] 0.1 to 0.4 x 0.67
+  0.36 micron  527 stars, scatter 0.071; from a star of 5200 K to one of 6500 K x 2.71; from [Fe/H] 0.1 to 0.4 x 0.87
+  0.44 micron  617 stars, scatter 0.044; from a star of 5200 K to one of 6500 K x 1.65; from [Fe/H] 0.1 to 0.4 x 0.98
+  0.55 micron  617 stars, scatter 0.014; from a star of 5200 K to one of 6500 K x 1.16; from [Fe/H] 0.1 to 0.4 x 1.01
+  0.65 micron  617 stars, scatter 0.012; from a star of 5200 K to one of 6500 K x 0.97; from [Fe/H] 0.1 to 0.4 x 1.02
+  0.80 micron  617 stars, scatter 0.016; from a star of 5200 K to one of 6500 K x 0.85; from [Fe/H] 0.1 to 0.4 x 1.02
+  1.24 micron  631 stars, scatter 0.041; from a star of 5200 K to one of 6500 K x 0.68; from [Fe/H] 0.1 to 0.4 x 1.02
+  1.65 micron  631 stars, scatter 0.055; from a star of 5200 K to one of 6500 K x 0.57; from [Fe/H] 0.1 to 0.4 x 1.01
+  2.16 micron  631 stars, scatter 0.059; from a star of 5200 K to one of 6500 K x 0.55; from [Fe/H] 0.1 to 0.4 x 1.02
+radius archive, star Gaia
+  0.23 micron  330 stars, scatter 0.142; from a star of 5200 K to one of 6500 K x 14.56; from [Fe/H] 0.1 to 0.4 x 0.72
+  0.36 micron  527 stars, scatter 0.030; from a star of 5200 K to one of 6500 K x 2.96; from [Fe/H] 0.1 to 0.4 x 0.89
+  0.44 micron  617 stars, scatter 0.009; from a star of 5200 K to one of 6500 K x 1.71; from [Fe/H] 0.1 to 0.4 x 0.99
+  0.55 micron  617 stars, scatter 0.010; from a star of 5200 K to one of 6500 K x 1.18; from [Fe/H] 0.1 to 0.4 x 1.01
+  0.65 micron  617 stars, scatter 0.010; from a star of 5200 K to one of 6500 K x 0.97; from [Fe/H] 0.1 to 0.4 x 1.02
+  0.80 micron  617 stars, scatter 0.008; from a star of 5200 K to one of 6500 K x 0.84; from [Fe/H] 0.1 to 0.4 x 1.01
+  1.24 micron  631 stars, scatter 0.025; from a star of 5200 K to one of 6500 K x 0.67; from [Fe/H] 0.1 to 0.4 x 1.01
+  1.65 micron  631 stars, scatter 0.028; from a star of 5200 K to one of 6500 K x 0.55; from [Fe/H] 0.1 to 0.4 x 0.99
+  2.16 micron  631 stars, scatter 0.027; from a star of 5200 K to one of 6500 K x 0.53; from [Fe/H] 0.1 to 0.4 x 1.00
+
+== simulated
+E measured, then simulated; the rank is the part of the simulations below
+  radius Gaia, star archive, all        n=635  E +3.9  LIGHT true 33 [10.0 ; 57.1] rank 0.5 %  SIZE true -35 [-58.5 ; -11.6] rank 100.0 %
+  radius Gaia, star archive, from space n=309  E -13.3  LIGHT true 11 [-5.8 ; 25.6] rank 0.5 %  SIZE true -17 [-36.2 ; -3.0] rank 71.5 %
+  radius archive, star Gaia, all        n=635  E -17.8  LIGHT true 30 [7.2 ; 51.6] rank 0.0 %  SIZE true -36 [-55.3 ; -15.7] rank 94.5 %
+  radius archive, star Gaia, from space n=309  E -16.7  LIGHT true 9 [-3.9 ; 19.4] rank 0.0 %  SIZE true -16 [-27.8 ; -1.6] rank 42.5 %
+E measured, then simulated, with the errors on the star (not planned); the rank is the part of the simulations below
+  radius Gaia, star archive, all        n=635  E +3.9  LIGHT true 34 [11.0 ; 57.6] rank 0.0 %  SIZE true -34 [-55.1 ; -8.2] rank 100.0 %
+  radius Gaia, star archive, from space n=309  E -13.3  LIGHT true 14 [-1.2 ; 26.7] rank 0.5 %  SIZE true -15 [-31.0 ; -1.7] rank 60.5 %
+  radius archive, star Gaia, all        n=635  E -17.8  LIGHT true 30 [8.5 ; 57.3] rank 0.0 %  SIZE true -35 [-54.6 ; -11.5] rank 92.0 %
+  radius archive, star Gaia, from space n=309  E -16.7  LIGHT true 11 [-1.6 ; 22.2] rank 0.5 %  SIZE true -13 [-28.9 ; -0.1] rank 28.5 %
+
+== test
+  radius Gaia, star archive  all        n=635  LIGHT 43.8  SIZE 39.8  E +3.9
+  radius Gaia, star archive  from space n=309  LIGHT 22.6  SIZE 35.9  E -13.3
+  radius archive, star Gaia  all        n=635  LIGHT 37.1  SIZE 54.9  E -17.8
+  radius archive, star Gaia  from space n=309  LIGHT 12.3  SIZE 29.0  E -16.7
+  all Gaia                   all        n=635  LIGHT 41.2  SIZE 29.4  E +11.7
+  all Gaia                   from space n=309  LIGHT 23.3  SIZE 26.7  E -3.4
+  all archive                all        n=635  LIGHT 30.2  SIZE 52.5  E -22.3
+  all archive                from space n=309  LIGHT 8.3  SIZE 27.0  E -18.7
+both at once: w goes from 0, all the heat, to 1, the light at 0.36 micron; s is the power of the temperature of the star
+  radius Gaia, star archive, all         n=635  e -0.037 [-0.076 ; -0.015]  w 0.612 [-0.415 ; 1.292]  s 0.887 [-0.009 ; 2.849]  gain 4.2
+  radius Gaia, star archive, from space  n=309  e -0.053 [-0.091 ; -0.028]  w -0.399 [-0.490 ; -0.344]  s 2.775 [2.037 ; 4.042]  gain 44.7
+  radius archive, star Gaia, all         n=635  e -0.053 [-0.079 ; -0.031]  w 0.320 [-0.193 ; 0.725]  s 1.626 [0.936 ; 2.800]  gain 20.2
+  radius archive, star Gaia, from space  n=309  e -0.040 [-0.086 ; -0.003]  w 0.149 [-0.747 ; 1.027]  s 3.239 [1.987 ; 5.542]  gain 15.6
+  all Gaia, all                          n=635  e -0.034 [-0.064 ; -0.013]  w 0.681 [0.128 ; 1.144]  s 0.747 [-0.010 ; 2.369]  gain 4.6
+  all Gaia, from space                   n=309  e -0.016 [-0.071 ; 0.018]  w 0.456 [-0.787 ; 1.378]  s 2.017 [0.798 ; 4.302]  gain 6.1
+  all archive, all                       n=635  e -0.070 [-0.096 ; -0.043]  w -0.220 [-0.328 ; 0.476]  s 2.151 [1.132 ; 3.107]  gain 21.5
+  all archive, from space                n=309  e -0.060 [-0.102 ; -0.025]  w -0.328 [-0.476 ; 0.330]  s 3.459 [2.090 ; 4.720]  gain 19.9
+
+== colours
+  radius Gaia, star archive  all        n=635  SIZE 39.8  LIGHT at 0.23 -27.0, 0.36 43.8, 0.44 41.7, 0.55 5.4, 0.65 -18.0, 0.80 -36.0, 1.24 -80.4, 1.65 -120.8, 2.16 -125.2
+  radius Gaia, star archive  from space n=309  SIZE 35.9  LIGHT at 0.23 -2.7, 0.36 22.6, 0.44 20.4, 0.55 4.0, 0.65 -6.1, 0.80 -12.8, 1.24 -25.9, 1.65 -36.3, 2.16 -36.7
+  radius archive, star Gaia  all        n=635  SIZE 54.9  LIGHT at 0.23 -0.9, 0.36 37.1, 0.44 38.3, 0.55 7.5, 0.65 -10.1, 0.80 -26.7, 1.24 -60.5, 1.65 -90.5, 2.16 -95.3
+  radius archive, star Gaia  from space n=309  SIZE 29.0  LIGHT at 0.23 0.2, 0.36 12.3, 0.44 14.0, 0.55 4.1, 0.65 -2.6, 0.80 -8.4, 1.24 -20.0, 1.65 -29.6, 2.16 -31.4
+
+== measured
+the magnitudes themselves; U to K on the stars that have them all, then with the near ultraviolet
+  radius Gaia, star archive  n=529  SIZE 40.7  LIGHT at 0.36 58.2, 0.44 42.9, 0.55 8.6, 0.65 -13.8, 0.80 -33.6, 1.24 -78.0, 1.65 -113.6, 2.16 -120.7
+  radius Gaia, star archive  n=297  SIZE 31.8  LIGHT at 0.23 -4.2, 0.36 32.5, 0.44 26.9, 0.55 6.1, 0.65 -7.4, 0.80 -18.7, 1.24 -45.0, 1.65 -65.2, 2.16 -67.2
+  radius archive, star Gaia  n=529  SIZE 43.8  LIGHT at 0.36 43.0, 0.44 31.8, 0.55 5.4, 0.65 -9.7, 0.80 -22.5, 1.24 -49.5, 1.65 -73.2, 2.16 -77.0
+  radius archive, star Gaia  n=297  SIZE 25.5  LIGHT at 0.23 7.2, 0.36 26.5, 0.44 17.0, 0.55 3.8, 0.65 -4.5, 0.80 -11.1, 1.24 -26.0, 1.65 -39.4, 2.16 -39.7
+  radius Gaia, star archive  all        n=529  LIGHT 58.2  SIZE 40.7  E +17.5
+  radius Gaia, star archive  from space n=240  LIGHT 18.7  SIZE 24.3  E -5.6
+  radius archive, star Gaia  all        n=529  LIGHT 43.0  SIZE 43.8  E -0.8
+  radius archive, star Gaia  from space n=240  LIGHT 13.1  SIZE 19.5  E -6.3
+  all Gaia                   all        n=529  LIGHT 58.2  SIZE 32.5  E +25.6
+  all Gaia                   from space n=240  LIGHT 18.7  SIZE 19.2  E -0.5
+  all archive                all        n=529  LIGHT 43.0  SIZE 42.4  E +0.6
+  all archive                from space n=240  LIGHT 13.1  SIZE 15.9  E -2.8
+
+== checks
+other curves for the swelling
+  radius Gaia, star archive  exp(-c/T^3)    LIGHT 31.9  SIZE 53.9  E -22.0
+  radius Gaia, star archive  1-exp(-T^5/c)  LIGHT 38.2  SIZE 50.7  E -12.5
+  radius Gaia, star archive  free           LIGHT 60.5  SIZE 53.1  E +7.4
+  radius archive, star Gaia  exp(-c/T^3)    LIGHT 18.6  SIZE 56.8  E -38.2
+  radius archive, star Gaia  1-exp(-T^5/c)  LIGHT 26.6  SIZE 63.7  E -37.1
+  radius archive, star Gaia  free           LIGHT 50.5  SIZE 62.2  E -11.7
+fitted on the planets found by 2018, judged on those found since: root mean square error of log10 R, gain
+  radius Gaia, star archive  smooth   n=340 then 295  all the heat 0.0509 (6.0 %), 0.0  SIZE 0.0497 (6.1 %), 14.5  LIGHT 0.0496 (5.9 %), 17.1  LIGHT against SIZE [-0.0018 ; +0.0015]
+  radius Gaia, star archive  measured n=295 then 234  all the heat 0.0490 (5.4 %), 0.0  SIZE 0.0473 (5.4 %), 22.9  LIGHT 0.0467 (5.3 %), 22.3  LIGHT against SIZE [-0.0020 ; +0.0009]
+  radius archive, star Gaia  smooth   n=340 then 295  all the heat 0.0534 (6.2 %), 0.0  SIZE 0.0522 (6.2 %), 23.5  LIGHT 0.0541 (6.5 %), -5.2  LIGHT against SIZE [+0.0006 ; +0.0034]
+  radius archive, star Gaia  measured n=295 then 234  all the heat 0.0528 (6.0 %), 0.0  SIZE 0.0509 (6.1 %), 23.9  LIGHT 0.0522 (6.1 %), 13.4  LIGHT against SIZE [-0.0002 ; +0.0029]
+with the age of the star: u is its power in the swelling, s that of the temperature
+radius Gaia, star archive
+  all the heat, age, temperature         n=598  e -0.060 [-0.083 ; -0.037]  u -0.107 [-0.173 ; -0.022]  s 1.114 [0.367 ; 2.408]  gain 10.2
+  LIGHT, age                             n=598  e -0.039 [-0.061 ; -0.018]  u -0.081 [-0.144 ; -0.016]  gain 6.6
+  LIGHT, age, temperature                n=598  e -0.039 [-0.061 ; -0.017]  u -0.086 [-0.162 ; -0.008]  s -0.103 [-1.033 ; 0.671]  gain 0.1
+radius archive, star Gaia
+  all the heat, age, temperature         n=635  e -0.060 [-0.083 ; -0.039]  u -0.122 [-0.269 ; 0.049]  s 1.365 [0.468 ; 2.341]  gain 11.8
+  LIGHT, age                             n=635  e -0.043 [-0.069 ; -0.024]  u -0.167 [-0.250 ; -0.066]  gain 14.4
+  LIGHT, age, temperature                n=635  e -0.043 [-0.067 ; -0.026]  u -0.156 [-0.326 ; 0.031]  s 0.110 [-1.362 ; 1.540]  gain 0.0
+the metals: e, a decrease of every radius, and d, the delay
+radius Gaia, star archive
+  all the heat                           n=635  e -0.035 [-0.073 ; 0.005]  d 0.051 [-0.015 ; 0.133]  gain 2.8
+  SIZE                                   n=635  e -0.036 [-0.074 ; 0.003]  s 1.805 [1.108 ; 2.869]  d 0.029 [-0.041 ; 0.108]  gain 0.7
+  LIGHT                                  n=635  e -0.042 [-0.076 ; -0.010]  d -0.027 [-0.080 ; 0.037]  gain 0.9
+radius archive, star Gaia
+  all the heat                           n=635  e -0.047 [-0.092 ; 0.007]  d 0.063 [-0.014 ; 0.172]  gain 2.5
+  SIZE                                   n=635  e -0.037 [-0.080 ; 0.020]  s 1.995 [1.539 ; 2.845]  d 0.053 [-0.029 ; 0.173]  gain 1.5
+  LIGHT                                  n=635  e -0.051 [-0.086 ; -0.013]  d -0.015 [-0.077 ; 0.064]  gain 0.2
+
+== middle
+the age of the star in both readings
+  radius Gaia, star archive, all        n=598  E +0.2  LIGHT true 28 [9.5 ; 52.0] rank 0.0 %  SIZE true -34 [-56.1 ; -15.3] rank 100.0 %
+  radius Gaia, star archive, from space n=290  E -8.9  LIGHT true 10 [-2.6 ; 23.2] rank 0.0 %  SIZE true -12 [-26.4 ; 0.2] rank 66.5 %
+  radius archive, star Gaia, all        n=635  E -6.7  LIGHT true 30 [8.7 ; 53.3] rank 0.0 %  SIZE true -31 [-51.1 ; -9.7] rank 98.5 %
+  radius archive, star Gaia, from space n=309  E -8.9  LIGHT true 11 [-3.0 ; 22.2] rank 0.5 %  SIZE true -10 [-24.2 ; 1.5] rank 60.5 %
+stars from 4800 to 6600 K
+  radius Gaia, star archive, all        n=532  E -9.0  LIGHT true 5 [-5.1 ; 15.9] rank 0.0 %  SIZE true -9 [-21.1 ; 2.5] rank 52.0 %
+  radius Gaia, star archive, from space n=254  E -5.4  LIGHT true 4 [-4.3 ; 13.8] rank 1.5 %  SIZE true -7 [-18.1 ; 2.8] rank 62.0 %
+  radius archive, star Gaia, all        n=549  E -10.7  LIGHT true 4 [-4.9 ; 15.1] rank 0.0 %  SIZE true -6 [-17.2 ; 3.9] rank 19.5 %
+  radius archive, star Gaia, from space n=262  E -9.9  LIGHT true 3 [-4.6 ; 10.8] rank 0.0 %  SIZE true -7 [-19.6 ; 2.6] rank 32.0 %
+a bend: s is the power of the temperature of the star below, s + u above
+  radius Gaia, star archive, at 6250 K   n=635  e -0.046 [-0.072 ; -0.028]  s 3.606 [2.299 ; 4.901]  u -2.833 [-4.404 ; -0.826]  gain 15.2
+  radius Gaia, star archive, at 6600 K   n=635  e -0.046 [-0.070 ; -0.028]  s 3.119 [2.308 ; 4.010]  u -2.881 [-4.481 ; -1.514]  gain 21.7
+  median excess of radius over a model without the star, planets of 1300 to 2400 K
+    stars from 4000 to 5200 K  n=20  -4.1 % [-9.7 ; +3.1]
+    stars from 5200 to 5600 K  n=28  -3.4 % [-8.0 ; -2.2]
+    stars from 5600 to 5900 K  n=88  -4.1 % [-5.6 ; -1.1]
+    stars from 5900 to 6200 K  n=104  +0.1 % [-1.3 ; +2.2]
+    stars from 6200 to 6600 K  n=106  +2.6 % [+1.0 ; +4.3]
+    stars from 6600 to 7200 K  n=22  +6.2 % [+3.4 ; +12.8]
+    stars from 7200 to 11000 K  n=6  +9.5 % [-4.8 ; +22.5]
+  radius archive, star Gaia, at 6250 K   n=635  e -0.056 [-0.081 ; -0.036]  s 3.029 [1.914 ; 4.738]  u -1.504 [-3.305 ; 0.237]  gain 4.4
+  radius archive, star Gaia, at 6600 K   n=635  e -0.054 [-0.079 ; -0.035]  s 3.000 [2.162 ; 4.104]  u -1.826 [-3.292 ; -0.344]  gain 8.2
+  median excess of radius over a model without the star, planets of 1300 to 2400 K
+    stars from 4000 to 5200 K  n=17  -6.9 % [-8.3 ; +0.3]
+    stars from 5200 to 5600 K  n=19  -5.6 % [-10.0 ; +0.9]
+    stars from 5600 to 5900 K  n=81  -2.2 % [-4.0 ; +1.3]
+    stars from 5900 to 6200 K  n=117  -1.4 % [-3.8 ; +3.0]
+    stars from 6200 to 6600 K  n=111  +4.4 % [+2.7 ; +6.6]
+    stars from 6600 to 7200 K  n=19  +10.8 % [+1.8 ; +15.3]
+    stars from 7200 to 11000 K  n=5  +3.1 % [-1.7 ; +21.9]
+
+== engine
+  radius Gaia, star archive , seed 0: R = 1.6793 - 0.821504 * tanh((0.046478 * M / (|-15 - 0.208508 * Z|^((0.0816558 * T - 4.60928) * Ti) + 3.17955 + 0.208508 * Z))^(0.00208151 * exp(Ti / 3.25431) * exp(0.208508 * Z - 2.62466 * (0.208508 * Z - 0.386712) / M) * |-1.78038 + 0.0752696 * M|^(1.77561 + 0.208508 * Z) * Tu^4.37992))   (107 planets less well measured: median error 6.6 %)
+  radius Gaia, star archive , seed 1: R = 1.99731 - 0.956278 * tanh(0.0752696 * M + (log(Tu) - 1.40977)²)   (107 planets less well measured: median error 5.7 %)
+  radius Gaia, star archive , seed 2: R = 16.0727 - 0.03987 * (((4.39163 - 0.495823 * Tu^0.497626)^((0.993915^(log(Tk * sqrt(Tk)) - 1.6437))^(0.111738 * Tk² * (exp(0.0752696 * M) - 2.06609))))²)² * exp(0.494166 * sqrt(Tu) - 0.0766064 * Tv² * (1.03227 * Tv - exp(0.208508 * Z)) * |0.0321549 * 15^(-1.12904 * M) / (-0.107735 + 0.307285 * Ti)|^(1.69895 * sqrt(1 / Tv * Tv) - 1.25444))   (107 planets less well measured: median error 5.4 %)
+  radius archive, star Gaia , seed 0: R = 0.876723 - 0.080994 * Z^(-0.22244) * exp(6.39029 * Tu)^(-0.450945) * log(exp(2.14147 * Tu)^(-6)) * (8.24725 * M^(-0.584229))^(0.217167 * Tu * Z^0.0874646)   (107 planets less well measured: median error 8.6 %)
+  radius archive, star Gaia , seed 1: R = 1.76872 - 0.73981 * tanh((log(Tu) - 1.38996)²)   (107 planets less well measured: median error 8.1 %)
+  radius archive, star Gaia , seed 2: R = 0.487418 + 1.4309 * M^(-0.19577) - 0.54993 * (19.5539 * M^(-1.16266))^((0.249085 * Tu)^(0.0161097 * M^1.61438) - 0.78589) * exp(-0.117588 * Tu^2.86008)   (107 planets less well measured: median error 8.0 %)
+  radius Gaia, star archive  and H, seed 0: R = 0.890224 + 0.26361 * (0.0596337 * (Tu * sqrt((0.0752696 * M)^(-1.09845 * tanh(0.2442 * Tu))) / (0.2442 * Tu)^(0.275748 * Tv))² + sqrt(tanh(((0.0752696 * M)^(1.09829 * (-0.275021 * Tk + 1.2729 * H) / (T / Tu)))^(0.208508 * Z))²))   (107 planets less well measured: median error 6.3 %)
+  radius Gaia, star archive  and H, seed 1: R = 1.04547 + 2.43048 * sqrt(|tanh((log(Tk) + 0.395083) * exp((1.11146 * Tb - 2.19158) * exp(0.307285 * Ti + 0.275748 * Tv))) / (M * exp(4.21445 * exp(Z / 4.79598) / Tb))|)   (107 planets less well measured: median error 5.5 %)
+  radius Gaia, star archive  and H, seed 2: R = 1.00648 + 0.0331297 * |(log(0.138363 + exp(-Z / 2.61046)) - exp(Tu / 1.45834) - 0.265733 * T + 0.275748 * Tv + 0.101924 * M - exp(-Ti / 3.58147) + 3.663 * Tu) * exp(T / 3.76318) / (0.0752696 * M)^(0.2442 * Tu)|   (107 planets less well measured: median error 6.2 %)
+  radius archive, star Gaia  and H, seed 0: R = 4.33266 + 12.279 * Ti^(-0.4511) * H^(-0.313617) / (M^(-0.0216785) * Z^(-0.0236848) * Tv^(-0.222742) * Tk^0.0257719) * (-0.115101 - 0.158031 * Tv^0.164269 + |1.01383 * M^0.00698491 * Z^0.00129611 * Tv^0.0262306 * Tk^0.0584937 * H^(-0.00993444) / Ti^0.112779 - 1.0072|)   (107 planets less well measured: median error 7.3 %)
+  radius archive, star Gaia  and H, seed 1: R = 0.998684 + 0.110709 * Tu * Tu / exp(M / 12.9)   (107 planets less well measured: median error 8.8 %)
+  radius archive, star Gaia  and H, seed 2: R = 0.973885 + 0.0666397 * Tu / (0.0775194 * M)^(0.249085 * Tu)   (107 planets less well measured: median error 7.2 %)
 
 
 ---- first_pass.py

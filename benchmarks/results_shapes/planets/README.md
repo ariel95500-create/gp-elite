@@ -17,6 +17,9 @@ below are in `output.txt`.
   received, the planets of hotter stars are more swollen, and S was standing for
   that. One Jupiter mass at 1750 K: R = 1.32 around a star of 5200 K, 1.46 around
   one of 6500 K. This is not new: Jin et al. published it in January 2025.
+- **The violet and blue light of the star is not enough to explain it.** Of all the
+  colours it is the one that follows the swelling best, better than all the heat. But
+  if it did the whole work, the data would say so plainly, and they do not.
 - **The metals: a known decrease, and a question left open.** The planets of
   metal-rich stars are smaller, by 0.06 dex per dex, as published. The formula says
   more, that metals *delay* the swelling. That can be neither shown nor excluded:
@@ -41,13 +44,13 @@ threshold.
 | radius, star | mass, 635 planets | temperature, 635 | mass, 309 from space | temperature, 309 |
 |---|---|---|---|---|
 | Gaia, archive | 0.4 [0.1 ; 0.7], 9 | 1.8 [1.1 ; 2.9], 40 | 0.5 [-0.8 ; 1.1], 2 | 3.2 [2.2 ; 4.6], 36 |
-| archive, Gaia | 0.7 [0.4 ; 1.1], 17 | 2.0 [1.5 ; 3.0], 57 | 0.5 [-0.5 ; 1.3], 2 | 3.4 [2.4 ; 5.8], 29 |
+| archive, Gaia | 0.7 [0.4 ; 1.1], 17 | 2.0 [1.5 ; 2.9], 55 | 0.5 [-0.5 ; 1.3], 2 | 3.4 [2.4 ; 5.8], 29 |
 | Gaia, Gaia | 0.5 [0.1 ; 0.9], 7 | 1.7 [0.9 ; 2.7], 29 | 0.3 [-1.0 ; 0.9], 1 | 2.9 [1.9 ; 4.8], 27 |
-| archive, archive | 0.9 [0.7 ; 1.2], 58 | 2.0 [1.5 ; 2.9], 56 | 0.9 [0.0 ; 1.6], 9 | 3.1 [1.9 ; 4.8], 27 |
+| archive, archive | 0.9 [0.7 ; 1.1], 57 | 1.9 [1.5 ; 2.8], 53 | 0.9 [0.0 ; 1.6], 9 | 3.1 [1.9 ; 4.8], 27 |
 
 By the rule written first, the mass of the star counts. With both in the model, only
-the temperature stays: -0.1 [-0.5 ; 0.1] and -0.2 [-0.8 ; 0.2] for the mass, 2.0
-[1.3 ; 3.1] and 2.3 [1.6 ; 3.8] for the temperature.
+the temperature stays: -0.1 [-0.5 ; 0.1] and -0.1 [-0.8 ; 0.3] for the mass, 2.0
+[1.3 ; 3.1] and 2.2 [1.5 ; 3.6] for the temperature.
 
 The checks of the temperature, written before they were run, all hold: the power
 stays above zero, in both crossings.
@@ -55,12 +58,12 @@ stays above zero, in both crossings.
 | check | radius Gaia, star archive | radius archive, star Gaia |
 |---|---|---|
 | planets found from space | 3.2 [2.2 ; 4.6] | 3.4 [2.4 ; 5.8] |
-| three other curves for the swelling | 2.0 to 2.3 | 2.0 to 2.4 |
-| star's radii wrong with its temperature | 2.5 [1.8 ; 3.5] | 2.1 [1.6 ; 3.1] |
-| with the period of the orbit | 1.8 [1.1 ; 3.0] | 2.2 [1.7 ; 3.4] |
+| three other curves for the swelling | 2.0 to 2.3 | 1.9 to 2.4 |
+| star's radii wrong with its temperature | 2.5 [1.8 ; 3.5] | 2.1 [1.6 ; 3.0] |
+| with the period of the orbit | 1.8 [1.1 ; 2.9] | 2.1 [1.6 ; 3.3] |
 | planets found by 2018 | 1.6 [0.6 ; 2.5] | 1.8 [1.1 ; 2.6] |
-| planets found since 2019 | 2.0 [1.3 ; 3.8] | 2.2 [1.3 ; 4.0] |
-| *not planned:* with the age of the star | 1.1 [0.4 ; 2.4] | 1.5 [0.6 ; 2.6] |
+| planets found since 2019 | 2.0 [1.3 ; 3.7] | 2.1 [1.2 ; 3.9] |
+| *not planned:* with the age of the star | 1.1 [0.4 ; 2.4] | 1.4 [0.5 ; 2.3] |
 
 - **The age may hold a part of it.** Hot stars are young, and a planet shrinks as it
   ages. With the age the power falls and stays above zero, but the ages are the
@@ -69,10 +72,48 @@ stays above zero, in both crossings.
   mean square error of 0.0497 in log10 instead of 0.0509, or 0.0522 instead of
   0.0534, and the same median error, 6 %.
 - The planned repeat, on 147 planets of 0.1 to 0.36 Jupiter masses, can tell
-  nothing: a true power of 1.8 would come out there at 1.6 ± 2.6.
-- *A lead, not planned:* the heat received in the light under 400 nm alone, in place
-  of all the heat, does as well on the 635 planets with no constant more (gains of 47
-  to 55), less well on those found from space.
+  nothing: a true power of 1.8 would come out there at 0.8 ± 2.2.
+
+## Is it the violet light?
+
+A hot star gives a larger share of its light in the violet: 2.7 times more at 0.36
+micron for a star of 6500 K than for one of 5200 K (`light.py`). Two readings, then.
+LIGHT: the swelling follows the light received in one colour, with no constant more.
+SIZE: it follows all the heat, and its size a power of the star's temperature. The
+light is that of the stars themselves: near ultraviolet of GALEX, U to I of Gaia, J to
+K of 2MASS.
+
+Planets simulated under each reading show that the data can tell one from the other.
+The gain of LIGHT less that of SIZE, measured, then simulated (the middle, and 95 % of
+the simulations in brackets):
+
+| | measured | if LIGHT were true | if SIZE were true |
+|---|---|---|---|
+| radius Gaia, star archive, 635 planets | **4** | 33 [10 ; 57] | -35 [-59 ; -12] |
+| the same, 309 from space | **-13** | 11 [-6 ; 26] | -17 [-36 ; -3] |
+| radius archive, star Gaia, 635 planets | **-18** | 30 [7 ; 52] | -36 [-55 ; -16] |
+| the same, 309 from space | **-17** | 9 [-4 ; 19] | -16 [-28 ; -2] |
+
+- By the rule written first, **not settled**: SIZE had to be in its place in both
+  crossings, and is not in the first. But **LIGHT is in its place in none of the four
+  cases**. The errors on the stars change nothing to that, nor does the age of the star
+  put in both readings (not planned).
+- What moves SIZE out of its place is the hottest stars. *Not planned:* from 4800 to
+  6600 K, 5 planets of 6, SIZE is in its place in the four cases and LIGHT in none.
+  Above 6600 K a hotter star adds much less, a power of 0.2 and 1.2 where it is 3.1 and
+  3.0 below; this rests on 35 planets.
+- **The violet and the blue follow the swelling better than any other colour**, and
+  better than all the heat. Gain over all the heat on the 635 planets, in both
+  crossings: -27 and -1 at 0.23 micron, 44 and 37 at 0.36, 42 and 38 at 0.44, 5 and 8
+  at 0.55, -18 and -10 at 0.65, -125 and -95 at 2.16.
+- With the magnitudes of each star, which owe nothing to a temperature, the violet does
+  better on 529 planets, 58 and 43, but not on the 240 from space, 19 and 13, where SIZE
+  has 24 and 20.
+- The metals of a star darken its violet light, by 13 % from [Fe/H] 0.1 to 0.4. LIGHT
+  would make of that a delay of the swelling of 0.04 to 0.05, close to the one measured
+  below. That does not prove it.
+- Known before: on the hottest planets, this light is stopped high in the atmosphere and
+  heats the depths less (Lothringer & Barman 2019).
 
 ## What the first tests had said, and why it was wrong
 
@@ -82,6 +123,11 @@ the power of the mass of the star was 0.84 [0.59 ; 1.10], with those of Gaia 0.3
 that**: OGLE-TR-56, to which Gaia gives a radius of 2.37 Suns, the archive 1.36.
 Without it the power is 0.58 [0.24 ; 0.98]; without the 23 stars on which the two
 sources disagree most, 0.75 [0.45 ; 1.14].
+
+A smaller flaw was corrected on 30 December at 11:15. The chance of seeing a planet from
+the ground was summed over 40 possible radii, too few for the rare ones; there are 52
+now, and the sum follows the exact one within 0.1. Some gains moved by 2 or 3, no
+conclusion did.
 
 | planned test | what came out |
 |---|---|
@@ -165,6 +211,9 @@ formula can change from one machine to another.
   `1.017 + 0.576 * S / M^(1/3) * exp(-3.263 * sqrt(Z) / (T^3 * H))`.
 - Values of Gaia. Given both, it keeps H and drops S three times of three. Given one
   of them, it uses H twice of three, S once.
+- Given all the heat and the heat in five colours (`light.py engine`), it uses the
+  violet, 0.36 micron, in 10 fits of 12. In the 6 fits where one of these is enough to
+  the formula, it is the violet each time.
 
 ## Limits
 
@@ -183,20 +232,25 @@ formula can change from one machine to another.
     python benchmarks/results_shapes/planets/check.py
     python benchmarks/results_shapes/planets/check.py method
     python benchmarks/results_shapes/planets/check.py engine
+    python benchmarks/results_shapes/planets/light.py
     python benchmarks/results_shapes/planets/first_pass.py
 
-numpy and scipy are enough; `engine` needs this branch installed. `method` tries the
+numpy and scipy are enough; `engine`, in the first and in `light.py`, needs this branch
+installed. `method` tries the
 model on simulated planets: it returns the true power within 0.01, and its interval
 holds it 9 times in 10 or more.
 
 `planets.csv` holds 803 planets as the catalogues give them: `set` is `fit` (the 511),
 `other` (138 measured less well) or `saturn` (154 of 0.1 to 0.36 Jupiter masses).
-`publications.csv` holds the published values of the planets measured more than once.
+`publications.csv` holds the published values of the planets measured more than once,
+`light.csv` the magnitudes of the stars.
 
 ## Sources
 
 - Data: NASA Exoplanet Archive, operated by Caltech under contract with NASA; ESA
-  mission Gaia, fourth data release, processed by the Gaia DPAC; SWEET-Cat (Sousa et
-  al. 2024, arXiv:2409.11965).
+  mission Gaia, third and fourth data releases, processed by the Gaia DPAC; SWEET-Cat
+  (Sousa et al. 2024, arXiv:2409.11965); GALEX (NASA, catalogue of Bianchi et al. 2017);
+  2MASS (University of Massachusetts and IPAC/Caltech, funded by NASA and NSF).
 - Jin et al. 2025, arXiv:2501.06395. Thorngren et al. 2021, arXiv:2101.05285. Sestovic
-  et al. 2018, arXiv:1804.03075. Edmondson et al. 2023, arXiv:2310.16733.
+  et al. 2018, arXiv:1804.03075. Edmondson et al. 2023, arXiv:2310.16733. Lothringer &
+  Barman 2019, arXiv:1903.12183.

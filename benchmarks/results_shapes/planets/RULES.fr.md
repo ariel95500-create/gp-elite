@@ -1,6 +1,6 @@
 # Les règles, écrites avant de regarder
 
-Trois feuilles de travail, copiées telles quelles (d'où l'absence d'accents), avec
+Quatre feuilles de travail, copiées telles quelles (d'où l'absence d'accents), avec
 l'heure où chaque règle a été écrite. Les résultats sont dans `README.md`.
 
 - **La première** porte sur la masse de l'étoile et la forme de la formule. Ses
@@ -8,6 +8,8 @@ l'heure où chaque règle a été écrite. Les résultats sont dans `README.md`.
   pourquoi et les refait.
 - **La deuxième** porte sur les métaux : retardent-ils le gonflement ?
 - **La troisième** refait le test de la masse de l'étoile, puis teste sa température.
+- **La quatrième** demande si la lumière bleue et ultraviolette suffit à expliquer
+  l'effet de cette température.
 
 ---
 
@@ -165,3 +167,56 @@ T2 : la borne basse de s reste au-dessus de 0 dans chacun des controles (a) a (f
 Avec la temperature de l'etoile dans le modele, sa masse et la periode de l'orbite n'apportent plus rien.
 T3 : le retard d passe de 0,050 a 0,027 (tout Gaia), 0,029 et 0,051 (sources croisees) ; les intervalles contiennent toujours 0. Le verdict du second protocole ne change pas : « non tranche ».
 Ajoutes ensuite, non prevus : l'age de l'etoile (l'exposant baisse a 1,1 [0,4 ; 2,4] et 1,5 [0,6 ; 2,6]), son rayon, les tranches de temperature, la lumiere sous 400 nm a la place de toute la chaleur.
+
+---
+
+# La lumiere bleue et ultraviolette. Regles ecrites le 30 decembre 2026 a 10 h 26, avant de regarder
+
+## La question
+A chaleur recue egale, les planetes des etoiles chaudes sont plus gonflees (troisieme feuille). Deux lectures :
+- L (lumiere) : c'est la lumiere de courte longueur d'onde qui gonfle, et une etoile chaude en donne une plus grande part. Dans la formule, la chaleur recue est remplacee par la lumiere recue dans une couleur, sans constante de plus.
+- A (ampleur) : la chaleur totale commande l'allumage, et le gonflement est multiplie par une puissance s de la temperature de l'etoile, une constante de plus.
+
+## Deja vu, avec un corps noir a la place de la vraie lumiere (partie « light » de check.py)
+Gains de 2 ln(vraisemblance), lumiere sous 400 nm contre ampleur : 54,8 contre 39,6 ; 52,8 contre 57,4 ; 46,8 contre 29,2 ; 49,1 contre 55,7 (635 planetes, quatre choix de sources).
+Depuis l'espace seul : 26,3 contre 35,9 ; 17,4 contre 29,0 ; 24,3 contre 26,7 ; 14,6 contre 27,0. Donc un peu pour L sur l'ensemble, un peu pour A depuis l'espace, sans savoir ce que ces ecarts veulent dire.
+Une etoile n'est pas un corps noir : ses metaux absorbent le bleu et l'ultraviolet.
+Argument connu contre L : chez les planetes les plus chaudes, cette lumiere est arretee haut dans l'atmosphere et chauffe moins le fond (Lothringer & Barman 2019, arXiv:1903.12183).
+Pas trouve de test publie de L ; Jin et al. 2025 disent seulement que la chaleur recue ne tient pas compte des spectres.
+
+## La lumiere, mesuree
+Magnitudes des etoiles : ultraviolet 0,23 micron (GALEX), U 0,36, B 0,44, V 0,55, R 0,65, I 0,80 (Gaia, tirees des spectres), J 1,24, H 1,65, K 2,16 (2MASS). Poussiere : A0 de Gaia.
+Version 1, principale : la part de chaque couleur dans la lumiere totale est une fonction lisse de la temperature, des metaux et de la gravite de l'etoile, calee sur les magnitudes de toutes les etoiles de l'echantillon (aucun rayon de planete n'entre dans ce calage).
+Version 2, controle : la lumiere mesuree de chaque etoile, corrigee de la poussiere, ramenee a la distance de la planete ; elle n'utilise ni la temperature ni le rayon de l'etoile.
+Couleur principale : U. Raison : sous 400 nm, et mesuree pour la plupart des etoiles.
+
+## D'abord, ce que les donnees peuvent dire
+Planetes simulees avec L vraie, puis avec A vraie (memes planetes, meme dispersion, perte du sol), dans les deux choix croises de sources. Pour chacune, l'ecart E = gain de L moins gain de A.
+Si les deux nuages de E se recouvrent trop (plus d'une simulation sur cinq du mauvais cote du point milieu), les donnees ne peuvent pas trancher, et je le dis avant de mesurer.
+
+## Le test (635 geantes, modele de check.py, version 1, couleur U, deux choix croises de sources)
+- « La lumiere l'emporte » : E mesure dans les 95 % centraux de L et hors de ceux de A, dans les deux choix.
+- « L'ampleur l'emporte » : l'inverse, dans les deux choix.
+- « Ni l'une ni l'autre » : E hors des 95 % centraux des deux, dans les deux choix.
+- Sinon « non tranche ».
+
+## Donne en plus
+(a) les deux ensemble : w = part de la lumiere U dans l'allumage (0 : chaleur totale, 1 : lumiere U seule) et s = puissance de la temperature de l'etoile, avec leurs intervalles ;
+(b) le gain couleur par couleur, de l'ultraviolet a l'infrarouge, sur les memes planetes ; (c) espace seul ; (d) version 2 ; (e) autres courbes d'allumage ;
+(f) constantes ajustees sur les planetes connues fin 2018, jugees sur celles trouvees depuis ; (g) l'age de l'etoile ajoute ;
+(h) les metaux : s'ils retirent de la lumiere U a leur etoile, L predit a elle seule un petit retard d ; combien, et que reste-t-il du retard quand L est dans le modele ?
+
+## Resultat (10 h 40)
+Ce que les donnees peuvent dire, avant de mesurer : beaucoup. E vaut 35 et 32 si L est vraie, -34 et -35 si A est vraie ; au plus une simulation sur cent du mauvais cote du milieu (quatre sur cent depuis l'espace).
+Mesure, version 1, couleur U : E = +4,8 (rayon de Gaia, etoile de l'archive) et -16,4 (l'inverse).
+Le premier est hors des 95 % centraux de L [9,5 ; 59,6] et de A [-58,7 ; -10,4] ; le second est hors de ceux de L [8,1 ; 53,4] et dans ceux de A [-55,3 ; -15,0].
+Selon la regle : « non tranche ». Mais L seule tombe hors de ce qu'elle predit dans les deux choix, et aussi depuis l'espace (rangs de 1,5 % ; 0,5 % ; 0,5 % ; 0 %).
+
+## Ajoute ensuite, non prevu
+Les memes simulations avec les erreurs de mesure sur l'etoile : rien ne change. Les etoiles de 4800 a 6600 K seules : A est a sa place dans les quatre cas, L au bord ou dehors.
+Un coude : au-dessus de 6600 K la temperature de l'etoile n'ajoute presque plus rien (35 planetes). gp-elite, a qui on donne la lumiere couleur par couleur.
+
+## Defaut corrige a 11 h 15
+Dans check.py, la probabilite moyenne de voir une planete du sol etait une somme sur 40 rayons possibles, trop grossiere pour les rayons rares : quelques planetes simulees recevaient une vraisemblance absurde.
+La somme en a 52, resserres vers les rayons rares, et suit le calcul exact a 0,1 pres. Les gains bougent un peu (57,4 devient 54,9 ; 39,6 devient 39,8), aucune conclusion ne change.
+Avec la nouvelle somme, E = +3,9 et -17,8.
