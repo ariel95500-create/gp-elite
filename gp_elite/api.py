@@ -578,13 +578,13 @@ def symbolic_regression(
                   avec operators='trig' ou 'full') et place celles qui font
                   mieux que les graines habituelles. Le fit prend quelques
                   secondes de plus. Sur des données dispersées (la meilleure
-                  formule laisse plus d'un dixième de la variance), le choix
-                  final compare aussi les candidats ligne à ligne, et rend une
-                  formule plus longue quand elle prédit mieux la validation.
-                  Sans effet avec units=, avec extrapolate=True ou sous 30
-                  lignes d'entraînement : l'appel avertit alors. False
-                  (défaut) : les modèles de la 1.6.0.
-                  Mesures : benchmarks/results_shapes/RESULTS3.md, RESULTS4.md.
+                  formule laisse plus d'un dixième de la variance), et à partir
+                  de 20 lignes de validation, le choix final ne rend une
+                  formule plus courte que la meilleure que si toutes les
+                  lignes le permettent (BIC). Sans effet avec units=, avec
+                  extrapolate=True ou sous 30 lignes d'entraînement : l'appel
+                  avertit alors. False (défaut) : les modèles de la 1.6.0.
+                  Mesures : benchmarks/results_shapes/RESULTS3.md, RESULTS5.md.
     restarts : nombre d'évolutions indépendantes (seeds espacés). Les archives
                   de candidats de TOUS les runs sont fusionnées — le hold-out
                   étant déterministe et identique entre runs, leurs MSE de

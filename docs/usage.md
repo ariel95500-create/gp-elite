@@ -127,11 +127,16 @@ guarantee.
   with `operators="trig"` or `"full"`, a sine or a cosine. Those that beat the other
   seeds join them. On twenty laws drawn at random, with 1 % of noise, the law came
   back in 18 fits against 3 without the option
-  (`benchmarks/results_shapes/RESULTS3.md`, one seed); on real data it changes
-  little. A fit takes a few seconds more. The forms only use the columns that keep
-  one sign. The option needs 30 rows once the hold-out is set aside (38 in all by
-  default), and has no effect with `units=` or `extrapolate=True`: the call then
-  warns.
+  (`benchmarks/results_shapes/RESULTS3.md`, one seed). On measured data that
+  scatter, where even the best formula leaves more than a tenth of the variance,
+  the forms are also kept for the final choice, which returns a formula shorter
+  than the best only when all the rows allow it: on eleven tables, 26 fits of 66
+  predicted better and 15 less well, with formulas twice as long
+  (`benchmarks/results_shapes/RESULTS5.md`, one seed). A fit takes a few seconds
+  more. The forms only use the columns that keep one sign. The option needs 30 rows
+  once the hold-out is set aside (38 in all by default), about 100 in all on data
+  that scatter, and has no effect with `units=` or `extrapolate=True`: the call
+  then warns.
 
 **Your data.** `X` can be a NumPy array, a list of rows or a pandas DataFrame,
 whose column names then become the variable names; `y` a 1-D array or a single

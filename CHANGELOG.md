@@ -10,10 +10,23 @@ models are those of 1.6.0. It is a trial, on one seed: its plans, its
 criteria and its measurements, made with the option on, are in
 `benchmarks/results_shapes/`.
 
-The option has no effect with `units=` or `extrapolate=True`, below 30 rows
-once the hold-out is set aside, on columns that all change sign, or with
-operators that do not include the division (`conserve`). The call then
-warns.
+The option has no effect with `units=` or `extrapolate=True`, or below 30
+rows once the hold-out is set aside. It looks for no form on columns that all
+change sign, with operators that do not include the division (`conserve`), or,
+on data that scatter, with fewer than 20 rows of hold-out or a loss of one's
+own. The call then warns.
+
+On data that scatter (`PLAN4.md`, `RESULTS4.md`, `PLAN5.md`, `RESULTS5.md`),
+where even the best formula leaves more than a tenth of the variance:
+
+- the forms are looked for too, up to a sum of effects of separate columns, and
+  kept for the final choice;
+- the final choice still prefers the shortest formula within one standard error
+  of the best, unless all the rows are firmly against it (BIC): on 511 giant
+  planets it returned a straight line in the place of a law. The formulas are
+  longer;
+- a formula that runs far away from the data when one column of a row is taken
+  from another row is set aside.
 
 Since its first version (`PLAN2.md`, `RESULTS2.md`, `PLAN3.md`, `RESULTS3.md`):
 

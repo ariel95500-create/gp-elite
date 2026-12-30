@@ -45,7 +45,44 @@ NEW2 = {"auto_insurance_losses": None,
 RDATASETS = "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/{n}.csv"
 SPLITS = ["fold%d" % k for k in range(5)] + ["ood"]
 # SHA-256 of the decompressed files, as they were when this was measured
-SHA256 = {}
+SHA256 = {
+    "1089_USCrime":
+        "fb15da9e6a4e07cda1850341ce32423062de43122cbfc4a6719618c52908f217",
+    "201_pol":
+        "0b118a037decec073762ceca7610e61b39e9207717fa9612457ed17d4662dcf7",
+    "227_cpu_small":
+        "53489b3c96e19bdd83a32a55d4d1ac7df5beb6ff6818e88c711f57dcf32c710d",
+    "527_analcatdata_election2000":
+        "b87db77eb210bd5b9d8079e96ef36afe3eaf13b0c2e3371d5f2c1886ab7f36ca",
+    "537_houses":
+        "35b6c7cb9729b4e1c6624059e5bd7c28aaea27a741b98f9586efb04d37ca3333",
+    "659_sleuth_ex1714":
+        "575f1357b1b4d71dd96de220829acfc0d7105d782bfce8d6d89b99b642da4064",
+    "auto_insurance_losses":
+        "29e46315f3af9759cf2dec72a4a7831a787928063c779c9014294f4f3bcffc67",
+    "nikuradse_2":
+        "74079b27fa2ed038720d0d10d2bf97a3d3f2f460f5ccb2b1b5d71dcbea38af68",
+    "MASS/Boston":
+        "654ae93c04416defb2b3752951a7f4357d5951c84c02371b80b48a4492337f86",
+    "ISLR/Auto":
+        "0cb5b8651c0af5448a9808f703bfad5a44e6c64e0742347d522d8bc2b92136d2",
+    "ggplot2/diamonds":
+        "974c2ce1c1ce245508bd357ca11a7fba2b37813ecf0f1158808a9249ebff67a1",
+    "openintro/bdims":
+        "f8bdfb32096409c61dadcfbf0bc1fef7f57fa990713fb086eb37611fd422d071",
+    "palmerpenguins/penguins":
+        "3c4c14fd9d1b3466dff2e046627cc32814ab6226c0e228c55f24e896a93a89b1",
+    "MASS/GAGurine":
+        "c673d58396ad5ae3e41014bc451c325a0271dfda5ab237c3d755536a1e637edf",
+    "datasets/quakes":
+        "d674b6fb1a18dd004d44a987713f8d44b1ebe0a206f18a5f505e169c7f683926",
+    "robustbase/NOxEmissions":
+        "40a1fa82f0b032cc9b711e297f19112c63a2b3cb15c486a8e2e6bc8c73d349e1",
+    "AER/CASchools":
+        "895568b58b16b78e03b344502b6ff76b27f7d22dcbe3a699e766a54dd151fee8",
+    "quantreg/engel":
+        "9af578624f649277f7ff4f3b248c274714c435601a39f8be73cc208cfb4101ea",
+}
 
 
 def _load(name):
